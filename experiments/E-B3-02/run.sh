@@ -105,7 +105,7 @@ trap cleanup EXIT
 # kraken CLI per docs (kraken.re/7.2 user_guide/inference): -i <src> <dest>, -n native JSON,
 # --device, then the segment subcommand with -bl. Default model is used when -i/--model is absent.
 OUT_FLAG="-n"; OUT_EXT=".json"
-first_img=$(find "$RAW/Test-Baseline Competition - Simple Documents" -mindepth 2 -maxdepth 2 -type f -iname '*.jpg' | sort | head -1)
+first_img=$(find "$RAW/Test-Baseline Competition - Simple Documents" -mindepth 2 -maxdepth 2 -type f -iname '*.jpg' | sort | sed -n 1p)  # not head: under pipefail, head closing the pipe gives SIGPIPE (exit 141) once the list exceeds the 64 KB pipe buffer
 mkdir -p "$WORK/smoke"
 if runcmd kraken -i "$first_img" "$WORK/smoke/page.json" -n --device "$DEVICE" segment -bl \
    && python -c 'import json,sys; d=json.load(open(sys.argv[1])); assert "lines" in d' "$WORK/smoke/page.json"; then

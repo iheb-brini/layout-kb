@@ -1,7 +1,7 @@
 # Layout Analysis 2025–2026 (slide deck)
 
 **Deck:** https://claude.ai/artifact/2nKDH58xtMGiF85i4VbxHe (private to the owner unless shared from the page)
-**Built:** 2026-11-28 · **Slides:** 24 · **Source files:** `project/` (index `deck.json`, shared styles `deck.css`, one HTML file per slide)
+**Built:** 2026-11-28 · **Slides:** 31 · **Source files:** `project/` (index `deck.json`, shared styles `deck.css`, one HTML file per slide)
 
 ## What it covers
 
@@ -23,15 +23,28 @@ Licences were read from each paper's arXiv abstract page on 2026-11-28.
 ## Outline
 
 1. Cover, the two families, timeline
-2. Detectors: comparison table, then two slides per paper (facts and numbers; how it works)
-3. Parsers: comparison table, then two slides per paper
+2. Detectors: comparison table, then per paper: facts and numbers, a how-it-works diagram, and the paper's own figure where its licence allows
+3. Parsers: comparison table, then the same slides per paper
 4. What cannot be compared yet, what is queued, sources
 
 ## Rules followed
 
 - Every statement and number comes from the paper cards in `cards/` and the rows in `results/results.csv` (r-0001 to r-0071). Each slide's footer names the table or section.
 - All numbers are as reported by the authors. None has been reproduced.
-- The "how it works" diagrams are drawn for this deck from the cards. No figure is copied from a paper. Only the five CC BY papers above would allow reuse of their figures, with attribution.
+- The "how it works" diagrams are drawn for this deck from the cards.
+- Seven original figures are reproduced, unmodified, from the five CC BY 4.0 papers, each credited on its slide. The files are in `figures/`:
+
+  | File | Source |
+  | --- | --- |
+  | `pp-doclayout-fig2.png` | Figure 2 of Sun et al., arXiv 2503.17213v1 |
+  | `heron-fig1.png` | Figure 1 of Livathinos et al., arXiv 2509.11720v1 |
+  | `paddleocr-vl-fig2.png`, `paddleocr-vl-fig3.png` | Figures 2 and 3 of Cui et al., arXiv 2510.14528v4 |
+  | `glm-ocr-fig2.png` | Figure 2 of Duan et al., arXiv 2603.10910v2 |
+  | `doclayout-yolo-fig2.png`, `doclayout-yolo-fig4.png` | Figures 2 and 4 of Zhao et al., arXiv 2610.28171v1 |
+
+  Downloaded from each paper's arXiv HTML version on 2026-11-28.
+- No figure is taken from MinerU2.5, HybriDLA or dots.ocr: their arXiv licence does not allow reuse.
+- Page numbers come from a CSS counter in `deck.css`, so slides can be added without renumbering.
 - No speaker notes: the slides carry the content.
 
 ## Updating

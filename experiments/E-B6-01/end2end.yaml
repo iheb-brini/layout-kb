@@ -1,0 +1,27 @@
+# Based on the official toolkit config, OmniDocBench branch v1_5, commit 59b103c4b47d3a01fada83491585d6512a40c0bc:
+#   https://github.com/opendatalab/OmniDocBench/blob/59b103c4b47d3a01fada83491585d6512a40c0bc/configs/end2end.yaml
+# Changes: paths are placeholders filled by run.sh; display_formula uses Edit_dist only
+# (CDM / CDM_plain dropped: CDM needs TeX Live + ImageMagick 7 + Ghostscript, not installed by this pack).
+# Without CDM the leaderboard "Overall" ((1 - text edit) * 100 + table TEDS + formula CDM) / 3 cannot be computed.
+end2end_eval:
+  metrics:
+    text_block:
+      metric:
+        - Edit_dist
+    display_formula:
+      metric:
+        - Edit_dist
+    table:
+      metric:
+        - TEDS
+        - Edit_dist
+    reading_order:
+      metric:
+        - Edit_dist
+  dataset:
+    dataset_name: end2end_dataset
+    ground_truth:
+      data_path: "@GT_JSON@"
+    prediction:
+      data_path: "@MD_DIR@"
+    match_method: quick_match

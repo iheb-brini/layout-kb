@@ -1,0 +1,21 @@
+<section id="textbite-arch" data-transition="fade">
+<p class="eyebrow par">TextBite · how the best baseline works</p>
+<h2>Detect regions, then decide which belong together</h2>
+<div class="flow">
+<div class="node io"><p class="t">Page image</p><p class="d">Printed or handwritten.</p></div>
+<div class="arr"><x-shape kind="arrow-right" style="width:44px;height:24px;background:#6A7483"></x-shape></div>
+<div class="node "><p class="t">YOLOv11</p><p class="d">Detects text regions.</p></div>
+<div class="arr"><x-shape kind="arrow-right" style="width:44px;height:24px;background:#6A7483"></x-shape></div>
+<div class="node par"><p class="t">Graph</p><p class="d">One node per region. Every pair is joined by an edge.</p></div>
+<div class="arr"><x-shape kind="arrow-right" style="width:44px;height:24px;background:#6A7483"></x-shape></div>
+<div class="node par"><p class="t">Graph network</p><p class="d">Decides for each pair: same segment or not.</p></div>
+<div class="arr"><x-shape kind="arrow-right" style="width:44px;height:24px;background:#6A7483"></x-shape></div>
+<div class="node io"><p class="t">Segments</p><p class="d">Scored by the Rand index over text pixels.</p></div>
+</div>
+<div class="notes">
+<div class="note"><p class="t">Node features</p><p class="d">29 position features per region.</p></div>
+<div class="note"><p class="t">Edge features</p><p class="d">Distances between the two regions, plus similarity of their text embeddings.</p></div>
+<div class="note"><p class="t">Best model</p><p class="d">3 graph layers of width 512.</p></div>
+</div>
+<div class="foot"><p>Drawn from Sec. 4.2 and Figure 6 of arXiv 2503.16664. The paper is under arXiv’s default licence, so its figures are not reproduced.</p></div>
+</section>

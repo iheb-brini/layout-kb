@@ -1,0 +1,21 @@
+<section id="fewshot-arch" data-transition="fade">
+<p class="eyebrow">Few-shot line segmentation · how it works</p>
+<h2>Three pages, two training stages</h2>
+<div class="flow">
+<div class="node io"><p class="t">Three pages</p><p class="d">Annotated pages of one manuscript.</p></div>
+<div class="arr"><x-shape kind="arrow-right" style="width:44px;height:24px;background:#6A7483"></x-shape></div>
+<div class="node "><p class="t">Patches</p><p class="d">Sampled from those pages for training.</p></div>
+<div class="arr"><x-shape kind="arrow-right" style="width:44px;height:24px;background:#6A7483"></x-shape></div>
+<div class="node det"><p class="t">UNet++</p><p class="d">ResNet34 encoder, pre-trained on ImageNet.</p></div>
+<div class="arr"><x-shape kind="arrow-right" style="width:44px;height:24px;background:#6A7483"></x-shape></div>
+<div class="node det"><p class="t">Two-stage loss</p><p class="d">Dice first. Then a connectivity loss on merged lines.</p></div>
+<div class="arr"><x-shape kind="arrow-right" style="width:44px;height:24px;background:#6A7483"></x-shape></div>
+<div class="node io"><p class="t">Line masks</p><p class="d">A rule-based step is added to get baselines.</p></div>
+</div>
+<div class="notes">
+<div class="note"><p class="t">Loss setting</p><p class="d">Only false merges are penalised by the structure term (alpha 1, beta 0 in the paper).</p></div>
+<div class="note"><p class="t">Source of the loss</p><p class="d">Taken from Grim et al., reference 12 of the paper.</p></div>
+<div class="note"><p class="t">No paper figure</p><p class="d">The paper has no architecture figure, and its licence is non-commercial.</p></div>
+</div>
+<div class="foot"><p>Drawn from Sec. 3 of arXiv 2508.19162.</p></div>
+</section>

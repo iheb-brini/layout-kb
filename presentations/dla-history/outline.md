@@ -1,7 +1,7 @@
 # Outline: A short history of document layout analysis
 
-18 slides, about 25–30 minutes. Each entry gives the slide’s point, the text on the slide and the speaker notes (the same notes are in the deck).
-Sources for every fact are in [sources.md](sources.md); each row there names the slide it supports.
+23 slides, about 30 minutes. Each entry gives the slide’s point, the text and images on the slide and the speaker notes (the same notes are in the deck).
+Sources for every fact are in [sources.md](sources.md); each row there names the slide it supports, and the image list is at its end.
 
 ## What layout analysis is and how the story runs.
 
@@ -78,24 +78,43 @@ Sources for every fact are in [sources.md](sources.md); each row there names the
 
 **Speaker notes.** The first family works from the whole page down. RLSA, the run-length smoothing algorithm, appears in the 1982 Document Analysis System paper by Wong, Casey and Wahl at IBM: short white gaps are filled so that characters smear into blocks, and the blocks are classified as text or not. A companion paper by Wahl, Wong and Casey, also 1982, is the one DocBank credits with introducing the rule. The X-Y cut is credited to Nagy and Seth, 1984: it uses projection profiles, the count of black pixels per row and per column, to decide where to cut, and repeats inside each piece. Ha, Haralick and Phillips showed in 1995 that running it on connected-component boxes instead of pixels gives a large speed-up. In their words, the X-Y cut decomposes the page into a set of rectangular blocks.
 
-### 5. Grow regions from the characters up (`bottom-up`)
+### 5. What smearing and cutting do to a page (`rule-demo`)
 
-**Point.** Bottom-up rules: Docstrum clustering and area Voronoi segmentation.
+**Point.** Show both top-down rules on a real page (our own illustration).
+
+**On the slide:**
+
+- Rule-based · on a real page
+- Input page
+- RLSA: short white runs filled, text merges into blocks
+- X-Y cut: dashed lines are cuts at white gaps
+- Our own run of basic RLSA and X-Y cut, hand-set thresholds · page: DocLayNet v1.1 test set, CDLA-Permissive-1.0
+- [image] A scanned scientific article page with two plots at the top and paragraphs of text and equations below
+- [image] The same page after run-length smoothing: text lines and paragraphs have merged into solid blue blocks
+- [image] The same page split by recursive X-Y cuts: dashed rust cut lines at white gaps and blue boxes around each resulting block
+
+**Speaker notes.** An illustration, not a result from a paper: a few lines of code running textbook versions of both methods on one DocLayNet test page.
+
+### 6. Grow regions from the characters up (`bottom-up`)
+
+**Point.** Bottom-up rules: Docstrum clustering and area Voronoi segmentation, with a nearest-neighbour illustration.
 
 **On the slide:**
 
 - Rule-based · bottom-up
 - 1993 · O’Gorman · IEEE TPAMI
 - Docstrum
-- Cluster connected components with their nearest neighbours. The same step measures skew and the spacing within and between lines, then gives text lines and text blocks. It does not depend on the skew angle, and handles parts of one page at different orientations.
+- Cluster connected components with their nearest neighbours. This measures skew and line spacing, gives lines and blocks, and works at any skew angle.
 - 1997–1998 · Kise, Sato et al. · CVIU
 - Area Voronoi diagram
-- Build the area Voronoi diagram of the page image, then segment the page by selecting which of its Voronoi edges are borders between regions.
-- O’Gorman, IEEE TPAMI 15(11), 1993, abstract · Kise, Sato & Matsumoto, DIA 1997 · Kise, Sato & Iwata, CVIU 70(3), 1998
+- Build the area Voronoi diagram of the page, then segment it by selecting which Voronoi edges are borders between regions.
+- Nearest-neighbour links between characters: blue = along the line, rust = between lines. Our own illustration of the Docstrum idea.
+- O’Gorman, IEEE TPAMI 15(11), 1993, abstract · Kise, Sato & Matsumoto, DIA 1997 · Kise, Sato & Iwata, CVIU 70(3), 1998 · page: DocLayNet v1.1, CDLA-Permissive-1.0
+- [image] Four lines of text with a dot on each character; blue links join each character to its neighbours along the line, a few rust links run between lines
 
-**Speaker notes.** The second family starts from the smallest pieces, the connected components, and groups them. O’Gorman’s document spectrum, or Docstrum, from 1993 clusters each component with its nearest neighbours; the abstract stresses that it is independent of skew angle and of text spacing, and can handle regions with different orientations on one page. Kise and colleagues built on the area Voronoi diagram. Their 1997 workshop paper frames segmentation as the selection of Voronoi edges, and the journal paper, “Segmentation of page images using the area Voronoi diagram”, appeared in CVIU in June 1998.
+**Speaker notes.** The second family starts from the smallest pieces, the connected components, and groups them. O’Gorman’s document spectrum, or Docstrum, from 1993 clusters each component with its nearest neighbours; the abstract stresses that it is independent of skew angle and of text spacing, and can handle regions with different orientations on one page. The strip shows the idea on a real page: links along a line are short and nearly horizontal, links between lines are longer and nearly vertical. Kise and colleagues built on the area Voronoi diagram; their 1997 workshop paper frames segmentation as the selection of Voronoi edges, and the journal paper appeared in CVIU in June 1998.
 
-### 6. Model the white space, then the column grid (`background`)
+### 7. Model the white space, then the column grid (`background`)
 
 **Point.** Later rule-based work: whitespace geometry (Breuel) and the hybrid tab-stop method (Smith, Tesseract).
 
@@ -112,7 +131,7 @@ Sources for every fact are in [sources.md](sources.md); each row there names the
 
 **Speaker notes.** Two later lines of rule-based work. Thomas Breuel’s papers from 2002 and 2003 treat layout as a geometry problem; the 2003 ICDAR paper is an algorithm for finding maximal whitespace rectangles at arbitrary orientations. His 2003 summary paper says the resulting systems are robust to noise and spurious features and apply to many languages and layouts. Ray Smith’s 2009 tab-stop method is explicitly hybrid: bottom-up to form a first guess and find tab-stops, then top-down using the column layout, which also gives a reading order. The paper says the full C++ source is part of the Tesseract open-source OCR engine. Smith also entered it in the ICDAR 2009 page segmentation competition, which comes up in two slides.
 
-### 7. Rules worked on the pages they were written for. (`rules-limit`)
+### 8. Rules worked on the pages they were written for. (`rules-limit`)
 
 **Point.** Statement slide: why the field moved on from hand-written rules.
 
@@ -126,7 +145,7 @@ Sources for every fact are in [sources.md](sources.md); each row there names the
 
 ## Shared tests and ground truth, 2003 to 2019.
 
-### 8. The ICDAR page segmentation competitions (`competitions`)
+### 9. The ICDAR page segmentation competitions (`competitions`)
 
 **Point.** The ICDAR page segmentation competitions gave everyone the same test, 2003–2013.
 
@@ -145,7 +164,7 @@ Sources for every fact are in [sources.md](sources.md); each row there names the
 
 **Speaker notes.** From 2003 the community had a shared test. Antonacopoulos and colleagues ran a page segmentation competition at every ICDAR: authors got a small evaluation set and returned their results, later their executables. The early sets were small, around 30 scanned pages mixing technical articles and magazines. In 2009 the series moved to the new PRImA dataset and a new evaluation scheme that, for example, penalises a merge or split only if it breaks the reading order; it also ran ABBYY FineReader Engine 8.1 and OCRopus 0.3.1 for comparison, and Ray Smith submitted his Tesseract tab-stop method. From 2011 the focus turned to historical material from the IMPACT project. The 2003 to 2009 abstracts all conclude that there is still a considerable need for robust methods for everyday documents; the 2011 and 2013 abstracts say the same for the idiosyncrasies of historical documents and newspapers.
 
-### 9. A shared dataset and a shared file format (`ground-truth`)
+### 10. A shared dataset and a shared file format (`ground-truth`)
 
 **Point.** The PRImA dataset and the PAGE XML format made ground truth shareable.
 
@@ -162,7 +181,7 @@ Sources for every fact are in [sources.md](sources.md); each row there names the
 
 **Speaker notes.** Competitions need ground truth that others can reuse. The PRImA layout analysis dataset, presented at ICDAR 2009, was built for realistic pages with complex layouts; at publication it had 1,240 ground-truthed images, with magazines and technical articles. Its ground truth is stored in PAGE, the Page Analysis and Ground-truth Elements format, published at ICPR 2010. PAGE records not just regions but also image properties such as borders, geometric distortions and binarisation, so that each stage of a pipeline, not only the final text, can be evaluated. The PRImA site still describes the dataset as being for physical and logical layout analysis.
 
-### 10. For archives, evaluate baselines, not pixels (`historical`)
+### 11. For archives, evaluate baselines, not pixels (`historical`)
 
 **Point.** For archives, baselines replaced pixel ground truth: READ-BAD and cBAD.
 
@@ -179,7 +198,7 @@ Sources for every fact are in [sources.md](sources.md); each row there names the
 
 ## Learned models and large datasets, 2014 to 2024.
 
-### 11. Label every pixel, then group the pixels (`pixels`)
+### 12. Label every pixel, then group the pixels (`pixels`)
 
 **Point.** First deep-learning wave: pixel labelling (FCN, U-Net, dhSegment, ARU-Net).
 
@@ -199,7 +218,22 @@ Sources for every fact are in [sources.md](sources.md); each row there names the
 
 **Speaker notes.** The first deep-learning wave treated a page like a segmentation map. Fully convolutional networks, from late 2014, and U-Net, from 2015, were built for natural and biomedical images; both predict a label for every pixel. dhSegment, from 2018, argues that historical documents need one generic approach rather than a hand-tuned method per task: a single pixel-wise CNN, whose contracting path is a ResNet-50 and whose expanding path returns to full resolution, plus a few simple post-processing steps, covers pages, baselines, layout and illustrations. ARU-Net extends U-Net with residual blocks and spatial attention; it labels pixels as baseline, separator or other, clusters them into baselines, and can be trained from scratch on fewer than 50 annotated images thanks to data augmentation. On the complex track of cBAD 2017 it raised the F-value from 0.859 to 0.922.
 
-### 12. Treat each region as an object to detect (`detection`)
+### 13. One network, several historical-document tasks (`dhsegment-fig`)
+
+**Point.** Show dhSegment’s own figures: one network, several tasks.
+
+**On the slide:**
+
+- Deep learning · inside dhSegment
+- Overview: the same network, then a small post-processing step per task (page, baselines, boxes).
+- Network: ResNet-50 contracting path (yellow blocks) and an expanding path back to full resolution.
+- Figures 1 and 2 from Oliveira, Seguin & Kaplan, “dhSegment”, arXiv:1804.10371, licensed CC BY-SA 4.0
+- [image] dhSegment overview: three historical page images go through the same segmentation network, producing probability maps that page, line and box post-processing turn into a page outline, baselines and an ornament box
+- [image] dhSegment network diagram: a ResNet-50 contracting path going down in resolution and an expanding path going back up, joined by skip connections
+
+**Speaker notes.** The two figures from the dhSegment paper: one pixel-wise network shared by all tasks, and its U-shaped architecture.
+
+### 14. Treat each region as an object to detect (`detection`)
 
 **Point.** Second wave: regions as objects for detectors; DocLayNet numbers against human agreement.
 
@@ -226,7 +260,7 @@ Sources for every fact are in [sources.md](sources.md); each row there names the
 
 **Speaker notes.** The second deep-learning approach treats each region as an object. DocLayNet’s authors call object detectors the easiest models to use, thanks to COCO-format ground truth and frameworks such as detectron2, and note that the PubLayNet and DocBank baselines also used Mask R-CNN and Faster R-CNN. On PubLayNet’s test set Mask R-CNN reached a macro-average mAP of 0.907 over text, title, list, table and figure, and Faster R-CNN 0.900. The chart is DocLayNet’s Table 2: on its harder, more varied pages, the detectors sit between 72.4 and 76.8 mAP, while pairs of human annotators agree at 82 to 83. The authors note YOLOv5 even beats humans on some labels, such as Text, Table and Picture. In 2024 DocLayout-YOLO added pre-training on 300,000 synthetic pages, generated by treating page synthesis as a two-dimensional bin-packing problem.
 
-### 13. Large datasets made training possible (`datasets`)
+### 15. Large datasets made training possible (`datasets`)
 
 **Point.** PubLayNet, DocBank and DocLayNet: how size and labelling changed, and why variety matters.
 
@@ -242,9 +276,41 @@ Sources for every fact are in [sources.md](sources.md); each row there names the
 
 **Speaker notes.** Detectors need data, and three datasets set the pace. PubLayNet, from 2019, matched the XML and PDF of over a million PubMed Central articles to label over 360,000 page images with five classes: text, title, list, table and figure. DocBank, from 2020, used weak supervision from LaTeX sources on arXiv to label 500,000 pages at token level with 12 types. Both are automatic, and both come from scientific papers. DocLayNet, from 2022, went the other way: 80,863 pages labelled by people, from six document categories, with a share of pages labelled two or three times to measure agreement. Its abstract says models trained on the scientific-only sets lose accuracy on more varied layouts, and that DocLayNet-trained models are more robust.
 
+### 16. DocLayNet: six kinds of documents, boxed by people (`doclaynet-pages`)
+
+**Point.** Show what DocLayNet looks like: one labelled page per document category.
+
+**On the slide:**
+
+- Deep learning · data
+- Financial report
+- Scientific article
+- Law
+- Government tender
+- Manual
+- Patent
+- Text
+- Title, section header
+- Table
+- Picture
+- List item
+- Caption
+- Formula
+- Page header, footer, footnote
+- One test page per document category. The coloured boxes are the dataset’s own human labels; DocLayNet uses 11 classes, grouped here into 8 colours.
+- Pages and labels: DocLayNet v1.1 test set (docling-project/DocLayNet-v1.1), CDLA-Permissive-1.0 · boxes redrawn by us from its labels
+- [image] Financial report page with section headers, text and four tables boxed
+- [image] Scientific article page with two plots, a caption, text paragraphs and formulas boxed
+- [image] Chinese law page with a title, section headers, a list and text boxed
+- [image] Tender specification page with a logo, a table, section headers and text boxed
+- [image] Software manual page with section headers, list items, a table and text boxed
+- [image] Chinese patent front page with a title, a figure, list items, a table and text boxed
+
+**Speaker notes.** One test page from each of DocLayNet’s six document categories, with the human-drawn boxes from the dataset redrawn in this deck’s colours.
+
 ## Pre-training and page parsers, 2019 to 2025.
 
-### 14. Pre-train on millions of pages, then fine-tune (`pretraining`)
+### 17. Pre-train on millions of pages, then fine-tune (`pretraining`)
 
 **Point.** Pre-trained document models: LayoutLM v1–v3 and DiT, with their PubLayNet scores.
 
@@ -267,7 +333,22 @@ Sources for every fact are in [sources.md](sources.md); each row there names the
 
 **Speaker notes.** From 2019 the recipe changed again: first pre-train a large model on millions of unlabelled pages, then fine-tune it for layout or other tasks. LayoutLM, from December 2019, models text together with each word’s 2-D position; its authors say this was the first time text and layout were learned jointly for document-level pre-training. It was pre-trained on the IIT-CDIP Test Collection, over 6 million documents and 11 million scanned images. LayoutLMv2 added the image and spatial-aware attention; LayoutLMv3 unified the masking of text and image patches and reports 95.1 mAP on the PubLayNet validation set. DiT goes image-only: a self-supervised document image transformer trained on 42 million IIT-CDIP pages, reporting 94.9 mAP on PubLayNet validation with the large model and a Cascade R-CNN head. All these scores are on PubLayNet, the scientific-article set from two slides back.
 
-### 15. Layout becomes stage one of a page parser (`parsers`)
+### 18. Text, layout and image in one Transformer (`pretrain-figs`)
+
+**Point.** Show the LayoutLMv3 and DiT architecture figures side by side.
+
+**On the slide:**
+
+- Pre-trained document models · architectures
+- LayoutLMv3: words and image patches, each with 1-D and 2-D positions, in one Transformer; three pre-training heads.
+- DiT: image patches only; a dVAE tokenizer gives targets for masked image modelling.
+- Fig. 3 of Huang et al., LayoutLMv3, arXiv:2204.08387 · Fig. 2 of Li et al., DiT, arXiv:2203.02378 · both licensed CC BY-NC-SA 4.0
+- [image] LayoutLMv3 architecture: word embeddings and image patch embeddings, each with 1-D and 2-D position embeddings, enter one multimodal Transformer trained with masked language, masked image and word-patch alignment heads
+- [image] DiT architecture: a dVAE tokenizer turns document images into visual tokens; the DiT encoder sees masked image patches and predicts the tokens with a masked image modelling head
+
+**Speaker notes.** The architecture figures of LayoutLMv3 and DiT, side by side: one multimodal, one image-only.
+
+### 19. Layout becomes stage one of a page parser (`parsers`)
 
 **Point.** Today layout is stage one of a page parser: MinerU, MinerU2.5, PaddleOCR-VL.
 
@@ -290,7 +371,20 @@ Sources for every fact are in [sources.md](sources.md); each row there names the
 
 **Speaker notes.** Today layout analysis is rarely the end product. The newer systems parse a whole page, and layout is their first stage. MinerU, released in 2024, is a pipeline of PDF-Extract-Kit models with fine-tuned pre- and post-processing rules; the OmniDocBench paper describes it as layout detection first, then task-specific models per region, then Markdown output ordered by a reading-order algorithm. MinerU2.5, from September 2025, replaces most of that with one 1.2-billion-parameter vision-language model, but keeps a two-stage, coarse-to-fine design: global layout on a downsampled image, then content recognition on native-resolution crops, to avoid the cost of processing high-resolution input. PaddleOCR-VL, from October 2025, has the same split: PP-DocLayoutV2, a detector extending RT-DETR, finds the regions and predicts reading order; a compact 0.9B VLM then recognises each element, in 109 languages, and a light post-processing step writes Markdown and JSON. The old question, where the regions are and in what order, is still asked explicitly inside these models.
 
-### 16. Benchmarks now score the whole parse (`omnidocbench`)
+### 20. Layout first, then a small VLM reads each region (`paddle-fig`)
+
+**Point.** Show PaddleOCR-VL’s overview figure: layout stage, then a small VLM.
+
+**On the slide:**
+
+- Today · inside PaddleOCR-VL
+- PP-DocLayoutV2 finds regions, classes and reading order; PaddleOCR-VL-0.9B reads each region; output is Markdown and JSON.
+- Fig. 2 of Cui et al., PaddleOCR-VL, arXiv:2510.14528, licensed CC BY 4.0
+- [image] PaddleOCR-VL overview: documents go to PP-DocLayoutV2 for layout analysis with positions, categories and reading order, then in batches to PaddleOCR-VL-0.9B, a vision encoder plus ERNIE-4.5-0.3B decoder prompted for OCR, table, formula or chart recognition, and the results are written as Markdown and JSON
+
+**Speaker notes.** The overview figure of the PaddleOCR-VL report, showing the two stages described on the previous slide.
+
+### 21. Benchmarks now score the whole parse (`omnidocbench`)
 
 **Point.** OmniDocBench scores whole parses; two reported overall scores with their caveats.
 
@@ -312,7 +406,7 @@ Sources for every fact are in [sources.md](sources.md); each row there names the
 
 ## What is still open.
 
-### 17. What is still open (`open`)
+### 22. What is still open (`open`)
 
 **Point.** Open problems: reading order, historical pages, robustness.
 
@@ -332,7 +426,7 @@ Sources for every fact are in [sources.md](sources.md); each row there names the
 
 **Speaker notes.** Three problems run through the whole history and are still open. Reading order: Clausner and colleagues showed in 2013 that it is not always a single list; complex layouts need groups of regions, some ordered and some not. Deep models only took it on once data existed: ReadingBank, from 2021, has reading order for 500,000 document images, built from the XML of Word documents. PP-DocLayoutV2 now predicts reading order together with regions. Historical pages: the IMPACT collection used in the 2013 newspaper competition holds about 700,000 page images from 15 content holders, in 25 languages and 11 scripts, and the competition reports end by calling for methods robust to historical idiosyncrasies. Robustness: RoDLA, from 2024, is described by its authors as the first robustness benchmark for layout models, with 36 perturbations. And on DocLayNet, the detectors were 6 to 10% below human agreement.
 
-### 18. The same three questions since 1982 (`closing`)
+### 23. The same three questions since 1982 (`closing`)
 
 **Point.** Close on the three questions and point to sources.md.
 

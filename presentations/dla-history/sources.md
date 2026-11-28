@@ -84,3 +84,25 @@ Access notes:
 | 66 | open | ReadingBank (Aug 2021): 500,000 document images with reading order, built from Word XML | Wang et al., LayoutReader, arXiv:2108.11591v2, https://arxiv.org/abs/2108.11591 | abstract |
 | 67 | open | IMPACT dataset: about 700,000 page images from 15 content holders; 17th to early 20th century; 25 languages; 11 scripts | HNLA 2013, https://doi.org/10.1109/ICDAR.2013.293 | §II, p. 2 |
 | 68 | open | RoDLA (Mar 2024): first robustness benchmark for DLA (authors' claim); 450K images from three datasets; 36 perturbations | Chen et al., arXiv:2403.14442v1, https://arxiv.org/abs/2403.14442 | abstract |
+
+## Images
+
+Every image in the deck, with its origin and licence. Paper figures are used only where the arXiv
+licence allows reuse with attribution (checked on each paper's arXiv abstract page on 2026-11-28);
+papers under the arXiv non-exclusive licence get no figures. Each slide repeats its credit in the footer.
+
+| # | Slide | Image | Origin | Licence |
+| --- | --- | --- | --- | --- |
+| I1 | rule-demo, bottom-up, doclaynet-pages | DocLayNet v1.1 test pages (rows 1504, 101, 2510, 2512, 3500, 4000) and their bounding-box labels | https://huggingface.co/datasets/docling-project/DocLayNet-v1.1 (README "Licensing Information") | CDLA-Permissive-1.0 |
+| I2 | rule-demo | RLSA and recursive X-Y cut panels: our own run of textbook versions (hand-set thresholds) on the scientific-article page of I1; an illustration, not a reported result | this deck | as I1 |
+| I3 | bottom-up | Nearest-neighbour links between connected components (Docstrum idea): our own illustration on the page of I1 | this deck | as I1 |
+| I4 | doclaynet-pages | Six pages with the dataset's boxes redrawn in the deck's colours; class names from the dataset README | I1 | as I1 |
+| I5 | dhsegment-fig | Fig. 1 (system overview) and Fig. 2 (network architecture), cropped from the PDF | Oliveira, Seguin & Kaplan, arXiv:1804.10371v2, pp. 2–3 | CC BY-SA 4.0 |
+| I6 | pretrain-figs | Fig. 3 (architecture and pre-training objectives), cropped | Huang et al., LayoutLMv3, arXiv:2204.08387v3, p. 3 | CC BY-NC-SA 4.0 |
+| I7 | pretrain-figs | Fig. 2 (model architecture of DiT with MIM pre-training), cropped | Li et al., DiT, arXiv:2203.02378v3, p. 3 | CC BY-NC-SA 4.0 |
+| I8 | paddle-fig | Fig. 2 (overview of PaddleOCR-VL), cropped | Cui et al., PaddleOCR-VL, arXiv:2510.14528v4, p. 5 | CC BY 4.0 |
+
+Facts stated in the image captions: dhSegment's ResNet-50 contracting path (row 47), LayoutLMv3's
+text and image inputs with 1-D and 2-D positions and its three pre-training heads (I6 figure and row 54),
+DiT's dVAE tokenizer and masked image modelling (I7 figure and row 55), PaddleOCR-VL's two stages and
+Markdown/JSON output (row 59), DocLayNet's 11 classes and six categories (row 38).

@@ -1,0 +1,13 @@
+<section id="dhsegment" class="m2" data-transition="fade">
+<p class="eyebrow">Pixel labelling · dhSegment, ICFHR 2018</p>
+<h2>A ResNet-50 encoder, an upsampling decoder, then simple rules</h2>
+<img class="diagram" src="/_blob/f33e6ecde803d3c1f2753f0b45687b86" alt="dhSegment: ResNet-50 encoder from 64 to 2048 channels down to S/32; 1x1 convs reduce S/16 and S/32 to 512; five bilinear upsampling steps with copied encoder maps back to full size; a 1x1 conv gives one map per class" style="width:1429px; height:500px">
+<div class="factrow">
+<div class="f"><p class="k">In</p><p class="v">Page resized to 0.6–1 Mpx; trained on 300 × 300 patches.</p></div>
+<div class="f"><p class="k">Size</p><p class="v">32.8M parameters, 9.36M of them fully trained.</p></div>
+<div class="f"><p class="k">Post</p><p class="v">Threshold or Otsu, morphology, components, polygons or polylines.</p></div>
+<div class="f"><p class="k">Score</p><p class="v">cBAD 2017 F 0.92 / 0.86 (Tab. II); DIVA-HisDB IoU 0.936 (Tab. III).</p></div>
+</div>
+<div class="foot"><p>Redrawn from Fig. 2 of Ares Oliveira, Seguin, Kaplan, ICFHR 2018, doi 10.1109/ICFHR-2018.2018.00011, arXiv 1804.10371, Sec. III–IV. Code: github.com/dhlab-epfl/dhSegment (GPL-3.0).</p></div>
+<aside>One network for five tasks: page extraction, baselines, layout, ornaments, photo extraction. Baselines are trained as a 5-pixel band; post-processing is Gaussian smoothing, hysteresis thresholding, one polyline per component (Sec. IV-B).</aside>
+</section>

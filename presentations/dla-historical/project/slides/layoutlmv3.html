@@ -1,0 +1,38 @@
+<section id="layoutlmv3" data-transition="fade">
+<p class="eyebrow">Transformers · LayoutLMv3 on 19th-century commentaries</p>
+<h2>Text + layout + image, but the text channel barely helped</h2>
+<div class="cols">
+<div class="col" style="flex:0 0 760px">
+<div style="display:flex; gap:20px">
+<div class="flow" style="flex:1; flex-direction:column; gap:12px">
+<div class="node"><p class="t">OCR words</p><p class="d">word + 1-D position + 2-D box of its segment</p></div>
+</div>
+<div class="flow" style="flex:1; flex-direction:column; gap:12px">
+<div class="node"><p class="t">Page 224 × 224</p><p class="d">16 × 16 patches, linear projection; no CNN</p></div>
+</div>
+</div>
+<div style="display:flex; justify-content:center"><x-shape kind="arrow-down" style="width:24px; height:40px; background:#5F6A75"></x-shape></div>
+<div class="flow"><div class="node blue"><p class="t">One multimodal Transformer</p><p class="d">BASE: 12 layers, 768 wide, 133M parameters; pre-trained on 11M IIT-CDIP pages</p></div></div>
+<div style="display:flex; justify-content:center"><x-shape kind="arrow-down" style="width:24px; height:40px; background:#5F6A75"></x-shape></div>
+<div class="flow" style="gap:12px">
+<div class="node rub"><p class="t">MLM</p><p class="d">30 % of words masked</p></div>
+<div class="node rub"><p class="t">MIM</p><p class="d">40 % of patches, DiT tokens</p></div>
+<div class="node rub"><p class="t">WPA</p><p class="d">is a word’s patch masked?</p></div>
+</div>
+<p class="small">Redrawn from Fig. 3 and Sec. 2–3 of Huang et al., arXiv 2204.08387 (CC BY-NC-SA 4.0).</p>
+</div>
+<div class="col">
+<table>
+<tr class="head"><th style="width:52%">mAP@0.5</th><th class="num" style="width:24%">LayoutLMv3</th><th class="num" style="width:24%">YOLOv5</th></tr>
+<tr class="band"><td>Jebb, one commentary</td><td class="num">.38</td><td class="num">.69</td></tr>
+<tr><td>Kamerbeek, one commentary</td><td class="num">.22</td><td class="num">.51</td></tr>
+<tr class="band"><td>All commentaries, seen</td><td class="num">.52</td><td class="num">.79</td></tr>
+<tr><td>All commentaries, unseen</td><td class="num">.44</td><td class="num">.74</td></tr>
+</table>
+<p style="font-size:26px; color:var(--ink)">With the words blanked, LayoutLMv3 drops only from .38 to .37: it relies on coordinates and image (Sec. 5).</p>
+<p class="small">652 pages, Greek and Latin mixed with English, German or Italian; 8 region classes. Each word takes its region’s label.</p>
+</div>
+</div>
+<div class="foot"><p>Najem-Meyer &amp; Romanello, CHR 2022, arXiv 2212.13924 (CC BY-SA 4.0), Tabs. 1–4 · Huang et al., ACM MM 2022, doi 10.1145/3503161.3548112. The LayoutLMv3 paper itself has no historical data.</p></div>
+<aside>YOLOv5 here is the 8-class model at 1280 px. Experiment ids in the paper: 0A, 0B, 4A, 4B.</aside>
+</section>

@@ -1,0 +1,16 @@
+experiment: E-B2-02
+tier: T1
+machine: DGX
+method: doclayout-yolo
+weights_repo: https://huggingface.co/juliozhao/DocLayout-YOLO-DocLayNet-Docsynth300K_pretrained
+weights_revision: 51b2c54a642013022382c3d2bd76e84b07656b4a
+weights_path: /home/ihebri/data/layout-kb/_weights/doclayout-yolo-doclaynet-docsynth/doclayout_yolo_doclaynet_imgsz1120_docsynth_pretrain.pt
+dataset: DocLayNet v1.0 (DocLayNet_core.zip, COCO/<split>.json)
+splits: [test, val]
+input_size: "longest side 1120 (letterbox)"
+predict_args: "--imgsz 1120 --conf 0.001 --iou 0.7 --max-det 300"
+batch: 8
+precision: fp32
+smoke_limit: 0
+scorer: experiments/E-B2-02/eval_coco.py (pycocotools COCOeval bbox, default params)
+class_mapping: by name to GT categories; non-DocLayNet classes dropped (predict.py DROP)

@@ -84,7 +84,8 @@ for m in $METHODS; do
     "$SCORER" --version
     "$SCORER" -m pip freeze
     echo; echo "# nvidia-smi"
-    nvidia-smi | head -n 12
+    # sed reads all input: `| head -n 12` made nvidia-smi die of SIGPIPE (exit 141) under pipefail on the 8-GPU DGX
+    nvidia-smi | sed -n 1,12p
     echo "CUDA_VISIBLE_DEVICES=${CUDA_VISIBLE_DEVICES:-unset}"
     echo; echo "# code"
     echo "layout-kb commit: $(git -C "$KB_ROOT" rev-parse HEAD 2>/dev/null || echo unknown)"

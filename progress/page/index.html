@@ -1,0 +1,445 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+.lkb { display: flex; flex-direction: column; gap: 32px; font-family: var(--font-anthropic-sans); color: var(--color-fg); font-size: 15px; line-height: 1.45; }
+.lkb h1 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: 32px; line-height: 1.15; margin: 0; text-wrap: balance; }
+.lkb h2 { font-size: 20px; line-height: 1.25; font-weight: var(--cds-font-weight-medium); margin: 0; text-wrap: balance; }
+.lkb-lede { margin: 8px 0 0; color: var(--color-fg-muted); max-width: 760px; font-size: 17px; line-height: 1.5; }
+.lkb-lede b { color: var(--color-fg); font-weight: var(--cds-font-weight-medium); font-variant-numeric: tabular-nums; }
+.lkb-note { margin: 0; color: var(--color-fg-muted); font-size: 13px; max-width: 760px; }
+.lkb-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+.lkb-tile { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); display: flex; flex-direction: column; gap: var(--cds-gap-xs); min-width: 0; }
+.lkb-tile-label { color: var(--color-fg-muted); font-size: 13px; }
+.lkb-tile-value { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: 36px; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.lkb-tile-sub { color: var(--color-fg-muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+.lkb-tile-sub b { font-weight: var(--cds-font-weight-medium); color: var(--color-fg); }
+.lkb-section { display: flex; flex-direction: column; gap: var(--cds-gap-sm); min-width: 0; }
+.lkb-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--cds-gap-sm); }
+.lkb-controls { display: flex; flex-wrap: wrap; gap: var(--cds-gap-sm); }
+.lkb-legend { display: flex; flex-wrap: wrap; gap: 16px; font-size: 13px; color: var(--color-fg-muted); margin: 0; padding: 0; list-style: none; }
+.lkb-legend li { display: inline-flex; align-items: center; gap: 6px; }
+.lkb-sw { width: 12px; height: 2px; border-radius: 1px; background: var(--cds-chart-muted); }
+.lkb-chart { position: relative; min-height: 120px; }
+.lkb-chart svg { display: block; width: 100%; overflow: visible; }
+.lkb-chart .tick text { fill: var(--cds-text-secondary); font-size: 12px; font-family: var(--font-anthropic-sans); }
+.lkb-chart .domain { stroke: var(--cds-chart-axis); }
+.lkb-chart .tick line { stroke: var(--cds-chart-grid); }
+.lkb-chart-msg { fill: var(--cds-text-secondary); font-size: 13px; }
+.lkb-tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: 8px 12px; font-size: 13px; min-width: 170px; z-index: 2; }
+.lkb-tip-date { color: var(--cds-text-secondary); margin-bottom: 4px; }
+.lkb-tip-row { display: flex; align-items: center; gap: 8px; }
+.lkb-tip-row b { min-width: 2.5em; text-align: right; font-variant-numeric: tabular-nums; }
+.lkb-wrap { overflow-x: auto; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); background: var(--color-panel); }
+.lkb-table { border-collapse: collapse; width: 100%; font-size: 14px; }
+.lkb-table th { text-align: left; font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); font-size: 13px; padding: 10px 12px; border-bottom: 1px solid var(--color-border-line); white-space: nowrap; }
+.lkb-table td { padding: 10px 12px; border-top: 1px solid var(--color-border-line); vertical-align: top; }
+.lkb-table tbody tr:first-child td { border-top: 0; }
+.lkb-table .lkb-num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.lkb-table .lkb-wide { min-width: 260px; max-width: 520px; }
+.lkb-table .lkb-nw { white-space: nowrap; }
+.lkb-table code { font-size: 12px; white-space: nowrap; }
+.lkb-empty { color: var(--color-fg-muted); padding: var(--cds-pad-md); }
+.lkb-chip { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.lkb-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--cds-chart-muted); flex: none; }
+.lkb-dot.ok { background: var(--color-ok); } .lkb-dot.warn { background: var(--color-warn); } .lkb-dot.bad { background: var(--color-bad); }
+.lkb-meter { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+.lkb-meter-track { width: 80px; height: 6px; border-radius: 3px; background: var(--cds-chart-grid); overflow: hidden; }
+.lkb-meter-fill { display: block; height: 100%; border-radius: 3px; }
+.lkb-group { font-weight: var(--cds-font-weight-medium); }
+</style>
+
+<div class="lkb">
+  <header id="lkb-top">
+    <h1>Layout-KB Progress</h1>
+    <p class="lkb-lede"><span data-draw="phase" data-source="summary" data-field="phase" data-row="0" class="dash-skeleton">—</span>. Current block <b data-draw="block" data-source="summary" data-field="current_block" data-row="0" class="dash-skeleton">—</b>: <b data-draw="s-cards" data-source="summary" data-field="cards" data-row="0" class="dash-skeleton">—</b> cards written, <b data-draw="s-queued" data-source="summary" data-field="leads_queued" data-row="0" class="dash-skeleton">—</b> leads waiting, <b data-draw="s-tasks" data-source="tasks" class="dash-skeleton">—</b> things waiting on you.</p>
+    <p class="lkb-note">Exported from the repository by <code>scripts/export_progress.py</code> on <span data-draw="exported" data-source="summary" data-field="exported" data-row="0">—</span>. The progress-reporter agent refreshes it.</p>
+  </header>
+
+  <section class="lkb-tiles" id="lkb-tiles" aria-label="Headline figures">
+    <div class="lkb-tile" id="tile-cards">
+      <span class="lkb-tile-label">Cards written</span>
+      <span class="lkb-tile-value dash-skeleton" data-draw="t-cards" data-source="summary" data-field="cards" data-row="0">—</span>
+      <span class="lkb-tile-sub"><b data-draw="t-verified" data-source="summary" data-field="cards_verified" data-row="0">—</b> verified or reproduced</span>
+    </div>
+    <div class="lkb-tile" id="tile-leads">
+      <span class="lkb-tile-label">Leads finished</span>
+      <span class="lkb-tile-value dash-skeleton" data-draw="t-done" data-source="summary" data-field="leads_done" data-row="0">—</span>
+      <span class="lkb-tile-sub"><b data-draw="t-queued" data-source="summary" data-field="leads_queued" data-row="0">—</b> waiting, <b data-draw="t-blocked" data-source="summary" data-field="leads_blocked" data-row="0">—</b> blocked</span>
+    </div>
+    <div class="lkb-tile" id="tile-papers">
+      <span class="lkb-tile-label">Papers you must fetch</span>
+      <span class="lkb-tile-value dash-skeleton" data-draw="t-owner" data-source="summary" data-field="papers_needs_owner" data-row="0">—</span>
+      <span class="lkb-tile-sub"><b data-draw="t-noopen" data-source="summary" data-field="papers_no_open_copy" data-row="0">—</b> more in the current block have no open copy listed</span>
+    </div>
+    <div class="lkb-tile" id="tile-experiments">
+      <span class="lkb-tile-label">Experiments approved</span>
+      <span class="lkb-tile-value dash-skeleton" data-draw="t-approved" data-source="summary" data-field="experiments_approved" data-row="0">—</span>
+      <span class="lkb-tile-sub">of <b data-draw="t-exps" data-source="summary" data-field="experiments_total" data-row="0">—</b> proposed, <b data-draw="t-expdone" data-source="summary" data-field="experiments_done" data-row="0">—</b> done</span>
+    </div>
+    <div class="lkb-tile" id="tile-checklist">
+      <span class="lkb-tile-label">Phase checklist done</span>
+      <span class="lkb-tile-value dash-skeleton" data-draw="t-check" data-source="summary" data-field="checklist_done" data-row="0">—</span>
+      <span class="lkb-tile-sub">of <b data-draw="t-checktotal" data-source="summary" data-field="checklist_total" data-row="0">—</b> items in docs/ROADMAP.md</span>
+    </div>
+    <div class="lkb-tile" id="tile-blocks">
+      <span class="lkb-tile-label">Blocks closed</span>
+      <span class="lkb-tile-value dash-skeleton" data-draw="t-closed" data-source="summary" data-field="blocks_closed" data-row="0">—</span>
+      <span class="lkb-tile-sub">of <b data-draw="t-blocks" data-source="summary" data-field="blocks_total" data-row="0">—</b> knowledge blocks</span>
+    </div>
+  </section>
+
+  <section class="lkb-section" id="lkb-trend">
+    <h2>Progress over time</h2>
+    <p class="lkb-note">One point per day the agent refreshed this page.</p>
+    <ul class="lkb-legend" aria-hidden="true">
+      <li><span class="lkb-sw" data-i="0"></span>Cards written</li>
+      <li><span class="lkb-sw" data-i="1"></span>Cards verified</li>
+      <li><span class="lkb-sw" data-i="2"></span>Leads finished</li>
+      <li><span class="lkb-sw" data-i="3"></span>Papers read</li>
+    </ul>
+    <div class="lkb-chart dash-skeleton" data-draw="trend" data-source="history"></div>
+  </section>
+
+  <section class="lkb-section" id="lkb-tasks">
+    <div class="lkb-head">
+      <h2>Waiting on you</h2>
+      <div class="lkb-controls">
+        <select class="dash-select" id="task-group" aria-label="Kind of task" data-draw="task-group" data-source="tasks"></select>
+      </div>
+    </div>
+    <p class="lkb-note">Papers to fetch and blocked leads come first. The phase checklist is hidden here; pick “Checklist” to see it. Edit the file in the Where column to clear an item.</p>
+    <div class="lkb-wrap">
+      <table class="lkb-table" data-source="tasks" data-row-key="n">
+        <thead><tr><th data-field="group">Kind</th><th data-field="item">Item</th><th data-field="detail">Detail</th><th data-field="where">Where</th><th data-field="block">Block</th></tr></thead>
+        <tbody data-draw="tasks"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="lkb-section" id="lkb-blocks">
+    <h2>Knowledge blocks</h2>
+    <p class="lkb-note">Waiting = open or assigned leads in the queue. Proposed = in leads/inbox for the curator. Staged = leads from the earlier library, held until the block opens.</p>
+    <div class="lkb-wrap">
+      <table class="lkb-table" data-source="blocks" data-row-key="block">
+        <thead><tr><th data-field="block">Block</th><th data-field="name">Name</th><th data-field="status">Status</th><th data-field="scheduled">Scheduled</th><th class="lkb-num" data-field="cards">Cards</th><th class="lkb-num" data-field="verified">Verified</th><th class="lkb-num" data-field="leads_done">Done</th><th class="lkb-num" data-field="leads_queued">Waiting</th><th class="lkb-num" data-field="leads_blocked">Blocked</th><th class="lkb-num" data-field="proposals">Proposed</th><th class="lkb-num" data-field="staged">Staged</th><th data-field="papers_carded">Papers carded of budget</th></tr></thead>
+        <tbody data-draw="blocks"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="lkb-section" id="lkb-papers">
+    <div class="lkb-head">
+      <h2>Paper access</h2>
+      <div class="lkb-controls">
+        <select class="dash-select" id="paper-block" aria-label="Block" data-draw="paper-block" data-source="papers"></select>
+        <select class="dash-select" id="paper-status" aria-label="Status" data-draw="paper-status" data-source="papers"></select>
+      </div>
+    </div>
+    <p class="lkb-note">unchecked: nobody has tried yet. fetched: an agent read it. needs-owner: an agent could not get it. provided: you saved it in data/papers/. The index lookup is a hint, not a download attempt.</p>
+    <div class="lkb-wrap">
+      <table class="lkb-table" data-source="papers" data-row-key="key">
+        <thead><tr><th data-field="title">Paper</th><th class="lkb-num" data-field="year">Year</th><th data-field="block">Block</th><th data-field="status">Status</th><th data-field="precheck">Index lookup</th><th data-field="doi_candidate">DOI (candidate)</th><th data-field="key">Save as data/papers/</th></tr></thead>
+        <tbody data-draw="papers"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="lkb-section" id="lkb-experiments">
+    <h2>Experiments</h2>
+    <p class="lkb-note">Tiers: T0 local, T1 remote GPU server, T2 A100, T3 university cluster, T4 rented GPU. GPU class: S under 1 GPU-hour, M 1 to 6, L 6 to 40, XL over 40 (planning estimates). No run above T0 starts before you approve it.</p>
+    <div class="lkb-wrap">
+      <table class="lkb-table" data-source="experiments" data-row-key="id">
+        <thead><tr><th data-field="id">Id</th><th data-field="phase">Phase</th><th data-field="title">Experiment</th><th data-field="tier">Tier</th><th data-field="gpu_class">GPU class</th><th data-field="env">Environment</th><th data-field="status">Status</th><th data-field="machine">Machine</th></tr></thead>
+        <tbody data-draw="experiments"></tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+<script>
+window.LKB = (() => {
+  const GOOD = ['fetched', 'provided', 'done', 'verified', 'reproduced', 'approved', 'ready', 'closed', 'open'];
+  const WARN = ['needs-owner', 'proposed', 'to-confirm', 'found', 'assigned', 'unchecked', 'not started', 'active', 'running', 'closed-index'];
+  const BAD = ['blocked', 'unavailable', 'dead', 'dropped', 'not-found'];
+  const fmt = d3.format(',');
+  const state = {taskGroup: '', paperBlock: null, paperStatus: ''};
+
+  function chip(value, label) {
+    const s = document.createElement('span');
+    s.className = 'lkb-chip';
+    const dot = document.createElement('span');
+    const v = String(value || '');
+    dot.className = 'lkb-dot' + (GOOD.includes(v) ? ' ok' : WARN.includes(v) ? ' warn' : BAD.includes(v) ? ' bad' : '');
+    s.append(dot, document.createTextNode(label || v));
+    return s;
+  }
+
+  function message(tbody, cols, text) {
+    const tr = document.createElement('tr');
+    const td = document.createElement('td');
+    td.colSpan = cols;
+    td.className = 'lkb-empty';
+    td.textContent = text;
+    tr.append(td);
+    tbody.replaceChildren(tr);
+  }
+
+  function statusText(d) {
+    if (d.status === 'error') return 'This table could not load. Open Sources to see why.';
+    if (d.status === 'loading') return 'Loading…';
+    return 'Not available.';
+  }
+
+  // cols: [{field, cls, render(row) -> Node|string}]
+  function table(tbody, id, cols, filter, emptyText) {
+    const d = dash.data(id);
+    if (d.status !== 'ok') { message(tbody, cols.length, statusText(d)); return; }
+    const rows = filter ? d.data.filter(filter) : d.data;
+    if (!rows.length) { message(tbody, cols.length, emptyText || 'Nothing here.'); return; }
+    const out = rows.map((r) => {
+      const tr = document.createElement('tr');
+      for (const c of cols) {
+        const td = document.createElement('td');
+        if (c.cls) td.className = c.cls;
+        const v = c.render ? c.render(r) : r[c.field];
+        if (v instanceof Node) td.append(v); else td.textContent = v == null ? '' : String(v);
+        tr.append(td);
+      }
+      return tr;
+    });
+    tbody.replaceChildren(...out);
+  }
+
+  function options(sel, id, field, allLabel, key, initial) {
+    const d = dash.data(id);
+    const values = d.status === 'ok' ? [...new Set(d.data.map((r) => String(r[field] ?? '')))].filter(Boolean) : [];
+    if (field !== 'group') values.sort();
+    if (state[key] === null) state[key] = initial && values.includes(initial) ? initial : '';
+    sel.replaceChildren(new Option(allLabel, ''), ...values.map((v) => new Option(v, v)));
+    sel.value = values.includes(state[key]) ? state[key] : '';
+  }
+
+  return {fmt, chip, table, options, state};
+})();
+</script>
+
+<script>
+// Words and single figures
+const L = window.LKB;
+function summaryDraw(name, field, format) {
+  dash.draw(name, (el) => {
+    const d = dash.data('summary');
+    if (d.status === 'loading') return;
+    el.classList.remove('dash-skeleton');
+    const row = d.status === 'ok' ? d.data[0] : null;
+    if (!row || row[field] == null) { el.textContent = '—'; return; }
+    el.textContent = format ? format(row[field]) : String(row[field]);
+  });
+}
+summaryDraw('phase', 'phase');
+summaryDraw('block', 'current_block');
+summaryDraw('exported', 'exported', (v) => d3.utcFormat('%d %b %Y, %H:%M UTC')(new Date(v)));
+const NUMS = {
+  's-cards': 'cards', 's-queued': 'leads_queued', 't-cards': 'cards', 't-verified': 'cards_verified',
+  't-done': 'leads_done', 't-queued': 'leads_queued', 't-blocked': 'leads_blocked',
+  't-owner': 'papers_needs_owner', 't-noopen': 'papers_no_open_copy', 't-approved': 'experiments_approved',
+  't-exps': 'experiments_total', 't-expdone': 'experiments_done', 't-check': 'checklist_done',
+  't-checktotal': 'checklist_total', 't-closed': 'blocks_closed', 't-blocks': 'blocks_total',
+};
+for (const [name, field] of Object.entries(NUMS)) summaryDraw(name, field, (v) => L.fmt(+v));
+
+dash.draw('s-tasks', (el) => {
+  const d = dash.data('tasks');
+  if (d.status === 'loading') return;
+  el.classList.remove('dash-skeleton');
+  el.textContent = d.status === 'ok' ? L.fmt(d.data.length) : '—';
+});
+
+for (const sw of document.querySelectorAll('.lkb-sw[data-i]')) {
+  sw.style.background = dash.colors[+sw.dataset.i % dash.colors.length];
+}
+</script>
+
+<script>
+// Trend chart
+const SERIES = [
+  {key: 'cards', label: 'Cards written'},
+  {key: 'cards_verified', label: 'Cards verified'},
+  {key: 'leads_done', label: 'Leads finished'},
+  {key: 'papers_read', label: 'Papers read'},
+];
+dash.draw('trend', (el) => {
+  const d = dash.data('history');
+  if (d.status === 'loading') return;
+  el.classList.remove('dash-skeleton');
+  el.replaceChildren();
+  const W = el.clientWidth || 600;
+  const H = d.status === 'ok' && d.data.length > 1 ? 230 : 120;
+  const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img');
+  if (d.status !== 'ok' || !d.data.length) {
+    svg.attr('aria-label', 'No progress history yet');
+    svg.append('text').attr('class', 'lkb-chart-msg').attr('x', 0).attr('y', 24)
+      .text(d.status === 'error' ? 'The history could not load. Open Sources to see why.' : 'No history yet.');
+    return;
+  }
+  const parse = d3.utcParse('%Y-%m-%d');
+  const rows = d.data.map((r) => Object.assign({}, r, {t: parse(r.date)})).filter((r) => r.t);
+  const first = rows[0].t, last = rows[rows.length - 1].t;
+  const domain = rows.length === 1 ? [d3.utcDay.offset(first, -3), d3.utcDay.offset(first, 3)] : [first, last];
+  const ymax = Math.max(1, d3.max(rows, (r) => d3.max(SERIES, (s) => +r[s.key] || 0)));
+  const y = d3.scaleLinear().domain([0, ymax]).nice().range([H - 28, 10]);
+
+  // left margin from the widest tick label
+  const probe = svg.append('g').call(d3.axisLeft(y).ticks(Math.min(5, ymax)).tickFormat(d3.format(',')));
+  let widest = 0;
+  probe.selectAll('text').each(function () { widest = Math.max(widest, this.getComputedTextLength()); });
+  probe.remove();
+  const m = {l: Math.ceil(widest) + 14, r: 24};
+  const x = d3.scaleUtc().domain(domain).range([m.l, W - m.r]);
+
+  svg.append('g').attr('transform', `translate(${m.l},0)`)
+    .call(d3.axisLeft(y).ticks(Math.min(5, ymax)).tickFormat(d3.format(',')).tickSize(-(W - m.l - m.r)))
+    .call((g) => g.select('.domain').remove());
+  svg.append('g').attr('transform', `translate(0,${H - 28})`)
+    .call(d3.axisBottom(x).ticks(d3.utcDay.every(Math.max(1, Math.ceil((domain[1] - domain[0]) / 864e5 / Math.max(2, Math.floor((W - m.l) / 80)))))).tickFormat(d3.utcFormat('%d %b')).tickSizeOuter(0));
+
+  SERIES.forEach((s, i) => {
+    const color = dash.colors[i % dash.colors.length];
+    if (rows.length > 1) {
+      svg.append('path').datum(rows)
+        .attr('fill', 'none').style('stroke', color).attr('stroke-width', 2)
+        .attr('stroke-linejoin', 'round').attr('stroke-linecap', 'round')
+        .attr('d', d3.line().x((r) => x(r.t)).y((r) => y(+r[s.key] || 0)));
+    }
+    const lastRow = rows[rows.length - 1];
+    svg.append('circle').attr('cx', x(lastRow.t)).attr('cy', y(+lastRow[s.key] || 0)).attr('r', 4)
+      .style('fill', color).style('stroke', 'var(--color-bg)').attr('stroke-width', 2);
+  });
+  svg.attr('aria-label', `Cards, verified cards, finished leads and papers read per day, ${rows.length} day${rows.length === 1 ? '' : 's'} recorded`);
+  if (rows.length === 1) {
+    svg.append('text').attr('class', 'lkb-chart-msg').attr('x', m.l + 4).attr('y', 22)
+      .text('First snapshot. A line appears after the next refresh on another day.');
+  }
+
+  // tooltip
+  const tip = document.createElement('div');
+  tip.className = 'lkb-tip';
+  tip.hidden = true;
+  el.append(tip);
+  const guide = svg.append('line').attr('y1', 10).attr('y2', H - 28).style('stroke', 'var(--cds-chart-reference)').attr('visibility', 'hidden');
+  const show = (px) => {
+    const t = x.invert(px);
+    const r = rows.reduce((a, b) => (Math.abs(b.t - t) < Math.abs(a.t - t) ? b : a));
+    guide.attr('x1', x(r.t)).attr('x2', x(r.t)).attr('visibility', 'visible');
+    const date = document.createElement('div');
+    date.className = 'lkb-tip-date';
+    date.textContent = d3.utcFormat('%d %b %Y')(r.t);
+    const lines = SERIES.map((s, i) => {
+      const row = document.createElement('div');
+      row.className = 'lkb-tip-row';
+      const k = document.createElement('span');
+      k.className = 'lkb-sw';
+      k.style.background = dash.colors[i % dash.colors.length];
+      const b = document.createElement('b');
+      b.textContent = d3.format(',')(+r[s.key] || 0);
+      row.append(k, b, document.createTextNode(s.label));
+      return row;
+    });
+    tip.replaceChildren(date, ...lines);
+    tip.hidden = false;
+    const left = Math.min(Math.max(0, x(r.t) * el.clientWidth / W + 12), el.clientWidth - tip.offsetWidth);
+    tip.style.left = left + 'px';
+    tip.style.top = '8px';
+  };
+  svg.append('rect').attr('x', m.l).attr('y', 0).attr('width', W - m.l - m.r).attr('height', H)
+    .attr('fill', 'transparent')
+    .on('pointermove', (ev) => show(d3.pointer(ev)[0]))
+    .on('pointerleave', () => { tip.hidden = true; guide.attr('visibility', 'hidden'); });
+});
+</script>
+
+<script>
+// Tables and their filters
+const T = window.LKB;
+const text = (v) => (v == null ? '' : String(v));
+const code = (v) => { const c = document.createElement('code'); c.textContent = text(v); return c; };
+
+dash.draw('task-group', (sel) => {
+  T.options(sel, 'tasks', 'group', 'All but the checklist', 'taskGroup');
+  sel.onchange = () => { T.state.taskGroup = sel.value; dash.draw('tasks'); };
+});
+dash.draw('tasks', (tbody) => {
+  T.table(tbody, 'tasks', [
+    {field: 'group', cls: 'lkb-nw', render: (r) => T.chip(r.urgent === 'yes' ? 'blocked' : 'proposed', r.group)},
+    {field: 'item', cls: 'lkb-wide'},
+    {field: 'detail', cls: 'lkb-wide'},
+    {field: 'where', render: (r) => code(r.where)},
+    {field: 'block'},
+  ], (r) => (T.state.taskGroup ? r.group === T.state.taskGroup : r.group !== 'Checklist'), 'Nothing is waiting on you.');
+});
+
+dash.draw('blocks', (tbody) => {
+  T.table(tbody, 'blocks', [
+    {field: 'block', cls: 'lkb-group'},
+    {field: 'name', cls: 'lkb-nw'},
+    {field: 'status', render: (r) => T.chip(r.status)},
+    {field: 'scheduled', cls: 'lkb-nw'},
+    {field: 'cards', cls: 'lkb-num'}, {field: 'verified', cls: 'lkb-num'},
+    {field: 'leads_done', cls: 'lkb-num'}, {field: 'leads_queued', cls: 'lkb-num'},
+    {field: 'leads_blocked', cls: 'lkb-num'}, {field: 'proposals', cls: 'lkb-num'}, {field: 'staged', cls: 'lkb-num'},
+    {field: 'papers_carded', render: (r) => {
+      const wrap = document.createElement('span');
+      wrap.className = 'lkb-meter';
+      const track = document.createElement('span');
+      track.className = 'lkb-meter-track';
+      const fill = document.createElement('span');
+      fill.className = 'lkb-meter-fill';
+      const n = +r.papers_carded || 0, max = +r.paper_budget || 1;
+      fill.style.width = Math.min(100, 100 * n / max) + '%';
+      fill.style.background = n / max >= 0.8 ? 'var(--cds-chart-status-critical)' : dash.colors[0];
+      track.append(fill);
+      wrap.append(track, document.createTextNode(`${n} of ${max}`));
+      return wrap;
+    }},
+  ]);
+});
+
+dash.draw('paper-block', (sel) => {
+  const s = dash.data('summary');
+  const current = s.status === 'ok' && s.data[0] ? s.data[0].current_block : '';
+  if (T.state.paperBlock === null && s.status === 'loading') return;
+  T.options(sel, 'papers', 'block', 'All blocks', 'paperBlock', current);
+  sel.onchange = () => { T.state.paperBlock = sel.value; dash.draw('papers'); };
+});
+dash.draw('paper-status', (sel) => {
+  T.options(sel, 'papers', 'status', 'All statuses', 'paperStatus');
+  sel.onchange = () => { T.state.paperStatus = sel.value; dash.draw('papers'); };
+});
+dash.draw('papers', (tbody) => {
+  T.table(tbody, 'papers', [
+    {field: 'title', cls: 'lkb-wide'},
+    {field: 'year', cls: 'lkb-num'},
+    {field: 'block'},
+    {field: 'status', render: (r) => T.chip(r.status)},
+    {field: 'precheck', cls: 'lkb-nw', render: (r) => r.precheck === 'open' ? 'open copy listed' : r.precheck === 'closed' ? 'no open copy listed' : r.precheck === 'not-found' ? 'not in index' : text(r.precheck)},
+    {field: 'doi_candidate', render: (r) => {
+      if (!r.doi_candidate) return '';
+      const a = document.createElement('a');
+      a.href = 'https://doi.org/' + encodeURI(r.doi_candidate);
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.textContent = r.doi_candidate;
+      return a;
+    }},
+    {field: 'key', render: (r) => code(r.key + '.pdf')},
+  ], (r) => (!T.state.paperBlock || r.block === T.state.paperBlock) && (!T.state.paperStatus || r.status === T.state.paperStatus), 'No papers match.');
+});
+
+dash.draw('experiments', (tbody) => {
+  T.table(tbody, 'experiments', [
+    {field: 'id', cls: 'lkb-nw'}, {field: 'phase', cls: 'lkb-nw'}, {field: 'title', cls: 'lkb-wide'},
+    {field: 'tier'}, {field: 'gpu_class'}, {field: 'env'},
+    {field: 'status', render: (r) => T.chip(r.status)}, {field: 'machine'},
+  ]);
+});
+</script>

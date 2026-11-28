@@ -1,0 +1,21 @@
+<section id="paddleocr-vl-arch" data-transition="fade">
+<p class="eyebrowpar">PaddleOCR-VL · how it works</p>
+<h2>A detector orders the page, a small model reads the crops</h2>
+<div class="flow">
+<div class="node io"><p class="t">Page image</p><p class="d">PDF pages are rendered to images first.</p></div>
+<div class="arr"><x-shape kind="arrow-right" style="width:44px;height:24px;background:#6A7483"></x-shape></div>
+<div class="node par"><p class="t">PP-DocLayoutV2</p><p class="d">RT-DETR detector: boxes and classes.</p></div>
+<div class="arr"><x-shape kind="arrow-right" style="width:44px;height:24px;background:#6A7483"></x-shape></div>
+<div class="node par"><p class="t">Pointer network</p><p class="d">Six layers. Scores every pair of boxes, then derives one reading order.</p></div>
+<div class="arr"><x-shape kind="arrow-right" style="width:44px;height:24px;background:#6A7483"></x-shape></div>
+<div class="node "><p class="t">0.9B reader</p><p class="d">PaddleOCR-VL-0.9B reads each crop: text, table, formula or chart.</p></div>
+<div class="arr"><x-shape kind="arrow-right" style="width:44px;height:24px;background:#6A7483"></x-shape></div>
+<div class="node io"><p class="t">Markdown and JSON</p><p class="d">Merged by a light post-processing step.</p></div>
+</div>
+<div class="notes">
+<div class="note"><p class="t">Layout training</p><p class="d">Detector: 100 epochs on a self-built set of over 20,000 samples. Then frozen while the pointer network trains for 200 epochs.</p></div>
+<div class="note"><p class="t">Classes</p><p class="d">25 labels and an 800 × 800 input, read from the released config; the paper does not list them.</p></div>
+<div class="note"><p class="t">Throughput</p><p class="d">Crops from different pages are batched together for the language model.</p></div>
+</div>
+<div class="foot"><p>Drawn from Sec. 2–3 and Figure 3 of arXiv 2510.14528, and the released inference config.</p><p>15</p></div>
+</section>

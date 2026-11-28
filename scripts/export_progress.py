@@ -28,7 +28,8 @@ OUT = ROOT / "progress" / "out"
 HISTORY = ROOT / "progress" / "history.csv"
 HISTORY_COLS = ["date", "cards", "cards_verified", "leads_queued", "leads_done", "leads_blocked",
                 "proposals", "papers_read", "papers_needs_owner", "experiments_approved",
-                "experiments_done", "checklist_done", "checklist_total"]
+                "experiments_done", "checklist_done", "checklist_total", "results_reported",
+                "results_reproduced"]
 
 
 def commit():
@@ -43,6 +44,8 @@ def main():
     today = dt.date.today().isoformat()
     t = d["tasks"]
     leads, papers, exps, cards = d["leads"], d["papers"], d["experiments"], d["cards"]
+    results = dashboard.read_csv("results/results.csv")
+    card_blocks = {c["path"]: ",".join(c["blocks"]) for c in cards}
 
     summary = {
         "phase": d["phase"], "current_block": d["current_block"],
@@ -61,6 +64,8 @@ def main():
         "experiments_proposed": sum(e["status"] == "proposed" for e in exps),
         "experiments_approved": sum(e["status"] == "approved" for e in exps),
         "experiments_done": sum(e["status"] == "done" for e in exps),
+        "results_reported": sum(r["kind"] == "reported" for r in results),
+        "results_reproduced": sum(r["kind"] == "reproduced" for r in results),
         "checklist_done": sum(c["done"] for c in t["checklist"]),
         "checklist_total": len(t["checklist"]),
         "blocks_closed": sum(b["status"] == "closed" for b in d["blocks"]),
@@ -107,6 +112,17 @@ def main():
                    "status": p["status"], "precheck": p["precheck"] or "not checked",
                    "doi_candidate": p["doi_candidate"]} for p in papers]
 
+    result_rows = []
+    for r in results:
+        row = {k: r[k] for k in ("result_id", "method", "dataset", "split", "metric", "unit", "kind",
+                                 "conditions", "source", "date")}
+        try:
+            row["value"] = float(r["value"])
+        except ValueError:
+            row["value"] = None
+        row["block"] = card_blocks.get(r["card"], "")
+        result_rows.append(row)
+
     exp_rows = [{k: e[k] for k in ("id", "block", "phase", "title", "tier", "gpu_class", "env", "status", "machine")}
                 for e in exps]
 
@@ -115,7 +131,8 @@ def main():
     hist = []
     if HISTORY.exists():
         with HISTORY.open(newline="", encoding="utf-8") as fh:
-            hist = [r for r in csv.DictReader(fh) if r["date"] != today]
+            hist = [{c: r.get(c) or "0" for c in HISTORY_COLS}
+                    for r in csv.DictReader(fh) if r["date"] != today]
     hist.append({"date": today, **{k: summary[k] for k in HISTORY_COLS if k != "date"}})
     hist.sort(key=lambda r: r["date"])
     with HISTORY.open("w", newline="", encoding="utf-8") as fh:
@@ -126,6 +143,7 @@ def main():
 
     code = Path(__file__).read_text(encoding="utf-8")
     sources = {
+        "results": "results/results.csv (reported rows from papers, reproduced rows from runs/)",
         "summary": "cards/, leads/, papers/access.csv, resources/experiments.csv, docs/ROADMAP.md, blocks/*/index.md",
         "history": "progress/history.csv",
         "blocks": "blocks/*/index.md, cards/, leads/, legacy/leads/",
@@ -134,7 +152,7 @@ def main():
         "experiments": "resources/experiments.csv",
     }
     data = {"summary": [summary], "history": hist_rows, "blocks": blocks, "tasks": tasks,
-            "papers": paper_rows, "experiments": exp_rows}
+            "papers": paper_rows, "experiments": exp_rows, "results": result_rows}
     OUT.mkdir(parents=True, exist_ok=True)
     for name, rows in data.items():
         meta = [

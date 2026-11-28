@@ -1,0 +1,21 @@
+<section id="pp-doclayout-arch" data-transition="fade">
+<p class="eyebrow">PP-DocLayout · how it works</p>
+<h2>A large teacher, then smaller students</h2>
+<div class="flow">
+<div class="node io"><p class="t">GOT-OCR2.0 encoder</p><p class="d">Frozen teacher: Vary-ViT-B.</p></div>
+<div class="arr"><x-shape kind="arrow-right" style="width:44px;height:24px;background:#6A7483"></x-shape></div>
+<div class="node "><p class="t">Distil</p><p class="d">500,000 document images, 768 × 768, 50 epochs.</p></div>
+<div class="arr"><x-shape kind="arrow-right" style="width:44px;height:24px;background:#6A7483"></x-shape></div>
+<div class="node det"><p class="t">PP-DocLayout-L</p><p class="d">RT-DETR-L with the distilled PP-HGNetV2-B4 backbone.</p></div>
+<div class="arr"><x-shape kind="arrow-right" style="width:44px;height:24px;background:#6A7483"></x-shape></div>
+<div class="node "><p class="t">Pseudo-labels</p><p class="d">L labels unlabelled images. Kept above a per-class score threshold.</p></div>
+<div class="arr"><x-shape kind="arrow-right" style="width:44px;height:24px;background:#6A7483"></x-shape></div>
+<div class="node det"><p class="t">PP-DocLayout-M, -S</p><p class="d">PicoDet models trained on labelled plus pseudo-labelled data.</p></div>
+</div>
+<div class="notes">
+<div class="note"><p class="t">Training data</p><p class="d">30,000 images from Baidu image search, DocLayNet and PubLayNet. Evaluation: 500 images. Not released.</p></div>
+<div class="note"><p class="t">23 classes</p><p class="d">Separates document title, paragraph title, header, footer, footnote, formula, formula number, chart and seal.</p></div>
+<div class="note"><p class="t">Gain reported</p><p class="d">Distillation: 89.3 to 90.4 mAP@0.5 for L. Pseudo-labels: 66.2 to 70.9 for S.</p></div>
+</div>
+<div class="foot"><p>Drawn from Sec. 3–4 and Tables 2–5 of arXiv 2503.17213.</p></div>
+</section>

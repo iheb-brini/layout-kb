@@ -1,0 +1,21 @@
+<section id="hybridla-arch" data-transition="fade">
+<p class="eyebrow">HybriDLA · how it works</p>
+<h2>From a few queries to a full set of boxes</h2>
+<div class="flow">
+<div class="node io"><p class="t">Page image</p><p class="d">Vision only. No text input.</p></div>
+<div class="arr"><x-shape kind="arrow-right" style="width:44px;height:24px;background:#6A7483"></x-shape></div>
+<div class="node "><p class="t">Backbone</p><p class="d">ResNet-50, ResNet-101, ViT-L, Swin-L or InternImage.</p></div>
+<div class="arr"><x-shape kind="arrow-right" style="width:44px;height:24px;background:#6A7483"></x-shape></div>
+<div class="node "><p class="t">Fusion encoder</p><p class="d">Merges feature scales and gives coarse first proposals.</p></div>
+<div class="arr"><x-shape kind="arrow-right" style="width:44px;height:24px;background:#6A7483"></x-shape></div>
+<div class="node det"><p class="t">Hybrid decoder</p><p class="d">Adds queries one by one until a learned stop. Refines each box at every layer.</p></div>
+<div class="arr"><x-shape kind="arrow-right" style="width:44px;height:24px;background:#6A7483"></x-shape></div>
+<div class="node io"><p class="t">Boxes and classes</p><p class="d">As many as the page needs.</p></div>
+</div>
+<div class="notes">
+<div class="note"><p class="t">Query expansion</p><p class="d">Autoregressive: each new query depends on the page and on the queries already made.</p></div>
+<div class="note"><p class="t">Refinement</p><p class="d">Each layer predicts a correction to the current box. There is no forward noising step.</p></div>
+<div class="note"><p class="t">Training</p><p class="d">36 epochs, AdamW, learning rate 2e-4, with denoising queries built from perturbed ground truth.</p></div>
+</div>
+<div class="foot"><p>Drawn from the paper’s Figure 2 description and “Hybrid Generative Decoder”, pp. 3–4, and Appendix B, p. 12.</p></div>
+</section>

@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="560" viewBox="0 0 1600 560">
+<defs>
+<marker id="a" orient="auto" markerWidth="8" markerHeight="8" refX="7" refY="4" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#3C4752"/></marker>
+<marker id="ab" orient="auto" markerWidth="8" markerHeight="8" refX="7" refY="4" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#B04418"/></marker>
+<pattern id="txt" width="20" height="12" patternUnits="userSpaceOnUse"><rect width="20" height="12" fill="#EFE6D2"/><rect x="0" y="5" width="16" height="2" fill="#7A6A55"/></pattern>
+</defs>
+<rect width="1600" height="560" fill="#FBFBF8"/>
+<!-- input -->
+<rect x="20" y="60" width="100" height="240" fill="url(#txt)" stroke="#3C4752" stroke-width="2"/>
+<text class="m" x="70" y="330" font-size="19" text-anchor="middle" fill="#16202A">page, S</text>
+<path d="M120 180 H156" stroke="#3C4752" stroke-width="2.5" marker-end="url(#a)"/>
+<!-- encoder: ResNet-50 -->
+<g fill="#DCE6F1" stroke="#1F5C99" stroke-width="2.5">
+<rect x="160" y="50" width="30" height="260"/>
+<rect x="270" y="150" width="44" height="180"/>
+<rect x="390" y="250" width="56" height="120"/>
+<rect x="510" y="330" width="70" height="80"/>
+<rect x="650" y="395" width="90" height="50"/>
+</g>
+<g class="m" font-size="20" text-anchor="middle" fill="#16202A">
+<text x="175" y="40">64</text><text x="292" y="140">256</text><text x="418" y="240">512</text><text x="545" y="320">1024</text><text x="695" y="385">2048</text>
+</g>
+<g class="m" font-size="18" text-anchor="middle" fill="#5F6A75">
+<text x="175" y="334">S/2</text><text x="292" y="354">S/4</text><text x="418" y="394">S/8</text><text x="545" y="434">S/16</text><text x="695" y="469">S/32</text>
+</g>
+<g fill="none" stroke="#3C4752" stroke-width="2.5">
+<path d="M190 300 L266 280" marker-end="url(#a)"/>
+<path d="M314 325 L386 340" marker-end="url(#a)"/>
+<path d="M446 365 L506 380" marker-end="url(#a)"/>
+<path d="M580 405 L646 418" marker-end="url(#a)"/>
+</g>
+<text x="300" y="470" font-size="22" font-weight="600" text-anchor="middle" fill="#1F5C99">ResNet-50, ImageNet weights</text>
+<text class="m" x="300" y="500" font-size="18" text-anchor="middle" fill="#3C4752">conv 7×7 → blocks 0–3</text>
+<!-- decoder -->
+<g fill="#F3E0D6" stroke="#B04418" stroke-width="2.5">
+<rect x="830" y="330" width="56" height="80"/>
+<rect x="950" y="250" width="44" height="120"/>
+<rect x="1060" y="150" width="36" height="180"/>
+<rect x="1160" y="50" width="30" height="260"/>
+<rect x="1250" y="30" width="26" height="300"/>
+</g>
+<g class="m" font-size="20" text-anchor="middle" fill="#16202A">
+<text x="858" y="320">512</text><text x="972" y="240">256</text><text x="1078" y="140">128</text><text x="1175" y="40">64</text><text x="1263" y="20">32</text>
+</g>
+<g class="m" font-size="18" text-anchor="middle" fill="#5F6A75">
+<text x="858" y="434">S/16</text><text x="972" y="394">S/8</text><text x="1078" y="354">S/4</text><text x="1175" y="334">S/2</text><text x="1263" y="354">S</text>
+</g>
+<g fill="none" stroke="#3C4752" stroke-width="2.5">
+<path d="M740 410 L826 385" marker-end="url(#a)"/>
+<path d="M886 345 L946 330" marker-end="url(#a)"/>
+<path d="M994 265 L1056 250" marker-end="url(#a)"/>
+<path d="M1096 165 L1156 150" marker-end="url(#a)"/>
+<path d="M1190 120 L1246 110" marker-end="url(#a)"/>
+</g>
+<!-- copies -->
+<g fill="none" stroke="#B04418" stroke-width="2.5" stroke-dasharray="9 7">
+<path d="M190 70 H1156" marker-end="url(#ab)"/>
+<path d="M314 170 H1056" marker-end="url(#ab)"/>
+<path d="M446 270 H946" marker-end="url(#ab)"/>
+<path d="M580 350 H826" marker-end="url(#ab)"/>
+</g>
+<text class="m" x="680" y="58" font-size="19" text-anchor="middle" fill="#B04418">copy and concatenate at each scale</text>
+<text class="m" x="700" y="340" font-size="18" text-anchor="middle" fill="#B04418">1×1 conv → 512</text>
+<text class="m" x="800" y="505" font-size="18" text-anchor="middle" fill="#B04418">1×1 conv → 512</text>
+<text x="1060" y="470" font-size="22" font-weight="600" text-anchor="middle" fill="#B04418">bilinear ×2 → concat → 3×3 conv</text>
+<text class="m" x="1060" y="500" font-size="18" text-anchor="middle" fill="#3C4752">five upsampling steps</text>
+<!-- head and output -->
+<path d="M1276 180 H1306" stroke="#3C4752" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="1310" y="130" width="120" height="100" rx="8" fill="#FBFBF8" stroke="#16202A" stroke-width="2.5"/>
+<text x="1370" y="172" font-size="22" font-weight="600" text-anchor="middle" fill="#16202A">1×1 conv</text>
+<text class="m" x="1370" y="202" font-size="18" text-anchor="middle" fill="#3C4752">c classes</text>
+<path d="M1430 180 H1460" stroke="#3C4752" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="1476" y="80" width="90" height="200" fill="#16202A"/>
+<rect x="1468" y="72" width="90" height="200" fill="#16202A" stroke="#FBFBF8" stroke-width="2"/>
+<g fill="#F0A27F"><rect x="1478" y="90" width="70" height="8"/><rect x="1478" y="114" width="64" height="8"/><rect x="1478" y="138" width="70" height="8"/><rect x="1478" y="162" width="58" height="8"/><rect x="1478" y="186" width="70" height="8"/><rect x="1478" y="210" width="66" height="8"/><rect x="1478" y="234" width="50" height="8"/></g>
+<text class="m" x="1515" y="306" font-size="19" text-anchor="middle" fill="#16202A">c maps, size S</text>
+</svg>

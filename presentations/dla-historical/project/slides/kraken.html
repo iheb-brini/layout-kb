@@ -1,0 +1,21 @@
+<section id="kraken" class="alt" data-transition="fade">
+<p class="eyebrow">Pixel labelling · kraken segmenter, ICFHR 2020</p>
+<h2>Decode at low resolution, sweep the page with LSTMs</h2>
+<div class="cols">
+<div class="col" style="flex:0 0 700px">
+<div class="fig"><img src="/_blob/8fa146bbd6202b14d582eafd2ed24eff" alt="kraken network: convolution blocks of 64, 128 and 64 channels, BLSTM blocks of 32, a 1x1 conv, and the output maps" style="width:700px; height:355px"><p class="cap">Fig. 1 of Kiessling 2020 (HAL hal-04442992, CC BY 4.0).</p></div>
+<p style="font-size:26px; color:var(--ink)">Output classes are multi-hot: one map per baseline type, one per region type, plus <b>start</b> and <b>end</b> separators that give each line its direction.</p>
+</div>
+<div class="col">
+<div class="facts">
+<div class="fact"><p class="k">Net</p><p class="v">3×3 convs (some dilated), then vertical and horizontal BLSTM sweeps, 1×1 conv, sigmoid. No full-resolution decoder: about half the memory of a U-Net with ResNet-50.</p></div>
+<div class="fact"><p class="k">Train</p><p class="v">Binary cross-entropy, Adam, page height 1200 px, 50 epochs.</p></div>
+<div class="fact"><p class="k">Lines</p><p class="v">Threshold 0.2, skeleton, superpixels, Delaunay graph filtered by baseline and separator maps, longest path = polyline.</p></div>
+<div class="fact"><p class="k">Shape</p><p class="v">Seam carving above and below each baseline gives the line polygon.</p></div>
+<div class="fact"><p class="k">Score</p><p class="v">cBAD 2019 F 0.904 on 200 random test pages; BADAM F 0.944 (Tab. I).</p></div>
+</div>
+</div>
+</div>
+<div class="foot"><p>Kiessling, “A Modular Region and Text Line Layout Analysis System”, ICFHR 2020, doi 10.1109/ICFHR2020.2020.00064, Sec. II, Tab. I. Code: github.com/mittagessen/kraken (Apache-2.0).</p></div>
+<aside>Baselines may lie outside regions or cross them, which suits interlinear notes. The shipped model in kraken 6 may differ from the 2020 paper.</aside>
+</section>

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="560" viewBox="0 0 1600 560">
+<defs>
+<marker id="a" orient="auto" markerWidth="8" markerHeight="8" refX="7" refY="4" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#3C4752"/></marker>
+<pattern id="txt" width="20" height="12" patternUnits="userSpaceOnUse"><rect width="20" height="12" fill="#E9EDF1"/><rect x="0" y="5" width="16" height="2" fill="#3C4752"/></pattern>
+</defs>
+<rect width="1600" height="560" fill="#FBFBF8"/>
+<rect x="10" y="10" width="900" height="540" rx="14" fill="#F2F5F9" stroke="#1F5C99" stroke-width="2" stroke-dasharray="8 6"/>
+<rect x="930" y="10" width="660" height="540" rx="14" fill="#F8F1EC" stroke="#B04418" stroke-width="2" stroke-dasharray="8 6"/>
+<text class="m" x="30" y="42" font-size="22" fill="#1F5C99">PRE-TRAINING · 42M IIT-CDIP pages, no labels</text>
+<text class="m" x="950" y="42" font-size="22" fill="#B04418">FINE-TUNING · detection</text>
+<!-- page -->
+<rect x="30" y="200" width="100" height="130" fill="url(#txt)" stroke="#3C4752" stroke-width="2"/>
+<text class="m" x="80" y="356" font-size="18" text-anchor="middle" fill="#16202A">224×224</text>
+<!-- tokenizer row -->
+<path d="M130 230 H160 V100 H456" fill="none" stroke="#3C4752" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="460" y="60" width="200" height="80" rx="8" fill="#FBFBF8" stroke="#3C4752" stroke-width="2.5"/>
+<text x="560" y="96" font-size="23" font-weight="600" text-anchor="middle" fill="#16202A">dVAE tokenizer</text>
+<text class="m" x="560" y="122" font-size="17" text-anchor="middle" fill="#3C4752">8,192 codes</text>
+<path d="M660 100 H696" stroke="#3C4752" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="700" y="70" width="190" height="60" rx="8" fill="#FBFBF8" stroke="#3C4752" stroke-width="2"/>
+<text class="m" x="795" y="107" font-size="20" text-anchor="middle" fill="#16202A">234 968 15 52</text>
+<text class="m" x="795" y="152" font-size="17" text-anchor="middle" fill="#5F6A75">target token ids</text>
+<!-- masked patches -->
+<path d="M130 290 H166" stroke="#3C4752" stroke-width="2.5" marker-end="url(#a)"/>
+<g stroke="#1F5C99" stroke-width="2">
+<rect x="170" y="268" width="34" height="34" fill="#DCE6F1"/><rect x="208" y="268" width="34" height="34" fill="#16202A"/><rect x="246" y="268" width="34" height="34" fill="#16202A"/><rect x="284" y="268" width="34" height="34" fill="#DCE6F1"/><rect x="322" y="268" width="34" height="34" fill="#16202A"/><rect x="360" y="268" width="34" height="34" fill="#DCE6F1"/><rect x="398" y="268" width="34" height="34" fill="#DCE6F1"/>
+</g>
+<text class="m" x="300" y="330" font-size="17" text-anchor="middle" fill="#3C4752">16×16 patches · ~40% masked</text>
+<path d="M432 285 H456" stroke="#3C4752" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="460" y="220" width="200" height="130" rx="8" fill="#DCE6F1" stroke="#1F5C99" stroke-width="2.5"/>
+<text x="560" y="262" font-size="24" font-weight="600" text-anchor="middle" fill="#16202A">DiT encoder</text>
+<text class="m" x="560" y="290" font-size="17" text-anchor="middle" fill="#3C4752">plain ViT</text>
+<text class="m" x="560" y="312" font-size="17" text-anchor="middle" fill="#3C4752">B: 12 layers, 768</text>
+<text class="m" x="560" y="334" font-size="17" text-anchor="middle" fill="#3C4752">L: 24 layers, 1024</text>
+<path d="M660 285 H696" stroke="#3C4752" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="700" y="250" width="190" height="70" rx="8" fill="#DCE6F1" stroke="#1F5C99" stroke-width="2.5"/>
+<text x="795" y="282" font-size="22" font-weight="600" text-anchor="middle" fill="#16202A">MIM head</text>
+<text class="m" x="795" y="306" font-size="17" text-anchor="middle" fill="#3C4752">masked ids</text>
+<path d="M795 168 V244" stroke="#B04418" stroke-width="2.5" stroke-dasharray="6 5" marker-end="url(#a)"/>
+<text class="m" x="783" y="205" font-size="18" text-anchor="end" fill="#B04418">cross-entropy</text>
+<text class="m" x="30" y="420" font-size="18" fill="#3C4752">MIM as in BEiT, but the tokenizer is retrained on document pages.</text>
+<text class="m" x="30" y="446" font-size="18" fill="#3C4752">Authors: a grayscale tokenizer “may not be sufficient” for colour pages.</text>
+<!-- fine-tune -->
+<g fill="#DCE6F1" stroke="#1F5C99" stroke-width="2.5">
+<rect x="955" y="80" width="170" height="70" rx="8"/><rect x="955" y="180" width="170" height="70" rx="8"/><rect x="955" y="280" width="170" height="70" rx="8"/><rect x="955" y="380" width="170" height="70" rx="8"/>
+</g>
+<g font-size="22" font-weight="600" text-anchor="middle" fill="#16202A"><text x="1040" y="122">block d/3</text><text x="1040" y="222">block d/2</text><text x="1040" y="322">block 2d/3</text><text x="1040" y="422">block d</text></g>
+<g stroke="#3C4752" stroke-width="2.5"><path d="M1125 115 H1151" marker-end="url(#a)"/><path d="M1125 215 H1151" marker-end="url(#a)"/><path d="M1125 315 H1151" marker-end="url(#a)"/><path d="M1125 415 H1151" marker-end="url(#a)"/></g>
+<g fill="#FBFBF8" stroke="#3C4752" stroke-width="2"><rect x="1155" y="90" width="120" height="50" rx="8"/><rect x="1155" y="190" width="120" height="50" rx="8"/><rect x="1155" y="290" width="120" height="50" rx="8"/><rect x="1155" y="390" width="120" height="50" rx="8"/></g>
+<g class="m" font-size="19" text-anchor="middle" fill="#16202A"><text x="1215" y="121">up ×4</text><text x="1215" y="221">up ×2</text><text x="1215" y="321">same</text><text x="1215" y="421">down ×2</text></g>
+<g stroke="#3C4752" stroke-width="2.5"><path d="M1275 115 H1301" marker-end="url(#a)"/><path d="M1275 215 H1301" marker-end="url(#a)"/><path d="M1275 315 H1301" marker-end="url(#a)"/><path d="M1275 415 H1301" marker-end="url(#a)"/></g>
+<rect x="1305" y="80" width="70" height="370" rx="8" fill="#FBFBF8" stroke="#16202A" stroke-width="2.5"/>
+<text x="1340" y="272" font-size="24" font-weight="600" text-anchor="middle" fill="#16202A">FPN</text>
+<path d="M1375 265 H1401" stroke="#3C4752" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="1405" y="200" width="170" height="130" rx="8" fill="#F3E0D6" stroke="#B04418" stroke-width="2.5"/>
+<text x="1490" y="240" font-size="22" font-weight="600" text-anchor="middle" fill="#16202A">Mask R-CNN</text>
+<text x="1490" y="264" font-size="19" text-anchor="middle" fill="#3C4752">or</text>
+<text x="1490" y="290" font-size="22" font-weight="600" text-anchor="middle" fill="#16202A">Cascade R-CNN</text>
+<text class="m" x="1490" y="358" font-size="18" text-anchor="middle" fill="#16202A">table boxes</text>
+<text class="m" x="950" y="500" font-size="18" fill="#B04418">archival cTDaR pages: adaptive binarisation first</text>
+</svg>

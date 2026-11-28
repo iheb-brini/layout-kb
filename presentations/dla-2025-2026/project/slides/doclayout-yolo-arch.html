@@ -1,0 +1,21 @@
+<section id="doclayout-yolo-arch" class="alt" data-transition="fade">
+<p class="eyebrow">DocLayout-YOLO, second paper · how it works</p>
+<h2>Synthetic pre-training, then a row-and-column attention</h2>
+<div class="flow">
+<div class="node io"><p class="t">DocBank crops</p><p class="d">Element crops from the DocBank training split.</p></div>
+<div class="arr"><x-shape kind="arrow-right" style="width:44px;height:24px;background:#6A7483"></x-shape></div>
+<div class="node "><p class="t">Mesh BestFit</p><p class="d">Places the best-fitting crop into each free region of an empty page.</p></div>
+<div class="arr"><x-shape kind="arrow-right" style="width:44px;height:24px;background:#6A7483"></x-shape></div>
+<div class="node det"><p class="t">MeshLayout-1M</p><p class="d">1M synthetic pages, 11 element types, 14.5M boxes.</p></div>
+<div class="arr"><x-shape kind="arrow-right" style="width:44px;height:24px;background:#6A7483"></x-shape></div>
+<div class="node "><p class="t">YOLOv12 + PALA</p><p class="d">Pre-train 50 epochs. Each position attends along its row and its column.</p></div>
+<div class="arr"><x-shape kind="arrow-right" style="width:44px;height:24px;background:#6A7483"></x-shape></div>
+<div class="node io"><p class="t">Fine-tune</p><p class="d">500 epochs on each benchmark, input 1600 × 1600.</p></div>
+</div>
+<div class="notes">
+<div class="note"><p class="t">What changed in YOLOv12</p><p class="d">Only the attention: Page-Axis Layout Attention replaces Area Attention.</p></div>
+<div class="note"><p class="t">Limit the authors state</p><p class="d">All visual content comes from DocBank crops, so diversity is bounded by that source.</p></div>
+<div class="note"><p class="t">Availability</p><p class="d">No public download of MeshLayout-1M was found on 28 Nov 2026.</p></div>
+</div>
+<div class="foot"><p>Drawn from Sec. 3–5 and Appendices A, E and H of arXiv 2610.28171.</p></div>
+</section>

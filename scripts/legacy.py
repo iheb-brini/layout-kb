@@ -824,7 +824,10 @@ def cmd_release(args):
     inbox = KB_ROOT / "leads" / "inbox"
     inbox.mkdir(parents=True, exist_ok=True)
     names = []
+    already = set((released.get("individual") or {}).get("files", []))
     for f in sorted(src.glob("*.json")):
+        if f.name in already:      # queued one by one earlier, on the owner's request
+            continue
         shutil.copyfile(f, inbox / f.name)
         names.append(f.name)
     released[block] = {"date": dt.date.today().isoformat(), "leads": len(names)}

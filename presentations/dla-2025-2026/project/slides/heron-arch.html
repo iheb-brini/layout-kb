@@ -1,0 +1,21 @@
+<section id="heron-arch" class="alt" data-transition="fade">
+<p class="eyebrow">Docling heron · how it works</p>
+<h2>One 17-class corpus, five real-time detectors</h2>
+<div class="flow">
+<div class="node io"><p class="t">Three sources</p><p class="d">Filtered DocLayNet, proprietary DocLayNet-v2, WordScape.</p></div>
+<div class="arr"><x-shape kind="arrow-right" style="width:44px;height:24px;background:#6A7483"></x-shape></div>
+<div class="node det"><p class="t">150,000 pages</p><p class="d">One corpus with 17 classes: DocLayNet’s 11 plus 6 new ones.</p></div>
+<div class="arr"><x-shape kind="arrow-right" style="width:44px;height:24px;background:#6A7483"></x-shape></div>
+<div class="node "><p class="t">RT-DETRv2 or D-FINE</p><p class="d">heron, heron-101; egret-m, -l, -x. Input 640 × 640.</p></div>
+<div class="arr"><x-shape kind="arrow-right" style="width:44px;height:24px;background:#6A7483"></x-shape></div>
+<div class="node io"><p class="t">Boxes, classes, scores</p><p class="d">Scored as they come out.</p></div>
+<div class="arr"><x-shape kind="arrow-right" style="width:44px;height:24px;background:#6A7483"></x-shape></div>
+<div class="node "><p class="t">Optional clean-up</p><p class="d">Docling removes overlaps using the PDF’s text cells.</p></div>
+</div>
+<div class="notes">
+<div class="note"><p class="t">Canonical-DocLayNet</p><p class="d">DocLayNet minus every page likely to contain one of the 6 new classes: 22,101 / 2,804 / 1,574 pages.</p></div>
+<div class="note"><p class="t">The 6 new classes</p><p class="d">Document Index, Code, Checkbox-Selected, Checkbox-Unselected, Form, Key-Value Region.</p></div>
+<div class="note"><p class="t">Three settings scored</p><p class="d">All boxes; boxes above 0.5; after Docling’s clean-up. The clean-up scores lowest.</p></div>
+</div>
+<div class="foot"><p>Drawn from “Data”, “Object Detectors” and Table 3 of arXiv 2509.11720, and the released model config.</p></div>
+</section>

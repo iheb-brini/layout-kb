@@ -1,0 +1,16 @@
+experiment: E-B2-02
+tier: T1
+machine: DGX
+method: docling-heron
+weights_repo: https://huggingface.co/docling-project/docling-layout-heron
+weights_revision: 8f39ad3c0b4c58e9c2d2c84a38465abf757272d8
+weights_path: /home/ihebri/data/layout-kb/_weights/docling-layout-heron
+dataset: DocLayNet v1.0 (DocLayNet_core.zip, COCO/<split>.json)
+splits: [test]
+input_size: "640x640 resize (preprocessor_config.json)"
+predict_args: "--conf 0.0 --max-det 300"
+batch: 8
+precision: fp32
+smoke_limit: 0
+scorer: experiments/E-B2-02/eval_coco.py (pycocotools COCOeval bbox, default params)
+class_mapping: by name to GT categories; non-DocLayNet classes dropped (predict.py DROP)

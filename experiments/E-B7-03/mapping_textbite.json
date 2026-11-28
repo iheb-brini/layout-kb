@@ -1,0 +1,57 @@
+{
+  "dataset": "textbite",
+  "note": "Class mapping for E-B7-03 zero-shot scoring on TextBite. The mapping is OURS (no official one exists). Sources of the label lists are in README.md, section 'Class mapping'. A value is null (box dropped from the mapped view, kept in the agnostic view), one TextBite class, or a list (the box is copied once per listed class). TextBite does not annotate running headers or footers (arXiv 2503.16664 Sec. 3.2), so a model's header/footer boxes are false positives unless they are page numbers.",
+  "gt_classes": ["text", "title", "page-number"],
+  "mapped_gt_classes": ["text", "title", "page-number"],
+  "agnostic_blocks_exclude_gt": [],
+  "sources": {
+    "doclaynet": {
+      "used_by": ["doclayout-yolo", "aryn-deformable-detr", "docling-heron"],
+      "labels_from": "DocLayNet COCO categories 1..11 (github.com/DS4SD/DocLayNet); E-B2-02 predict.py maps every model to these names and drops heron's 6 extra classes",
+      "map": {
+        "Caption": "text",
+        "Footnote": "text",
+        "Formula": null,
+        "List-item": "text",
+        "Page-footer": "page-number",
+        "Page-header": "page-number",
+        "Picture": null,
+        "Section-header": "title",
+        "Table": null,
+        "Text": "text",
+        "Title": "title"
+      }
+    },
+    "pp-doclayoutv2": {
+      "used_by": ["paddleocr-vl"],
+      "labels_from": "PP-DocLayoutV2/inference.yml label_list, as listed in experiments/E-B6-01/convert_to_omnidocbench.py LABEL_MAP (25 labels)",
+      "map": {
+        "doc_title": "title",
+        "paragraph_title": "title",
+        "text": "text",
+        "abstract": "text",
+        "content": "text",
+        "reference": "text",
+        "reference_content": "text",
+        "vertical_text": "text",
+        "aside_text": "text",
+        "footnote": "text",
+        "figure_title": "text",
+        "vision_footnote": "text",
+        "number": "page-number",
+        "header": null,
+        "header_image": null,
+        "footer": null,
+        "footer_image": null,
+        "image": null,
+        "chart": null,
+        "seal": null,
+        "algorithm": null,
+        "table": null,
+        "display_formula": null,
+        "formula_number": null,
+        "inline_formula": null
+      }
+    }
+  }
+}

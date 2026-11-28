@@ -1,0 +1,20 @@
+experiment: E-B3-02
+tier: T2            # experiments.csv row says T1; the owner approved it for the DGX (T2 in machines.csv)
+machine: DGX
+gpu_class: S
+method: kraken default baseline segmenter (blla.mlmodel shipped in kraken 7.2)
+kraken_version: "7.2"
+kraken_command: "kraken -I <glob> -o .json --device cuda:0 segment -bl"
+segment_options: {baseline: true, model: "stock (SEGMENTATION_DEFAULT_MODEL)", text_direction: "default", precision: "default (32)"}
+device: "cuda:0"
+dataset: dataset/cbad-2017
+dataset_source: https://zenodo.org/records/1491441
+dataset_file: READ-ICDAR2017-cBAD-dataset-v4.zip
+split: test
+tracks: [simple, complex]
+limit_pages_per_track: 0
+evaluator: TranskribusBaseLineEvaluationScheme v0.1.3 (prebuilt jar, repo commit 7a2c86abcb41)
+evaluator_options: {tolerance: "dynamic (minT=-1, maxT=-1, tool default)", region_filter: "off for main numbers; -r variant reported separately for track simple"}
+evaluator_input_format: "txt, one baseline per line x1,y1;x2,y2;... (converted by cbad_eval.py)"
+score_definition: "P and R averaged over pages; F_1 computed from the averaged P and R (tool output)"
+output_format: "-n (.json)"

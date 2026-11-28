@@ -1,0 +1,16 @@
+experiment: E-B2-02
+tier: T1
+machine: DGX
+method: aryn-deformable-detr
+weights_repo: https://huggingface.co/Aryn/deformable-detr-DocLayNet
+weights_revision: d5503a90ae08dd43565de6984a5dd7924cad2400
+weights_path: /home/ihebri/data/layout-kb/_weights/aryn-deformable-detr-doclaynet
+dataset: DocLayNet v1.0 (DocLayNet_core.zip, COCO/<split>.json)
+splits: [test]
+input_size: "shortest edge 800, longest edge 1333 (preprocessor_config.json)"
+predict_args: "--conf 0.0 --max-det 100"
+batch: 8
+precision: fp32
+smoke_limit: 0
+scorer: experiments/E-B2-02/eval_coco.py (pycocotools COCOeval bbox, default params)
+class_mapping: by name to GT categories; non-DocLayNet classes dropped (predict.py DROP)

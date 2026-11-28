@@ -1,0 +1,25 @@
+<section id="seghist" data-transition="fade">
+<p class="eyebrow">Transformers · SegHist, ICDAR 2024</p>
+<h2>Vertical Chinese lines: stretch the kernel, add layout tokens</h2>
+<div class="cols">
+<div class="col" style="flex:0 0 920px">
+<div class="fig"><img src="/_blob/c979c6fb618c51d09b0c04093566a4dd" alt="SegHist pipeline: feature extractor, layout enhanced module and prediction head; training labels made by text kernel stretching; inference by iterative expansion of extracted kernels" style="width:920px; height:470px"><p class="cap">Fig. 2 of Hu et al., arXiv 2406.15485, CC BY 4.0.</p></div>
+</div>
+<div class="col">
+<div class="facts">
+<div class="fact"><p class="k">TKS</p><p class="v">Shrink kernels 1/s as much along x as along y (s = 2), so long thin vertical lines keep a kernel.</p></div>
+<div class="fact"><p class="k">LEM</p><p class="v">3 blocks, 8 layout tokens, attention with row and column pooled features; +0.95M parameters.</p></div>
+<div class="fact"><p class="k">IEDP</p><p class="v">Expand each kernel by bisection until its size matches the shrink rule; no tuned threshold.</p></div>
+</div>
+<table>
+<tr class="head"><th style="width:46%">DB-SegHist, F @IoU 0.5</th><th class="num" style="width:27%">F</th><th class="num" style="width:27%">next</th></tr>
+<tr class="band"><td>CHDAC</td><td class="num">97.11</td><td class="num">95.92</td></tr>
+<tr><td>MTHv2</td><td class="num">97.87</td><td class="num">97.90*</td></tr>
+<tr class="band"><td>HDRC</td><td class="num">94.55</td><td class="num">95.13</td></tr>
+</table>
+<p class="small">* DTDT, Swin backbone. Next = best other row in Tabs. 2–3. DB++ alone on CHDAC: 87.95 (Tab. 1).</p>
+</div>
+</div>
+<div class="foot"><p>Hu, Wei, Gao, Wang, ICDAR 2024, doi 10.1007/978-3-031-70543-4_23, Sec. 3–4. ResNet-50 + FPN backbone inside DB++. Code: github.com/LumionHXJ/SegHist (Apache-2.0).</p></div>
+<aside>The authors note lines in these sets are denser than scene text and their aspect ratios are bimodal (Sec. 1, Fig. 4).</aside>
+</section>

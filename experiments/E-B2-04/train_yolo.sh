@@ -1,0 +1,131 @@
+#!/usr/bin/env bash
+# E-B2-04, YOLO family: DocLayout-YOLO fine-tuned on DocLayNet from the DocSynth300K-pretrained weights,
+# with the published command (DocLayout-YOLO assets/script.sh line 17):
+#   python train.py --data doclaynet --model m-doclayout --epoch 500 --image-size 1120 --batch-size 64 \
+#     --project public_dataset/doclaynet --plot 1 --optimizer SGD --lr0 0.02 --pretrain doclayout_yolo_docsynth300k_imgsz1600.pt
+# Differences, all recorded in config.yaml and notes.md: --data (our converted copy), --project (checkpoint dir),
+# --device (visible GPUs), --epoch (schedule below) and --batch-size (8 per GPU, as in the paper's 8 x 8).
+#
+# Schedules: SHORT=1 -> 15 epochs (first pass, ~6 GPU-h estimate); default -> 40 epochs;
+#            FULL_RECIPE=1 CONFIRM_FULL=1 -> 500 epochs (published; far above the 40 GPU-h budget).
+#            YOLO_EPOCHS=N overrides all three.
+# GPUs: CUDA_VISIBLE_DEVICES (1-3 GPUs). Evaluation of best.pt on DocLayNet val and test follows training.
+set -euo pipefail
+source "$(dirname "${BASH_SOURCE[0]}")/common.sh"
+
+[ -f "$ENV_YOLO/.e-b2-04-ok" ] || die "run setup.sh first ($ENV_YOLO missing)"
+[ -f "$W_DLY_PRETRAIN" ] || die "missing $W_DLY_PRETRAIN; run setup.sh"
+[ -f "$SRC_YOLO/doclayout_yolo/cfg/datasets/doclaynet_kb.yaml" ] || die "dataset yaml not registered; run setup.sh"
+find_doclaynet
+detect_gpus
+PY="$ENV_YOLO/bin/python"
+
+if [ -n "${YOLO_EPOCHS:-}" ]; then EPOCHS="$YOLO_EPOCHS"; SCHED="custom"
+elif [ "${FULL_RECIPE:-0}" = "1" ]; then
+  [ "${CONFIRM_FULL:-0}" = "1" ] || die "FULL_RECIPE=1 (500 epochs) is estimated far above the 40 GPU-hour budget; set CONFIRM_FULL=1 only with the owner's go-ahead"
+  EPOCHS=500; SCHED="full"
+elif [ "${SHORT:-0}" = "1" ]; then EPOCHS=15; SCHED="short"
+else EPOCHS=40; SCHED="budget"; fi
+
+PER_GPU="${YOLO_BATCH_PER_GPU:-8}"           # paper/README: 8 GPUs, 8 images per device
+BATCH=$((PER_GPU * N_GPUS))                  # global batch; the trainer splits it across GPUs
+WORKERS="${YOLO_WORKERS:-4}"                 # train.py default
+METHOD="doclayout-yolo"; [ "$SCHED" = "budget" ] || METHOD="doclayout-yolo-$SCHED"
+RUN_ID="$(make_run_id "$METHOD" train)"
+RUN_DIR="$KB_ROOT/runs/$RUN_ID"; CK="$CKPT_ROOT/$RUN_ID"
+mkdir -p "$RUN_DIR" "$CK"
+LOG="$CK/full_log.txt"; CMD_TXT="$RUN_DIR/command.txt"; : > "$CMD_TXT"
+export YOLO_CONFIG_DIR="$CK/yolo_config"     # keep Ultralytics settings out of $HOME (doclayout_yolo/utils/__init__.py)
+info "run $RUN_ID: $EPOCHS epochs, $N_GPUS GPU(s) [$CUDA_VISIBLE_DEVICES], batch $BATCH; checkpoints in $CK"
+
+"$PY" "$PACK_DIR/runinfo.py" config "$RUN_DIR/config.yaml" \
+  experiment="$EXPERIMENT_ID" tier="$TIER" machine="$MACHINE" run_id="$RUN_ID" \
+  method="DocLayout-YOLO (YOLOv10m-doclayout)" family=YOLO schedule="$SCHED" \
+  code.repo="$DLY_REPO" code.commit="$DLY_COMMIT" code.licence=AGPL-3.0 \
+  recipe.source="https://github.com/opendatalab/DocLayout-YOLO/blob/$DLY_COMMIT/assets/script.sh#L17" \
+  recipe.published_epochs=500 recipe.published_batch=64 recipe.published_gpus=8 \
+  data.name=DocLayNet data.yaml="$DLN_YOLO/doclaynet_kb.yaml" data.train=train data.val=val data.test=test \
+  train.model=m-doclayout train.epochs="$EPOCHS" train.imgsz=1120 train.batch="$BATCH" train.batch_per_gpu="$PER_GPU" \
+  train.nbs_note="trainer accumulates to nbs=64 (trainer.py: accumulate=round(nbs/batch))" \
+  train.optimizer=SGD train.lr0=0.02 train.momentum=0.9 train.warmup_epochs=3.0 train.mosaic=1.0 \
+  train.patience=100 train.save_period=10 train.val_period=1 train.workers="$WORKERS" train.amp=true train.seed=0 \
+  train.pretrain="$W_DLY_PRETRAIN" train.pretrain_sha256=646d269f90b773d333beea7c7d8979e014fce53193ea50efee69f2ecd02d778f \
+  gpus.n="$N_GPUS" gpus.cuda_visible_devices="$CUDA_VISIBLE_DEVICES" \
+  eval.imgsz=1120 eval.conf=0.001 eval.max_det=300 eval.splits='["val","test"]' eval.scorer=experiments/E-B2-02/eval_coco.py \
+  checkpoints="$CK"
+write_env_txt "$RUN_DIR/env.txt" "$PY" "$SRC_YOLO"
+
+# ---------------------------------------------------------------- train
+TRAIN_CMD=( "$PY" train.py --data doclaynet_kb --model m-doclayout --epoch "$EPOCHS" --image-size 1120
+  --batch-size "$BATCH" --project "$CK" --plot 1 --optimizer SGD --lr0 0.02 --pretrain "$W_DLY_PRETRAIN"
+  --device "$LOCAL_DEVICES" --workers "$WORKERS" )
+{ echo "cd $SRC_YOLO"; echo "export CUDA_VISIBLE_DEVICES=$CUDA_VISIBLE_DEVICES YOLO_CONFIG_DIR=$YOLO_CONFIG_DIR"; printf '%q ' "${TRAIN_CMD[@]}"; echo; } >> "$CMD_TXT"
+T0=$(date +%s)
+set +e
+( cd "$SRC_YOLO" && "${TRAIN_CMD[@]}" ) 2>&1 | tee "$LOG"
+RC=${PIPESTATUS[0]}
+set -e
+T1=$(date +%s)
+WALL=$((T1 - T0))
+
+BEST=$(find "$CK" -path '*/weights/best.pt' | head -n 1 || true)
+RES_CSV=$(find "$CK" -name results.csv | head -n 1 || true)
+[ -n "$RES_CSV" ] && cp "$RES_CSV" "$RUN_DIR/train_results.csv"
+if [ "$RC" -ne 0 ] || [ -z "$BEST" ]; then
+  trim_log "$LOG" "$RUN_DIR/log.txt"
+  "$PY" "$PACK_DIR/runinfo.py" metrics "$RUN_DIR/metrics.json" --set status=failed --set exit_code="$RC" \
+    --set train_wall_seconds="$WALL" --set n_gpus="$N_GPUS"
+  printf '# %s\n\nTraining FAILED (exit code %s, best.pt %s). See log.txt and %s.\n' "$RUN_ID" "$RC" "${BEST:-missing}" "$LOG" > "$RUN_DIR/notes.md"
+  die "training failed (exit $RC); run folder $RUN_DIR"
+fi
+
+# ---------------------------------------------------------------- predict + score (val and test)
+SCORE_ARGS=()
+for s in val test; do
+  P_CMD=( "$PY" "$PACK_DIR/predict_yolo.py" --weights "$BEST" --gt "$DLN_COCO/$s.json" --img-dir "$DLN_PNG"
+    --out "$CK/pred_$s.json" --imgsz 1120 --device 0 )
+  printf '%q ' "${P_CMD[@]}" >> "$CMD_TXT"; echo >> "$CMD_TXT"
+  "${P_CMD[@]}" 2>&1 | tee -a "$LOG"
+  score_preds "$PY" "$DLN_COCO/$s.json" "$CK/pred_$s.json" "$CK/score_$s.json" "$LOG"
+  [ -f "$CK/score_$s.json" ] && cp "$CK/score_$s.json" "$RUN_DIR/score_$s.json"
+  SCORE_ARGS+=( --score "$s=$CK/score_$s.json" )
+done
+T2=$(date +%s)
+
+GPUH=$(awk -v w="$WALL" -v n="$N_GPUS" 'BEGIN{printf "%.3f", w*n/3600}')
+GPUH_EP=$(awk -v w="$WALL" -v n="$N_GPUS" -v e="$EPOCHS" 'BEGIN{printf "%.4f", w*n/3600/e}')
+"$PY" "$PACK_DIR/runinfo.py" metrics "$RUN_DIR/metrics.json" "${SCORE_ARGS[@]}" \
+  --set status=done --set experiment="$EXPERIMENT_ID" --set method=doclayout-yolo --set schedule="$SCHED" \
+  --set epochs="$EPOCHS" --set n_gpus="$N_GPUS" --set train_wall_seconds="$WALL" \
+  --set train_gpu_hours="$GPUH" --set train_gpu_hours_per_epoch="$GPUH_EP" \
+  --set eval_wall_seconds="$((T2 - T1))" --set checkpoint="$BEST"
+trim_log "$LOG" "$RUN_DIR/log.txt"
+
+cat > "$RUN_DIR/notes.md" <<EOF
+# $RUN_ID
+
+Experiment $EXPERIMENT_ID, DocLayout-YOLO fine-tuned on DocLayNet train, scored on DocLayNet val and test
+with COCO mAP@[.5:.95] (experiments/E-B2-02/eval_coco.py). Schedule: $SCHED ($EPOCHS epochs).
+
+## What differs from the published recipe
+- Epochs: $EPOCHS instead of 500 (assets/script.sh line 17), to fit the 40 GPU-hour budget. The LR schedule
+  (linear decay to lr0*lrf over the run) and close_mosaic=10 are therefore compressed.
+- GPUs: $N_GPUS x A100 (sized for 32 GB) instead of 8 x A100; batch $BATCH ($PER_GPU per GPU); the trainer
+  accumulates gradients to nbs=64, so the effective batch is near the published 64.
+- Data: our own YOLO conversion of the official DocLayNet COCO files (coco_to_yolo.py), not the prepared
+  juliozhao/doclayout-yolo-DocLayNet copy. The paper lists 69,103/6,480/4,994 pages; the DocLayNet README lists
+  69,375/6,489/4,999. We use all official pages.
+- Evaluation split: the paper evaluates on the DocLayNet **validation** set (arXiv 2410.12628, Sec. 5.1); we report
+  val (comparable) and test (the experiment's target). Scoring is pycocotools-style via eval_coco.py on
+  predictions from predict_yolo.py (imgsz 1120, conf 0.001, max_det 300), not the trainer's built-in val.
+
+## Cost
+Training wall time ${WALL} s on $N_GPUS GPU(s) = ${GPUH} GPU-hours (${GPUH_EP} per epoch).
+
+## Reported numbers to compare (fill from read_paper leads, not here)
+-
+
+## Surprises / problems
+-
+EOF
+info "done: $RUN_DIR (checkpoints and predictions in $CK)"

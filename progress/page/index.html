@@ -46,6 +46,9 @@
 .lkb-meter-track { width: 80px; height: 6px; border-radius: 3px; background: var(--cds-chart-grid); overflow: hidden; }
 .lkb-meter-fill { display: block; height: 100%; border-radius: 3px; }
 .lkb-group { font-weight: var(--cds-font-weight-medium); }
+.lkb .lkb-sub-h { font-size: 17px; margin-top: 12px; }
+.lkb-table details summary { cursor: pointer; color: var(--color-fg); }
+.lkb-table details[open] summary { color: var(--color-fg-muted); margin-bottom: 4px; }
 </style>
 
 <div class="lkb">
@@ -86,6 +89,11 @@
       <span class="lkb-tile-value dash-skeleton" data-draw="t-closed" data-source="summary" data-field="blocks_closed" data-row="0">—</span>
       <span class="lkb-tile-sub">of <b data-draw="t-blocks" data-source="summary" data-field="blocks_total" data-row="0">—</b> knowledge blocks</span>
     </div>
+    <div class="lkb-tile" id="tile-results">
+      <span class="lkb-tile-label">Results reproduced</span>
+      <span class="lkb-tile-value dash-skeleton" data-draw="t-repro" data-source="summary" data-field="results_reproduced" data-row="0">—</span>
+      <span class="lkb-tile-sub">measured on our machines; <b data-draw="t-reported" data-source="summary" data-field="results_reported" data-row="0">—</b> reported in papers</span>
+    </div>
   </section>
 
   <section class="lkb-section" id="lkb-trend">
@@ -98,6 +106,25 @@
       <li><span class="lkb-sw" data-i="3"></span>Papers read</li>
     </ul>
     <div class="lkb-chart dash-skeleton" data-draw="trend" data-source="history"></div>
+  </section>
+
+  <section class="lkb-section" id="lkb-results">
+    <h2>Measured results</h2>
+    <p class="lkb-note">Numbers from our own runs, each next to the paper-reported number for the same method, dataset, split and metric when the knowledge base has one. Values are printed as the source prints them: pct is 0–100, fraction is 0–1. When several reported numbers exist, the first in results.csv is shown and the count is given. A reported number is paired by method, dataset, split and metric only (converted to our unit when one side is pct and the other a fraction), so read both conditions columns before comparing: a different model version, input size or protocol makes the two numbers incomparable.</p>
+    <div class="lkb-wrap">
+      <table class="lkb-table" data-source="repro" data-row-key="result_id">
+        <thead><tr><th data-field="method">Method</th><th data-field="dataset">Dataset</th><th data-field="split">Split</th><th data-field="metric">Metric</th><th class="lkb-num" data-field="value">Ours</th><th class="lkb-num" data-field="reported">Reported</th><th data-field="unit">Unit</th><th data-field="conditions">Our conditions</th><th data-field="reported_conditions">Reported conditions</th><th data-field="source">Run</th></tr></thead>
+        <tbody data-draw="repro"></tbody>
+      </table>
+    </div>
+    <h2 class="lkb-sub-h" id="lkb-reported-h">Reported results collected from papers</h2>
+    <p class="lkb-note">How many reported numbers the scouts have taken from papers, per dataset. Each row of results/results.csv cites its paper table.</p>
+    <div class="lkb-wrap">
+      <table class="lkb-table" data-source="reported_by_dataset" data-row-key="dataset">
+        <thead><tr><th data-field="dataset">Dataset</th><th class="lkb-num" data-field="rows">Reported numbers</th><th class="lkb-num" data-field="methods">Methods</th><th data-field="metrics">Metrics</th></tr></thead>
+        <tbody data-draw="reported"></tbody>
+      </table>
+    </div>
   </section>
 
   <section class="lkb-section" id="lkb-tasks">
@@ -245,6 +272,7 @@ const NUMS = {
   't-owner': 'papers_needs_owner', 't-noopen': 'papers_no_open_copy', 't-approved': 'experiments_approved',
   't-exps': 'experiments_total', 't-expdone': 'experiments_done', 't-check': 'checklist_done',
   't-checktotal': 'checklist_total', 't-closed': 'blocks_closed', 't-blocks': 'blocks_total',
+  't-repro': 'results_reproduced', 't-reported': 'results_reported',
 };
 for (const [name, field] of Object.entries(NUMS)) summaryDraw(name, field, (v) => L.fmt(+v));
 
@@ -433,6 +461,88 @@ dash.draw('papers', (tbody) => {
     }},
     {field: 'key', render: (r) => code(r.key + '.pdf')},
   ], (r) => (!T.state.paperBlock || r.block === T.state.paperBlock) && (!T.state.paperStatus || r.status === T.state.paperStatus), 'No papers match.');
+});
+
+dash.calc('repro', {
+  inputs: ['results'],
+  title: 'Reproduced next to reported',
+  description: 'Each reproduced row, with the first reported row that has the same method, dataset, split and metric; a reported fraction is shown as pct (x100) next to a pct result, and the reverse.',
+  fn: (results) => {
+    const key = (r) => [r.method, r.dataset, r.split, r.metric].join('|');
+    const toUnit = (v, from, to) => (v == null || from === to ? v
+      : from === 'fraction' && to === 'pct' ? Math.round(v * 100 * 1e4) / 1e4
+      : from === 'pct' && to === 'fraction' ? Math.round((v / 100) * 1e6) / 1e6 : null);
+    const reported = new Map();
+    const count = new Map();
+    for (const r of results) {
+      if (r.kind !== 'reported' || r.value == null) continue;
+      count.set(key(r), (count.get(key(r)) || 0) + 1);
+      if (!reported.has(key(r))) reported.set(key(r), r);
+    }
+    return results.filter((r) => r.kind === 'reproduced').map((r) => {
+      const m = reported.get(key(r));
+      const rep = m ? toUnit(m.value, m.unit, r.unit) : null;
+      return {
+        result_id: r.result_id, method: r.method, dataset: r.dataset, split: r.split, metric: r.metric,
+        value: r.value, reported: rep, reported_id: m ? m.result_id : null, reported_n: count.get(key(r)) || 0,
+        unit: r.unit, conditions: r.conditions, reported_conditions: m ? m.conditions : null, source: r.source,
+      };
+    });
+  },
+});
+
+dash.calc('reported_by_dataset', {
+  inputs: ['results'],
+  title: 'Reported numbers per dataset',
+  description: 'Count of reported rows per dataset, with the number of distinct methods and the metrics used.',
+  fn: (results) => {
+    const by = new Map();
+    for (const r of results) {
+      if (r.kind !== 'reported') continue;
+      const g = by.get(r.dataset) || {dataset: r.dataset, rows: 0, m: new Set(), k: new Set()};
+      g.rows += 1; g.m.add(r.method); g.k.add(r.metric);
+      by.set(r.dataset, g);
+    }
+    return [...by.values()].sort((a, b) => b.rows - a.rows)
+      .map((g) => ({dataset: g.dataset, rows: g.rows, methods: g.m.size, metrics: [...g.k].map((x) => x.replace('metric/', '')).join(', ')}));
+  },
+});
+
+const fold = (text) => {
+  const t = String(text || '');
+  if (t.length <= 90) return t;
+  const d = document.createElement('details');
+  const sm = document.createElement('summary');
+  sm.textContent = t.slice(0, 90).replace(/\s+\S*$/, '') + ' …';
+  const body = document.createElement('div');
+  body.textContent = t;
+  d.append(sm, body);
+  return d;
+};
+const short = (id) => String(id || '').replace(/^(method|dataset|metric)\//, '');
+dash.draw('repro', (tbody) => {
+  T.table(tbody, 'repro', [
+    {field: 'method', cls: 'lkb-nw', render: (r) => short(r.method)},
+    {field: 'dataset', cls: 'lkb-nw', render: (r) => short(r.dataset)},
+    {field: 'split'},
+    {field: 'metric', cls: 'lkb-nw', render: (r) => short(r.metric)},
+    {field: 'value', cls: 'lkb-num', render: (r) => (r.value == null ? '' : String(r.value))},
+    {field: 'reported', cls: 'lkb-num', render: (r) => (r.reported == null ? 'none yet'
+      : r.reported_n > 1 ? `${r.reported} (1 of ${r.reported_n})` : String(r.reported))},
+    {field: 'unit'},
+    {field: 'conditions', cls: 'lkb-wide', render: (r) => fold(r.conditions)},
+    {field: 'reported_conditions', cls: 'lkb-wide', render: (r) => (r.reported_conditions == null ? '' : fold(`${r.reported_id}: ${r.reported_conditions}`))},
+    {field: 'source', render: (r) => code(String(r.source || '').replace(/^runs\//, ''))},
+  ], null, 'No reproduced results yet.');
+});
+
+dash.draw('reported', (tbody) => {
+  T.table(tbody, 'reported_by_dataset', [
+    {field: 'dataset', cls: 'lkb-nw', render: (r) => short(r.dataset)},
+    {field: 'rows', cls: 'lkb-num'},
+    {field: 'methods', cls: 'lkb-num'},
+    {field: 'metrics', cls: 'lkb-wide'},
+  ], null, 'No reported results yet.');
 });
 
 dash.draw('experiments', (tbody) => {

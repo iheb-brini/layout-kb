@@ -54,5 +54,7 @@ Reported numbers come from read_paper leads, not from this pack (experiments/REA
 
 | track | our P | our R | our F | reported F | source (url#where) | comment |
 | --- | --- | --- | --- | --- | --- | --- |
-| simple (A) | | | | | | |
-| complex (B) | | | | | | |
+| simple (A) | 0.9384 | 0.9712 | 0.9545 | none for this model | | row r-0197; for context the review quotes ARU-Net at 0.978 (r-0132) |
+| complex (B) | 0.8496 | 0.8867 | 0.8677 | none for this model | | row r-0198; for context the review quotes Jia et al. 2021 at 0.938 (r-0135) |
+
+Curator, 2026-11-28: the two F values are in results/results.csv as r-0197 and r-0198 (kind `reproduced` = from our run). No paper in the knowledge base reports this stock model on cBAD 2017, so there is no verdict.

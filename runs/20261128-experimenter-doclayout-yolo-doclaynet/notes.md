@@ -13,6 +13,9 @@ To fill after the run from metrics.json and the reported rows in results.csv (do
 
 PROVISIONAL (reported value quoted from this pack's README, not yet from a results.csv row): README table states DocLayNet val mAP 79.7 / AP50 93.4 (authors' split and Ultralytics-fork validator). Ours, official val, pycocotools: mAP 78.35 / AP50 92.33 (-1.35 / -1.07). Test: 76.28 / 90.52. Different split and scorer, so not a like-for-like comparison.
 
+
+CURATOR, 2026-11-28 (rows in results/results.csv, kind `reproduced` = from our run): r-0191 and r-0192 (test: mAP 76.28, AP50 90.52), r-0193 and r-0194 (val: mAP 78.35, AP50 92.33). No reported row exists for this 2024 checkpoint: r-0035 (82.3) is the 2026 YOLOv12-based version. The comparison waits for a read_paper lead on arXiv 2410.12628; no verdict.
+
 ## Surprises / problems
 - Pack fix before the full run: the first smoke run died with exit 141 in the env.txt block of `run.sh`: `nvidia-smi | head -n 12` under `set -o pipefail` (on this 8-GPU DGX nvidia-smi kept writing after `head` exited and got SIGPIPE). Changed to `nvidia-smi | sed -n 1,12p` with a comment (experiments/E-B2-02/run.sh). No other pack file edited. env.txt "dirty files: 4" = this run.sh edit plus the three run folders being created.
 - Setup (setup.sh, 2026-11-28, host p01r10srv02, driver 555.42.02 / CUDA 12.5): PyPI torch 2.5.1+cu124 installed and ran without changes (cuda available True, cuDNN 90100, A100-SXM4-40GB). No TORCH_INDEX_URL needed. DocLayNet val+test fetched with range requests (4,152,165,663 bytes, as planned) and verified: val 6,489 images / 99,816 boxes, test 4,999 / 66,531, 11 classes, 0 PNGs missing. Weight sha256 checks passed.

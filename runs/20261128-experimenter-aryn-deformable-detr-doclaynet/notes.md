@@ -13,6 +13,9 @@ To fill after the run from metrics.json and the reported rows in results.csv (do
 
 PROVISIONAL (reported value quoted from this pack's README, not yet from a results.csv row): model card states 57.1 box mAP on DocLayNet, split and scorer not stated. Ours, test, pycocotools: mAP 74.43 / AP50 90.75, i.e. +17.3 above the card. The card number cannot be checked against a split, so no reproduced/not-reproduced verdict here.
 
+
+CURATOR, 2026-11-28 (rows in results/results.csv, kind `reproduced` = from our run): r-0195 (mAP 74.43) and r-0196 (AP50 90.75). No reported row and no method card for this model; the model card's 57.1 names no split or scorer. No verdict.
+
 ## Surprises / problems
 - Pack fix before the full run: the first smoke run died with exit 141 in the env.txt block of `run.sh`: `nvidia-smi | head -n 12` under `set -o pipefail` (on this 8-GPU DGX nvidia-smi kept writing after `head` exited and got SIGPIPE). Changed to `nvidia-smi | sed -n 1,12p` with a comment (experiments/E-B2-02/run.sh). No other pack file edited. env.txt "dirty files: 4" = this run.sh edit plus the three run folders being created.
 - Setup (setup.sh, 2026-11-28, host p01r10srv02, driver 555.42.02 / CUDA 12.5): PyPI torch 2.5.1+cu124 installed and ran without changes (cuda available True, cuDNN 90100, A100-SXM4-40GB). No TORCH_INDEX_URL needed. DocLayNet val+test fetched with range requests (4,152,165,663 bytes, as planned) and verified: val 6,489 images / 99,816 boxes, test 4,999 / 66,531, 11 classes, 0 PNGs missing. Weight sha256 checks passed.

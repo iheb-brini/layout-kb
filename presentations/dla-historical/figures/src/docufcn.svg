@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="620" viewBox="0 0 1600 620">
+<defs>
+<marker id="a" orient="auto" markerWidth="8" markerHeight="8" refX="7" refY="4" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#3C4752"/></marker>
+<marker id="ab" orient="auto" markerWidth="8" markerHeight="8" refX="7" refY="4" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#B04418"/></marker>
+<pattern id="txt" width="20" height="12" patternUnits="userSpaceOnUse"><rect width="20" height="12" fill="#EFE6D2"/><rect x="0" y="5" width="16" height="2" fill="#7A6A55"/></pattern>
+</defs>
+<rect width="1600" height="620" fill="#FBFBF8"/>
+<!-- input -->
+<rect x="20" y="90" width="90" height="220" fill="url(#txt)" stroke="#3C4752" stroke-width="2"/>
+<text class="m" x="65" y="340" font-size="20" text-anchor="middle" fill="#16202A">384×384</text>
+<text class="m" x="65" y="362" font-size="18" text-anchor="middle" fill="#5F6A75">padded page</text>
+<path d="M110 200 H146" stroke="#3C4752" stroke-width="2.5" marker-end="url(#a)"/>
+<!-- encoder blocks -->
+<g fill="#DCE6F1" stroke="#1F5C99" stroke-width="2.5">
+<rect x="150" y="60" width="40" height="280"/>
+<rect x="300" y="230" width="50" height="140"/>
+<rect x="450" y="355" width="64" height="70"/>
+<rect x="600" y="442" width="80" height="36"/>
+</g>
+<g class="m" font-size="20" fill="#16202A" text-anchor="middle">
+<text x="170" y="50">32</text><text x="325" y="220">64</text><text x="482" y="345">128</text><text x="640" y="432">256</text>
+</g>
+<g class="m" font-size="18" fill="#5F6A75" text-anchor="middle">
+<text x="170" y="362">384</text><text x="325" y="392">192</text><text x="482" y="447">96</text><text x="640" y="500">48</text>
+</g>
+<!-- max-pool -->
+<g fill="none" stroke="#3C4752" stroke-width="2.5">
+<path d="M190 330 L296 300" marker-end="url(#a)"/>
+<path d="M350 365 L446 390" marker-end="url(#a)"/>
+<path d="M514 420 L596 455" marker-end="url(#a)"/>
+</g>
+<text class="m" x="196" y="400" font-size="18" fill="#5F6A75">max-pool</text>
+<!-- decoder blocks -->
+<g fill="#F3E0D6" stroke="#B04418" stroke-width="2.5">
+<rect x="760" y="355" width="64" height="70"/>
+<rect x="910" y="230" width="50" height="140"/>
+<rect x="1060" y="60" width="40" height="280"/>
+</g>
+<g class="m" font-size="20" fill="#16202A" text-anchor="middle">
+<text x="792" y="345">128</text><text x="935" y="220">64</text><text x="1080" y="50">32</text>
+</g>
+<g class="m" font-size="18" fill="#5F6A75" text-anchor="middle">
+<text x="792" y="447">96</text><text x="935" y="392">192</text><text x="1080" y="362">384</text>
+</g>
+<g fill="none" stroke="#3C4752" stroke-width="2.5">
+<path d="M680 455 L756 420" marker-end="url(#a)"/>
+<path d="M824 390 L906 365" marker-end="url(#a)"/>
+<path d="M960 300 L1056 330" marker-end="url(#a)"/>
+</g>
+<text class="m" x="842" y="472" font-size="18" fill="#5F6A75">up ×2</text>
+<!-- concatenation skips -->
+<g fill="none" stroke="#B04418" stroke-width="2.5" stroke-dasharray="9 7">
+<path d="M190 120 H1054" marker-end="url(#ab)"/>
+<path d="M350 270 H904" marker-end="url(#ab)"/>
+<path d="M514 380 H754" marker-end="url(#ab)"/>
+</g>
+<text class="m" x="620" y="110" font-size="20" text-anchor="middle" fill="#B04418">concatenate encoder features at each scale</text>
+<!-- last layer and output -->
+<path d="M1100 200 H1146" stroke="#3C4752" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="1150" y="150" width="170" height="100" rx="8" fill="#FBFBF8" stroke="#16202A" stroke-width="2.5"/>
+<text x="1235" y="192" font-size="24" font-weight="600" text-anchor="middle" fill="#16202A">3×3 conv, c</text>
+<text x="1235" y="222" font-size="24" font-weight="600" text-anchor="middle" fill="#16202A">+ softmax</text>
+<path d="M1320 200 H1356" stroke="#3C4752" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="1360" y="90" width="90" height="220" fill="#16202A"/>
+<g fill="#FBFBF8"><rect x="1370" y="108" width="70" height="9"/><rect x="1370" y="132" width="66" height="9"/><rect x="1370" y="156" width="70" height="9"/><rect x="1370" y="180" width="62" height="9"/><rect x="1370" y="204" width="70" height="9"/><rect x="1370" y="228" width="68" height="9"/><rect x="1370" y="252" width="56" height="9"/><rect x="1370" y="276" width="70" height="9"/></g>
+<text class="m" x="1405" y="340" font-size="20" text-anchor="middle" fill="#16202A">line map</text>
+<path d="M1450 200 H1476" stroke="#3C4752" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="1530" y="186" font-size="19" font-weight="600" text-anchor="middle" fill="#16202A">threshold</text>
+<text x="1530" y="212" font-size="19" font-weight="600" text-anchor="middle" fill="#16202A">+ filter</text>
+<text x="1530" y="238" font-size="19" font-weight="600" text-anchor="middle" fill="#16202A"></text>
+<!-- callouts -->
+<rect x="20" y="530" width="700" height="74" rx="8" fill="#DCE6F1" stroke="#1F5C99" stroke-width="2"/>
+<text x="36" y="560" font-size="22" font-weight="600" fill="#16202A">Encoder block = 5 dilated 3×3 convs</text>
+<text class="m" x="36" y="588" font-size="19" fill="#3C4752">dilation 1, 2, 4, 8, 16 · each + BN, ReLU, dropout</text>
+<rect x="740" y="530" width="620" height="74" rx="8" fill="#F3E0D6" stroke="#B04418" stroke-width="2"/>
+<text x="756" y="560" font-size="22" font-weight="600" fill="#16202A">Decoder block = 3×3 conv, then 2×2 transposed conv</text>
+<text class="m" x="756" y="588" font-size="19" fill="#3C4752">stride 2 · each + BN, ReLU, dropout</text>
+<text class="m" x="1480" y="560" font-size="19" text-anchor="middle" fill="#5F6A75">numbers = filters</text>
+<text class="m" x="1480" y="584" font-size="19" text-anchor="middle" fill="#5F6A75">and side length</text>
+</svg>

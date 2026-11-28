@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="640" viewBox="0 0 1600 640">
+<defs>
+<marker id="a" orient="auto" markerWidth="8" markerHeight="8" refX="7" refY="4" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#3C4752"/></marker>
+<marker id="ab" orient="auto" markerWidth="8" markerHeight="8" refX="7" refY="4" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#B04418"/></marker>
+<pattern id="txt" width="20" height="12" patternUnits="userSpaceOnUse"><rect width="20" height="12" fill="#EFE6D2"/><rect x="0" y="5" width="16" height="2" fill="#7A6A55"/></pattern>
+</defs>
+<rect width="1600" height="640" fill="#FBFBF8"/>
+<!-- inputs: three scales -->
+<rect x="30" y="35" width="110" height="150" fill="url(#txt)" stroke="#3C4752" stroke-width="2"/>
+<rect x="45" y="255" width="80" height="110" fill="url(#txt)" stroke="#3C4752" stroke-width="2"/>
+<rect x="57" y="472" width="56" height="76" fill="url(#txt)" stroke="#3C4752" stroke-width="2"/>
+<text class="m" x="85" y="212" font-size="24" text-anchor="middle" fill="#16202A">I₁ full</text>
+<text class="m" x="85" y="392" font-size="24" text-anchor="middle" fill="#16202A">I₂ = ½</text>
+<text class="m" x="85" y="580" font-size="24" text-anchor="middle" fill="#16202A">I₄ = ¼</text>
+<!-- splits -->
+<g fill="none" stroke="#3C4752" stroke-width="2.5">
+<path d="M140 110 H170 V75 H196" marker-end="url(#a)"/><path d="M170 110 V145 H196" marker-end="url(#a)"/>
+<path d="M125 310 H170 V275 H196" marker-end="url(#a)"/><path d="M170 310 V345 H196" marker-end="url(#a)"/>
+<path d="M113 510 H170 V475 H196" marker-end="url(#a)"/><path d="M170 510 V545 H196" marker-end="url(#a)"/>
+</g>
+<!-- RU-Net and A-Net per row -->
+<g stroke-width="2.5">
+<rect x="200" y="48" width="180" height="54" rx="8" fill="#DCE6F1" stroke="#1F5C99"/>
+<rect x="200" y="118" width="180" height="54" rx="8" fill="#F3E0D6" stroke="#B04418"/>
+<rect x="200" y="248" width="180" height="54" rx="8" fill="#DCE6F1" stroke="#1F5C99"/>
+<rect x="200" y="318" width="180" height="54" rx="8" fill="#F3E0D6" stroke="#B04418"/>
+<rect x="200" y="448" width="180" height="54" rx="8" fill="#DCE6F1" stroke="#1F5C99"/>
+<rect x="200" y="518" width="180" height="54" rx="8" fill="#F3E0D6" stroke="#B04418"/>
+</g>
+<g font-size="26" font-weight="600" text-anchor="middle" fill="#16202A">
+<text x="290" y="83">RU-Net</text><text x="290" y="153">A-Net</text>
+<text x="290" y="283">RU-Net</text><text x="290" y="353">A-Net</text>
+<text x="290" y="483">RU-Net</text><text x="290" y="553">A-Net</text>
+</g>
+<text class="m" x="335" y="226" font-size="20" text-anchor="middle" fill="#5F6A75">same weights at every scale</text>
+<!-- deconv for lower scales -->
+<rect x="440" y="248" width="120" height="124" rx="8" fill="#FBFBF8" stroke="#3C4752" stroke-width="2.5"/>
+<rect x="440" y="448" width="120" height="124" rx="8" fill="#FBFBF8" stroke="#3C4752" stroke-width="2.5"/>
+<text x="500" y="303" font-size="24" font-weight="600" text-anchor="middle" fill="#16202A">Deconv</text>
+<text class="m" x="500" y="330" font-size="24" text-anchor="middle" fill="#16202A">×2</text>
+<text x="500" y="503" font-size="24" font-weight="600" text-anchor="middle" fill="#16202A">Deconv</text>
+<text class="m" x="500" y="530" font-size="24" text-anchor="middle" fill="#16202A">×4</text>
+<g fill="none" stroke="#3C4752" stroke-width="2.5">
+<path d="M380 275 H436" marker-end="url(#a)"/><path d="M380 475 H436" marker-end="url(#a)"/>
+</g>
+<g fill="none" stroke="#B04418" stroke-width="2.5">
+<path d="M380 345 H436" marker-end="url(#ab)"/><path d="M380 545 H436" marker-end="url(#ab)"/>
+<path d="M380 145 H616" marker-end="url(#ab)"/>
+<path d="M560 345 H616" marker-end="url(#ab)"/><path d="M560 545 H616" marker-end="url(#ab)"/>
+</g>
+<!-- softmax group -->
+<rect x="604" y="106" width="152" height="482" rx="12" fill="none" stroke="#B04418" stroke-width="2" stroke-dasharray="8 7"/>
+<g stroke="#B04418" stroke-width="2.5" fill="#F3E0D6">
+<rect x="620" y="118" width="120" height="54" rx="8"/><rect x="620" y="318" width="120" height="54" rx="8"/><rect x="620" y="518" width="120" height="54" rx="8"/>
+</g>
+<g font-size="24" font-weight="600" text-anchor="middle" fill="#16202A">
+<text x="680" y="152">softmax</text><text x="680" y="352">softmax</text><text x="680" y="552">softmax</text>
+</g>
+<text class="m" x="680" y="616" font-size="20" text-anchor="middle" fill="#B04418">over scales, per pixel</text>
+<!-- RU features to multiply nodes -->
+<g fill="none" stroke="#1F5C99" stroke-width="2.5">
+<path d="M380 75 H798" marker-end="url(#a)"/>
+<path d="M560 275 H798" marker-end="url(#a)"/>
+<path d="M560 475 H798" marker-end="url(#a)"/>
+</g>
+<!-- attention to multiply -->
+<g fill="none" stroke="#B04418" stroke-width="2.5">
+<path d="M740 145 H820 V97" marker-end="url(#ab)"/>
+<path d="M740 345 H820 V297" marker-end="url(#ab)"/>
+<path d="M740 545 H820 V497" marker-end="url(#ab)"/>
+</g>
+<g fill="#FBFBF8" stroke="#16202A" stroke-width="2.5">
+<circle cx="820" cy="75" r="20"/><circle cx="820" cy="275" r="20"/><circle cx="820" cy="475" r="20"/>
+<circle cx="960" cy="310" r="24"/>
+</g>
+<g font-size="31" text-anchor="middle" fill="#16202A"><text x="820" y="84">⊙</text><text x="820" y="284">⊙</text><text x="820" y="484">⊙</text><text x="960" y="320">+</text></g>
+<g fill="none" stroke="#3C4752" stroke-width="2.5">
+<path d="M840 75 H900 L940 292" marker-end="url(#a)"/>
+<path d="M840 275 H880 L934 304" marker-end="url(#a)"/>
+<path d="M840 475 H900 L942 328" marker-end="url(#a)"/>
+<path d="M984 310 H1026" marker-end="url(#a)"/>
+</g>
+<!-- classifier -->
+<rect x="1030" y="262" width="190" height="96" rx="8" fill="#DCE6F1" stroke="#1F5C99" stroke-width="2.5"/>
+<text x="1125" y="303" font-size="26" font-weight="600" text-anchor="middle" fill="#16202A">Classifier</text>
+<text class="m" x="1125" y="332" font-size="20" text-anchor="middle" fill="#3C4752">4×4 conv</text>
+<!-- outputs -->
+<g fill="none" stroke="#3C4752" stroke-width="2.5">
+<path d="M1220 290 H1250 V190 H1286" marker-end="url(#a)"/>
+<path d="M1220 330 H1250 V430 H1286" marker-end="url(#a)"/>
+</g>
+<rect x="1290" y="120" width="120" height="140" fill="#16202A"/>
+<g stroke="#FBFBF8" stroke-width="3"><line x1="1305" y1="145" x2="1395" y2="143"/><line x1="1305" y1="170" x2="1392" y2="169"/><line x1="1305" y1="195" x2="1396" y2="196"/><line x1="1305" y1="220" x2="1380" y2="221"/><line x1="1305" y1="245" x2="1394" y2="244"/></g>
+<rect x="1290" y="360" width="120" height="140" fill="#16202A"/>
+<g stroke="#FBFBF8" stroke-width="3"><line x1="1305" y1="377" x2="1305" y2="391"/><line x1="1395" y1="376" x2="1395" y2="390"/><line x1="1305" y1="402" x2="1305" y2="416"/><line x1="1392" y1="402" x2="1392" y2="416"/><line x1="1305" y1="427" x2="1305" y2="441"/><line x1="1396" y1="428" x2="1396" y2="442"/><line x1="1305" y1="452" x2="1305" y2="466"/><line x1="1380" y1="453" x2="1380" y2="467"/></g>
+<text x="1350" y="290" font-size="24" font-weight="600" text-anchor="middle" fill="#16202A">baseline map</text>
+<text x="1350" y="530" font-size="24" font-weight="600" text-anchor="middle" fill="#16202A">separator map</text>
+<text class="m" x="1350" y="556" font-size="19" text-anchor="middle" fill="#5F6A75">line starts and ends</text>
+<!-- to stage II -->
+<path d="M1420 330 H1466" fill="none" stroke="#3C4752" stroke-width="2.5" marker-end="url(#a)"/>
+<path d="M1420 190 H1440 V330" fill="none" stroke="#3C4752" stroke-width="2.5"/>
+<path d="M1420 430 H1440 V330" fill="none" stroke="#3C4752" stroke-width="2.5"/>
+<rect x="1470" y="282" width="112" height="96" rx="8" fill="#FBFBF8" stroke="#16202A" stroke-width="2.5" stroke-dasharray="6 5"/>
+<text x="1526" y="322" font-size="24" font-weight="600" text-anchor="middle" fill="#16202A">Stage II</text>
+<text class="m" x="1526" y="350" font-size="19" text-anchor="middle" fill="#3C4752">polylines</text>
+</svg>

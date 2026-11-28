@@ -1,0 +1,123 @@
+/* Layout analysis of historical documents. Ink + paper, two accents:
+   blue = methods and networks, rubric orange = historical data and annotation. */
+body {
+  --ink: #16202A;
+  --paper: #F2F3EF;
+  --paper-2: #E5E7E1;
+  --soft: #3C4752;
+  --mute: #5F6A75;
+  --line: #C6CBC3;
+  --blue: #1F5C99;
+  --rub: #B04418;
+  --blue-tint: #DCE6F1;
+  --rub-tint: #F3E0D6;
+  --white: #FBFBF8;
+  font-family: 'IBM Plex Sans', Arial, sans-serif;
+  color: var(--soft);
+}
+section {
+  padding: 112px 128px 160px;
+  background: var(--paper);
+  counter-increment: page;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+section.alt { background: var(--paper-2); }
+section.dark { background: var(--ink); color: #C3CCD6; }
+section.dark h1, section.dark h2, section.dark h3 { color: #F2F3EF; }
+
+h1, h2, h3 { font-family: 'IBM Plex Sans', Arial, sans-serif; color: var(--ink); }
+h1 { font-size: 96px; font-weight: 600; line-height: 1.05; letter-spacing: -1px; }
+h2 { font-size: 56px; font-weight: 600; line-height: 1.1; letter-spacing: -0.5px; }
+h3 { font-size: 32px; font-weight: 600; line-height: 1.2; }
+p { font-size: 28px; line-height: 1.4; }
+
+.eyebrow { font-family: 'IBM Plex Mono', 'Courier New', monospace; font-size: 24px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; color: var(--blue); }
+.eyebrow.rub { color: var(--rub); }
+section.dark .eyebrow { color: #8DB6E3; }
+section.dark .eyebrow.rub { color: #F0A27F; }
+.lede { font-size: 36px; line-height: 1.3; color: var(--ink); }
+section.dark .lede { color: #F2F3EF; }
+.small { font-size: 24px; line-height: 1.35; color: var(--mute); }
+section.dark .small { color: #9AA6B3; }
+
+/* footer: source line + page number */
+.foot { position: absolute; left: 128px; bottom: 56px; width: 1664px; display: flex; justify-content: space-between; gap: 48px; }
+.foot p { font-size: 24px; line-height: 1.3; color: var(--mute); }
+.foot::after { content: counter(page); font-family: 'IBM Plex Mono', 'Courier New', monospace; font-size: 24px; color: var(--mute); }
+section.dark .foot p, section.dark .foot::after { color: #8C98A6; }
+
+/* layout */
+.cols { display: flex; gap: 56px; flex: 1; min-height: 0; }
+.col { flex: 1; display: flex; flex-direction: column; gap: 20px; }
+.col.narrow { flex: 0 0 560px; }
+.col.wide { flex: 0 0 1040px; }
+
+/* figure frame: image on white with a credit line */
+.fig { display: flex; flex-direction: column; gap: 10px; }
+.fig img { background: var(--white); border: 2px solid var(--line); border-radius: 8px; object-fit: contain; }
+.fig .cap { font-size: 24px; line-height: 1.3; color: var(--mute); }
+section.dark .fig .cap { color: #9AA6B3; }
+section.dark .fig img { border-color: #2C3946; }
+
+/* fact rows (method slides) */
+.facts { display: flex; flex-direction: column; }
+.fact { display: flex; gap: 24px; padding: 12px 0; border-top: 2px solid var(--line); }
+.fact .k { flex: 0 0 110px; font-family: 'IBM Plex Mono', 'Courier New', monospace; font-size: 24px; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; color: var(--blue); padding-top: 2px; }
+.fact .v { flex: 1; font-size: 26px; line-height: 1.32; color: var(--ink); }
+.facts.rub .fact .k { color: var(--rub); }
+
+/* cards */
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.cards.three { grid-template-columns: 1fr 1fr 1fr; }
+.cards.four { grid-template-columns: 1fr 1fr 1fr 1fr; }
+.cards.five { grid-template-columns: 1fr 1fr 1fr 1fr 1fr; }
+.card { background: var(--white); border: 2px solid var(--line); border-radius: 10px; padding: 24px; display: flex; flex-direction: column; gap: 10px; }
+.card.blue { border-top: 8px solid var(--blue); }
+.card.rub { border-top: 8px solid var(--rub); }
+.card h3 { font-size: 30px; }
+section .card h3 { color: var(--ink); }
+.card .body { font-size: 24px; line-height: 1.32; color: var(--soft); }
+.card .meta { font-family: 'IBM Plex Mono', 'Courier New', monospace; font-size: 24px; color: var(--mute); }
+.card img { border-radius: 6px; object-fit: cover; background: var(--paper-2); }
+
+/* tags */
+.tag { font-family: 'IBM Plex Mono', 'Courier New', monospace; font-size: 24px; color: var(--ink); background: var(--blue-tint); padding: 4px 14px; border-radius: 6px; }
+.tag.rub { background: var(--rub-tint); }
+.tags { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* tables */
+table { width: 100%; font-family: 'IBM Plex Sans', Arial, sans-serif; font-size: 24px; color: var(--ink); }
+thead tr, tr.head { background: var(--ink); }
+th { color: #F2F3EF; font-weight: 600; text-align: left; }
+tr.band { background: var(--white); }
+tr.hl { background: var(--blue-tint); }
+td.num, th.num { text-align: right; }
+
+/* pipeline of steps (flow layout) */
+.flow { display: flex; align-items: stretch; gap: 0; }
+.flow .node { flex: 1; background: var(--white); border: 2px solid var(--line); border-radius: 10px; padding: 20px; display: flex; flex-direction: column; gap: 8px; }
+.flow .node.blue { background: var(--blue-tint); border-color: var(--blue); }
+.flow .node.rub { background: var(--rub-tint); border-color: var(--rub); }
+.flow .node .t { font-size: 26px; font-weight: 600; color: var(--ink); line-height: 1.2; }
+.flow .node .d { font-size: 24px; line-height: 1.3; color: var(--soft); }
+.flow .arr { flex: 0 0 48px; display: flex; align-items: center; justify-content: center; }
+
+/* diagram-first method slides: tighter header, diagram, then a strip of facts */
+section.m2 { gap: 20px; }
+section.m2 .diagram { align-self: center; object-fit: contain; }
+.factrow { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 28px; }
+.factrow .f { border-top: 3px solid var(--blue); padding-top: 10px; display: flex; flex-direction: column; gap: 4px; }
+.factrow.rub .f { border-top-color: var(--rub); }
+.factrow .k { font-family: 'IBM Plex Mono', 'Courier New', monospace; font-size: 24px; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; color: var(--blue); }
+.factrow.rub .k { color: var(--rub); }
+.factrow .v { font-size: 24px; line-height: 1.3; color: var(--ink); }
+
+/* big number */
+.big { font-family: 'IBM Plex Mono', 'Courier New', monospace; font-size: 88px; font-weight: 500; line-height: 1; color: var(--ink); }
+.big.rub { color: var(--rub); }
+
+/* arrival motion: content fades up; plain rule is the finished look */
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+.fig, .facts, .cards, table { animation: rise 500ms ease-out both; animation-delay: 150ms; }

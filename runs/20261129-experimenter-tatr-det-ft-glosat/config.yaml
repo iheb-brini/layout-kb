@@ -1,0 +1,17 @@
+experiment: "E-B5-03"
+tier: "T2"
+machine: "DGX"
+dataset: "GloSAT Historical Measurement Table Dataset, Zenodo 10.5281/zenodo.5363457, datasets.zip"
+split: "official Test folder (129 pages; 128 with Fine cells)"
+smoke: 0
+tatr_code: "github.com/microsoft/table-transformer@16d124f616109746b7785f03085100f1f6247575"
+glosat_code: "github.com/stuartemiddleton/glosat_table_dataset@5cb52d2abbdf09a3a2430c4c42fbec8e550627c5"
+edge_tol_px: 15
+method: "tatr-det-ft-glosat"
+init: "huggingface.co/bsmock/tatr-pubtables1m-v1.0@ecadece25c0addadaa68b50cfff4a87b98b4c602 pubtables1m_detection_detr_r18.pth"
+epochs: 20
+training_config: "src/detection_config.json (lr 5e-5, lr_backbone 1e-5, batch 2, lr_drop 1, lr_gamma 0.9, seed 42)"
+num_workers: 4
+train_split: "Train minus seeded val (splits.json)"
+checkpoint_scored: "model_20.pth (last epoch)"
+scorer: "experiments/E-B2-02/eval_coco.py"

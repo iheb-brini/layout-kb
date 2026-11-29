@@ -49,13 +49,15 @@ def sh(cmd):
 
 
 # ------------------------------------------------------------------ processes and GPUs
-PACK_KEYS = [  # (pack, regex on a process's command line)
+PACK_KEYS = [  # (pack, regex on a process's command line); first match wins
+    # E-B3-05 first: its lanes work under the same dataset folders as E-B4-03 (cbad-2019) and
+    # E-B7-04 (diva-hisdb), so a dataset path alone must not name a pack.
+    ("E-B3-05", r"E-B3-05|e-b3-05"),
     ("E-B4-03", r"E-B4-03|pvl_infer"),
-    ("E-B7-04", r"E-B7-04|diva-hisdb"),
+    ("E-B7-04", r"E-B7-04|e-b7-04"),
     ("E-B5-03", r"E-B5-03|glosat"),
     ("E-B7-03", r"E-B7-03"),
     ("E-B2-04", r"E-B2-04"),
-    ("E-B3-05", r"E-B3-05"),
     ("E-B6-01", r"E-B6-01|omnidocbench"),
 ]
 
@@ -296,7 +298,12 @@ def eb5_03():
 def eb7_04(live, procs):
     rs = [(n, m) for n, m in runs("*-e-b7-04-*")]
     done = [(n, m) for n, m in rs if m]
-    jobs = os.path.join(RUNS, "20261129-experimenter-e-b7-04-summary", "jobs.tsv")
+    # jobs_all.tsv = run.sh's jobs.tsv plus the U-Net claim lanes (jobs_unet_gpu*.tsv); jobs.tsv alone
+    # holds only the kraken lane, so it undercounts GPU hours once the U-Net lanes ran.
+    summ = os.path.join(RUNS, "20261129-experimenter-e-b7-04-summary")
+    jobs = os.path.join(summ, "jobs_all.tsv")
+    if not os.path.exists(jobs):
+        jobs = os.path.join(summ, "jobs.tsv")
     secs = []
     if os.path.exists(jobs):
         for line in open(jobs).read().splitlines()[1:]:

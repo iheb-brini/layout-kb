@@ -187,7 +187,7 @@ Each section lists its tools with the licence as stated on the repository. A few
 | Layout detection with synthetic pre-training | DocLayout-YOLO | AGPL-3.0 |
 | Cross-domain detection benchmark and adversarial adaptation | cddod (Li 2020) | MIT |
 | Source-free adaptation | SFDLA / DLAdapter | none stated |
-| Robustness benchmark (12 perturbations × 3 levels) | RoDLA | Apache-2.0 |
+| Robustness benchmark (perturbations at 3 severity levels) | RoDLA | Apache-2.0 |
 | Synthetic degradation for training | Augraphy | MIT |
 | Rectification | DocTr / DocTr++ | custom, non-commercial |
 | Document enhancement | DocEnTr | CC BY-NC 4.0 |

@@ -1,0 +1,23 @@
+<section id="reading-order" data-transition="fade">
+<p class="eyebrow">Layout structure · reading order</p>
+<h2>Reading order breaks as columns are added</h2>
+<div class="cols">
+<div class="col" style="flex:0 0 900px; gap:24px">
+<div class="fig"><img src="/_blob/2099cedebf37d4a75aea280ab61a39a5" alt="Dumbbell chart of reading-order BLEU-4 on single-column against three-column pages. LayoutReader-type model 0.988 and 0.595. XY-cut 0.895 and 0.702. XY-Cut++ 0.993 and 0.967." style="width:900px; height:330px"><p class="cap">OmniDocBench pages, BLEU-4 (higher is better).</p></div>
+<table>
+<tr class="head"><th style="width:32%">Edit distance, lower is better</th><th class="num" style="width:17%">1 column</th><th class="num" style="width:17%">2</th><th class="num" style="width:17%">3</th><th class="num" style="width:17%">complex</th></tr>
+<tr class="band"><td>Qwen2-VL-72B</td><td class="num">0.066</td><td class="num">0.145</td><td class="num">0.204</td><td class="num">0.394</td></tr>
+<tr><td>GPT-4o</td><td class="num">0.109</td><td class="num">0.204</td><td class="num">0.254</td><td class="num">0.426</td></tr>
+<tr class="band"><td>MinerU (pipeline)</td><td class="num">0.311</td><td class="num">0.101</td><td class="num">0.117</td><td class="num">0.385</td></tr>
+</table>
+</div>
+<div class="col" style="gap:24px">
+<p class="lede">A learned model falls below plain XY-cut on three-column pages.</p>
+<p class="body">It was trained on pages exported from Word, which are mostly one column.</p>
+<p class="body">It also leans on the order of its input: shuffling the input drops its BLEU from 0.98 to 0.18.</p>
+<p class="body">Handling elements that span columns explicitly, as XY-Cut++ does, keeps three-column pages at 0.967.</p>
+</div>
+</div>
+<div class="foot"><p>Liu et al., XY-Cut++, 2025, Table 5 · Ouyang et al., OmniDocBench, arXiv 2412.07626, Table 5 · Wang et al., LayoutReader, EMNLP 2021, Tables 3–4.</p></div>
+<aside>The XY-Cut++ paper does not say whether its tables use ground-truth or detected blocks. Subset sizes in OmniDocBench: 477 single, 126 double, 45 three-column, 213 complex pages.</aside>
+</section>

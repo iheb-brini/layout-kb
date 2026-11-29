@@ -165,11 +165,24 @@ def cmd_horae(a):
             iw, ih, orient = image_size(os.path.join(a.images_dir, fn))
             if orient not in (None, 1):
                 st["exif_orientation_not_1"] += 1
+        sx = sy = 1.0
+        if not a.skip_image_check:
             if (iw, ih) != (W, H):
-                st["pages_size_mismatch"].append({"page": fn, "csv": [W, H], "image": [iw, ih]})
+                rec = {"page": fn, "csv": [W, H], "image": [iw, ih]}
+                st["pages_size_mismatch"].append(rec)
                 if a.on_size_mismatch == "drop":
+                    rec["action"] = "dropped"
                     continue
-                W, H = iw, ih  # "keep": trust the image frame, coordinates unchanged
+                # "scale": the JPEG is the CSV page resized by one factor (on the DGX, 2026-11-28: 46 of
+                # 47 mismatches, IIIF images capped at 8000 px; 3 of them have polygons past the JPEG
+                # edge but inside the CSV frame, so the polygons are in CSV coordinates). Scale them.
+                # Otherwise ("keep", or a non-uniform mismatch) trust the image frame, coordinates unchanged.
+                if a.on_size_mismatch == "scale" and abs(iw / W - ih / H) < 0.01:
+                    sx, sy = iw / W, ih / H
+                    rec["action"] = f"scaled x{sx:.4f} y{sy:.4f}"
+                else:
+                    rec["action"] = "kept, image frame, coordinates unchanged"
+                W, H = iw, ih
         img_id = len(images) + 1
         images.append({"id": img_id, "file_name": fn, "width": W, "height": H})
         st["pages_matched"] += 1
@@ -179,8 +192,8 @@ def cmd_horae(a):
                 st["unknown_types"][t] = st["unknown_types"].get(t, 0) + 1
                 continue
             pts = ast.literal_eval(r["polygon"])
-            xs = [float(p[0]) for p in pts]
-            ys = [float(p[1]) for p in pts]
+            xs = [float(p[0]) * sx for p in pts]
+            ys = [float(p[1]) * sy for p in pts]
             x0, y0, x1, y1 = min(xs), min(ys), max(xs), max(ys)
             cx0, cy0, cx1, cy1 = max(0.0, x0), max(0.0, y0), min(float(W), x1), min(float(H), y1)
             if (cx0, cy0, cx1, cy1) != (x0, y0, x1, y1):
@@ -444,7 +457,7 @@ def main():
     p = sub.add_parser("horae")
     p.add_argument("--csv", required=True); p.add_argument("--images-dir"); p.add_argument("--out", required=True)
     p.add_argument("--stats", required=True); p.add_argument("--encoding", default="cp1252")
-    p.add_argument("--on-size-mismatch", choices=["drop", "keep"], default="drop")
+    p.add_argument("--on-size-mismatch", choices=["drop", "keep", "scale"], default="drop")
     p.add_argument("--skip-image-check", action="store_true", help="offline split generation only")
     p.add_argument("--image-names", help="with --skip-image-check: JSON list of image file names")
     p = sub.add_parser("textbite")

@@ -11,6 +11,8 @@
 #                     (UNVERIFIED that a single float replaces the per-class dict; doc: "Any value between 0-1")
 #   SKIP_E2E          1 = skip the end-to-end evaluation
 #   RESUME            1 = reuse an existing run folder and skip pages already predicted
+#   RUN_ID            name of the run to resume (default: today's date + method + dataset); a RESUME
+#                     after midnight needs it, or the date changes and a new, empty run starts
 set -euo pipefail
 
 die() { echo "ERROR: $*" >&2; exit 1; }
@@ -39,8 +41,11 @@ W_LAYOUT="$DATA_ROOT/_weights/PP-DocLayoutV2"
 [ -f "$W_LAYOUT/inference.pdiparams" ] || die "PP-DocLayoutV2 weights missing; run setup.sh"
 [ -f "$ODB_DIR/task/detection_eval.py" ] || die "toolkit checkout missing; run setup.sh"
 
-RUN_ID="$(date +%Y%m%d)-experimenter-paddleocrvl-omnidocbench"
-[ "$LIMIT" -gt 0 ] && RUN_ID="${RUN_ID}-smoke${LIMIT}"
+if [ -z "${RUN_ID:-}" ]; then
+  RUN_ID="$(date +%Y%m%d)-experimenter-paddleocrvl-omnidocbench"
+  [ "$LIMIT" -gt 0 ] && RUN_ID="${RUN_ID}-smoke${LIMIT}"
+fi
+[ "$RESUME" = "1" ] && [ ! -d "$KB_ROOT/runs/$RUN_ID" ] && die "RESUME=1 but runs/$RUN_ID does not exist; set RUN_ID"
 RUN_DIR="$KB_ROOT/runs/$RUN_ID"
 PRED_DIR="$DATA_ROOT/omnidocbench/preds/$RUN_ID"      # large outputs stay outside the repository
 if [ -d "$RUN_DIR" ] && [ "$RESUME" != "1" ]; then
@@ -70,7 +75,7 @@ fi
 {
   echo "## date"; date -Is
   echo "## host"; hostname
-  echo "## nvidia-smi header"; nvidia-smi | head -n 12
+  echo "## nvidia-smi header"; nvidia-smi | sed -n 1,12p  # not head: SIGPIPE (exit 141) under pipefail
   echo "## kb repo commit"; git -C "$KB_ROOT" rev-parse HEAD 2>/dev/null || echo "not a git checkout"
   echo "## OmniDocBench toolkit commit"; git -C "$ODB_DIR" rev-parse HEAD
   echo "## weights"; cat "$W_VL/.pinned_revision" "$W_LAYOUT/.pinned_revision" 2>/dev/null || true

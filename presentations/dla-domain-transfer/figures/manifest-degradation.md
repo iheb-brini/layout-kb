@@ -1,0 +1,98 @@
+# Figure manifest: degradation and restoration
+
+> **Kept files.** After the slides were built, images that no slide uses were removed from this folder to keep the repository small. A row below whose file is absent was gathered and checked but not kept; it can be fetched again from the source in its row. The files in use are listed in `../README.md`.
+
+Group `degradation`. All licences were read on 2026-11-29 at the URL given in each row. Nothing here was screenshotted: every file is the original figure file from the arXiv HTML version, the official repository, or the dataset record.
+
+Three points to check before use:
+
+- **Third-party content inside reusable figures.** Several figures are licensed by their authors but show pages the authors did not write (OmniDocBench pages in Real5 and DocPTBench, a DocUNet-benchmark photo in DewarpNet, a DIBCO manuscript crop in DocEnTr). The licence recorded is the one the figure's publisher states. Each case is named in the "What it shows" column.
+- **Two files come from a permissively licensed repository while the same drawing also appears in a paper that is not reusable** (`rodla-repo-perturbation-taxonomy.png`, `dewarpnet-repo-architecture.png`). The file was taken from the repository, and the repository licence is the one recorded. Drop them if the deck should rely on paper licences only.
+- **RoDLA's own example pages (the perturbation grid) could not be reproduced**; see the first fact sheet.
+
+## Images saved
+
+| File | Size (px) | What it shows | Source: paper or dataset, figure number, URL | Licence, and the URL where it was read | Credit line for the slide | Changes made |
+| --- | --- | --- | --- | --- | --- | --- |
+| `rodla-repo-perturbation-taxonomy.png` | 516 × 556 | RoDLA taxonomy wheel: 5 perturbation groups (spatial, content, inconsistency, blur, noise), 12 types P1–P12, 3 levels L1–L3 each. Icons only, no real page. Same drawing as Fig. 1(a) of the paper. | RoDLA repository, `assets/benchmark_v2.png`. https://github.com/yufanchen96/RoDLA/blob/main/assets/benchmark_v2.png | Apache-2.0 (repository). Read at https://github.com/yufanchen96/RoDLA/blob/main/LICENSE and the GitHub licence API. The paper itself is under the arXiv non-exclusive licence (https://arxiv.org/abs/2403.14442), so the paper figures were not taken. | Chen et al., RoDLA (CVPR 2024), project repository, Apache-2.0 | Re-encoded as an optimised PNG (2.3 MB to 0.11 MB). Pixels and transparency unchanged. |
+| `real5-fig1-samples.jpg` | 1600 × 900 | Two documents, each as the born-digital original and five physical recaptures: scanning, warping, screen photography, illumination, skew. The pages are OmniDocBench v1.5 pages. | Real5-OmniDocBench paper, Fig. 1. https://arxiv.org/html/2603.04205v2/Real5-OmniDocBench-sample.png | CC BY 4.0 (paper). Read at https://arxiv.org/abs/2603.04205. Dataset: Apache-2.0, confirmed on the dataset card metadata and LICENSE file at https://huggingface.co/datasets/PaddlePaddle/Real5-OmniDocBench | Zhou et al., Real5-OmniDocBench (arXiv 2603.04205), CC BY 4.0 | PNG converted to JPEG (quality 92). |
+| `docptbench-fig2-construction.jpg` | 2048 × 1229 | DocPTBench construction: original page, printed and photographed page, page after the unwarping API, plus the ground-truth path. The page is a Chinese newspaper page from OmniDocBench. | DocPTBench paper, Fig. 2. https://arxiv.org/html/2511.18434v1/pic.png | CC BY 4.0 (paper). Read at https://arxiv.org/abs/2511.18434. Repository: Apache-2.0 (https://github.com/Topdu/DocPTBench/blob/main/LICENSE). | Du et al., DocPTBench (arXiv 2511.18434), CC BY 4.0 | PNG converted to JPEG (quality 90). |
+| `docptbench-fig6-layout-three-conditions.jpg` | 945 × 930 | Same newspaper page as original, photographed and unwarped (top row), with PaddleOCR-VL layout regions drawn on each (bottom row). Shows the layout result breaking on the photograph and recovering after unwarping. | DocPTBench paper, Fig. 6 (appendix). https://arxiv.org/html/2511.18434v1/parsing_1_paddle.png | CC BY 4.0 (paper). Read at https://arxiv.org/abs/2511.18434 | Du et al., DocPTBench (arXiv 2511.18434), CC BY 4.0 | Cropped to the top 930 of 1418 px (the third row, rendered Markdown output, was removed). PNG converted to JPEG (quality 92). |
+| `puredocbench-fig1-overview.png` | 2000 × 1277 | PureDocBench overview: 10 domains, 66 subcategories, 1,475 source pages, 4,425 images, and one page shown as Clean, Digital and Real. | PureDocBench paper, Fig. 1. https://arxiv.org/html/2605.07492v2/fig_teaser.png | CC BY 4.0 (paper). Read at https://arxiv.org/abs/2605.07492 | Li et al., PureDocBench (arXiv 2605.07492), CC BY 4.0 | Re-encoded as an optimised PNG. Pixels unchanged. |
+| `puredocbench-fig1-clean-digital-real.png` | 1120 × 802 | Crop of the same figure: one postal form as Clean (source-rendered), Digital (synthetic degradation) and Real (photographed print). | PureDocBench repository, `assets/figures/teaser.png` (2800 × 1788 version of paper Fig. 1). https://github.com/zhihengli-casia/PureDocBench/blob/main/assets/figures/teaser.png | CC BY 4.0. Paper: https://arxiv.org/abs/2605.07492. Dataset assets: https://github.com/zhihengli-casia/PureDocBench/blob/main/LICENSE_DATA, and the dataset card at https://huggingface.co/datasets/zhihengli-casia/puredocbench (`cc-by-4.0`). | Li et al., PureDocBench (arXiv 2605.07492), CC BY 4.0 | Cropped to the "Same page, paired evaluation" panel: box (840, 962)–(1960, 1764) of the 2800 × 1788 file. |
+| `puredocbench-repo-clean-vs-digital.jpg` | 2400 × 1677 | One full synthetic page (a two-column paper) as the Clean render (left) and its Digital-track degraded version (right). The degradation is mild: grey cast, lower contrast, soft blur. | PureDocBench repository, `assets/samples/clean_example.png` and `assets/samples/digital_degraded_example.png`. https://github.com/zhihengli-casia/PureDocBench/tree/main/assets/samples | Data: CC BY 4.0, code: MIT. Confirmed at https://github.com/zhihengli-casia/PureDocBench/blob/main/LICENSE_DATA and https://github.com/zhihengli-casia/PureDocBench/blob/main/LICENSE | Li et al., PureDocBench, dataset samples, CC BY 4.0 | Two 2481 × 3509 PNGs placed side by side with a 60 px white gap, resized to 2400 px wide, saved as JPEG (quality 88). |
+| `augraphy-fig1-clean-vs-augmented.png` | 807 × 514 | Before and after synthetic degradation: a clean re-typed memo (left) and the same page after an Augraphy pipeline (right): toner noise, dirty edges, speckle. | Augraphy paper, Fig. 1. https://arxiv.org/html/2208.14558v2/archetype-memo.png | CC BY 4.0 (paper). Read at https://arxiv.org/abs/2208.14558. Library: MIT (https://github.com/sparkfish/augraphy/blob/dev/LICENSE). | Groleau et al., Augraphy (arXiv 2208.14558), CC BY 4.0 | Cropped from x = 405 to the right edge. The removed left panel was a real RVL-CDIP scan, which is third-party content. |
+| `augraphy-fig3-augmentations.png` | 1960 × 2400 | Grid of 14 single Augraphy augmentations on one text block, with the original: lighting gradient, JPEG, folding, faxify, dirty drum, pencil scribbles, bad photocopy, letterpress, book binding, bleed-through, bindings, page borders, strikethrough, low-ink lines. | Augraphy paper, Fig. 3. https://arxiv.org/html/2208.14558v2/figures/augmentation-matrix.png | CC BY 4.0 (paper). Read at https://arxiv.org/abs/2208.14558 | Groleau et al., Augraphy (arXiv 2208.14558), CC BY 4.0 | Resized from 3748 × 4590 to 1960 × 2400 and converted to greyscale PNG (the figure is black and white). |
+| `rtdoclayout-fig2-architecture.png` | 2400 × 726 | RT-DocLayout architecture: PP-HGNetV2 backbone, transformer layers, four parallel heads (class, box, mask, order), and the detail of the order head and its post-processing. | RT-DocLayout paper, Fig. 2. https://arxiv.org/html/2606.23344v1/images/RT-DocLayout.png | CC BY 4.0 (paper). Read at https://arxiv.org/abs/2606.23344 | Cui et al., RT-DocLayout (arXiv 2606.23344), CC BY 4.0 | Resized from 6252 × 1892 to 2400 × 726. Transparent background flattened to white. |
+| `rtdoclayout-fig3-augmentation.png` | 1479 × 709 | The "physical spatial aware" augmentation: flat annotated page, then surface deformation (wave function with amplitude and frequency), then camera projection (rotation, shear, perspective). The masks move with the page. | RT-DocLayout paper, Fig. 3. https://arxiv.org/html/2606.23344v1/dataaug.png | CC BY 4.0 (paper). Read at https://arxiv.org/abs/2606.23344 | Cui et al., RT-DocLayout (arXiv 2606.23344), CC BY 4.0 | Re-encoded as an optimised PNG. Pixels unchanged. |
+| `rtdoclayout-fig4ab-skew-warp.jpg` | 1214 × 1164 | Two real captures, each as input, PP-DocLayoutV2 result and RT-DocLayout result. Top: a skewed page, where boxes overlap and merge but masks follow the page. Bottom: a warped book page. | RT-DocLayout paper, Fig. 4 (a) and (b). https://arxiv.org/html/2606.23344v1/images/qualitative_analysis_1.png and `…/qualitative_analysis_2.png` | CC BY 4.0 (paper). Read at https://arxiv.org/abs/2606.23344 | Cui et al., RT-DocLayout (arXiv 2606.23344), CC BY 4.0 | Sub-figures (a) and (b) stacked with a 24 px white gap. Transparent background flattened to white. Saved as JPEG (quality 90). |
+| `docentr-fig1-architecture.png` | 2255 × 645 | DocEnTr: the degraded image is cut into patches, embedded, passed through a transformer encoder and decoder, and projected back to pixels to give the clean image. | DocEnTr paper, Fig. 1. https://arxiv.org/html/2201.10252v1/images/architecture.png | CC BY 4.0 (paper). Read at https://arxiv.org/abs/2201.10252. The code licence is CC BY-NC 4.0, which does not apply to the paper figure. | Souibgui et al., DocEnTr (arXiv 2201.10252, ICPR 2022), CC BY 4.0 | Transparent background flattened to white. |
+| `docentr-fig2-degraded-vs-binarised.jpg` | 2400 × 775 | Before and after enhancement: a stained handwritten manuscript crop (left) and DocEnTr's binarised output (right). The crop is a DIBCO or H-DIBCO benchmark sample. | DocEnTr paper, Fig. 2, second sample, its degraded and predicted panels. https://arxiv.org/html/2201.10252v1/images/QualitativeResults/2_deg_12.png and `…/2_pred_12.png` | CC BY 4.0 (paper). Read at https://arxiv.org/abs/2201.10252 | Souibgui et al., DocEnTr (arXiv 2201.10252, ICPR 2022), CC BY 4.0 | Two 1285 × 843 panels placed side by side with a 40 px white gap (the ground-truth panel was left out), resized to 2400 px wide, saved as JPEG (quality 90). |
+| `dewarpnet-repo-architecture.png` | 1663 × 474 | DewarpNet: a shape network predicts 3D coordinates of the warped page, a texture-mapping network predicts the backward map, and bilinear sampling gives the flattened page. | DewarpNet repository, `dwnet.png`. https://github.com/cvlab-stonybrook/DewarpNet/blob/master/dwnet.png | MIT (repository, "Copyright (c) 2019 CVLab@StonyBrook"). Read at https://github.com/cvlab-stonybrook/DewarpNet/blob/master/LICENSE. The ICCV 2019 paper itself is not reusable: the CVF page states that copyright is retained by the authors (https://openaccess.thecvf.com/content_ICCV_2019/html/Das_DewarpNet_Single-Image_Document_Unwarping_With_Stacked_3D_and_2D_Regression_ICCV_2019_paper.html). | Das et al., DewarpNet (ICCV 2019), project repository, MIT | Re-encoded as an optimised PNG. Pixels unchanged. |
+| `dewarpnet-repo-before-after.jpg` | 2314 × 1521 | Dewarping before and after: a photographed, folded booklet page (left) and DewarpNet's unwarped output (right). The input photo's file name matches image 1_1 of the DocUNet benchmark, which this repository evaluates on. | DewarpNet repository, `eval/inp/1_1 copy.png` and `eval/uw/1_1 copy.png`. https://github.com/cvlab-stonybrook/DewarpNet/tree/master/eval | MIT (repository). Read at https://github.com/cvlab-stonybrook/DewarpNet/blob/master/LICENSE | Das et al., DewarpNet (ICCV 2019), project repository, MIT | Two 1137 × 1521 PNGs placed side by side with a 40 px white gap, saved as JPEG (quality 88). |
+| `sdadds-guelma-hw12-degraded.jpg` | 1940 × 2372 | One synthetic degraded Arabic handwritten page: historical paper background, fold marks and page curvature combined (`Degraded_IMG/Comb+Curvature/HW12Uni_BG6-CU.jpg`). | SDADDS-Guelma v1.0, file `SDADDS-Guelma_Handwritten.rar`. https://zenodo.org/records/10896124 (all-versions record: https://zenodo.org/records/10896123) | CC BY 4.0. Read on the Zenodo record, https://zenodo.org/records/10896124 | Kefali et al., SDADDS-Guelma (Zenodo, doi:10.5281/zenodo.10896124), CC BY 4.0 | None. The file is byte-identical to the archive member. It was pulled with HTTP range requests (about 0.5 MB of the 5.0 GB archive), not by downloading the archive. |
+| `sdadds-guelma-hw12-binary-gt-vs-degraded.jpg` | 2400 × 1452 | The same page as its binary ground truth (left, `Bin_IMG/HW12Uni_bin.png`) and its degraded version (right). | SDADDS-Guelma v1.0, same archive. https://zenodo.org/records/10896124 | CC BY 4.0. Read at https://zenodo.org/records/10896124 | Kefali et al., SDADDS-Guelma (Zenodo, doi:10.5281/zenodo.10896124), CC BY 4.0 | Two 1940 × 2372 images placed side by side with a 40 px white gap, resized to 2400 px wide, saved as JPEG (quality 88). No overlay drawn: the XML ground truth sits much further into the archive. |
+
+No Augraphy example was generated locally. The paper's own before-and-after figure is CC BY 4.0, so it was used instead.
+
+## Not reusable: fact sheets
+
+### RoDLA, Fig. 2: perturbation types and severity levels on a page
+
+- **Licence:** arXiv non-exclusive licence, read at https://arxiv.org/abs/2403.14442. The CVPR 2024 open-access page says copyright is retained by the authors (https://openaccess.thecvf.com/content/CVPR2024/html/Chen_RoDLA_Benchmarking_the_Robustness_of_Document_Layout_Analysis_Models_CVPR_2024_paper.html). Not downloaded. The figure is not in the Apache-2.0 repository; only the taxonomy wheel is.
+- **Figure numbering:** Fig. 2 in the PDF (v1). The arXiv HTML v1 labels the same figure "Figure 1".
+- **What it shows:** one document page under each of the 12 perturbations, as a grid of small panels labelled by perturbation name.
+- **How the benchmark is built:**
+  1. Start from the clean pages of PubLayNet, DocLayNet and M6Doc [Sec. 3.4].
+  2. Apply one perturbation from 5 groups and 12 types [Sec. 3.2, Table 1]:
+     - Spatial: rotation (5°, 10°, 15°), warping (elastic deformation), keystoning (perspective, corner offset factor 0.02, 0.06, 0.1).
+     - Content: text watermark (opacity 51, 153, 255), background images (1, 3, 5 inserted images).
+     - Inconsistency: illumination (glare or shadow), ink-bleeding (erosion kernel 3, 7, 11), ink-holdout (dilation kernel 3, 7, 11).
+     - Blur: defocus (Gaussian kernel 1, 3, 5), vibration (motion kernel 3, 9, 15).
+     - Noise: speckle (blob density 1e-4, 3e-4, 5e-4), texture (300, 900, 1500 paper fibres).
+  3. Each type has 3 severity levels, giving 36 perturbed versions per dataset. For the spatial group the annotations are transformed with the page [Sec. 3.1, Sec. 3.2].
+  4. Score each perturbation with mPE, which mixes image-quality scores with the drop of a baseline model [Sec. 3.3, Table 1].
+  5. Test detectors that were trained on clean pages only, and report mAP per perturbation, P-Avg and mRD [Sec. 5.1, Sec. 5.2].
+- **Numbers to put next to it:**
+  - About 450,000 images, 12 perturbations × 3 levels [Sec. 3.1].
+  - Strongest by mPE: rotation 58.30, texture 40.57, keystoning 34.49. Weakest: defocus 8.10, ink-bleeding 8.91, watermark 9.05. Overall 22.90 [Table 1].
+- **Possible replacement:** the perturbation code is Apache-2.0 (`perturbation/` in the repository), so the grid could be regenerated on an openly licensed page. It needs OpenCV, ocrodeg, imgaug and detectron2, which are not installed here, so it was not done.
+
+### RoDLA, Fig. 4: model architecture
+
+- **Licence:** same as above (arXiv non-exclusive, https://arxiv.org/abs/2403.14442). Not downloaded. The arXiv HTML v1 labels it "Figure 3".
+- **What it shows:** a DINO-style detector with an InternImage backbone and an encoder changed for robustness.
+- **Method:**
+  1. Input: a page image, clean at training time [Sec. 5.1].
+  2. Backbone: InternImage pre-trained on ImageNet22K gives multi-scale features [Sec. 4.1].
+  3. Robust encoder, part 1: a channel-wise attention module (self-attention over the channel dimension) groups related feature channels [Sec. 4.2].
+  4. Robust encoder, part 2: average-pooling layers with different dilations, switched by a dilation predictor made of two 3×3 convolutions, spread attention over neighbouring tokens [Sec. 4.2].
+  5. Query selection, decoder and matching follow DINO [Sec. 4.1, Fig. 4 caption].
+  6. Output: layout boxes with classes.
+- **Numbers to put next to it:**
+  - PubLayNet: 96.0 mAP clean, 70.0 P-Avg, mRD 116.0 [Table 2].
+  - DocLayNet: 80.5 clean, 65.6 P-Avg [Table 3]. M6Doc: 70.0 clean, 61.7 P-Avg, mRD 147.6 [Table 4].
+  - Training: AdamW, learning rate 2e-4, 24 epochs, crop size (384, 600), four A100 GPUs [App. A, Table 8].
+  - The parameter count is in Table 6 but could not be read reliably from the extracted text, so it is not given here.
+
+### DocTr++, Fig. 1 to Fig. 3: rectification before and after, and architecture
+
+- **Licence:** arXiv non-exclusive licence, read at https://arxiv.org/abs/2304.08796. Not downloaded. The repository licence is custom and non-commercial (https://github.com/fh2019ustc/DocTr-Plus), so its images were not taken either. DocTr (https://arxiv.org/abs/2110.12942) is also under the arXiv non-exclusive licence.
+- **What the figures show:** Fig. 1 shows three kinds of distorted photo (whole page visible, page partly cut, no page edge visible) with their rectified results. Fig. 2 and Fig. 3 show the network.
+- **Method** (read from arXiv HTML v2):
+  1. Input: a distorted document photo of any of the three kinds, resized to 288 × 288 [Sec. III, Sec. V-A].
+  2. CNN backbone: 6 residual blocks give a feature map at 1/8 resolution with 256 channels [Sec. III-A].
+  3. Distortion encoder: 3 blocks of 2 transformer encoder layers, with downsampling after blocks 1 and 2, give features at 1/8, 1/16 and 1/32 [Sec. III-B, Fig. 3].
+  4. Rectification decoder: 3 blocks of 2 transformer decoder layers. Learned queries start at 1/32 and attend to the encoder features from coarse to fine, with bilinear upsampling between blocks [Sec. III-C].
+  5. Flow head: a learnable upsampling module predicts a full-resolution warping flow, two values per pixel [Sec. III-D].
+  6. Output: the flow is resized to the original image size and used to resample the photo into a flat page [Sec. V-A].
+- **Numbers to put next to it:**
+  - 26.6 M parameters, 11.29 FPS on the DocUNet benchmark [Table III].
+  - Trained on 100k images extended from Doc3D. The UDIR test set has 195 real photos, one third per input kind [Sec. IV-A].
+  - On UDIR: character error rate 0.3986 for the distorted input, 0.2288 after DocTr++ [Table II].
+  - For this deck: RoDLA reports that DocTr++ before a clean-trained Faster R-CNN lowers the four-perturbation average on PubLayNet-P from 68.8 to 41.2 mAP [Chen 2024, Table 21, as quoted in `research/domain-transfer/sections/degradation-restoration.md`].
+
+### Checked and not needed
+
+- **DE-GAN** (https://arxiv.org/abs/2010.08764): arXiv non-exclusive licence, not reusable. No fact sheet, because the DocEnTr figures (CC BY 4.0) cover enhancement and binarisation.
+- **DocUNet** (CVPR 2018): the CVF page states that copyright is retained by the authors (https://openaccess.thecvf.com/content_cvpr_2018/html/Ma_DocUNet_Document_Image_CVPR_2018_paper.html), not reusable. No fact sheet, because the DewarpNet repository files (MIT) cover dewarping.

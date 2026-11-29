@@ -1,0 +1,19 @@
+<section id="tables-measured" class="alt" data-transition="fade">
+<p class="eyebrow rub">Layout structure · our own runs</p>
+<h2>Released table models miss half of GloSAT’s tables</h2>
+<table>
+<tr class="head"><th style="width:34%">Task</th><th style="width:22%">Metric</th><th class="num" style="width:22%">Released weights</th><th class="num" style="width:22%">Fine-tuned on GloSAT</th></tr>
+<tr class="band"><td>Find the table</td><td>COCO mAP</td><td class="num">33.37</td><td class="num">96.64</td></tr>
+<tr><td>Find the table, GloSAT’s protocol</td><td>F1 at IoU 0.1</td><td class="num">0.632</td><td class="num">1.000</td></tr>
+<tr class="band"><td>Rows and columns: grid shape</td><td>GriTS topology</td><td class="num">0.587</td><td class="num">0.900</td></tr>
+<tr><td>Rows and columns: cell position</td><td>GriTS location</td><td class="num">0.286</td><td class="num">0.625</td></tr>
+<tr class="band"><td>Cells, GloSAT’s protocol</td><td>weighted F1</td><td class="num">0.074</td><td class="num">0.279</td></tr>
+</table>
+<div class="cards three">
+<div class="card rub"><h3>Recall is the problem</h3><p class="body">The released detector has precision 0.944 and recall 0.475. It misses tables; it rarely invents them.</p></div>
+<div class="card"><h3>No released version stands out</h3><p class="body">Four released structure models score 0.58 to 0.69 on grid shape before fine-tuning.</p></div>
+<div class="card"><h3>Read the gain with care</h3><p class="body">Training and test pages come from the same nine sources, so it says little about unseen archives.</p></div>
+</div>
+<div class="foot"><p>Our DGX runs, experiment E-B5-03: runs/20261129-experimenter-tatr-*-glosat. Table Transformer; 129 test pages, 177 tables; structure scored on ground-truth table crops with fine cells, released weights v1.1-all; 20 epochs of fine-tuning.</p></div>
+<aside>The GloSAT README reports F1 0.98 for another detector, CascadeTabNet, without fine-tuning, and cell F1 0.39 for its own model. Different models, so this is not a direct comparison. 25 test tables need more objects than the model can output.</aside>
+</section>

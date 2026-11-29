@@ -84,7 +84,8 @@ def resolve(label, box, tables, figures):
 
 
 def load_raw(raw_dir):
-    files = sorted(glob.glob(os.path.join(raw_dir, "*.json")))
+    # glob.escape: 4 OmniDocBench page names contain "[...]", which glob reads as a character class
+    files = sorted(glob.glob(os.path.join(glob.escape(raw_dir), "*.json")))
     if not files:
         return None
     with open(files[0], "r", encoding="utf-8") as f:
@@ -157,7 +158,7 @@ def main():
             dets.append({"category_type": cls, "poly": poly(box), "score": score, "raw_label": lab})
         preds.append({"page_info": {"image_path": name, "page_no": i, "width": W, "height": H},
                       "layout_dets": dets})
-        mds = sorted(glob.glob(os.path.join(a.pred_dir, "md_raw", stem, "*.md")))
+        mds = sorted(glob.glob(os.path.join(glob.escape(os.path.join(a.pred_dir, "md_raw", stem)), "*.md")))
         if mds:
             shutil.copyfile(mds[0], os.path.join(a.md_out, stem + ".md"))
             stats["md_written"] += 1

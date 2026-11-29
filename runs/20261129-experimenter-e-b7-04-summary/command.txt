@@ -1,0 +1,7 @@
+# E-B7-04 summary: commands
+GPUS="3" SMOKE=0 METHODS="kraken" ZERO_SHOT=1 MANUSCRIPTS="CB55 CSG18 CSG863" SIZES="3 10 all" SEEDS_3="0 1 2" bash experiments/E-B7-04/run.sh
+# per-job commands: runs/<run-id>/command.txt
+# U-Net phase (not through run.sh): claim-based lanes calling run_one.sh, one per GPU; script copied here as unet_lane_claim.sh
+KB_ROOT=... DATA_ROOT=/home/ihebri/data/layout-kb PIP_NO_CACHE_DIR=1 GPU=<1|4|6|7> bash unet_lane_claim.sh   # SMOKE=0 OVERWRITE=1 RUN_DATE=20261129 UNET_STEPS=3000 UNET_INIT=auto CPU_JOBS=4
+# summary re-run after both phases:
+experiments/E-B7-04/diva_data.py summarize --runs runs --prefix 20261129-experimenter-e-b7-04- --out <summary>/metrics.json --md <summary>/table.md

@@ -1,0 +1,724 @@
+[20261129-experimenter-e-b7-04-kraken-csg18-nall-s0 17:08:16] method=kraken ms=CSG18 pages=all seed=0 smoke=0 CUDA_VISIBLE_DEVICES=3
+[20261129-experimenter-e-b7-04-kraken-csg18-nall-s0 17:08:22] ketos segtrain: 20 pages, 50 epochs, validation every 2 epoch(s)
+                    Training Class Summary                    
+┏━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━━┳━━━━━━━━━━━━━┳━━━━━━━┓
+┃ Category  ┃ Class      ┃ Label Index ┃ Merged With ┃ Count ┃
+┡━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━━╇━━━━━━━━━━━━━╇━━━━━━━┩
+│ baselines │ default    │           3 │             │   540 │
+│ regions   │ maintext   │           4 │             │   539 │
+│ regions   │ comment    │           5 │             │  1491 │
+│ regions   │ decoration │           6 │             │   297 │
+└───────────┴────────────┴─────────────┴─────────────┴───────┘
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+Loading from checkpoint /home/ihebri/data/layout-kb/_envs/kraken/lib/python3.10/site-packages/kraken/blla.mlmodel.
+You are using a CUDA device ('NVIDIA A100-SXM4-40GB') that has Tensor Cores. To properly utilize them, you should set `torch.set_float32_matmul_precision('medium' | 'high')` which will trade-off precision for performance. For more details, read https://pytorch.org/docs/stable/generated/torch.set_float32_matmul_precision.html#torch.set_float32_matmul_precision
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [3]
+┏━━━┳━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━┳━━━━━━━━┳━━━━━━━┳━━━━━━━━┳━━━━━━━━┳━━━━━━━━━┓
+┃   ┃                   ┃         ┃        ┃       ┃        ┃     In ┃     Out ┃
+┃   ┃ Name              ┃ Type    ┃ Params ┃ Mode  ┃  FLOPs ┃  sizes ┃   sizes ┃
+┡━━━╇━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━╇━━━━━━━━╇━━━━━━━╇━━━━━━━━╇━━━━━━━━╇━━━━━━━━━┩
+│ 0 │ net               │ TorchV… │  1.3 M │ train │ 77.4 B │ [1, 3, │ [[1, 6, │
+│   │                   │         │        │       │        │  1800, │    450, │
+│   │                   │         │        │       │        │   300] │    75], │
+│   │                   │         │        │       │        │        │    '?'] │
+│ 1 │ net.nn            │ MultiP… │  1.3 M │ train │ 77.4 B │   [[1, │ [[1, 6, │
+│   │                   │         │        │       │        │     3, │    450, │
+│   │                   │         │        │       │        │  1800, │    75], │
+│   │                   │         │        │       │        │  300], │    '?'] │
+│   │                   │         │        │       │        │   '?'] │         │
+│ 2 │ net._aux_layers   │ Module… │      0 │ train │      0 │      ? │       ? │
+│ 3 │ net.criterion     │ BCEWit… │      0 │ train │      0 │      ? │       ? │
+│ 4 │ criterion         │ BCEWit… │      0 │ train │      0 │      ? │       ? │
+│ 5 │ dice              │ SoftDi… │      0 │ train │      0 │      ? │       ? │
+│ 6 │ val_px_accuracy   │ Multil… │      0 │ train │      0 │      ? │       ? │
+│ 7 │ val_mean_accuracy │ Multil… │      0 │ train │      0 │      ? │       ? │
+│ 8 │ val_mean_iu       │ Multil… │      0 │ train │      0 │      ? │       ? │
+│ 9 │ val_freq_iu       │ Multil… │      0 │ train │      0 │      ? │       ? │
+└───┴───────────────────┴─────────┴────────┴───────┴────────┴────────┴─────────┘
+Trainable params: 1.3 M                                                         
+Non-trainable params: 0                                                         
+Total params: 1.3 M                                                             
+Total estimated model params size (MB): 5.047                                   
+Modules in train mode: 44                                                       
+Modules in eval mode: 0                                                         
+Total FLOPs: 77.4 B                                                             
+stage 0/49 ━━━━━━━━━━━━━━━━━ 20/20 0:00:10 • 0:00:00 2.24it/s train_loss_step:  
+                                                              0.930             
+                                                              train_loss_epoch: 
+                                                              1.067             
+stage 1/49 ━━━━━━━━━━━━━━━━━ 20/20 0:00:10 • 0:00:00 2.52it/s train_loss_step:  
+                                                              0.945             
+                                                              train_loss_epoch: 
+                                                              0.996             
+                                                              val_accuracy:     
+                                                              0.616             
+                                                              val_mean_acc:     
+                                                              0.616 val_mean_iu:
+                                                              0.194 val_freq_iu:
+                                                              0.126 val_bl_f1:  
+                                                              0.698             
+stage 2/49 ━━━━━━━━━━━━━━━━━ 20/20 0:00:09 • 0:00:00 2.53it/s train_loss_step:  
+                                                              0.831             
+                                                              train_loss_epoch: 
+                                                              0.861             
+                                                              val_accuracy:     
+                                                              0.616             
+                                                              val_mean_acc:     
+                                                              0.616 val_mean_iu:
+                                                              0.194 val_freq_iu:
+                                                              0.126 val_bl_f1:  
+                                                              0.698             
+stage 3/49 ━━━━━━━━━━━━━━━━━ 20/20 0:00:11 • 0:00:00 2.22it/s train_loss_step:  
+                                                              0.680             
+                                                              train_loss_epoch: 
+                                                              0.754             
+                                                              val_accuracy:     
+                                                              0.720             
+                                                              val_mean_acc:     
+                                                              0.720 val_mean_iu:
+                                                              0.241 val_freq_iu:
+                                                              0.119 val_bl_f1:  
+                                                              0.973             
+stage 4/49 ━━━━━━━━━━━━━━━━━ 20/20 0:00:10 • 0:00:00 2.23it/s train_loss_step:  
+                                                              0.521             
+                                                              train_loss_epoch: 
+                                                              0.615             
+                                                              val_accuracy:     
+                                                              0.720             
+                                                              val_mean_acc:     
+                                                              0.720 val_mean_iu:
+                                                              0.241 val_freq_iu:
+                                                              0.119 val_bl_f1:  
+                                                              0.973             
+stage 5/49 ━━━━━━━━━━━━━━━━━ 20/20 0:00:10 • 0:00:00 2.36it/s train_loss_step:  
+                                                              0.460             
+                                                              train_loss_epoch: 
+                                                              0.499             
+                                                              val_accuracy:     
+                                                              0.931             
+                                                              val_mean_acc:     
+                                                              0.931 val_mean_iu:
+                                                              0.263 val_freq_iu:
+                                                              0.184 val_bl_f1:  
+                                                              0.984             
+stage 6/49 ━━━━━━━━━━━━━━━━━ 20/20 0:00:09 • 0:00:00 2.57it/s train_loss_step:  
+                                                              0.418             
+                                                              train_loss_epoch: 
+                                                              0.438             
+                                                              val_accuracy:     
+                                                              0.931             
+                                                              val_mean_acc:     
+                                                              0.931 val_mean_iu:
+                                                              0.263 val_freq_iu:
+                                                              0.184 val_bl_f1:  
+                                                              0.984             
+stage 7/49 ━━━━━━━━━━━━━━━━━ 20/20 0:00:09 • 0:00:00 2.76it/s train_loss_step:  
+                                                              0.387             
+                                                              train_loss_epoch: 
+                                                              0.411             
+                                                              val_accuracy:     
+                                                              0.962             
+                                                              val_mean_acc:     
+                                                              0.962 val_mean_iu:
+                                                              0.294 val_freq_iu:
+                                                              0.247 val_bl_f1:  
+                                                              0.994             
+stage 8/49 ━━━━━━━━━━━━━━━━━ 20/20 0:00:09 • 0:00:00 2.55it/s train_loss_step:  
+                                                              0.381             
+                                                              train_loss_epoch: 
+                                                              0.378             
+                                                              val_accuracy:     
+                                                              0.962             
+                                                              val_mean_acc:     
+                                                              0.962 val_mean_iu:
+                                                              0.294 val_freq_iu:
+                                                              0.247 val_bl_f1:  
+                                                              0.994             
+stage 9/49 ━━━━━━━━━━━━━━━━━ 20/20 0:00:10 • 0:00:00 2.52it/s train_loss_step:  
+                                                              0.367             
+                                                              train_loss_epoch: 
+                                                              0.364             
+                                                              val_accuracy:     
+                                                              0.970             
+                                                              val_mean_acc:     
+                                                              0.970 val_mean_iu:
+                                                              0.336 val_freq_iu:
+                                                              0.333 val_bl_f1:  
+                                                              0.996             
+stage 10/49 ━━━━━━━━━━━━━━━━━ 20/20 0:00:09 • 0:00:00 2.50it/s train_loss_step: 
+                                                               0.351            
+                                                               train_loss_epoch:
+                                                               0.351            
+                                                               val_accuracy:    
+                                                               0.970            
+                                                               val_mean_acc:    
+                                                               0.970            
+                                                               val_mean_iu:     
+                                                               0.336            
+                                                               val_freq_iu:     
+                                                               0.333 val_bl_f1: 
+                                                               0.996            
+stage 11/49 ━━━━━━━━━━━━━━━━━ 20/20 0:00:10 • 0:00:00 2.40it/s train_loss_step: 
+                                                               0.489            
+                                                               train_loss_epoch:
+                                                               0.354            
+                                                               val_accuracy:    
+                                                               0.980            
+                                                               val_mean_acc:    
+                                                               0.980            
+                                                               val_mean_iu:     
+                                                               0.417            
+                                                               val_freq_iu:     
+                                                               0.541 val_bl_f1: 
+                                                               0.998            
+stage 12/49 ━━━━━━━━━━━━━━━━━ 20/20 0:00:09 • 0:00:00 2.59it/s train_loss_step: 
+                                                               0.310            
+                                                               train_loss_epoch:
+                                                               0.316            
+                                                               val_accuracy:    
+                                                               0.980            
+                                                               val_mean_acc:    
+                                                               0.980            
+                                                               val_mean_iu:     
+                                                               0.417            
+                                                               val_freq_iu:     
+                                                               0.541 val_bl_f1: 
+                                                               0.998            
+stage 13/49 ━━━━━━━━━━━━━━━━━ 20/20 0:00:10 • 0:00:00 2.42it/s train_loss_step: 
+                                                               0.308            
+                                                               train_loss_epoch:
+                                                               0.312            
+                                                               val_accuracy:    
+                                                               0.984            
+                                                               val_mean_acc:    
+                                                               0.984            
+                                                               val_mean_iu:     
+                                                               0.454            
+                                                               val_freq_iu:     
+                                                               0.624 val_bl_f1: 
+                                                               0.994            
+stage 14/49 ━━━━━━━━━━━━━━━━━ 20/20 0:00:09 • 0:00:00 2.68it/s train_loss_step: 
+                                                               0.312            
+                                                               train_loss_epoch:
+                                                               0.296            
+                                                               val_accuracy:    
+                                                               0.984            
+                                                               val_mean_acc:    
+                                                               0.984            
+                                                               val_mean_iu:     
+                                                               0.454            
+                                                               val_freq_iu:     
+                                                               0.624 val_bl_f1: 
+                                                               0.994            
+stage 15/49 ━━━━━━━━━━━━━━━━━ 20/20 0:00:09 • 0:00:00 2.74it/s train_loss_step: 
+                                                               0.278            
+                                                               train_loss_epoch:
+                                                               0.290            
+                                                               val_accuracy:    
+                                                               0.984            
+                                                               val_mean_acc:    
+                                                               0.984            
+                                                               val_mean_iu:     
+                                                               0.461            
+                                                               val_freq_iu:     
+                                                               0.641 val_bl_f1: 
+                                                               0.998            
+stage 16/49 ━━━━━━━━━━━━━━━━━ 20/20 0:00:10 • 0:00:00 2.47it/s train_loss_step: 
+                                                               0.270            
+                                                               train_loss_epoch:
+                                                               0.291            
+                                                               val_accuracy:    
+                                                               0.984            
+                                                               val_mean_acc:    
+                                                               0.984            
+                                                               val_mean_iu:     
+                                                               0.461            
+                                                               val_freq_iu:     
+                                                               0.641 val_bl_f1: 
+                                                               0.998            
+stage 17/49 ━━━━━━━━━━━━━━━━━ 20/20 0:00:10 • 0:00:00 2.36it/s train_loss_step: 
+                                                               0.285            
+                                                               train_loss_epoch:
+                                                               0.272            
+                                                               val_accuracy:    
+                                                               0.985            
+                                                               val_mean_acc:    
+                                                               0.985            
+                                                               val_mean_iu:     
+                                                               0.465            
+                                                               val_freq_iu:     
+                                                               0.649 val_bl_f1: 
+                                                               0.994            
+stage 18/49 ━━━━━━━━━━━━━━━━━ 20/20 0:00:10 • 0:00:00 2.19it/s train_loss_step: 
+                                                               0.251            
+                                                               train_loss_epoch:
+                                                               0.276            
+                                                               val_accuracy:    
+                                                               0.985            
+                                                               val_mean_acc:    
+                                                               0.985            
+                                                               val_mean_iu:     
+                                                               0.465            
+                                                               val_freq_iu:     
+                                                               0.649 val_bl_f1: 
+                                                               0.994            
+stage 19/49 ━━━━━━━━━━━━━━━━━ 20/20 0:00:09 • 0:00:00 2.26it/s train_loss_step: 
+                                                               0.279            
+                                                               train_loss_epoch:
+                                                               0.263            
+                                                               val_accuracy:    
+                                                               0.985            
+                                                               val_mean_acc:    
+                                                               0.985            
+                                                               val_mean_iu:     
+                                                               0.478            
+                                                               val_freq_iu:     
+                                                               0.664 val_bl_f1: 
+                                                               0.994            
+stage 20/49 ━━━━━━━━━━━━━━━━━ 20/20 0:00:09 • 0:00:00 2.76it/s train_loss_step: 
+                                                               0.259            
+                                                               train_loss_epoch:
+                                                               0.265            
+                                                               val_accuracy:    
+                                                               0.985            
+                                                               val_mean_acc:    
+                                                               0.985            
+                                                               val_mean_iu:     
+                                                               0.478            
+                                                               val_freq_iu:     
+                                                               0.664 val_bl_f1: 
+                                                               0.994            
+stage 21/49 ━━━━━━━━━━━━━━━━━ 20/20 0:00:08 • 0:00:00 2.80it/s train_loss_step: 
+                                                               0.253            
+                                                               train_loss_epoch:
+                                                               0.255            
+                                                               val_accuracy:    
+                                                               0.985            
+                                                               val_mean_acc:    
+                                                               0.985            
+                                                               val_mean_iu:     
+                                                               0.469            
+                                                               val_freq_iu:     
+                                                               0.660 val_bl_f1: 
+                                                               0.994            
+stage 22/49 ━━━━━━━━━━━━━━━━━ 20/20 0:00:12 • 0:00:00 2.11it/s train_loss_step: 
+                                                               0.239            
+                                                               train_loss_epoch:
+                                                               0.264            
+                                                               val_accuracy:    
+                                                               0.985            
+                                                               val_mean_acc:    
+                                                               0.985            
+                                                               val_mean_iu:     
+                                                               0.469            
+                                                               val_freq_iu:     
+                                                               0.660 val_bl_f1: 
+                                                               0.994            
+stage 23/49 ━━━━━━━━━━━━━━━━━ 20/20 0:00:09 • 0:00:00 2.53it/s train_loss_step: 
+                                                               0.281            
+                                                               train_loss_epoch:
+                                                               0.256            
+                                                               val_accuracy:    
+                                                               0.985            
+                                                               val_mean_acc:    
+                                                               0.985            
+                                                               val_mean_iu:     
+                                                               0.471            
+                                                               val_freq_iu:     
+                                                               0.662 val_bl_f1: 
+                                                               0.993            
+stage 24/49 ━━━━━━━━━━━━━━━━━ 20/20 0:00:10 • 0:00:00 2.28it/s train_loss_step: 
+                                                               0.234            
+                                                               train_loss_epoch:
+                                                               0.254            
+                                                               val_accuracy:    
+                                                               0.985            
+                                                               val_mean_acc:    
+                                                               0.985            
+                                                               val_mean_iu:     
+                                                               0.471            
+                                                               val_freq_iu:     
+                                                               0.662 val_bl_f1: 
+                                                               0.993            
+stage 25/49 ━━━━━━━━━━━━━━━━━ 20/20 0:00:10 • 0:00:00 2.44it/s train_loss_step: 
+                                                               0.235            
+                                                               train_loss_epoch:
+                                                               0.247            
+                                                               val_accuracy:    
+                                                               0.985            
+                                                               val_mean_acc:    
+                                                               0.985            
+                                                               val_mean_iu:     
+                                                               0.474            
+                                                               val_freq_iu:     
+                                                               0.667 val_bl_f1: 
+                                                               0.994            
+stage 26/49 ━━━━━━━━━━━━━━━━━ 20/20 0:00:10 • 0:00:00 2.35it/s train_loss_step: 
+                                                               0.236            
+                                                               train_loss_epoch:
+                                                               0.255            
+                                                               val_accuracy:    
+                                                               0.985            
+                                                               val_mean_acc:    
+                                                               0.985            
+                                                               val_mean_iu:     
+                                                               0.474            
+                                                               val_freq_iu:     
+                                                               0.667 val_bl_f1: 
+                                                               0.994            
+stage 27/49 ━━━━━━━━━━━━━━━━━ 20/20 0:00:10 • 0:00:00 2.29it/s train_loss_step: 
+                                                               0.260            
+                                                               train_loss_epoch:
+                                                               0.249            
+                                                               val_accuracy:    
+                                                               0.985            
+                                                               val_mean_acc:    
+                                                               0.985            
+                                                               val_mean_iu:     
+                                                               0.481            
+                                                               val_freq_iu:     
+                                                               0.671 val_bl_f1: 
+                                                               0.994            
+stage 28/49 ━━━━━━━━━━━━━━━━━ 20/20 0:00:10 • 0:00:00 2.39it/s train_loss_step: 
+                                                               0.258            
+                                                               train_loss_epoch:
+                                                               0.247            
+                                                               val_accuracy:    
+                                                               0.985            
+                                                               val_mean_acc:    
+                                                               0.985            
+                                                               val_mean_iu:     
+                                                               0.481            
+                                                               val_freq_iu:     
+                                                               0.671 val_bl_f1: 
+                                                               0.994            
+stage 29/49 ━━━━━━━━━━━━━━━━━ 20/20 0:00:10 • 0:00:00 2.29it/s train_loss_step: 
+                                                               0.230            
+                                                               train_loss_epoch:
+                                                               0.236            
+                                                               val_accuracy:    
+                                                               0.985            
+                                                               val_mean_acc:    
+                                                               0.985            
+                                                               val_mean_iu:     
+                                                               0.479            
+                                                               val_freq_iu:     
+                                                               0.666 val_bl_f1: 
+                                                               0.994            
+stage 30/49 ━━━━━━━━━━━━━━━━━ 20/20 0:00:10 • 0:00:00 2.21it/s train_loss_step: 
+                                                               0.215            
+                                                               train_loss_epoch:
+                                                               0.244            
+                                                               val_accuracy:    
+                                                               0.985            
+                                                               val_mean_acc:    
+                                                               0.985            
+                                                               val_mean_iu:     
+                                                               0.479            
+                                                               val_freq_iu:     
+                                                               0.666 val_bl_f1: 
+                                                               0.994            
+stage 31/49 ━━━━━━━━━━━━━━━━━ 20/20 0:00:09 • 0:00:00 2.41it/s train_loss_step: 
+                                                               0.229            
+                                                               train_loss_epoch:
+                                                               0.233            
+                                                               val_accuracy:    
+                                                               0.986            
+                                                               val_mean_acc:    
+                                                               0.986            
+                                                               val_mean_iu:     
+                                                               0.497            
+                                                               val_freq_iu:     
+                                                               0.674 val_bl_f1: 
+                                                               0.994            
+stage 32/49 ━━━━━━━━━━━━━━━━━ 20/20 0:00:10 • 0:00:00 2.29it/s train_loss_step: 
+                                                               0.225            
+                                                               train_loss_epoch:
+                                                               0.239            
+                                                               val_accuracy:    
+                                                               0.986            
+                                                               val_mean_acc:    
+                                                               0.986            
+                                                               val_mean_iu:     
+                                                               0.497            
+                                                               val_freq_iu:     
+                                                               0.674 val_bl_f1: 
+                                                               0.994            
+stage 33/49 ━━━━━━━━━━━━━━━━━ 20/20 0:00:09 • 0:00:00 2.48it/s train_loss_step: 
+                                                               0.224            
+                                                               train_loss_epoch:
+                                                               0.232            
+                                                               val_accuracy:    
+                                                               0.986            
+                                                               val_mean_acc:    
+                                                               0.986            
+                                                               val_mean_iu:     
+                                                               0.506            
+                                                               val_freq_iu:     
+                                                               0.676 val_bl_f1: 
+                                                               0.995            
+stage 34/49 ━━━━━━━━━━━━━━━━━ 20/20 0:00:10 • 0:00:00 2.32it/s train_loss_step: 
+                                                               0.222            
+                                                               train_loss_epoch:
+                                                               0.234            
+                                                               val_accuracy:    
+                                                               0.986            
+                                                               val_mean_acc:    
+                                                               0.986            
+                                                               val_mean_iu:     
+                                                               0.506            
+                                                               val_freq_iu:     
+                                                               0.676 val_bl_f1: 
+                                                               0.995            
+stage 35/49 ━━━━━━━━━━━━━━━━━ 20/20 0:00:10 • 0:00:00 2.42it/s train_loss_step: 
+                                                               0.211            
+                                                               train_loss_epoch:
+                                                               0.227            
+                                                               val_accuracy:    
+                                                               0.986            
+                                                               val_mean_acc:    
+                                                               0.986            
+                                                               val_mean_iu:     
+                                                               0.511            
+                                                               val_freq_iu:     
+                                                               0.677 val_bl_f1: 
+                                                               0.995            
+stage 36/49 ━━━━━━━━━━━━━━━━━ 20/20 0:00:09 • 0:00:00 2.66it/s train_loss_step: 
+                                                               0.221            
+                                                               train_loss_epoch:
+                                                               0.228            
+                                                               val_accuracy:    
+                                                               0.986            
+                                                               val_mean_acc:    
+                                                               0.986            
+                                                               val_mean_iu:     
+                                                               0.511            
+                                                               val_freq_iu:     
+                                                               0.677 val_bl_f1: 
+                                                               0.995            
+stage 37/49 ━━━━━━━━━━━━━━━━━ 20/20 0:00:10 • 0:00:00 2.29it/s train_loss_step: 
+                                                               0.236            
+                                                               train_loss_epoch:
+                                                               0.224            
+                                                               val_accuracy:    
+                                                               0.986            
+                                                               val_mean_acc:    
+                                                               0.986            
+                                                               val_mean_iu:     
+                                                               0.530            
+                                                               val_freq_iu:     
+                                                               0.684 val_bl_f1: 
+                                                               0.995            
+stage 38/49 ━━━━━━━━━━━━━━━━━ 20/20 0:00:09 • 0:00:00 2.64it/s train_loss_step: 
+                                                               0.233            
+                                                               train_loss_epoch:
+                                                               0.222            
+                                                               val_accuracy:    
+                                                               0.986            
+                                                               val_mean_acc:    
+                                                               0.986            
+                                                               val_mean_iu:     
+                                                               0.530            
+                                                               val_freq_iu:     
+                                                               0.684 val_bl_f1: 
+                                                               0.995            
+stage 39/49 ━━━━━━━━━━━━━━━━━ 20/20 0:00:10 • 0:00:00 2.50it/s train_loss_step: 
+                                                               0.202            
+                                                               train_loss_epoch:
+                                                               0.227            
+                                                               val_accuracy:    
+                                                               0.986            
+                                                               val_mean_acc:    
+                                                               0.986            
+                                                               val_mean_iu:     
+                                                               0.523            
+                                                               val_freq_iu:     
+                                                               0.678 val_bl_f1: 
+                                                               0.995            
+stage 40/49 ━━━━━━━━━━━━━━━━━ 20/20 0:00:10 • 0:00:00 2.42it/s train_loss_step: 
+                                                               0.239            
+                                                               train_loss_epoch:
+                                                               0.221            
+                                                               val_accuracy:    
+                                                               0.986            
+                                                               val_mean_acc:    
+                                                               0.986            
+                                                               val_mean_iu:     
+                                                               0.523            
+                                                               val_freq_iu:     
+                                                               0.678 val_bl_f1: 
+                                                               0.995            
+stage 41/49 ━━━━━━━━━━━━━━━━━ 20/20 0:00:10 • 0:00:00 2.14it/s train_loss_step: 
+                                                               0.213            
+                                                               train_loss_epoch:
+                                                               0.225            
+                                                               val_accuracy:    
+                                                               0.986            
+                                                               val_mean_acc:    
+                                                               0.986            
+                                                               val_mean_iu:     
+                                                               0.537            
+                                                               val_freq_iu:     
+                                                               0.683 val_bl_f1: 
+                                                               0.995            
+stage 42/49 ━━━━━━━━━━━━━━━━━ 20/20 0:00:09 • 0:00:00 2.42it/s train_loss_step: 
+                                                               0.213            
+                                                               train_loss_epoch:
+                                                               0.224            
+                                                               val_accuracy:    
+                                                               0.986            
+                                                               val_mean_acc:    
+                                                               0.986            
+                                                               val_mean_iu:     
+                                                               0.537            
+                                                               val_freq_iu:     
+                                                               0.683 val_bl_f1: 
+                                                               0.995            
+stage 43/49 ━━━━━━━━━━━━━━━━━ 20/20 0:00:09 • 0:00:00 2.59it/s train_loss_step: 
+                                                               0.230            
+                                                               train_loss_epoch:
+                                                               0.224            
+                                                               val_accuracy:    
+                                                               0.986            
+                                                               val_mean_acc:    
+                                                               0.986            
+                                                               val_mean_iu:     
+                                                               0.548            
+                                                               val_freq_iu:     
+                                                               0.686 val_bl_f1: 
+                                                               0.994            
+stage 44/49 ━━━━━━━━━━━━━━━━━ 20/20 0:00:10 • 0:00:00 2.38it/s train_loss_step: 
+                                                               0.282            
+                                                               train_loss_epoch:
+                                                               0.220            
+                                                               val_accuracy:    
+                                                               0.986            
+                                                               val_mean_acc:    
+                                                               0.986            
+                                                               val_mean_iu:     
+                                                               0.548            
+                                                               val_freq_iu:     
+                                                               0.686 val_bl_f1: 
+                                                               0.994            
+stage 45/49 ━━━━━━━━━━━━━━━━━ 20/20 0:00:09 • 0:00:00 2.73it/s train_loss_step: 
+                                                               0.208            
+                                                               train_loss_epoch:
+                                                               0.218            
+                                                               val_accuracy:    
+                                                               0.986            
+                                                               val_mean_acc:    
+                                                               0.986            
+                                                               val_mean_iu:     
+                                                               0.553            
+                                                               val_freq_iu:     
+                                                               0.686 val_bl_f1: 
+                                                               0.994            
+stage 46/49 ━━━━━━━━━━━━━━━━━ 20/20 0:00:10 • 0:00:00 2.43it/s train_loss_step: 
+                                                               0.208            
+                                                               train_loss_epoch:
+                                                               0.213            
+                                                               val_accuracy:    
+                                                               0.986            
+                                                               val_mean_acc:    
+                                                               0.986            
+                                                               val_mean_iu:     
+                                                               0.553            
+                                                               val_freq_iu:     
+                                                               0.686 val_bl_f1: 
+                                                               0.994            
+stage 47/49 ━━━━━━━━━━━━━━━━━ 20/20 0:00:10 • 0:00:00 2.42it/s train_loss_step: 
+                                                               0.237            
+                                                               train_loss_epoch:
+                                                               0.222            
+                                                               val_accuracy:    
+                                                               0.986            
+                                                               val_mean_acc:    
+                                                               0.986            
+                                                               val_mean_iu:     
+                                                               0.554            
+                                                               val_freq_iu:     
+                                                               0.686 val_bl_f1: 
+                                                               0.995            
+stage 48/49 ━━━━━━━━━━━━━━━━━ 20/20 0:00:09 • 0:00:00 2.42it/s train_loss_step: 
+                                                               0.233            
+                                                               train_loss_epoch:
+                                                               0.208            
+                                                               val_accuracy:    
+                                                               0.986            
+                                                               val_mean_acc:    
+                                                               0.986            
+                                                               val_mean_iu:     
+                                                               0.554            
+                                                               val_freq_iu:     
+                                                               0.686 val_bl_f1: 
+                                                               0.995            
+`Trainer.fit` stopped: `max_epochs=50` reached.
+stage 49/49 ━━━━━━━━━━━━━━━━━ 20/20 0:00:10 • 0:00:00 2.30it/s train_loss_step: 
+                                                               0.207            
+                                                               train_loss_epoch:
+                                                               0.216            
+                                                               val_accuracy:    
+                                                               0.986            
+                                                               val_mean_acc:    
+                                                               0.986            
+                                                               val_mean_iu:     
+                                                               0.557            
+                                                               val_freq_iu:     
+                                                               0.687 val_bl_f1: 
+                                                               0.996            
+Converting best model /home/ihebri/data/layout-kb/diva-hisdb/work/runs/20261129-experimenter-e-b7-04-kraken-csg18-nall-s0/ckpt/checkpoint_49-0.5574.ckpt (score: 0.5574) to weights /home/ihebri/data/layout-kb/diva-hisdb/work/runs/20261129-experimenter-e-b7-04-kraken-csg18-nall-s0/ckpt/best_0.5574.safetensors
+[20261129-experimenter-e-b7-04-kraken-csg18-nall-s0 17:20:03] best model: /home/ihebri/data/layout-kb/diva-hisdb/work/runs/20261129-experimenter-e-b7-04-kraken-csg18-nall-s0/ckpt/best_0.5574.safetensors (training took 701 s)
+10 images linked in /home/ihebri/data/layout-kb/diva-hisdb/work/runs/20261129-experimenter-e-b7-04-kraken-csg18-nall-s0/pred_json/test
+Segmenting /home/ihebri/data/layout-kb/diva-hisdb/work/runs/20261129-experimenter-e-b7-04-kraken-csg18-nall-s0/pred_json/test/e-codices_csg-0018_048_max.jpg	You are using a CUDA device ('NVIDIA A100-SXM4-40GB') that has Tensor Cores. To properly utilize them, you should set `torch.set_float32_matmul_precision('medium' | 'high')` which will trade-off precision for performance. For more details, read https://pytorch.org/docs/stable/generated/torch.set_float32_matmul_precision.html#torch.set_float32_matmul_precision
+✓
+Segmenting /home/ihebri/data/layout-kb/diva-hisdb/work/runs/20261129-experimenter-e-b7-04-kraken-csg18-nall-s0/pred_json/test/e-codices_csg-0018_106_max.jpg	✓
+Segmenting /home/ihebri/data/layout-kb/diva-hisdb/work/runs/20261129-experimenter-e-b7-04-kraken-csg18-nall-s0/pred_json/test/e-codices_csg-0018_148_max.jpg	✓
+Segmenting /home/ihebri/data/layout-kb/diva-hisdb/work/runs/20261129-experimenter-e-b7-04-kraken-csg18-nall-s0/pred_json/test/e-codices_csg-0018_063_max.jpg	✓
+Segmenting /home/ihebri/data/layout-kb/diva-hisdb/work/runs/20261129-experimenter-e-b7-04-kraken-csg18-nall-s0/pred_json/test/e-codices_csg-0018_093_max.jpg	[11/29/26 17:20:27] WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             484.99613069647461                                 
+                             792.99441100601894. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+✓
+Segmenting /home/ihebri/data/layout-kb/diva-hisdb/work/runs/20261129-experimenter-e-b7-04-kraken-csg18-nall-s0/pred_json/test/e-codices_csg-0018_076_max.jpg	✓
+Segmenting /home/ihebri/data/layout-kb/diva-hisdb/work/runs/20261129-experimenter-e-b7-04-kraken-csg18-nall-s0/pred_json/test/e-codices_csg-0018_109_max.jpg	✓
+Segmenting /home/ihebri/data/layout-kb/diva-hisdb/work/runs/20261129-experimenter-e-b7-04-kraken-csg18-nall-s0/pred_json/test/e-codices_csg-0018_107_max.jpg	✓
+Segmenting /home/ihebri/data/layout-kb/diva-hisdb/work/runs/20261129-experimenter-e-b7-04-kraken-csg18-nall-s0/pred_json/test/e-codices_csg-0018_095_max.jpg	✓
+Segmenting /home/ihebri/data/layout-kb/diva-hisdb/work/runs/20261129-experimenter-e-b7-04-kraken-csg18-nall-s0/pred_json/test/e-codices_csg-0018_049_max.jpg	✓
+rasterized 10 pages; region types in predictions: {'maintext': 301, 'comment': 661, 'decoration': 181}
+10 images linked in /home/ihebri/data/layout-kb/diva-hisdb/work/runs/20261129-experimenter-e-b7-04-kraken-csg18-nall-s0/pred_json/public_test
+Segmenting /home/ihebri/data/layout-kb/diva-hisdb/work/runs/20261129-experimenter-e-b7-04-kraken-csg18-nall-s0/pred_json/public_test/e-codices_csg-0018_096_max.jpg	You are using a CUDA device ('NVIDIA A100-SXM4-40GB') that has Tensor Cores. To properly utilize them, you should set `torch.set_float32_matmul_precision('medium' | 'high')` which will trade-off precision for performance. For more details, read https://pytorch.org/docs/stable/generated/torch.set_float32_matmul_precision.html#torch.set_float32_matmul_precision
+✓
+Segmenting /home/ihebri/data/layout-kb/diva-hisdb/work/runs/20261129-experimenter-e-b7-04-kraken-csg18-nall-s0/pred_json/public_test/e-codices_csg-0018_161_max.jpg	✓
+Segmenting /home/ihebri/data/layout-kb/diva-hisdb/work/runs/20261129-experimenter-e-b7-04-kraken-csg18-nall-s0/pred_json/public_test/e-codices_csg-0018_064_max.jpg	✓
+Segmenting /home/ihebri/data/layout-kb/diva-hisdb/work/runs/20261129-experimenter-e-b7-04-kraken-csg18-nall-s0/pred_json/public_test/e-codices_csg-0018_160_max.jpg	[11/29/26 17:21:08] WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             797.96659242761689                                 
+                             1206.9933184855233. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+✓
+Segmenting /home/ihebri/data/layout-kb/diva-hisdb/work/runs/20261129-experimenter-e-b7-04-kraken-csg18-nall-s0/pred_json/public_test/e-codices_csg-0018_159_max.jpg	✓
+Segmenting /home/ihebri/data/layout-kb/diva-hisdb/work/runs/20261129-experimenter-e-b7-04-kraken-csg18-nall-s0/pred_json/public_test/e-codices_csg-0018_164_max.jpg	✓
+Segmenting /home/ihebri/data/layout-kb/diva-hisdb/work/runs/20261129-experimenter-e-b7-04-kraken-csg18-nall-s0/pred_json/public_test/e-codices_csg-0018_061_max.jpg	✓
+Segmenting /home/ihebri/data/layout-kb/diva-hisdb/work/runs/20261129-experimenter-e-b7-04-kraken-csg18-nall-s0/pred_json/public_test/e-codices_csg-0018_120_max.jpg	✓
+Segmenting /home/ihebri/data/layout-kb/diva-hisdb/work/runs/20261129-experimenter-e-b7-04-kraken-csg18-nall-s0/pred_json/public_test/e-codices_csg-0018_098_max.jpg	✓
+Segmenting /home/ihebri/data/layout-kb/diva-hisdb/work/runs/20261129-experimenter-e-b7-04-kraken-csg18-nall-s0/pred_json/public_test/e-codices_csg-0018_151_max.jpg	✓
+rasterized 10 pages; region types in predictions: {'maintext': 286, 'comment': 501, 'decoration': 224}
+{"split": "test", "manuscript": "CSG18", "pages_total": 10, "pages_scored_by_tool": 10, "official_mean_iu_avg_over_pages": 0.675072, "port_mismatches": [], "errors": []}
+{"split": "public_test", "manuscript": "CSG18", "pages_total": 10, "pages_scored_by_tool": 10, "official_mean_iu_avg_over_pages": 0.668946, "port_mismatches": [], "errors": []}
+{"pages_with_line_gt": 10, "pred_baselines": 286, "pred_baselines_in_gt_regions": 276, "pages_without_gt_region": 0}
+{"P": 1.0, "R": 1.0, "F": 1.0, "pages_total": 10, "pages_loaded": 10, "gt_lines": 273, "hypo_lines": 273, "load_errors": 0}
+{"P": 0.9297, "R": 0.9734, "F": 0.951, "pages_total": 10, "pages_loaded": 10, "gt_lines": 273, "hypo_lines": 286, "load_errors": 0}
+{"P": 0.961, "R": 0.9734, "F": 0.9671, "pages_total": 10, "pages_loaded": 10, "gt_lines": 273, "hypo_lines": 276, "load_errors": 0}
+{"pages_with_line_gt": 10, "pred_baselines": 276, "pred_baselines_in_gt_regions": 275, "pages_without_gt_region": 0}
+{"P": 1.0, "R": 1.0, "F": 1.0, "pages_total": 10, "pages_loaded": 10, "gt_lines": 270, "hypo_lines": 270, "load_errors": 0}
+{"P": 0.9751, "R": 0.9947, "F": 0.9848, "pages_total": 10, "pages_loaded": 10, "gt_lines": 270, "hypo_lines": 276, "load_errors": 0}
+{"P": 0.9787, "R": 0.9947, "F": 0.9866, "pages_total": 10, "pages_loaded": 10, "gt_lines": 270, "hypo_lines": 275, "load_errors": 0}
+{"regions": {"test": 0.675072, "public_test": 0.668946}, "lines": {"test": 0.9671, "public_test": 0.9866}}
+[20261129-experimenter-e-b7-04-kraken-csg18-nall-s0 17:22:28] done: /home/ihebri/Projects/post-icdar/layout-kb/runs/20261129-experimenter-e-b7-04-kraken-csg18-nall-s0 (740K)

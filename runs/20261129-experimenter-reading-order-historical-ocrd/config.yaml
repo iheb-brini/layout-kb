@@ -1,0 +1,58 @@
+experiment: E-B4-03
+tier: T2
+machine: DGX
+gpu_ids: '0'
+task: order GT regions/lines of historical pages; GT geometry given, so detection
+  errors are excluded
+datasets:
+  textbite:
+    source: zenodo 15746283 (v1.0.2), CC-BY-4.0
+    split: test (964 pages)
+    unit: COCO boxes
+    gt: relations = directed edges between consecutive boxes of one segment (partial
+      order)
+    quality: gold
+  ocrd-dta:
+    source: zenodo 19348674 (v1.0), CC-BY-SA-4.0
+    split: all 4,413 DTA pages (batches/)
+    unit: PAGE regions
+    gt: PAGE ReadingOrder (OrderedGroup/UnorderedGroup)
+    quality: gold (pages checked in LAREX)
+  cbad2019:
+    source: zenodo 3568023, CC-BY-4.0
+    split: test
+    unit: PAGE regions
+    gt: PAGE ReadingOrder if present; not documented as annotated
+    quality: silver, scored separately
+  arams:
+    source: HF Archatext/AraMS-28k@23ef0913, CC-BY-NC-SA-4.0
+    split: test
+    unit: lines
+    gt: main lines by line_idx + confident margin insertion anchors (partial order)
+    quality: gold (human-reviewed)
+datasets_run:
+- ocrd-dta
+limit_pages_per_dataset: 0
+methods:
+  rules: naive, xycut, columns and their -rtl (x-mirrored) variants; ro_rules.py (SPAN_FACTOR
+    1.6, COL_OVERLAP 0.3)
+  layoutreader: hantian/layoutreader@629be376 (LayoutLMv3-large, layout only, ReadingBank),
+    helpers.py @3b46ee8; input in naive order; -mirror = x mirrored; max 510 boxes
+  paddleocr-vl: PaddleOCR 3.7.0 pipeline v1 (PP-DocLayoutV2 + PaddleOCR-VL-0.9B),
+    its own blocks, order = parsing_res_list index; GT matched one-to-one by IoU
+paddleocr_vl:
+  max_pages_per_dataset: 500
+  sample: lowest SHA-1 of '<dataset>/<page_id>'
+  iou_threshold: 0.5
+  use_doc_orientation_classify: false
+  use_doc_unwarping: false
+  merge_layout_blocks: pipeline default
+metrics:
+  kendall-tau: (C-D)/(C+D) over GT-ordered pairs, mean over pages
+  kendall-tau-distance: D/(C+D)
+  ro-edit-distance: Levenshtein over GT chains / chain length
+  exact-order-rate: share of pages with D = 0
+  micro: pooled over pairs / chain items
+  code: ro_metrics.py (unit-tested)
+leak_guard: items shuffled per page (seed = SHA-1 of page id); methods never see ids
+  or GT order

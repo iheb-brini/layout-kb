@@ -1,0 +1,23 @@
+experiment: E-B7-04
+tier: T2
+machine: DGX
+run_id: 20261129-experimenter-e-b7-04-kraken-csg863-n3-s2
+method: kraken
+manuscript: CSG863
+train_pages: "3"
+train_pages_count: 3
+subset_seed: 2
+subset_file: CSG863_n3_s2.txt
+smoke: 0
+eval_splits: [test, public_test]
+eval_page_limit: 0
+dataset: DIVA-HisDB, Zenodo 10.5281/zenodo.19127869, DIVAHisDB.tar.gz (md5 23a0e03fa885af887536b7632fe7592d)
+splits: "train = 20 'training' pages; val = 10 'validation'; public_test = 10 'public-test'; test = 10 private test (competition test set)"
+region_classes: {background: 0x01, comment: 0x02, decoration: 0x04, maintext: 0x08, boundary: 0x800000 (GT only)}
+region_evaluator: "DIVA_Layout_Analysis_Evaluator LayoutAnalysisEvaluator.jar, commit 87a11ede, options -gt -p -dv"
+region_score: "official Mean IU per page (tool stdout), averaged over pages; numpy port pooled over pages as a cross-check"
+line_evaluator: "TranskribusBaseLineEvaluationScheme v0.1.3 (E-B3-02), txt input, dynamic tolerance"
+line_variants: {all: "every predicted baseline", region: "predicted baselines whose midpoint lies in a GT TextRegion polygon"}
+kraken: {version: "7.2", start_model: "blla.mlmodel (shipped default)", experiment_file: "ketos_segtrain.yml", epochs: 334, val_every_epochs: 13, target_steps: 1000, best_weights: "best_0.4246.safetensors"}
+unet: {steps: 3000, init: "random", recipe: "unet_train.py docstring"}
+device: "cuda:0 (CUDA_VISIBLE_DEVICES=3)"

@@ -1,0 +1,19 @@
+<section id="diva-measured" data-transition="fade">
+<p class="eyebrow rub">Printed ↔ handwritten · our own runs</p>
+<h2>Ten labelled pages lift Kraken from .51–.72 to .94–.99</h2>
+<div class="cols">
+<div class="fig" style="flex:0 0 1000px"><img src="/_blob/634efd16d87269b7ec9bf0ebd7f26503" alt="Three line charts of Kraken baseline F on DIVA-HisDB against the number of labelled training pages. CB55: default model 0.564, 3 pages 0.949, 10 pages 0.988, 20 pages 0.984. CSG18: 0.508, 0.874, 0.954, 0.951. CSG863: 0.721, 0.698, 0.941, 0.960." style="width:1000px; height:540px"><p class="cap">Kraken on three medieval manuscripts of DIVA-HisDB. Baseline F on 10 test pages each, every predicted line counted. Open circles: three draws of 3 pages.</p></div>
+<div class="col" style="gap:22px">
+<p class="lede">The default model finds the lines, then adds many more.</p>
+<p class="body">Before training: recall 0.95 to 1.00, precision 0.35 to 0.57. On CSG863, three pages score below the default model.</p>
+<table>
+<tr class="head"><th style="width:43%">Regions, mean IU</th><th class="num" style="width:19%">CB55</th><th class="num" style="width:19%">CSG18</th><th class="num" style="width:19%">CSG863</th></tr>
+<tr class="band"><td>U-Net, 3 pages</td><td class="num">.937</td><td class="num">.878</td><td class="num">.765</td></tr>
+<tr><td>U-Net, 20 pages</td><td class="num">.950</td><td class="num">.885</td><td class="num">.864</td></tr>
+<tr class="band"><td>Kraken, 20 pages</td><td class="num">.639</td><td class="num">.675</td><td class="num">.599</td></tr>
+</table>
+</div>
+</div>
+<div class="foot"><p>Our DGX runs, experiment E-B7-04: runs/20261129-experimenter-e-b7-04-*. Kraken 7.2 fine-tuned from its default model; U-Net with a ResNet-34 encoder. Lines scored with the cBAD evaluator, regions with the official DIVA evaluator.</p></div>
+<aside>Counting only lines inside the main-text region, the default model scores 0.72 to 0.97 and three pages give a mean of 0.877, close to the 87.65 reported by Sterzinger et al. for three pages; the protocols differ. Kraken’s region score is probably held down by the fragmented region polygons traced from the pixel ground truth.</aside>
+</section>

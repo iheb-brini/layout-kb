@@ -1,0 +1,902 @@
+yolo-set: /home/ihebri/data/layout-kb/_checkpoints/E-B7-03/20261128-experimenter-doclayout-yolo-ft-doclaynet-horae-lsv2-n50-d2/data/dataset.yaml names=['single_page', 'text', 'text_line', 'rubrication', 'miniature', 'initial', 'decoration']
+New https://pypi.org/project/doclayout_yolo/0.0.4 available 😃 Update with 'pip install -U doclayout_yolo'
+Ultralytics YOLOv0.0.2 🚀 Python-3.10.12 torch-2.4.1+cu121 CUDA:1 (NVIDIA A100-SXM4-40GB, 40446MiB)
+[34m[1mengine/trainer: [0mtask=detect, mode=train, model=/home/ihebri/data/layout-kb/_weights/E-B2-04/doclayout_yolo_doclaynet_imgsz1120_docsynth_pretrain.pt, data=e-b7-03_20261128_experimenter_doclayout_yolo_ft_doclaynet_horae_lsv2_n50_d2.yaml, epochs=200, time=None, patience=100, batch=8, imgsz=1120, save=True, save_period=-1, val_period=10, cache=False, device=1, workers=4, project=/home/ihebri/data/layout-kb/_checkpoints/E-B7-03/20261128-experimenter-doclayout-yolo-ft-doclaynet-horae-lsv2-n50-d2/train, name=yolov10m-doclayout_e-b7-03_20261128_experimenter_doclayout_yolo_ft_doclaynet_horae_lsv2_n50_d2_epoch200_imgsz1120_bs8_pretrain_unknown, exist_ok=False, pretrained=True, optimizer=SGD, verbose=True, seed=0, deterministic=True, single_cls=False, rect=False, cos_lr=False, close_mosaic=10, resume=None, amp=True, fraction=1.0, profile=False, freeze=None, multi_scale=False, overlap_mask=True, mask_ratio=4, dropout=0.0, val=True, split=val, save_json=False, save_hybrid=False, conf=None, iou=0.7, max_det=300, half=False, dnn=False, plots=True, source=None, vid_stride=1, stream_buffer=False, visualize=False, augment=False, agnostic_nms=False, classes=None, retina_masks=False, embed=None, show=False, save_frames=False, save_txt=False, save_conf=False, save_crop=False, show_labels=True, show_conf=True, show_boxes=True, line_width=None, format=torchscript, keras=False, optimize=False, int8=False, dynamic=False, simplify=False, opset=None, workspace=4, nms=False, lr0=0.02, lrf=0.01, momentum=0.9, weight_decay=0.0005, warmup_epochs=3.0, warmup_momentum=0.8, warmup_bias_lr=0.1, box=7.5, cls=0.5, dfl=1.5, pose=12.0, kobj=1.0, label_smoothing=0.0, nbs=64, hsv_h=0.015, hsv_s=0.7, hsv_v=0.4, degrees=0.0, translate=0.1, scale=0.5, shear=0.0, perspective=0.0, flipud=0.0, fliplr=0.5, bgr=0.0, mosaic=1.0, mixup=0.0, copy_paste=0.0, auto_augment=randaugment, erasing=0.4, crop_fraction=1.0, cfg=None, tracker=botsort.yaml, save_dir=/home/ihebri/data/layout-kb/_checkpoints/E-B7-03/20261128-experimenter-doclayout-yolo-ft-doclaynet-horae-lsv2-n50-d2/train/yolov10m-doclayout_e-b7-03_20261128_experimenter_doclayout_yolo_ft_doclaynet_horae_lsv2_n50_d2_epoch200_imgsz1120_bs8_pretrain_unknown
+Overriding model.yaml nc=11 with nc=7
+
+                   from  n    params  module                                       arguments                     
+  0                  -1  1      1392  doclayout_yolo.nn.modules.conv.Conv          [3, 48, 3, 2]                 
+  1                  -1  1     41664  doclayout_yolo.nn.modules.conv.Conv          [48, 96, 3, 2]                
+  2                  -1  2    111360  doclayout_yolo.nn.modules.block.C2f          [96, 96, 2, True]             
+  3                  -1  1    166272  doclayout_yolo.nn.modules.conv.Conv          [96, 192, 3, 2]               
+  4                  -1  4   1778688  doclayout_yolo.nn.modules.g2l_crm.G2L_CRM    [192, 192, 4, True, True, [1, 2, 3], 5, 'glu']
+  5                  -1  1     78720  doclayout_yolo.nn.modules.block.SCDown       [192, 384, 3, 2]              
+  6                  -1  4   4737024  doclayout_yolo.nn.modules.g2l_crm.G2L_CRM    [384, 384, 4, True, True, [1, 3, 5], 3, 'glu']
+  7                  -1  1    228672  doclayout_yolo.nn.modules.block.SCDown       [384, 576, 3, 2]              
+  8                  -1  4   2714112  doclayout_yolo.nn.modules.g2l_crm.G2L_CRM    [576, 576, 4, True, False]    
+  9                  -1  1    831168  doclayout_yolo.nn.modules.block.SPPF         [576, 576, 5]                 
+ 10                  -1  1   1253088  doclayout_yolo.nn.modules.block.PSA          [576, 576]                    
+ 11                  -1  1         0  torch.nn.modules.upsampling.Upsample         [None, 2, 'nearest']          
+ 12             [-1, 6]  1         0  doclayout_yolo.nn.modules.conv.Concat        [1]                           
+ 13                  -1  2   1993728  doclayout_yolo.nn.modules.block.C2f          [960, 384, 2]                 
+ 14                  -1  1         0  torch.nn.modules.upsampling.Upsample         [None, 2, 'nearest']          
+ 15             [-1, 4]  1         0  doclayout_yolo.nn.modules.conv.Concat        [1]                           
+ 16                  -1  2    517632  doclayout_yolo.nn.modules.block.C2f          [576, 192, 2]                 
+ 17                  -1  1    332160  doclayout_yolo.nn.modules.conv.Conv          [192, 192, 3, 2]              
+ 18            [-1, 13]  1         0  doclayout_yolo.nn.modules.conv.Concat        [1]                           
+ 19                  -1  2    831744  doclayout_yolo.nn.modules.block.C2fCIB       [576, 384, 2, True]           
+ 20                  -1  1    152448  doclayout_yolo.nn.modules.block.SCDown       [384, 384, 3, 2]              
+ 21            [-1, 10]  1         0  doclayout_yolo.nn.modules.conv.Concat        [1]                           
+ 22                  -1  2   1911168  doclayout_yolo.nn.modules.block.C2fCIB       [960, 576, 2, True]           
+ 23        [16, 19, 22]  1   2289082  doclayout_yolo.nn.modules.head.v10Detect     [7, [192, 384, 576]]          
+YOLOv10m-doclayout summary: 636 layers, 19970122 parameters, 19970106 gradients, 68.0 GFLOPs
+
+Transferred 1039/1051 items from pretrained weights
+Freezing layer 'model.23.dfl.conv.weight'
+[34m[1mAMP: [0mrunning Automatic Mixed Precision (AMP) checks with YOLOv8n...
+WARNING ⚠️ yolov8n.pt appears to require 'ultralytics', which is not in doclayout_yolo requirements.
+AutoInstall will run now for 'ultralytics' but this feature will be removed in the future.
+Recommend fixes are to train a new model using the latest 'doclayout_yolo' package or to run a command with an official YOLOv8 model, i.e. 'yolo predict model=yolov8n.pt'
+/home/ihebri/data/layout-kb/_src/DocLayout-YOLO/doclayout_yolo/nn/tasks.py:753: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  ckpt = torch.load(file, map_location="cpu")
+[34m[1mAMP: [0mchecks skipped ⚠️. Unable to load YOLOv8n due to possible Ultralytics package modifications. Setting 'amp=True'. If you experience zero-mAP or NaN losses you can disable AMP with amp=False.
+/home/ihebri/data/layout-kb/_src/DocLayout-YOLO/doclayout_yolo/engine/trainer.py:277: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  self.scaler = torch.cuda.amp.GradScaler(enabled=self.amp)
+[34m[1mtrain: [0mScanning /home/ihebri/data/layout-kb/_checkpoints/E-B7-03/20261128-experimenter-doclayout-yolo-ft-doclaynet-horae-lsv2-n50-d2/data/train/labels... 50 images, 0 backgrounds, 0 corrupt: 100%|██████████| 50/50 [00:00<00:00, 1383.99it/s]
+[34m[1mtrain: [0mWARNING ⚠️ /home/ihebri/data/layout-kb/_checkpoints/E-B7-03/20261128-experimenter-doclayout-yolo-ft-doclaynet-horae-lsv2-n50-d2/data/train/images/France_Autun_Bibliothèque_municipale_S_196_2_f_004v.jpg: 28 duplicate labels removed
+[34m[1mtrain: [0mNew cache created: /home/ihebri/data/layout-kb/_checkpoints/E-B7-03/20261128-experimenter-doclayout-yolo-ft-doclaynet-horae-lsv2-n50-d2/data/train/labels.cache
+/home/ihebri/data/layout-kb/_src/DocLayout-YOLO/doclayout_yolo/data/augment.py:846: UserWarning: Argument(s) 'quality_lower' are not valid for transform ImageCompression
+  A.ImageCompression(quality_lower=75, p=0.0),
+/home/ihebri/data/layout-kb/_envs/e-b2-04-doclayout-yolo/lib/python3.10/site-packages/albumentations/core/composition.py:331: UserWarning: Got processor for bboxes, but no transform to process it.
+  self._set_keys()
+[34m[1malbumentations: [0mBlur(p=0.01, blur_limit=(3, 7)), MedianBlur(p=0.01, blur_limit=(3, 7)), ToGray(p=0.01, method='weighted_average', num_output_channels=3), CLAHE(p=0.01, clip_limit=(1.0, 4.0), tile_grid_size=(8, 8))
+[34m[1mval: [0mScanning /home/ihebri/data/layout-kb/_checkpoints/E-B7-03/20261128-experimenter-doclayout-yolo-ft-doclaynet-horae-lsv2-n50-d2/data/val/labels... 55 images, 0 backgrounds, 0 corrupt: 100%|██████████| 55/55 [00:00<00:00, 1395.19it/s]
+[34m[1mval: [0mWARNING ⚠️ /home/ihebri/data/layout-kb/_checkpoints/E-B7-03/20261128-experimenter-doclayout-yolo-ft-doclaynet-horae-lsv2-n50-d2/data/val/images/France_Paris_Bibliothèque_nationale_de_France_lat_01156A_9r.jpg: 1 duplicate labels removed
+[34m[1mval: [0mNew cache created: /home/ihebri/data/layout-kb/_checkpoints/E-B7-03/20261128-experimenter-doclayout-yolo-ft-doclaynet-horae-lsv2-n50-d2/data/val/labels.cache
+Plotting labels to /home/ihebri/data/layout-kb/_checkpoints/E-B7-03/20261128-experimenter-doclayout-yolo-ft-doclaynet-horae-lsv2-n50-d2/train/yolov10m-doclayout_e-b7-03_20261128_experimenter_doclayout_yolo_ft_doclaynet_horae_lsv2_n50_d2_epoch200_imgsz1120_bs8_pretrain_unknown/labels.jpg... 
+[34m[1moptimizer:[0m SGD(lr=0.02, momentum=0.9) with parameter groups 171 weight(decay=0.0), 184 weight(decay=0.0005), 183 bias(decay=0.0)
+Image sizes 1120 train, 1120 val
+Using 4 dataloader workers
+Logging results to [1m/home/ihebri/data/layout-kb/_checkpoints/E-B7-03/20261128-experimenter-doclayout-yolo-ft-doclaynet-horae-lsv2-n50-d2/train/yolov10m-doclayout_e-b7-03_20261128_experimenter_doclayout_yolo_ft_doclaynet_horae_lsv2_n50_d2_epoch200_imgsz1120_bs8_pretrain_unknown[0m
+Starting training for 200 epochs...
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+      1/200      21.9G      2.308      4.267      2.091      2.157      5.387      1.993         90       1120: 100%|██████████| 7/7 [00:06<00:00,  1.01it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+      2/200        23G      2.135       4.06      1.899      2.025      4.467      1.852        135       1120: 100%|██████████| 7/7 [00:03<00:00,  2.05it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+      3/200        22G      1.994      3.367      1.778      1.945      3.664      1.845        115       1120: 100%|██████████| 7/7 [00:03<00:00,  2.09it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+      4/200      20.8G      1.959      2.624      1.583      1.903      3.083       1.73        269       1120: 100%|██████████| 7/7 [00:03<00:00,  2.13it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+      5/200        22G      1.841      2.261      1.523       1.83      2.802      1.639        165       1120: 100%|██████████| 7/7 [00:03<00:00,  2.13it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+      6/200      21.1G      1.814      2.274      1.538        1.8      2.979      1.643         96       1120: 100%|██████████| 7/7 [00:03<00:00,  1.90it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+      7/200        21G      1.876       2.27      1.511      1.802      2.957      1.607         96       1120: 100%|██████████| 7/7 [00:03<00:00,  2.19it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+      8/200      22.1G      1.713       2.21       1.45      1.738      2.639       1.53        173       1120: 100%|██████████| 7/7 [00:03<00:00,  2.18it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+      9/200      21.5G      1.872      2.287      1.499      1.822      2.797      1.603         83       1120: 100%|██████████| 7/7 [00:03<00:00,  2.20it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+     10/200        21G      1.762      2.257      1.511      1.765      2.668      1.551         99       1120: 100%|██████████| 7/7 [00:03<00:00,  2.19it/s]
+                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 100%|██████████| 4/4 [00:01<00:00,  3.35it/s]
+55
+                   all         55       2050        0.3      0.176      0.129     0.0682
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+     11/200      21.2G       1.73      2.081      1.423      1.743      2.516      1.516        132       1120: 100%|██████████| 7/7 [00:03<00:00,  1.98it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+     12/200        21G      1.761      2.101      1.496      1.744      2.609      1.496        215       1120: 100%|██████████| 7/7 [00:03<00:00,  2.17it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+     13/200      20.8G      1.664      1.904      1.381        1.7       2.47      1.444         70       1120: 100%|██████████| 7/7 [00:03<00:00,  2.17it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+     14/200      21.8G      1.699      1.657      1.421      1.709      2.495      1.455        136       1120: 100%|██████████| 7/7 [00:03<00:00,  2.13it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+     15/200      21.2G      1.657      1.474      1.349      1.678      2.817      1.393        173       1120: 100%|██████████| 7/7 [00:03<00:00,  2.18it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+     16/200      21.7G      1.655      1.433      1.333      1.675      2.491      1.377        263       1120: 100%|██████████| 7/7 [00:03<00:00,  2.02it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+     17/200      21.3G       1.67      1.431      1.373      1.684      3.658      1.415        137       1120: 100%|██████████| 7/7 [00:03<00:00,  2.18it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+     18/200      22.1G      1.667      1.562      1.427      1.708      5.523      1.497         57       1120: 100%|██████████| 7/7 [00:03<00:00,  2.19it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+     19/200      21.8G      1.743      1.401      1.372      1.819      3.683      1.428        222       1120: 100%|██████████| 7/7 [00:03<00:00,  2.15it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+     20/200      22.4G       1.64      1.492      1.378      1.696      2.437      1.452         56       1120: 100%|██████████| 7/7 [00:03<00:00,  2.17it/s]
+                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 100%|██████████| 4/4 [00:01<00:00,  3.49it/s]
+55
+                   all         55       2050      0.344      0.405      0.241       0.14
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+     21/200      21.3G      1.583      1.372      1.316      1.654      2.938      1.372        150       1120: 100%|██████████| 7/7 [00:03<00:00,  1.97it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+     22/200      20.9G      1.539      1.344      1.272       1.53      2.019      1.321         99       1120: 100%|██████████| 7/7 [00:03<00:00,  2.24it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+     23/200      21.1G      1.504      1.343      1.276      1.577      2.405      1.331         77       1120: 100%|██████████| 7/7 [00:03<00:00,  2.15it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+     24/200      21.8G       1.49      1.237      1.257      1.573      1.859      1.306        258       1120: 100%|██████████| 7/7 [00:03<00:00,  2.16it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+     25/200        22G      1.474      1.179      1.229      1.537      1.953      1.274        184       1120: 100%|██████████| 7/7 [00:03<00:00,  2.16it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+     26/200      21.9G      1.423      1.199      1.252      1.538       2.03      1.312        207       1120: 100%|██████████| 7/7 [00:03<00:00,  1.97it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+     27/200      21.9G      1.395      1.174      1.244      1.489      1.598       1.29        102       1120: 100%|██████████| 7/7 [00:03<00:00,  2.17it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+     28/200      21.7G      1.503       1.39      1.276      1.612      1.634      1.339        161       1120: 100%|██████████| 7/7 [00:03<00:00,  2.17it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+     29/200      21.1G      1.411      1.497      1.214      1.476      1.603      1.253         70       1120: 100%|██████████| 7/7 [00:03<00:00,  2.16it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+     30/200      21.5G      1.397      1.265      1.227      1.502      1.442      1.276        107       1120: 100%|██████████| 7/7 [00:03<00:00,  2.18it/s]
+                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 100%|██████████| 4/4 [00:01<00:00,  3.47it/s]
+55
+                   all         55       2050      0.565      0.452      0.405      0.244
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+     31/200      21.7G      1.465      1.248      1.239      1.535      1.353      1.264        168       1120: 100%|██████████| 7/7 [00:03<00:00,  1.92it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+     32/200      21.1G      1.434      1.306      1.276      1.525      1.392      1.314         95       1120: 100%|██████████| 7/7 [00:03<00:00,  2.13it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+     33/200      21.6G      1.436      1.211      1.235      1.519      1.362      1.275         94       1120: 100%|██████████| 7/7 [00:03<00:00,  2.16it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+     34/200      22.1G      1.384      1.184      1.193      1.465      1.299      1.234         94       1120: 100%|██████████| 7/7 [00:03<00:00,  2.17it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+     35/200      21.8G      1.405      1.179      1.224      1.489      1.369      1.274         99       1120: 100%|██████████| 7/7 [00:03<00:00,  2.16it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+     36/200      21.3G      1.336      1.072      1.186      1.465       1.23      1.233        153       1120: 100%|██████████| 7/7 [00:03<00:00,  2.04it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+     37/200      22.3G       1.44      1.013      1.265      1.507       1.35      1.296         99       1120: 100%|██████████| 7/7 [00:03<00:00,  2.14it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+     38/200      21.3G      1.281     0.9975      1.181      1.382      1.342      1.227        129       1120: 100%|██████████| 7/7 [00:03<00:00,  2.18it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+     39/200      21.1G      1.313      1.016      1.184      1.397      1.224       1.23        192       1120: 100%|██████████| 7/7 [00:03<00:00,  2.19it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+     40/200      22.2G      1.392      1.032      1.239      1.456      1.324      1.285        145       1120: 100%|██████████| 7/7 [00:03<00:00,  2.18it/s]
+                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 100%|██████████| 4/4 [00:01<00:00,  3.36it/s]
+55
+                   all         55       2050      0.502      0.503      0.513      0.327
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+     41/200      20.8G      1.307     0.9353      1.191      1.358      1.234      1.215        234       1120: 100%|██████████| 7/7 [00:04<00:00,  1.75it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+     42/200      21.4G      1.278     0.8826       1.15      1.369      1.148      1.185        139       1120: 100%|██████████| 7/7 [00:03<00:00,  2.18it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+     43/200      21.2G      1.278     0.8996      1.185      1.356      1.143      1.226         63       1120: 100%|██████████| 7/7 [00:03<00:00,  2.15it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+     44/200      21.6G      1.284     0.8937      1.173      1.401      1.181      1.215        248       1120: 100%|██████████| 7/7 [00:03<00:00,  2.17it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+     45/200      21.4G      1.226      0.824      1.135      1.361      1.136      1.175        165       1120: 100%|██████████| 7/7 [00:03<00:00,  2.12it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+     46/200        22G      1.188     0.8126      1.137      1.274      1.165      1.165        132       1120: 100%|██████████| 7/7 [00:03<00:00,  2.01it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+     47/200      21.7G      1.243     0.8364      1.157      1.325      1.089      1.193        120       1120: 100%|██████████| 7/7 [00:03<00:00,  2.13it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+     48/200      21.6G      1.176     0.7826      1.102      1.282     0.9897      1.134        169       1120: 100%|██████████| 7/7 [00:03<00:00,  2.17it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+     49/200      22.9G      1.231     0.8436      1.131      1.354      1.066      1.171        230       1120: 100%|██████████| 7/7 [00:03<00:00,  2.14it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+     50/200      21.4G      1.165     0.8098      1.128      1.276       1.02      1.173        155       1120: 100%|██████████| 7/7 [00:03<00:00,  2.15it/s]
+                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 100%|██████████| 4/4 [00:01<00:00,  3.48it/s]
+55
+                   all         55       2050      0.594      0.531      0.563      0.356
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+     51/200      21.4G      1.207     0.8116      1.115      1.294      1.021      1.149        120       1120: 100%|██████████| 7/7 [00:03<00:00,  2.00it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+     52/200      22.3G      1.194     0.7847      1.137      1.283      1.036      1.174         92       1120: 100%|██████████| 7/7 [00:03<00:00,  2.16it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+     53/200      21.8G      1.136     0.7957       1.15      1.207      1.062      1.183         83       1120: 100%|██████████| 7/7 [00:03<00:00,  2.19it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+     54/200      21.9G      1.202     0.7271      1.113      1.323     0.9673      1.148        337       1120: 100%|██████████| 7/7 [00:03<00:00,  2.13it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+     55/200      20.9G      1.121     0.7132       1.09      1.225     0.9103      1.125        170       1120: 100%|██████████| 7/7 [00:03<00:00,  2.16it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+     56/200        22G      1.238     0.7554      1.167      1.329     0.9483      1.203         63       1120: 100%|██████████| 7/7 [00:03<00:00,  1.95it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+     57/200      22.5G      1.235     0.7594      1.147      1.343     0.9497      1.175        118       1120: 100%|██████████| 7/7 [00:03<00:00,  2.13it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+     58/200      21.8G      1.084     0.7003      1.086      1.193     0.8647      1.126        165       1120: 100%|██████████| 7/7 [00:03<00:00,  2.13it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+     59/200      21.6G      1.168     0.7021      1.106      1.274     0.9286      1.147        190       1120: 100%|██████████| 7/7 [00:03<00:00,  2.18it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+     60/200      21.6G      1.098     0.6669      1.092        1.2     0.8503      1.126        216       1120: 100%|██████████| 7/7 [00:03<00:00,  2.16it/s]
+                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 100%|██████████| 4/4 [00:01<00:00,  3.46it/s]
+55
+                   all         55       2050      0.595      0.612      0.634       0.41
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+     61/200      20.8G      1.109     0.6892       1.09      1.209     0.9065      1.123        218       1120: 100%|██████████| 7/7 [00:03<00:00,  1.97it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+     62/200      21.3G      1.161     0.6998      1.123      1.239     0.8553      1.157        189       1120: 100%|██████████| 7/7 [00:03<00:00,  2.20it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+     63/200      21.8G      1.142     0.6969      1.129       1.24     0.8603      1.163        162       1120: 100%|██████████| 7/7 [00:03<00:00,  2.23it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+     64/200      22.2G      1.101     0.6602      1.093      1.216     0.7945       1.12        174       1120: 100%|██████████| 7/7 [00:03<00:00,  2.16it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+     65/200      22.7G      1.076     0.6689      1.087      1.191     0.8181      1.129        116       1120: 100%|██████████| 7/7 [00:03<00:00,  2.12it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+     66/200      21.3G      1.084     0.6578      1.055      1.176     0.7777      1.091        107       1120: 100%|██████████| 7/7 [00:03<00:00,  1.88it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+     67/200      21.3G      1.056     0.6595      1.105      1.154     0.7475      1.145        217       1120: 100%|██████████| 7/7 [00:03<00:00,  2.17it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+     68/200      23.3G      1.121     0.6724      1.107      1.249     0.7965      1.147         72       1120: 100%|██████████| 7/7 [00:03<00:00,  2.13it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+     69/200      20.9G      1.033     0.6195      1.057      1.139     0.6772      1.095        103       1120: 100%|██████████| 7/7 [00:03<00:00,  2.13it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+     70/200      21.6G      1.067     0.6384      1.082      1.186     0.7139       1.12        146       1120: 100%|██████████| 7/7 [00:03<00:00,  2.19it/s]
+                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 100%|██████████| 4/4 [00:01<00:00,  3.44it/s]
+55
+                   all         55       2050      0.647      0.673      0.686      0.441
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+     71/200      20.7G      1.071     0.6476      1.108      1.183      0.752      1.143         79       1120: 100%|██████████| 7/7 [00:03<00:00,  1.98it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+     72/200      21.7G      1.064      0.621      1.077      1.184     0.7283      1.114        269       1120: 100%|██████████| 7/7 [00:03<00:00,  2.14it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+     73/200      21.7G      1.105     0.6445      1.099      1.221     0.7623      1.138        129       1120: 100%|██████████| 7/7 [00:03<00:00,  2.08it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+     74/200        22G      1.125     0.6582      1.133      1.216     0.7834      1.181        108       1120: 100%|██████████| 7/7 [00:03<00:00,  2.18it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+     75/200      20.9G       1.01     0.5986      1.042      1.134     0.7167      1.073        200       1120: 100%|██████████| 7/7 [00:03<00:00,  2.17it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+     76/200      21.7G      1.044     0.6277      1.063      1.171     0.7526      1.102        193       1120: 100%|██████████| 7/7 [00:03<00:00,  2.03it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+     77/200      21.9G      1.013     0.6238      1.085       1.12     0.7267       1.11        127       1120: 100%|██████████| 7/7 [00:03<00:00,  2.16it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+     78/200      22.2G      1.004     0.5971      1.069      1.139     0.7229      1.102        101       1120: 100%|██████████| 7/7 [00:03<00:00,  2.15it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+     79/200      21.8G      1.054     0.6059      1.091      1.148     0.7315      1.126         91       1120: 100%|██████████| 7/7 [00:03<00:00,  2.18it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+     80/200      21.7G     0.9955     0.5776      1.043      1.127     0.6699      1.081        255       1120: 100%|██████████| 7/7 [00:03<00:00,  2.20it/s]
+                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 100%|██████████| 4/4 [00:01<00:00,  3.49it/s]
+55
+                   all         55       2050      0.678      0.647      0.694      0.449
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+     81/200      22.4G     0.9923     0.5684       1.04      1.107     0.6399      1.076        247       1120: 100%|██████████| 7/7 [00:03<00:00,  1.77it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+     82/200      21.5G       1.05      0.596      1.081      1.141     0.6913      1.113        150       1120: 100%|██████████| 7/7 [00:03<00:00,  2.14it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+     83/200      20.8G      1.064     0.6055      1.067      1.174     0.7127      1.097        379       1120: 100%|██████████| 7/7 [00:03<00:00,  2.18it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+     84/200        21G      1.002     0.5759      1.062      1.096      0.636      1.088         71       1120: 100%|██████████| 7/7 [00:03<00:00,  2.18it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+     85/200      21.5G      1.001      0.567       1.06      1.107     0.6286      1.094        188       1120: 100%|██████████| 7/7 [00:03<00:00,  2.15it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+     86/200      21.4G      1.038     0.5838      1.086      1.141      0.654      1.125        216       1120: 100%|██████████| 7/7 [00:03<00:00,  2.01it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+     87/200      21.7G     0.9756     0.5695      1.051      1.089     0.6298      1.084         93       1120: 100%|██████████| 7/7 [00:03<00:00,  2.15it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+     88/200      20.8G     0.9762     0.5569      1.048      1.083      0.622      1.076        231       1120: 100%|██████████| 7/7 [00:03<00:00,  2.16it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+     89/200      21.8G      1.008     0.5612       1.05      1.099     0.6164      1.082        259       1120: 100%|██████████| 7/7 [00:03<00:00,  2.18it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+     90/200      21.1G     0.9936     0.5913      1.085       1.09     0.6712      1.126        104       1120: 100%|██████████| 7/7 [00:03<00:00,  2.16it/s]
+                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 100%|██████████| 4/4 [00:01<00:00,  3.48it/s]
+55
+                   all         55       2050      0.744      0.677       0.72      0.465
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+     91/200        22G       1.03     0.5744       1.06      1.146     0.6327      1.089        107       1120: 100%|██████████| 7/7 [00:03<00:00,  1.87it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+     92/200      20.8G      1.036     0.5827      1.066      1.148     0.6499      1.107        230       1120: 100%|██████████| 7/7 [00:03<00:00,  2.17it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+     93/200      22.1G     0.9694     0.5577      1.019        1.1     0.6428      1.048        200       1120: 100%|██████████| 7/7 [00:03<00:00,  2.15it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+     94/200      21.1G     0.9489      0.556      1.034      1.064     0.6344       1.07        206       1120: 100%|██████████| 7/7 [00:03<00:00,  2.16it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+     95/200      21.1G     0.9556     0.5672      1.042      1.071      0.634      1.068         99       1120: 100%|██████████| 7/7 [00:03<00:00,  2.18it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+     96/200      22.2G     0.9833     0.5768      1.055      1.102     0.6251      1.086         57       1120: 100%|██████████| 7/7 [00:03<00:00,  1.92it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+     97/200      21.2G     0.9866     0.5653      1.048      1.092      0.615      1.087        144       1120: 100%|██████████| 7/7 [00:03<00:00,  2.16it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+     98/200      21.2G     0.9503     0.5414      1.019      1.062     0.5718      1.053        195       1120: 100%|██████████| 7/7 [00:03<00:00,  2.21it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+     99/200      20.9G      1.019     0.5807       1.08      1.107      0.636      1.118         96       1120: 100%|██████████| 7/7 [00:03<00:00,  2.11it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+    100/200      21.7G     0.9427     0.5474      1.027      1.054     0.5828      1.053        254       1120: 100%|██████████| 7/7 [00:03<00:00,  2.15it/s]
+                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 100%|██████████| 4/4 [00:01<00:00,  3.48it/s]
+55
+                   all         55       2050       0.76      0.679      0.728      0.473
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+    101/200      21.6G     0.8962     0.5116      1.022     0.9818     0.5468      1.054        117       1120: 100%|██████████| 7/7 [00:03<00:00,  1.98it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+    102/200      21.1G     0.9548     0.5455       1.02      1.064     0.5931      1.044         83       1120: 100%|██████████| 7/7 [00:03<00:00,  2.16it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+    103/200      21.1G      0.946     0.5464      1.038       1.04      0.604      1.077        126       1120: 100%|██████████| 7/7 [00:03<00:00,  2.19it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+    104/200      21.5G     0.9933     0.5611      1.064      1.095     0.6169      1.103        119       1120: 100%|██████████| 7/7 [00:03<00:00,  2.18it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+    105/200      21.8G     0.9459     0.5626       1.06      1.053     0.6144      1.095         71       1120: 100%|██████████| 7/7 [00:03<00:00,  2.24it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+    106/200        21G     0.9799     0.5635      1.042      1.092     0.6038      1.085        142       1120: 100%|██████████| 7/7 [00:03<00:00,  1.91it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+    107/200      21.6G     0.9468     0.5441      1.033      1.041     0.5946      1.062        175       1120: 100%|██████████| 7/7 [00:03<00:00,  2.22it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+    108/200      21.9G     0.9144     0.5153      1.003       1.02     0.5396       1.03         78       1120: 100%|██████████| 7/7 [00:03<00:00,  2.11it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+    109/200      21.8G      0.984      0.524      1.075      1.066     0.5606      1.115         85       1120: 100%|██████████| 7/7 [00:03<00:00,  2.19it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+    110/200      22.1G     0.9101     0.5198     0.9985      1.016     0.5578      1.028        242       1120: 100%|██████████| 7/7 [00:03<00:00,  2.19it/s]
+                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 100%|██████████| 4/4 [00:01<00:00,  3.49it/s]
+55
+                   all         55       2050      0.772      0.714      0.768      0.507
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+    111/200      21.2G     0.9077     0.5308      1.019      1.001     0.5647       1.05         61       1120: 100%|██████████| 7/7 [00:03<00:00,  1.95it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+    112/200      20.9G      0.935     0.5323      1.049      1.047     0.5909      1.086         56       1120: 100%|██████████| 7/7 [00:03<00:00,  2.15it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+    113/200      21.1G     0.9176     0.5225       1.03      1.004     0.5561      1.061        194       1120: 100%|██████████| 7/7 [00:03<00:00,  2.15it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+    114/200        22G     0.8937      0.504      1.008     0.9881     0.5234       1.04        189       1120: 100%|██████████| 7/7 [00:03<00:00,  2.18it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+    115/200      22.4G     0.9122     0.5232      1.026      1.003     0.5592       1.06        139       1120: 100%|██████████| 7/7 [00:03<00:00,  2.17it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+    116/200      21.2G     0.9473     0.5239      1.023      1.049     0.5422      1.057        201       1120: 100%|██████████| 7/7 [00:03<00:00,  2.01it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+    117/200      21.1G     0.8791     0.5071      1.005     0.9968     0.5404      1.035        150       1120: 100%|██████████| 7/7 [00:03<00:00,  2.18it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+    118/200      21.7G     0.8727     0.4887      1.023     0.9662     0.5034      1.055        111       1120: 100%|██████████| 7/7 [00:03<00:00,  2.19it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+    119/200      22.9G     0.8715     0.4913       1.01     0.9769      0.513      1.042        149       1120: 100%|██████████| 7/7 [00:03<00:00,  2.17it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+    120/200      22.6G     0.8735     0.4988      1.016     0.9654     0.5128      1.043         76       1120: 100%|██████████| 7/7 [00:03<00:00,  2.16it/s]
+                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 100%|██████████| 4/4 [00:01<00:00,  3.47it/s]
+55
+                   all         55       2050      0.794       0.71      0.764      0.502
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+    121/200      21.3G     0.9113     0.5087      1.029      1.006     0.5261      1.065        162       1120: 100%|██████████| 7/7 [00:03<00:00,  1.80it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+    122/200      21.4G     0.9304     0.5012       1.02       1.04     0.5145      1.059        110       1120: 100%|██████████| 7/7 [00:03<00:00,  2.15it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+    123/200      22.6G     0.9053     0.5124      1.019      1.015     0.5377       1.06        160       1120: 100%|██████████| 7/7 [00:05<00:00,  1.22it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+    124/200      21.5G     0.9048     0.4955       1.01          1     0.5092      1.039        170       1120: 100%|██████████| 7/7 [00:05<00:00,  1.25it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+    125/200      21.9G     0.8934     0.5038      1.009      1.009     0.5378      1.045        277       1120: 100%|██████████| 7/7 [00:05<00:00,  1.34it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+    126/200      21.7G     0.8491      0.483     0.9893     0.9674       0.52      1.026        294       1120: 100%|██████████| 7/7 [00:05<00:00,  1.25it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+    127/200      22.7G     0.8637     0.4895      1.002     0.9882     0.5019      1.039         99       1120: 100%|██████████| 7/7 [00:03<00:00,  1.89it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+    128/200      21.6G     0.8594      0.484      1.003     0.9533     0.4957      1.036        162       1120: 100%|██████████| 7/7 [00:03<00:00,  2.12it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+    129/200      21.6G     0.8618     0.4842     0.9873     0.9585     0.4987      1.018        166       1120: 100%|██████████| 7/7 [00:03<00:00,  2.17it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+    130/200      21.7G     0.8472     0.4866     0.9974      0.933     0.5102      1.025         56       1120: 100%|██████████| 7/7 [00:05<00:00,  1.28it/s]
+                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 100%|██████████| 4/4 [00:01<00:00,  3.50it/s]
+55
+                   all         55       2050      0.789      0.741      0.781      0.511
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+    131/200      22.5G     0.8768     0.4902     0.9886      0.997     0.5205      1.015        153       1120: 100%|██████████| 7/7 [00:03<00:00,  2.10it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+    132/200      21.6G     0.8926     0.4925      1.026     0.9997     0.5118      1.054        104       1120: 100%|██████████| 7/7 [00:03<00:00,  1.91it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+    133/200        22G     0.8386      0.465     0.9662     0.9375     0.4671     0.9949        156       1120: 100%|██████████| 7/7 [00:03<00:00,  2.14it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+    134/200      21.1G     0.8671     0.4792      1.003      0.979     0.4904      1.033        195       1120: 100%|██████████| 7/7 [00:03<00:00,  2.17it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+    135/200      21.4G     0.8689     0.4938      1.005     0.9761     0.5121      1.038         78       1120: 100%|██████████| 7/7 [00:03<00:00,  2.17it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+    136/200      21.8G     0.8454     0.4655     0.9992       0.95     0.4805      1.024        126       1120: 100%|██████████| 7/7 [00:03<00:00,  2.16it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+    137/200      21.8G     0.8927     0.4964      1.022     0.9928     0.5225      1.056         61       1120: 100%|██████████| 7/7 [00:03<00:00,  1.95it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+    138/200      21.8G     0.8689     0.4928       1.01     0.9868     0.5308      1.041        106       1120: 100%|██████████| 7/7 [00:03<00:00,  2.20it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+    139/200      21.6G     0.8309     0.4647     0.9606     0.9532     0.4716     0.9855        169       1120: 100%|██████████| 7/7 [00:03<00:00,  2.12it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+    140/200      20.7G     0.8468      0.471     0.9807      0.957     0.4857      1.009        238       1120: 100%|██████████| 7/7 [00:03<00:00,  2.16it/s]
+                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 100%|██████████| 4/4 [00:01<00:00,  3.48it/s]
+55
+                   all         55       2050      0.754       0.74      0.761      0.503
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+    141/200      22.4G     0.8435     0.4741     0.9666     0.9722     0.4935     0.9926        241       1120: 100%|██████████| 7/7 [00:03<00:00,  2.10it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+    142/200      21.5G      0.873     0.4922     0.9786     0.9867     0.5132      1.003        177       1120: 100%|██████████| 7/7 [00:06<00:00,  1.14it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+    143/200      21.7G     0.8955     0.5138      1.012     0.9921     0.5356       1.05         73       1120: 100%|██████████| 7/7 [00:05<00:00,  1.24it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+    144/200      20.8G     0.8494     0.4669     0.9742     0.9224     0.4634     0.9944         56       1120: 100%|██████████| 7/7 [00:05<00:00,  1.20it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+    145/200        22G     0.8329     0.4649      1.002     0.9208     0.4806      1.028         66       1120: 100%|██████████| 7/7 [00:05<00:00,  1.35it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+    146/200      21.4G     0.8117     0.4449     0.9827     0.9162     0.4474       1.01        218       1120: 100%|██████████| 7/7 [00:05<00:00,  1.25it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+    147/200      20.9G     0.8067     0.4497     0.9927      0.896     0.4621      1.023         68       1120: 100%|██████████| 7/7 [00:03<00:00,  2.18it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+    148/200      21.3G     0.8205     0.4616     0.9988     0.9126     0.4699      1.028        102       1120: 100%|██████████| 7/7 [00:03<00:00,  1.88it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+    149/200      21.1G      0.839     0.4887       0.97     0.9456     0.4996     0.9962        222       1120: 100%|██████████| 7/7 [00:03<00:00,  2.15it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+    150/200      22.4G     0.7896     0.4424     0.9696     0.8884     0.4456     0.9982        105       1120: 100%|██████████| 7/7 [00:05<00:00,  1.18it/s]
+                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 100%|██████████| 4/4 [00:01<00:00,  3.48it/s]
+55
+                   all         55       2050       0.75      0.724      0.756      0.501
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+    151/200      21.3G     0.8295       0.46     0.9763     0.9387     0.4593      1.006        214       1120: 100%|██████████| 7/7 [00:03<00:00,  2.15it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+    152/200      21.1G     0.8687     0.5243      1.034     0.9543     0.5669      1.072         63       1120: 100%|██████████| 7/7 [00:05<00:00,  1.19it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+    153/200      21.2G     0.8145     0.4518     0.9858     0.9133     0.4695      1.016         99       1120: 100%|██████████| 7/7 [00:03<00:00,  1.88it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+    154/200      21.8G     0.8222      0.446     0.9933     0.9157     0.4603       1.02         78       1120: 100%|██████████| 7/7 [00:03<00:00,  1.80it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+    155/200      22.2G     0.7934     0.4499     0.9796     0.8848     0.4531      1.007         83       1120: 100%|██████████| 7/7 [00:03<00:00,  2.14it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+    156/200      21.7G     0.7973     0.4348     0.9696      0.904     0.4215     0.9949        134       1120: 100%|██████████| 7/7 [00:03<00:00,  2.17it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+    157/200        21G     0.8075     0.4443     0.9949     0.8851     0.4401      1.017        131       1120: 100%|██████████| 7/7 [00:05<00:00,  1.18it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+    158/200      21.5G     0.8625     0.4722      1.001     0.9678     0.4943      1.031        140       1120: 100%|██████████| 7/7 [00:04<00:00,  1.69it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+    159/200      21.8G     0.8293     0.4735     0.9952     0.9447      0.499      1.029        183       1120: 100%|██████████| 7/7 [00:03<00:00,  2.19it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+    160/200      22.1G     0.8081     0.4504     0.9636     0.9254     0.4467     0.9876        204       1120: 100%|██████████| 7/7 [00:03<00:00,  1.91it/s]
+                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 100%|██████████| 4/4 [00:01<00:00,  3.12it/s]
+55
+                   all         55       2050      0.781      0.741      0.766      0.509
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+    161/200      21.7G     0.7644     0.4524     0.9613     0.8559      0.471     0.9895         59       1120: 100%|██████████| 7/7 [00:03<00:00,  2.10it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+    162/200      21.4G     0.7929     0.4446     0.9958     0.8659     0.4498       1.02         75       1120: 100%|██████████| 7/7 [00:03<00:00,  2.18it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+    163/200      21.6G     0.8031     0.4525     0.9896     0.8946     0.4492      1.013        145       1120: 100%|██████████| 7/7 [00:05<00:00,  1.21it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+    164/200      20.8G     0.7981     0.4576     0.9911     0.8819     0.4695       1.02         87       1120: 100%|██████████| 7/7 [00:03<00:00,  2.15it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+    165/200      21.4G     0.7974     0.4537     0.9759     0.8971     0.4632      1.004        242       1120: 100%|██████████| 7/7 [00:03<00:00,  2.09it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+    166/200      21.2G     0.7945     0.4446     0.9621     0.9074     0.4363     0.9855        317       1120: 100%|██████████| 7/7 [00:03<00:00,  1.78it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+    167/200      21.3G     0.7903     0.4389     0.9689     0.8867     0.4392     0.9965        100       1120: 100%|██████████| 7/7 [00:03<00:00,  2.15it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+    168/200      21.3G     0.7746      0.441     0.9658     0.8578     0.4359     0.9955        105       1120: 100%|██████████| 7/7 [00:06<00:00,  1.14it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+    169/200      21.5G     0.7976     0.4314     0.9827     0.8927     0.4237      1.011        111       1120: 100%|██████████| 7/7 [00:06<00:00,  1.14it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+    170/200      21.7G      0.802     0.4662     0.9834     0.8902     0.4955      1.006         64       1120: 100%|██████████| 7/7 [00:04<00:00,  1.56it/s]
+                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 100%|██████████| 4/4 [00:01<00:00,  3.40it/s]
+55
+                   all         55       2050      0.757      0.748      0.756      0.508
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+    171/200        22G       0.81     0.4478     0.9913      0.907     0.4456      1.017        109       1120: 100%|██████████| 7/7 [00:05<00:00,  1.21it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+    172/200      21.2G     0.8104     0.4549      0.994     0.8783     0.4464      1.017         85       1120: 100%|██████████| 7/7 [00:03<00:00,  1.90it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+    173/200      20.7G     0.7644     0.4483     0.9872     0.8553      0.463      1.018         76       1120: 100%|██████████| 7/7 [00:03<00:00,  2.12it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+    174/200      22.3G     0.8278       0.47     0.9849     0.9416     0.4938      1.016        254       1120: 100%|██████████| 7/7 [00:03<00:00,  2.16it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+    175/200      22.4G     0.7905     0.4508     0.9856     0.8794     0.4376      1.014        106       1120: 100%|██████████| 7/7 [00:06<00:00,  1.11it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+    176/200        22G     0.7727     0.4342     0.9817     0.8717     0.4326      1.011         88       1120: 100%|██████████| 7/7 [00:05<00:00,  1.21it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+    177/200      21.8G     0.7839     0.4462     0.9756     0.8969       0.45     0.9973         73       1120: 100%|██████████| 7/7 [00:04<00:00,  1.68it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+    178/200      22.6G     0.8105     0.4528     0.9789     0.9104     0.4481      1.009        141       1120: 100%|██████████| 7/7 [00:05<00:00,  1.20it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+    179/200      22.3G     0.7632     0.4324     0.9605       0.87     0.4198     0.9798        261       1120: 100%|██████████| 7/7 [00:03<00:00,  2.14it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+    180/200      20.8G      0.756      0.433     0.9561     0.8624     0.4313      0.977        111       1120: 100%|██████████| 7/7 [00:03<00:00,  2.16it/s]
+                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 100%|██████████| 4/4 [00:01<00:00,  3.47it/s]
+55
+                   all         55       2050      0.759      0.734      0.748      0.499
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+    181/200      22.3G     0.7749     0.4484     0.9587     0.8701     0.4404     0.9846         69       1120: 100%|██████████| 7/7 [00:03<00:00,  2.13it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+    182/200      21.9G     0.7487     0.4229     0.9764     0.8281     0.4187      1.005         58       1120: 100%|██████████| 7/7 [00:05<00:00,  1.18it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+    183/200      21.7G     0.7512     0.4195     0.9614     0.8361     0.4082     0.9865        111       1120: 100%|██████████| 7/7 [00:05<00:00,  1.23it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+    184/200      21.8G     0.7671     0.4395     0.9597     0.8827     0.4519     0.9831        186       1120: 100%|██████████| 7/7 [00:05<00:00,  1.17it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+    185/200      21.6G     0.7622     0.4393     0.9747     0.8546     0.4359     0.9999         80       1120: 100%|██████████| 7/7 [00:05<00:00,  1.32it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+    186/200      20.9G     0.7562     0.4324     0.9916     0.8328     0.4369      1.021        140       1120: 100%|██████████| 7/7 [00:05<00:00,  1.24it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+    187/200        22G     0.7426     0.4279     0.9679     0.8269     0.4234     0.9883         49       1120: 100%|██████████| 7/7 [00:03<00:00,  2.17it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+    188/200      21.4G     0.7856     0.4359      0.977     0.8679     0.4433      1.003        232       1120: 100%|██████████| 7/7 [00:03<00:00,  2.17it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+    189/200        23G     0.7661     0.4283     0.9654     0.8586     0.4243     0.9931         95       1120: 100%|██████████| 7/7 [00:06<00:00,  1.08it/s]
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+    190/200        23G     0.7592     0.4237     0.9579     0.8575     0.4235       0.98        160       1120: 100%|██████████| 7/7 [00:06<00:00,  1.16it/s]
+                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 100%|██████████| 4/4 [00:01<00:00,  3.44it/s]
+55
+                   all         55       2050      0.754      0.754      0.761      0.506
+Closing dataloader mosaic
+/home/ihebri/data/layout-kb/_src/DocLayout-YOLO/doclayout_yolo/data/augment.py:846: UserWarning: Argument(s) 'quality_lower' are not valid for transform ImageCompression
+  A.ImageCompression(quality_lower=75, p=0.0),
+/home/ihebri/data/layout-kb/_envs/e-b2-04-doclayout-yolo/lib/python3.10/site-packages/albumentations/core/composition.py:331: UserWarning: Got processor for bboxes, but no transform to process it.
+  self._set_keys()
+[34m[1malbumentations: [0mBlur(p=0.01, blur_limit=(3, 7)), MedianBlur(p=0.01, blur_limit=(3, 7)), ToGray(p=0.01, method='weighted_average', num_output_channels=3), CLAHE(p=0.01, clip_limit=(1.0, 4.0), tile_grid_size=(8, 8))
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+    191/200      21.1G      0.788     0.4879     0.9693     0.8606     0.5237     0.9956         46       1120: 100%|██████████| 7/7 [00:03<00:00,  2.07it/s]
+                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 100%|██████████| 4/4 [00:01<00:00,  3.30it/s]
+55
+                   all         55       2050      0.787      0.721      0.761      0.506
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+    192/200      20.9G     0.8054     0.4412     0.9721     0.8813     0.4401      1.003        100       1120: 100%|██████████| 7/7 [00:03<00:00,  2.16it/s]
+                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 100%|██████████| 4/4 [00:01<00:00,  3.44it/s]
+55
+                   all         55       2050       0.79      0.729      0.762      0.509
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+    193/200        21G     0.8163      0.458     0.9668     0.8989     0.4602     0.9979         65       1120: 100%|██████████| 7/7 [00:03<00:00,  2.10it/s]
+                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 100%|██████████| 4/4 [00:01<00:00,  3.46it/s]
+55
+                   all         55       2050      0.767      0.739      0.761      0.507
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+    194/200      20.3G     0.7909     0.4317     0.9484      0.881     0.4192     0.9746        170       1120: 100%|██████████| 7/7 [00:03<00:00,  2.19it/s]
+                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 100%|██████████| 4/4 [00:01<00:00,  3.51it/s]
+55
+                   all         55       2050       0.76      0.734      0.761      0.507
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+    195/200      21.1G     0.8063     0.4504     0.9655     0.8897     0.4533     0.9967         68       1120: 100%|██████████| 7/7 [00:03<00:00,  2.17it/s]
+                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 100%|██████████| 4/4 [00:01<00:00,  3.46it/s]
+55
+                   all         55       2050      0.772      0.719      0.759      0.505
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+    196/200        21G     0.7859     0.4253     0.9408     0.8772     0.4327     0.9681         78       1120: 100%|██████████| 7/7 [00:03<00:00,  2.14it/s]
+                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 100%|██████████| 4/4 [00:01<00:00,  3.50it/s]
+55
+                   all         55       2050      0.789      0.708      0.758      0.503
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+    197/200      21.1G     0.8217     0.4511     0.9623     0.9032     0.4657     0.9922         61       1120: 100%|██████████| 7/7 [00:03<00:00,  2.15it/s]
+                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 100%|██████████| 4/4 [00:01<00:00,  2.95it/s]
+55
+                   all         55       2050      0.787      0.709      0.757      0.501
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+    198/200      20.3G     0.7363     0.4387     0.9322     0.8255     0.4512     0.9532         48       1120: 100%|██████████| 7/7 [00:03<00:00,  2.05it/s]
+                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 100%|██████████| 4/4 [00:01<00:00,  3.11it/s]
+55
+                   all         55       2050      0.787      0.709      0.757      0.501
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+    199/200      20.9G     0.8198     0.4543     0.9825     0.8901     0.4326      1.015         39       1120: 100%|██████████| 7/7 [00:03<00:00,  2.13it/s]
+                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 100%|██████████| 4/4 [00:01<00:00,  3.48it/s]
+55
+                   all         55       2050      0.783      0.699      0.752      0.497
+
+      Epoch    GPU_mem     box_om     cls_om     dfl_om     box_oo     cls_oo     dfl_oo  Instances       Size
+    200/200        21G     0.7768     0.4393     0.9508     0.8635     0.4094      0.989         55       1120: 100%|██████████| 7/7 [00:03<00:00,  2.15it/s]
+                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 100%|██████████| 4/4 [00:01<00:00,  3.48it/s]
+55
+                   all         55       2050      0.764      0.722      0.753      0.498
+
+200 epochs completed in 0.409 hours.
+Optimizer stripped from /home/ihebri/data/layout-kb/_checkpoints/E-B7-03/20261128-experimenter-doclayout-yolo-ft-doclaynet-horae-lsv2-n50-d2/train/yolov10m-doclayout_e-b7-03_20261128_experimenter_doclayout_yolo_ft_doclaynet_horae_lsv2_n50_d2_epoch200_imgsz1120_bs8_pretrain_unknown/weights/last.pt, 40.7MB
+Optimizer stripped from /home/ihebri/data/layout-kb/_checkpoints/E-B7-03/20261128-experimenter-doclayout-yolo-ft-doclaynet-horae-lsv2-n50-d2/train/yolov10m-doclayout_e-b7-03_20261128_experimenter_doclayout_yolo_ft_doclaynet_horae_lsv2_n50_d2_epoch200_imgsz1120_bs8_pretrain_unknown/weights/best.pt, 40.6MB
+
+Validating /home/ihebri/data/layout-kb/_checkpoints/E-B7-03/20261128-experimenter-doclayout-yolo-ft-doclaynet-horae-lsv2-n50-d2/train/yolov10m-doclayout_e-b7-03_20261128_experimenter_doclayout_yolo_ft_doclaynet_horae_lsv2_n50_d2_epoch200_imgsz1120_bs8_pretrain_unknown/weights/best.pt...
+Ultralytics YOLOv0.0.2 🚀 Python-3.10.12 torch-2.4.1+cu121 CUDA:1 (NVIDIA A100-SXM4-40GB, 40446MiB)
+                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 100%|██████████| 4/4 [00:03<00:00,  1.29it/s]
+55
+                   all         55       2050      0.752      0.758      0.765      0.504
+           single_page         55         80      0.744        0.9      0.896      0.711
+                  text         55         83      0.867      0.699      0.769      0.626
+             text_line         55       1214       0.81      0.817      0.807      0.446
+           rubrication         55         64      0.671      0.516      0.563      0.281
+             miniature         55         20       0.65       0.85      0.774      0.666
+               initial         55        341       0.77      0.809      0.794      0.371
+            decoration         55        248      0.754      0.718      0.754      0.431
+Speed: 0.2ms preprocess, 46.1ms inference, 0.5ms postprocess per image
+Results saved to [1m/home/ihebri/data/layout-kb/_checkpoints/E-B7-03/20261128-experimenter-doclayout-yolo-ft-doclaynet-horae-lsv2-n50-d2/train/yolov10m-doclayout_e-b7-03_20261128_experimenter_doclayout_yolo_ft_doclaynet_horae_lsv2_n50_d2_epoch200_imgsz1120_bs8_pretrain_unknown[0m
+wrote 25639 detections for 109 images to /home/ihebri/data/layout-kb/_checkpoints/E-B7-03/20261128-experimenter-doclayout-yolo-ft-doclaynet-horae-lsv2-n50-d2/pred_native.json in 26 s (4.19 img/s)
+named-from-coco: 25639 boxes
+{"mapped": [1505, 16425], "agnostic": [4366, 25639], "agnostic-blocks": [1505, 16425], "native": [4366, 25639]}
+loading annotations into memory...
+Done (t=0.01s)
+creating index...
+index created!
+Loading and preparing results...
+DONE (t=0.03s)
+creating index...
+index created!
+Running per image evaluation...
+Evaluate annotation type *bbox*
+DONE (t=1.46s).
+Accumulating evaluation results...
+DONE (t=0.12s).
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.458
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.702
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.472
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = -1.000
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.125
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.466
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.285
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.565
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.630
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = -1.000
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.262
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.639
+
+mAP@[.5:.95] 45.79  mAP@.5 70.18
+  text            74.33
+  rubrication     12.45
+  miniature       59.43
+  initial         41.72
+  decoration      41.0
+wrote /home/ihebri/Projects/post-icdar/layout-kb/runs/20261128-experimenter-doclayout-yolo-ft-doclaynet-horae-lsv2-n50-d2/score_mapped.json
+loading annotations into memory...
+Done (t=0.02s)
+creating index...
+index created!
+Loading and preparing results...
+DONE (t=0.02s)
+creating index...
+index created!
+Running per image evaluation...
+Evaluate annotation type *bbox*
+DONE (t=6.40s).
+Accumulating evaluation results...
+DONE (t=0.06s).
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.417
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.814
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.356
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = -1.000
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.112
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.424
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.017
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.145
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.564
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = -1.000
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.255
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.572
+
+mAP@[.5:.95] 41.68  mAP@.5 81.37
+  region          41.68
+wrote /home/ihebri/Projects/post-icdar/layout-kb/runs/20261128-experimenter-doclayout-yolo-ft-doclaynet-horae-lsv2-n50-d2/score_agnostic.json
+loading annotations into memory...
+Done (t=0.01s)
+creating index...
+index created!
+Loading and preparing results...
+DONE (t=0.03s)
+creating index...
+index created!
+Running per image evaluation...
+Evaluate annotation type *bbox*
+DONE (t=2.26s).
+Accumulating evaluation results...
+DONE (t=0.06s).
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.417
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.744
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.400
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = -1.000
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.111
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.440
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.050
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.344
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.574
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = -1.000
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.270
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.595
+
+mAP@[.5:.95] 41.74  mAP@.5 74.42
+  region          41.74
+wrote /home/ihebri/Projects/post-icdar/layout-kb/runs/20261128-experimenter-doclayout-yolo-ft-doclaynet-horae-lsv2-n50-d2/score_agnostic-blocks.json
+loading annotations into memory...
+Done (t=0.02s)
+creating index...
+index created!
+Loading and preparing results...
+DONE (t=0.02s)
+creating index...
+index created!
+Running per image evaluation...
+Evaluate annotation type *bbox*
+DONE (t=4.71s).
+Accumulating evaluation results...
+DONE (t=0.17s).
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.493
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.749
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.500
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = -1.000
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.141
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.498
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.275
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.558
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.660
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = -1.000
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.292
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.666
+
+mAP@[.5:.95] 49.27  mAP@.5 74.93
+  single_page     74.3
+  text            74.33
+  text_line       41.64
+  rubrication     12.45
+  miniature       59.43
+  initial         41.72
+  decoration      41.0
+wrote /home/ihebri/Projects/post-icdar/layout-kb/runs/20261128-experimenter-doclayout-yolo-ft-doclaynet-horae-lsv2-n50-d2/score_native.json

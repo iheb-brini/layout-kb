@@ -1,0 +1,40 @@
+experiment: "E-B7-03"
+tier: "T2"
+machine: "DGX"
+run_id: "20261128-experimenter-doclayout-yolo-ft-doclaynet-horae-lsv2-n50-d2"
+kind: "ft"
+method: "doclayout-yolo-ft-doclaynet"
+dataset: "horae-lsv2"
+smoke: false
+test:
+  gt: "/home/ihebri/data/layout-kb/horae-lsv2/coco/test.json"
+  pages: 109
+  split_file: "experiments/E-B7-03/splits/horae-lsv2.json"
+mapping: "experiments/E-B7-03/mapping_horae-lsv2.json"
+scorer: "experiments/E-B2-02/eval_coco.py (pycocotools COCOeval bbox, default params, maxDets 100)"
+views: ["mapped", "agnostic", "agnostic-blocks (HORAE only)", "native (fine-tuned only)"]
+train:
+  recipe: "E-B2-04 train_yolo.sh: DocLayout-YOLO train.py (assets/script.sh line 17 options)"
+  code: "https://github.com/opendatalab/DocLayout-YOLO.git@32a8ec276b3d79bf40561c4bc4b8e21ef32ac6fd"
+  init: "doclaynet"
+  init_weights: "/home/ihebri/data/layout-kb/_weights/E-B2-04/doclayout_yolo_doclaynet_imgsz1120_docsynth_pretrain.pt"
+  gt: "/home/ihebri/data/layout-kb/horae-lsv2/coco/train_n50_d2.json"
+  pages: 50
+  size: "n50"
+  draw: "d2"
+  epochs: 200
+  val_period: 10
+  imgsz: 1120
+  batch: 8
+  nbs: 64
+  optimizer: "SGD"
+  lr0: 0.02
+  workers: 4
+  image_copies: "longest side 1600 px (prep_data.py yolo-images)"
+val:
+  gt: "/home/ihebri/data/layout-kb/horae-lsv2/coco/val.json"
+eval:
+  predictor: "experiments/E-B2-04/predict_yolo.py"
+  imgsz: 1120
+  conf: 0.001
+  max_det: 300

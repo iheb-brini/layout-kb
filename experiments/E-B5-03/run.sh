@@ -68,7 +68,7 @@ start_run() {  # sets RUN, PRED
   : > "$RUN/command.txt"
   {
     echo "# env: $ENV"; "$PYE" --version; "$PYE" -m pip freeze
-    echo; echo "# nvidia-smi"; nvidia-smi | head -n 12
+    echo; echo "# nvidia-smi"; nvidia-smi | sed -n 1,12p
     echo "CUDA_VISIBLE_DEVICES=${CUDA_VISIBLE_DEVICES:-unset}"
     echo; echo "# code"
     echo "layout-kb commit: $(git -C "$KB_ROOT" rev-parse HEAD 2>/dev/null || echo unknown)"
@@ -95,7 +95,11 @@ tatr_eval() {  # data_type weights out_file [extra args]
   [[ "$TATR_EVAL" == 1 ]] || return 0
   local lim=(); [[ "$LIMIT_PAGES" != 0 ]] && lim=(--test_max_size "$LIMIT_PAGES")
   printf 'cd %q && ' "$TATR_SRC/src" >> "$RUN/command.txt"
-  (cd "$TATR_SRC/src" && cmd "$PYE" main.py --mode eval --data_type "$dt" --config_file "${dt}_config.json" \
+  # E-B5-03 fix (DGX 2026-11-29): src/eval.py forks a multiprocessing.Pool for GriTS after CUDA/DataLoader
+  # threads exist; the forked workers deadlocked (futex, 0 s CPU). Run main.py unchanged under the
+  # "spawn" start method instead (verified: same code path completes).
+  local SPAWN=(-c 'import multiprocessing as m, runpy, sys; m.set_start_method("spawn"); sys.argv = sys.argv[1:]; runpy.run_path("main.py", run_name="__main__")')
+  (cd "$TATR_SRC/src" && cmd "$PYE" "${SPAWN[@]}" main.py --mode eval --data_type "$dt" --config_file "${dt}_config.json" \
      --data_root_dir "$PREP/tatr_$( [[ $dt == detection ]] && echo det || echo str )" --model_load_path "$w" \
      --device cuda --batch_size 2 --num_workers "$NUM_WORKERS" "${lim[@]}" "$@") > "$out" 2>&1 \
      || echo "WARNING: TATR main.py --mode eval failed, see $out"
@@ -132,7 +136,8 @@ score_structure() {  # weights method pad
   glosat_eval eval_ICDAR_wF1.py "$RUN/glosat_cells_wf1_coarse.txt" "$GT_COARSE_DIR" "$PRED/icdar_coarse"
   glosat_eval eval_rows_n_cols_only.py "$RUN/glosat_rowcol_coarse.txt" "$GT_COARSE_DIR" "$PRED/icdar_coarse" --IoU_threshold 0.5
   tatr_eval structure "$w" "$RUN/tatr_eval.txt" --table_words_dir "$PREP/tatr_str/words" \
-      --eval_pool_size "$POOL" --metrics_save_filepath "$PRED/tatr_eval_per_table.json"
+      --eval_pool_size "$POOL" --metrics_save_filepath "$PRED/tatr_eval_per_table.json" \
+      --eval_step 1000000  # one GriTS pool at the end instead of one per batch (spawned pools cost ~8 s each)
 }
 
 finish_metrics() {  # kind seconds  (kind = detection | structure)

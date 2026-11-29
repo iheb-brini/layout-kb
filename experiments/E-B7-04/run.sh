@@ -50,7 +50,9 @@ for ms in $MANUSCRIPTS; do
 done
 read -r -a LANES <<< "$GPUS"
 NL=${#LANES[@]}
-SUM_ID="${RUN_DATE}-experimenter-e-b7-04-summary$( [ "$SMOKE" = 1 ] && echo -smoke)"
+# Run fix 2026-11-29: "|| true" because under set -e a false test in this assignment's
+# command substitution made run.sh exit silently (status 1) whenever SMOKE=0.
+SUM_ID="${RUN_DATE}-experimenter-e-b7-04-summary$( [ "$SMOKE" = 1 ] && echo -smoke || true)"
 SUM_DIR="$KB_ROOT/runs/$SUM_ID"
 mkdir -p "$SUM_DIR"
 JOBLOG="$SUM_DIR/jobs.tsv"

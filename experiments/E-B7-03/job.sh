@@ -26,6 +26,10 @@ LIMIT_ARGS=(); [ "$LIMIT" != 0 ] && LIMIT_ARGS=(--limit "$LIMIT")
 SMOKE=false; [ "$SHORT" = "1" ] && SMOKE=true
 export CUDA_VISIBLE_DEVICES="${CUDA_VISIBLE_DEVICES:-0}"
 case "$CUDA_VISIBLE_DEVICES" in *,*) die "job.sh uses one GPU: set CUDA_VISIBLE_DEVICES to one index" ;; esac
+# Device: DocLayout-YOLO's select_device() writes its --device value into CUDA_VISIBLE_DEVICES
+# ('cuda:0' -> '0'), so '0' sent every YOLO job to physical GPU 0 whatever the worker's GPU (two jobs OOM'd
+# there on the DGX, 2026-11-28). YOLO calls get the physical index; HF and Paddle keep cuda:0 / gpu:0.
+YOLO_DEV="$CUDA_VISIBLE_DEVICES"
 command -v nvidia-smi >/dev/null || die "nvidia-smi not found: this job needs a GPU"
 [ -x "$PY_STD" ] || die "missing $PY_STD; run experiments/E-B2-02/setup.sh"
 
@@ -146,7 +150,7 @@ work_zs() {
     export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1                # as E-B2-02/run.sh
     run_cmd "$ENVS/E-B2-02-$METHOD/bin/python" "$B202/predict.py" --method "$METHOD" \
       --gt "$DS_COCO/test_doclaynet_space.json" --images "$DS_IMAGES" --weights "$ZS_WEIGHTS" \
-      --out "$CK/pred_doclaynet_space.json" --device cuda:0 --batch "${ZS_BATCH:-8}" "${ZS_ARGS[@]}" "${LIMIT_ARGS[@]}"
+      --out "$CK/pred_doclaynet_space.json" --device "$([ "$METHOD" = doclayout-yolo ] && echo "$YOLO_DEV" || echo cuda:0)" --batch "${ZS_BATCH:-8}" "${ZS_ARGS[@]}" "${LIMIT_ARGS[@]}"
     t1=$(date +%s)
     cp "$CK/pred_doclaynet_space.json.stats.json" "$RUN/predict_stats.json"
     run_cmd "$PY_STD" "$PACK_DIR/views.py" named-from-coco --pred "$CK/pred_doclaynet_space.json" \
@@ -167,15 +171,28 @@ work_ft() {
   cp "$CK/data/dataset.yaml" "$SRC_YOLO/doclayout_yolo/cfg/datasets/$DATA_NAME.yaml"
   cp "$CK/data/dataset.yaml" "$RUN/dataset.yaml"
   echo "cp $CK/data/dataset.yaml $SRC_YOLO/doclayout_yolo/cfg/datasets/$DATA_NAME.yaml" >> "$CMD_TXT"
-  echo "cd $CK  # cwd of train.py: the AMP check downloads yolov8n.pt here" >> "$CMD_TXT"
+  # AMP check (doclayout_yolo/utils/checks.py check_amp): the fork's download URL is github.com/doclayout_yolo/
+  # assets/... (renamed from ultralytics/assets; does not exist), so the job failed with FileNotFoundError
+  # 'yolov8n.pt' on the DGX, 2026-11-28. setup.sh now fetches the real file from ultralytics/assets once; it is
+  # copied into cwd here. It pickles 'ultralytics' classes, so loading it raises ModuleNotFoundError, which
+  # check_amp catches ("checks skipped", amp stays True). YOLO_AUTOINSTALL=false stops the fork from trying to
+  # pip-install ultralytics into the venv on that error.
+  [ -f "$W_YOLOV8N" ] || die "missing $W_YOLOV8N (re-run setup.sh)"
+  cp "$W_YOLOV8N" "$CK/yolov8n.pt"
+  export YOLO_AUTOINSTALL=false
+  echo "cp $W_YOLOV8N $CK/yolov8n.pt; export YOLO_AUTOINSTALL=false" >> "$CMD_TXT"
+  echo "cd $CK  # cwd of train.py: the AMP check loads yolov8n.pt from here" >> "$CMD_TXT"
   t0=$(date +%s)
   # UNVERIFIED: that the fork transfers the 11-class DocLayNet head into this dataset's nc (standard
   # Ultralytics behaviour when data has another nc); look for the "Transferred" line in log.txt.
   # Options of the published DocLayNet command (DocLayout-YOLO assets/script.sh line 17, as E-B2-04
   # train_yolo.sh) except --data, --epoch, --batch-size, --project, --device, --pretrain, --val-period.
-  ( cd "$CK" && run_cmd "$PY_YOLO" "$SRC_YOLO/train.py" --data "$DATA_NAME" --model m-doclayout --epoch "$EP" \
+  # --save-period -1: train.py defaults to 10, which kept a 154 MB epochNN.pt every 10 epochs (3 GB for a 200-epoch
+  # run) and filled the owner's quota on the DGX, 2026-11-28. Only best.pt is used; best.pt and last.pt are still written.
+  # train_nofuse.py runs train.py unchanged but keeps final_eval from fusing G2L_CRM (see that file).
+  ( cd "$CK" && run_cmd "$PY_YOLO" "$PACK_DIR/train_nofuse.py" "$SRC_YOLO/train.py" --data "$DATA_NAME" --model m-doclayout --epoch "$EP" \
       --image-size 1120 --batch-size "$BATCH" --project "$CK/train" --plot 1 --optimizer SGD --lr0 0.02 \
-      --pretrain "$INIT_W" --device 0 --workers "$WORKERS" --val-period "$VP" )
+      --pretrain "$INIT_W" --device "$YOLO_DEV" --workers "$WORKERS" --val-period "$VP" --save-period -1 )
   t1=$(date +%s)
   rm -f "$SRC_YOLO/doclayout_yolo/cfg/datasets/$DATA_NAME.yaml"
   best=$(find "$CK/train" -path '*/weights/best.pt' | head -n 1 || true)
@@ -184,7 +201,7 @@ work_ft() {
   [ -n "$best" ] || { echo "no best.pt under $CK/train"; return 1; }
   state checkpoint "$best"
   run_cmd "$PY_YOLO" "$B204/predict_yolo.py" --weights "$best" --gt "$TEST_GT" --img-dir "$DS_IMAGES" \
-    --out "$CK/pred_native.json" --imgsz 1120 --device 0 "${LIMIT_ARGS[@]}"
+    --out "$CK/pred_native.json" --imgsz 1120 --device "$YOLO_DEV" "${LIMIT_ARGS[@]}"
   t2=$(date +%s)
   run_cmd "$PY_STD" "$PACK_DIR/views.py" named-from-coco --pred "$CK/pred_native.json" --cats "$TEST_GT" --out "$CK/named.json"
   score_views native
@@ -199,7 +216,10 @@ RC=${PIPESTATUS[0]}
 set -e
 WALL=$(( $(date +%s) - T_START ))
 [ "$KIND" = ft ] && rm -f "$SRC_YOLO/doclayout_yolo/cfg/datasets/$DATA_NAME.yaml"
-trim_log "$LOG" "$RUN/log.txt"
+# YOLO progress bars redraw with \r, so one "line" holds a whole epoch; keep only the last redraw
+# of each line before trimming, or log.txt reaches ~12 MB on TextBite all.
+sed -e 's/.*\r//' "$LOG" > "$CK/log_collapsed.txt"
+trim_log "$CK/log_collapsed.txt" "$RUN/log.txt"
 
 # ---------------------------------------------------------------- metrics.json, notes.md
 SCORE_ARGS=()

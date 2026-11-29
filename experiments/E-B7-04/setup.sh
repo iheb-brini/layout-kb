@@ -45,6 +45,11 @@ CBAD_JAR_SHA256="ede5b057efec80d548e280041234b0c5c567f98ab75cdc4215355532b98df44
 # smp 0.5.0 (2025-04-17) requires torch>=1.8, timm>=0.9, safetensors>=0.3.1, huggingface-hub>=0.24.
 U_PINS=(torch==2.14.1 torchvision==0.29.1 segmentation-models-pytorch==0.5.0 timm==1.0.30
         safetensors==0.8.0 numpy==2.5.4 pillow==12.3.0)
+# Run fix 2026-11-29 (DGX): U_TORCH_INDEX installs torch/torchvision from a PyTorch wheel index
+# first (e.g. https://download.pytorch.org/whl/cu126; PyPI's default CUDA build needs a newer
+# driver than 555 = CUDA 12.5). numpy 2.5.4 requires Python >= 3.12 (PyPI requires_python);
+# on an older venv python the pin falls back to numpy==2.2.6 (last release for Python 3.10).
+U_TORCH_INDEX="${U_TORCH_INDEX:-}"
 
 # Encoder weights named by smp 0.5.0 (encoders/resnet.py: smp-hub/resnet34.imagenet at this
 # revision); size and sha256 from the Hugging Face API (?blobs=true). Model card licence: "other".
@@ -120,13 +125,26 @@ if [ ! -x "$UENV/bin/python" ]; then
   "$PY" -m venv "$UENV" || fail "venv creation failed (Debian/Ubuntu: apt install ${PY}-venv)"
 fi
 UPY="$UENV/bin/python"
-have=$("$UPY" -c 'import importlib.metadata as m; print(m.version("segmentation-models-pytorch"), m.version("torch"))' 2>/dev/null || true)
+have=$("$UPY" -c 'import importlib.metadata as m; print(m.version("segmentation-models-pytorch"), m.version("torch").split("+")[0])' 2>/dev/null || true)
 if [ "$have" != "0.5.0 2.14.1" ]; then
+  if ! "$UPY" -c 'import sys; raise SystemExit(0 if sys.version_info[:2] >= (3, 12) else 1)'; then
+    U_PINS=("${U_PINS[@]/numpy==2.5.4/numpy==2.2.6}")
+    log "venv python < 3.12: numpy pin lowered to 2.2.6 (numpy 2.5.4 requires Python >= 3.12)"
+  fi
   log "installing ${U_PINS[*]}"
   "$UPY" -m pip install --upgrade pip
+  if [ -n "$U_TORCH_INDEX" ]; then
+    # exact local version (e.g. 2.14.1+cu126) so no later pip call can swap in PyPI's CUDA build
+    lt="+${U_TORCH_INDEX%/}"; lt="${lt##*/}"; lt="+${lt#+}"
+    U_PINS=("${U_PINS[@]/torch==2.14.1/torch==2.14.1$lt}")
+    U_PINS=("${U_PINS[@]/torchvision==0.29.1/torchvision==0.29.1$lt}")
+    log "installing torch==2.14.1$lt torchvision==0.29.1$lt from $U_TORCH_INDEX"
+    "$UPY" -m pip install --index-url "$U_TORCH_INDEX" "torch==2.14.1$lt" "torchvision==0.29.1$lt" \
+      || fail "pip install of torch/torchvision from $U_TORCH_INDEX failed"
+  fi
   # UNVERIFIED: that the default PyPI torch 2.14.1 wheel (CUDA build chosen by pip) suits the
   # DGX driver. If not, add --index-url https://download.pytorch.org/whl/<cuXYZ> for torch/torchvision.
-  "$UPY" -m pip install "${U_PINS[@]}" || fail "pip install of the U-Net pins failed"
+  "$UPY" -m pip install ${U_TORCH_INDEX:+--extra-index-url "$U_TORCH_INDEX"} "${U_PINS[@]}" || fail "pip install of the U-Net pins failed"
   "$UPY" -m pip freeze > "$UENV/requirements.lock"
   log "wrote $UENV/requirements.lock"
 fi

@@ -1,0 +1,17 @@
+experiment: E-B7-04
+tier: T2
+machine: DGX
+kind: summary
+gpus: "3"
+smoke: 0
+methods: "kraken"
+zero_shot: 1
+manuscripts: "CB55 CSG18 CSG863"
+sizes: "3 10 all"
+seeds_3_pages: "0 1 2"
+kraken_steps: 1000
+unet_steps: 3000
+unet_init: auto
+# Added after the run: run.sh above ran the kraken + kraken0 phase only (GPU 3). The 15 U-Net runs
+# ran separately (GPUs 1, 4, 6, 7) via unet_lane_claim.sh -> run_one.sh, unet_init imagenet (owner-placed weights).
+phases: {kraken: {gpus: "3", via: run.sh}, unet: {gpus: "1 4 6 7", via: unet_lane_claim.sh, unet_init: imagenet, cpu_jobs: 4}}

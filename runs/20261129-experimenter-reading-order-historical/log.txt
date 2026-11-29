@@ -1,0 +1,83 @@
+=== 2026-11-29T11:13:49+01:00 E-B4-03 20261129-experimenter-reading-order-historical datasets:textbite LIMIT=0 GPU_IDS=0 PVL_MAX_PAGES=225
+................/home/ihebri/Projects/post-icdar/layout-kb/experiments/E-B4-03/ro_data.py:314: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpzq3mqo4v/annotations/book_1_unified.json' mode='r' encoding='utf-8'>
+  for r in json.load(open(f, encoding="utf-8")):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+...../home/ihebri/Projects/post-icdar/layout-kb/experiments/E-B4-03/pvl_match.py:41: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp6j0rkmo2/raw/46f8bd1b2dd44bdc17bd87055fc4519399ad30cd/p1_res.json' mode='r' encoding='utf-8'>
+  raw = json.load(open(files[0], encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ihebri/Projects/post-icdar/layout-kb/experiments/E-B4-03/pvl_match.py:80: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp6j0rkmo2/pages.jsonl' mode='r' encoding='utf-8'>
+  for line in open(a.pages, encoding="utf-8"):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+PaddleOCR-VL rows for 1 pages (0 without result JSON) -> /tmp/tmp6j0rkmo2/pvl.jsonl
+.........
+----------------------------------------------------------------------
+Ran 30 tests in 0.008s
+
+OK
+{
+ "gt_items": 16397,
+ "gt_pairs": 5943,
+ "images": 964,
+ "pages_without_pairs": 124,
+ "pages_written": 964,
+ "relations": 4113
+}
+prepare textbite: 0 warning line(s) in /home/ihebri/data/layout-kb/_preds/E-B4-03/20261129-experimenter-reading-order-historical/prepare_textbite.err
+rule-based orders written for 964 pages x 6 methods -> /home/ihebri/data/layout-kb/_preds/E-B4-03/20261129-experimenter-reading-order-historical/rules_textbite.jsonl
+selected 225 pages
+--- PaddleOCR-VL shard 0 (tail)
+shard 0: 80/225 pages, 126.45 s/page
+shard 0: 88/225 pages, 139.15 s/page
+shard 0: 96/225 pages, 134.37 s/page
+shard 0: 104/225 pages, 138.75 s/page
+shard 0: 112/225 pages, 144.28 s/page
+shard 0: 120/225 pages, 153.06 s/page
+shard 0: 128/225 pages, 148.91 s/page
+shard 0: 136/225 pages, 149.67 s/page
+shard 0: 144/225 pages, 146.32 s/page
+shard 0: 152/225 pages, 141.25 s/page
+shard 0: 160/225 pages, 142.69 s/page
+shard 0: 168/225 pages, 141.64 s/page
+shard 0: 176/225 pages, 141.15 s/page
+shard 0: 184/225 pages, 138.90 s/page
+shard 0: 192/225 pages, 137.68 s/page
+shard 0: 200/225 pages, 139.56 s/page
+shard 0: 208/225 pages, 138.68 s/page
+shard 0: 216/225 pages, 138.95 s/page
+shard 0: 224/225 pages, 143.78 s/page
+shard 0: 225/225 pages, 144.91 s/page
+PaddleOCR-VL rows for 225 pages (0 without result JSON) -> /home/ihebri/data/layout-kb/_preds/E-B4-03/20261129-experimenter-reading-order-historical/pvl_textbite.jsonl
+WARNING: prediction file missing, skipped: /home/ihebri/data/layout-kb/_preds/E-B4-03/20261129-experimenter-reading-order-historical/lr_textbite.jsonl
+textbite   columns                      pages=840 tau=0.8612939627358912 ned=0.08128379177296115 exact=0.8166666666666667
+textbite   columns-rtl                  pages=840 tau=0.24831776342488887 ned=0.3741802323157273 exact=0.3345238095238095
+textbite   columns@pvl-matched          pages=153 tau=0.9246498599439775 ned=0.046725242803674176 exact=0.9150326797385621
+textbite   naive                        pages=840 tau=0.36900293862004246 ned=0.3289676796274272 exact=0.3821428571428571
+textbite   naive-rtl                    pages=840 tau=0.351634249603813 ned=0.3384421324855268 exact=0.37023809523809526
+textbite   naive@pvl-matched            pages=153 tau=0.2721595927357515 ned=0.3693454175728199 exact=0.45751633986928103
+textbite   paddleocr-vl                 pages=153 tau=0.9866479925303454 ned=0.009371782901194664 exact=0.9607843137254902
+textbite   xycut                        pages=840 tau=0.8015387096685059 ned=0.1075463941431769 exact=0.7226190476190476
+textbite   xycut-rtl                    pages=840 tau=0.22255116005588507 ned=0.39679538354772853 exact=0.30833333333333335
+# E-B4-03 reading order on historical pages
+
+## What was run
+- datasets: textbite; LIMIT=0; PaddleOCR-VL max pages per dataset: 225
+- methods: rules (naive, xycut, columns, each also -rtl), LayoutReader layout-only (+ mirrored), PaddleOCR-VL (own blocks, IoU-matched)
+
+## Results (kendall-tau macro / ro-edit-distance macro / exact-order-rate)
+### textbite (gold, box)
+- columns: pages 840, tau 0.8612939627358912, ned 0.08128379177296115, exact 0.8166666666666667
+- columns-rtl: pages 840, tau 0.24831776342488887, ned 0.3741802323157273, exact 0.3345238095238095
+- columns@pvl-matched: pages 153, tau 0.9246498599439775, ned 0.046725242803674176, exact 0.9150326797385621
+- naive: pages 840, tau 0.36900293862004246, ned 0.3289676796274272, exact 0.3821428571428571
+- naive-rtl: pages 840, tau 0.351634249603813, ned 0.3384421324855268, exact 0.37023809523809526
+- naive@pvl-matched: pages 153, tau 0.2721595927357515, ned 0.3693454175728199, exact 0.45751633986928103
+- paddleocr-vl: pages 153, tau 0.9866479925303454, ned 0.009371782901194664, exact 0.9607843137254902, GT match rate 0.5352827452875786
+- xycut: pages 840, tau 0.8015387096685059, ned 0.1075463941431769, exact 0.7226190476190476
+- xycut-rtl: pages 840, tau 0.22255116005588507, ned 0.39679538354772853, exact 0.30833333333333335
+
+## To fill in after the run
+- cBAD 2019 is silver: say how many pages had a ReadingOrder and how many equal the XML order (data_stats_cbad2019.json).
+- PaddleOCR-VL scores cover matched GT items only; compare with naive@pvl-matched / columns@pvl-matched, not with the full-page rows.
+- Reported numbers come only through read_paper leads; none are entered here.
+
+=== 2026-11-29T20:17:34+01:00 done. Run folder: /home/ihebri/Projects/post-icdar/layout-kb/runs/20261129-experimenter-reading-order-historical  (large outputs: /home/ihebri/data/layout-kb/_preds/E-B4-03/20261129-experimenter-reading-order-historical)

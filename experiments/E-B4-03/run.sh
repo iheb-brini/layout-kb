@@ -74,7 +74,7 @@ echo "# $(date -Is) entry: bash $PACK/run.sh  DATASETS='$DATASETS' LIMIT=$LIMIT 
 {
   echo "## date"; date -Is
   echo "## host"; hostname
-  echo "## nvidia-smi header"; nvidia-smi 2>/dev/null | head -n 12 || echo "no nvidia-smi"
+  echo "## nvidia-smi header"; nvidia-smi 2>/dev/null | sed -n 1,12p || echo "no nvidia-smi"   # sed, not head (SIGPIPE 141 under pipefail)
   echo "## kb repo commit"; git -C "$KB_ROOT" rev-parse HEAD 2>/dev/null || echo "not a git checkout"
   echo "## pack files sha256"; (cd "$PACK" && sha256sum ./*.py ./*.sh)
   echo "## LayoutReader weights / helpers"; cat "$W_LR/.pinned_revision" 2>/dev/null || echo "none"; sha256sum "$SRC_LR/helpers.py" 2>/dev/null || true

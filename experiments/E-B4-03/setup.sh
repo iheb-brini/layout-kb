@@ -76,7 +76,7 @@ ARAMS_DIR="$DATA_ROOT/arams-28k/raw"
   || die "$PY must be Python 3.9-3.12 (torch 2.5.1 wheels); set PYTHON"
 command -v curl >/dev/null || die "curl not found"
 if command -v nvidia-smi >/dev/null; then
-  say "nvidia-smi header:"; nvidia-smi | head -n 4
+  say "nvidia-smi header:"; nvidia-smi | sed -n 1,4p   # sed, not head: head exits early and nvidia-smi gets SIGPIPE (141) under pipefail
 elif [[ "${SKIP_GPU_CHECK:-0}" != 1 ]]; then
   die "nvidia-smi not found; run on the GPU machine or set SKIP_GPU_CHECK=1 for CPU-only steps"
 fi

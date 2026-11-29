@@ -304,3 +304,38 @@ def diva_fewshot():
 
 
 diva_fewshot()
+
+
+# J. Our DGX run E-B4-03: reading order on TextBite test pages, ground-truth boxes given.
+#    Kendall tau (macro over pages) of three ordering rules, printed against handwritten pages.
+#    Numbers: runs/20261129-experimenter-reading-order-historical/metrics_textbite.json (by_group).
+def order_printed_handwritten():
+    rows = [("Top to bottom", "then left to right", 0.405, 0.219),
+            ("XY-cut", "recursive gaps", 0.822, 0.717),
+            ("Column-aware", "columns, then bands", 0.887, 0.754)]
+    W, H = 940, 500
+    x0, x1 = 270, 860
+    top, bottom = 70, H - 56
+    sx = lambda v: x0 + v * (x1 - x0)
+    b = []
+    for v in [0, 0.25, 0.5, 0.75, 1.0]:
+        b.append(f'<line x1="{sx(v):.1f}" y1="{top}" x2="{sx(v):.1f}" y2="{bottom}" stroke="{GRID}" stroke-width="1.5"/>')
+        b.append(t(sx(v), bottom + 32, f"{v:g}", 22, MUTE, "middle", mono=True))
+    b.append(f'<rect x="{x0}" y="18" width="22" height="22" rx="4" fill="{BLUE}"/>')
+    b.append(t(x0 + 32, 37, "printed, 677 pages", 22, INK))
+    b.append(f'<rect x="{x0 + 290}" y="18" width="22" height="22" rx="4" fill="{RUB}"/>')
+    b.append(t(x0 + 322, 37, "handwritten, 163 pages", 22, INK))
+    step = (bottom - top) / len(rows)
+    for k, (name, sub, pr, hw) in enumerate(rows):
+        y = top + k * step + 18
+        b.append(t(x0 - 16, y + 34, name, 24, INK, "end", 600))
+        b.append(t(x0 - 16, y + 62, sub, 20, MUTE, "end"))
+        for j, (v, c) in enumerate([(pr, BLUE), (hw, RUB)]):
+            yy = y + j * 44
+            b.append(f'<rect x="{x0}" y="{yy:.1f}" width="{sx(v) - x0:.1f}" height="38" rx="4" fill="{c}"/>')
+            b.append(t(sx(v) + 10, yy + 28, f"{v:.3f}", 22, INK, weight=500, mono=True))
+    b.append(f'<line x1="{x0}" y1="{top}" x2="{x0}" y2="{bottom}" stroke="{SOFT}" stroke-width="2"/>')
+    svg("chart-order-printed-handwritten.svg", W, H, b)
+
+
+order_printed_handwritten()

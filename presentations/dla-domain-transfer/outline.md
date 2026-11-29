@@ -1,6 +1,6 @@
 # Outline
 
-42 slides, 16:9. Each slide: what it shows, its figure, and the key numbers. Speaker notes are one or
+43 slides, 16:9. Each slide: what it shows, its figure, and the key numbers. Speaker notes are one or
 two lines in each slide file (`project/slides/<id>.html`, the `<aside>`). Sources per slide are in
 [sources.md](sources.md). Image credits and licences are in [README.md](README.md).
 
@@ -32,31 +32,32 @@ two lines in each slide file (`project/slides/<id>.html`, the `<aside>`). Source
 | 24 | pages-newspaper-table | Dense newspapers and handwritten tables | Chronicling Germany Fig. 5, GloSAT page | Out-of-distribution newspaper; tables found (0.98) but cells not (0.39) |
 | 25 | reading-order | Reading order breaks as columns are added | Dumbbell chart, three methods; table | BLEU-4 single against three columns; VLM edit distance by layout |
 | 26 | order-methods | Learned order against rule-based order | LayoutReader Figs. 3 and 2; drawn XY-Cut++ pipeline | 500,000 Word pages; 0.988 → 0.595; XY-Cut++ 0.967 against 0.702 |
-| 27 | page-types | Newspapers are hardest; tables lose exact structure | Table, 7 rows | Page types (OmniDocBench, ICDAR 2023, Newspaper Navigator); table structure and rotation; GloSAT |
-| 28 | parser-measured | One layout model: 70 on reports, 37 on notes | Bar chart, nine page sources | Our run E-B6-01: PP-DocLayoutV2 on OmniDocBench v1.5 by source; reading-order edit 0.046 against 0.043 printed |
-| 29 | table-labels | Table datasets annotate the same structure differently | PubTables-1M Fig. 4, Smock 2023 Fig. 2 | Object classes; a corrected column annotation; 0.787 / 0.417 / 0.810 exact match |
-| 30 | tables-measured | Released table models miss half of GloSAT’s tables | Table, 5 rows | Our run E-B5-03: Table Transformer released against fine-tuned (33.37 → 96.64 mAP; GriTS topology 0.587 → 0.900) |
-| 31 | pages-captured | The same page, scanned, photographed and unwarped | Real5 Fig. 1, DocPTBench Fig. 6 | Five recapture conditions; layout regions before and after unwarping |
-| 32 | degradation | Mild damage barely matters; severe damage breaks it | Dumbbell chart, nine perturbations | DINO on RoDLA at severity 1 and 3; PureDocBench synthetic against real |
-| 33 | synthetic-damage | Degraded pages can be generated from clean ones | Augraphy Fig. 1, SDADDS-Guelma page pair | No layout experiment in the Augraphy paper; no controlled study on historical lines |
-| 34 | restoration | Restoration is not a safe default | Three number pairs | Rectifier hurts (68.8 → 41.2); unwarping helps on photos (29.0 → 8.30); training augmentation (77.55 → 91.66) |
-| 35 | robust-detector | Train on warped pages and skip the rectifier | RT-DocLayout Figs. 3 and 2 | Augmentation 77.55 → 91.66 on skew; clean unchanged; DocLayout-YOLO 48.74 |
-| 36 | enhancement | Enhancement is scored on pixels, not on layout | DocEnTr Figs. 1 and 2 | No before-and-after layout study; DIBCO benchmarks only |
-| 37 | what-helps | A few labelled target pages recover the most | Table, 6 rows | Six kinds of fix with before and after |
-| 38 | tools | Tools for measuring and reducing the gap | Table, 9 rows | Tool, purpose, licence as stated |
-| 39 | gaps | Five things no paper found has measured | 6 cards | Five gaps, each with the planned experiment that covers it |
-| 40 | checked | What stands behind this deck, and what does not | Three numbers | 95 references; 11 of 12 claims confirmed; 15 of 15 identifiers resolve; limits |
-| 41 | sources | Papers behind the numbers | Two tables | 23 papers with arXiv ids; nine more in the footer |
-| 42 | credits | Where the pictures come from | Two tables | 24 image sources with their licences; two licence flags |
+| 27 | order-measured | Every ordering rule does worse on handwritten pages | Bar chart, three rules | Our run E-B4-03: Kendall tau on TextBite, printed against handwritten; exact order 38%, 72%, 82%; PaddleOCR-VL 0.987 on matched blocks |
+| 28 | page-types | Newspapers are hardest; tables lose exact structure | Table, 7 rows | Page types (OmniDocBench, ICDAR 2023, Newspaper Navigator); table structure and rotation; GloSAT |
+| 29 | parser-measured | One layout model: 70 on reports, 37 on notes | Bar chart, nine page sources | Our run E-B6-01: PP-DocLayoutV2 on OmniDocBench v1.5 by source; reading-order edit 0.046 against 0.043 printed |
+| 30 | table-labels | Table datasets annotate the same structure differently | PubTables-1M Fig. 4, Smock 2023 Fig. 2 | Object classes; a corrected column annotation; 0.787 / 0.417 / 0.810 exact match |
+| 31 | tables-measured | Released table models miss half of GloSAT’s tables | Table, 5 rows | Our run E-B5-03: Table Transformer released against fine-tuned (33.37 → 96.64 mAP; GriTS topology 0.587 → 0.900) |
+| 32 | pages-captured | The same page, scanned, photographed and unwarped | Real5 Fig. 1, DocPTBench Fig. 6 | Five recapture conditions; layout regions before and after unwarping |
+| 33 | degradation | Mild damage barely matters; severe damage breaks it | Dumbbell chart, nine perturbations | DINO on RoDLA at severity 1 and 3; PureDocBench synthetic against real |
+| 34 | synthetic-damage | Degraded pages can be generated from clean ones | Augraphy Fig. 1, SDADDS-Guelma page pair | No layout experiment in the Augraphy paper; no controlled study on historical lines |
+| 35 | restoration | Restoration is not a safe default | Three number pairs | Rectifier hurts (68.8 → 41.2); unwarping helps on photos (29.0 → 8.30); training augmentation (77.55 → 91.66) |
+| 36 | robust-detector | Train on warped pages and skip the rectifier | RT-DocLayout Figs. 3 and 2 | Augmentation 77.55 → 91.66 on skew; clean unchanged; DocLayout-YOLO 48.74 |
+| 37 | enhancement | Enhancement is scored on pixels, not on layout | DocEnTr Figs. 1 and 2 | No before-and-after layout study; DIBCO benchmarks only |
+| 38 | what-helps | A few labelled target pages recover the most | Table, 6 rows | Six kinds of fix with before and after |
+| 39 | tools | Tools for measuring and reducing the gap | Table, 9 rows | Tool, purpose, licence as stated |
+| 40 | gaps | Five things no paper found has measured | 6 cards | Five gaps, each with the planned experiment that covers it |
+| 41 | checked | What stands behind this deck, and what does not | Three numbers | 95 references; 11 of 12 claims confirmed; 15 of 15 identifiers resolve; limits |
+| 42 | sources | Papers behind the numbers | Two tables | 23 papers with arXiv ids; nine more in the footer |
+| 43 | credits | Where the pictures come from | Two tables | 24 image sources with their licences; two licence flags |
 
 ## Sections in the deck index
 
 intro (1–4) · domains (5–13) · handwriting (14–19) · scripts (20–23) ·
-structure (24–30) · degradation (31–36) · practice (37–42).
+structure (24–31) · degradation (32–37) · practice (38–43).
 
 ## Kinds of slide
 
-- **Pages** (5, 6, 14, 20, 24, 31): example pages from the datasets, with ground truth drawn where it was available.
+- **Pages** (5, 6, 14, 20, 24, 32): example pages from the datasets, with ground truth drawn where it was available.
 - **Numbers from papers** (the original 21 slides): one chart or table per finding.
-- **Our own runs** (10, 11, 18, 28, 30, and the Kraken rows on 14, 15): measured on the DGX, from the `runs/` folder.
-- **Methods and architectures** (12, 13, 16, 19, 23, 26, 29, 33, 35, 36): figures from openly licensed papers, or pipelines drawn for this deck where the paper’s figure is not reusable.
+- **Our own runs** (10, 11, 18, 27, 29, 31, and the Kraken rows on 14, 15): measured on the DGX, from the `runs/` folder.
+- **Methods and architectures** (12, 13, 16, 19, 23, 26, 30, 34, 36, 37): figures from openly licensed papers, or pipelines drawn for this deck where the paper’s figure is not reusable.

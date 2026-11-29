@@ -1,8 +1,8 @@
 # Domain transfer in layout analysis (slide deck)
 
-**Deck:** https://claude.ai/artifact/Ro4hSBVEcNqdMkZgu4d63S — claude.ai Slides artifact, 38 slides,
+**Deck:** https://claude.ai/artifact/Ro4hSBVEcNqdMkZgu4d63S — claude.ai Slides artifact, 41 slides,
 16:9, downloadable as PowerPoint or PDF from the deck’s Share menu. Private to the owner until shared.
-**Built:** 2026-11-29 (21 slides of numbers; 17 slides of pages, methods and credits added the same day).
+**Built:** 2026-11-29 (21 slides of numbers; then 17 slides of pages, methods and credits; then 3 slides of our own DGX results).
 
 ## Purpose
 
@@ -17,8 +17,9 @@ easier case, orange = cross-domain or harder case**.
 
 It follows the knowledge base’s rules (`HANDOVER.md` §7). Every number on a slide is in
 [sources.md](sources.md) with its source and location; numbers are as reported by their authors,
-except the DocLayNet and cBAD runs marked “our run”, which were measured on the DGX
-(`runs/20261128-*`). It writes no cards, leads or results.
+except the numbers marked “our run”, which were measured on the DGX (`runs/2026112*`: DocLayNet
+detectors, Kraken on cBAD 2017, detectors on HORAE-LSv2 and TextBite, Table Transformer on GloSAT,
+PaddleOCR-VL on OmniDocBench). It writes no cards, leads or results.
 
 ## Outline
 
@@ -42,11 +43,11 @@ Full slide-by-slide plan: [outline.md](outline.md). Numbers and their sources: [
 | Path | Content |
 | --- | --- |
 | `project/deck.json`, `project/deck.css`, `project/slides/*.html` | The deck’s source, as published to the artifact |
-| `figures/chart-*.png` | The six charts (uploaded to the artifact as assets) |
+| `figures/chart-*.png` | The eight charts (uploaded to the artifact as assets) |
 | `figures/*.png`, `figures/*.jpg` (other) | The 33 page images and paper figures on the slides, plus the uncropped IndicDLP figure |
 | `figures/FIGURE_RULES.md` | Which licences allow an image to be reproduced, and how to fetch one |
 | `figures/manifest-*.md` | For each gathered image: source, licence and the URL where it was read, credit line, changes made. Also fact sheets for figures that could not be reused |
-| `figures/src/make_charts.py` | Draws the six charts as SVG from the numbers in `sources.md` |
+| `figures/src/make_charts.py` | Draws the eight charts as SVG from the numbers in `sources.md` |
 | `figures/src/render.sh` | Renders an SVG to PNG at 2× with headless Chrome and the IBM Plex fonts |
 
 To change a chart: edit its numbers in `make_charts.py`, run it, render the SVG with `render.sh`,
@@ -59,11 +60,13 @@ upload the PNG as an asset, and update the `src` on its slide.
 | File | Slide | What it shows | Numbers from |
 | --- | --- | --- | --- |
 | `chart-cross-dataset.png` | 7 | mAP on the training dataset against another dataset, six pairs | Pfitzmann 2022 Tab. 5; Cheng 2023 App. C Tabs. 5–6 |
-| `chart-cbad-tracks.png` | 14 | cBAD 2017 baseline F, simple against complex track, five systems | Grüning 2019 Tab. 4.3; Diem 2017 Tabs. I–II; Monnier 2020 Tabs. I–II; our Kraken run |
-| `chart-languages.png` | 19 | IndicDLP mAP, trained on the test language against another language | Nath 2025 Tab. 5 |
-| `chart-boxes-vs-reading.png` | 20 | MinerU-2.5 layout PageIoU and end-to-end score for four languages | Li 2026 (MDPBench) Tabs. 2 and 4 |
-| `chart-reading-order.png` | 23 | Reading-order BLEU-4, single-column against three-column pages | Liu 2025 Tab. 5 |
-| `chart-degradation.png` | 28 | DINO mAP at severity 1 and 3 for nine perturbations, against clean | Chen 2024 (RoDLA) Tab. 11 |
+| `chart-cbad-tracks.png` | 15 | cBAD 2017 baseline F, simple against complex track, five systems | Grüning 2019 Tab. 4.3; Diem 2017 Tabs. I–II; Monnier 2020 Tabs. I–II; our Kraken run |
+| `chart-languages.png` | 20 | IndicDLP mAP, trained on the test language against another language | Nath 2025 Tab. 5 |
+| `chart-boxes-vs-reading.png` | 21 | MinerU-2.5 layout PageIoU and end-to-end score for four languages | Li 2026 (MDPBench) Tabs. 2 and 4 |
+| `chart-reading-order.png` | 24 | Reading-order BLEU-4, single-column against three-column pages | Liu 2025 Tab. 5 |
+| `chart-degradation.png` | 31 | DINO mAP at severity 1 and 3 for nine perturbations, against clean | Chen 2024 (RoDLA) Tab. 11 |
+| `chart-historical-fewshot.png` | 11 | mAP on HORAE-LSv2 and TextBite: released detectors, then DocLayout-YOLO fine-tuned on 10, 50 and all training pages | Our runs, experiment E-B7-03 (`runs/2026112*-experimenter-*-horae-lsv2-*`, `*-textbite-*`) |
+| `chart-parser-by-source.png` | 27 | Layout mAP of PP-DocLayoutV2 on OmniDocBench v1.5 by page source | Our run, experiment E-B6-01 (`runs/20261128-experimenter-paddleocrvl-omnidocbench`) |
 
 ### Pages and figures reproduced from datasets and papers
 
@@ -78,27 +81,27 @@ for this deck. ⚑ marks a point to know before sharing the deck; the flags are 
 | `publaynet-pmc3976938-p3-gt.png` | 6 | Page: Ohki & Shinogami, Int. J. Otolaryngol. 2014, as distributed in PubLayNet (Zhong et al., ICDAR 2019). Boxes drawn for this deck | Page CC BY 3.0; labels CDLA-Permissive-1.0 | domains |
 | `d4la-budget-gt.jpg` | 6 | D4LA test page (Da et al., ICCV 2023); scan from RVL-CDIP. Ground-truth boxes drawn for this deck | Apache-2.0 ⚑1 | domains |
 | `layoutparser-fig4-historical-japanese.jpg` | 6 | Figure 4 of Shen et al., LayoutParser, arXiv 2103.15348 | CC BY 4.0 ⚑1 | domains |
-| `doclayout-yolo-2026-fig2-mesh-candidate-bestfit.png`, `doclayout-yolo-2026-fig3-synthetic-pages.png` | 11 | Figures 2 and 3 of Zhao et al., arXiv 2610.28171 (Figure 3 cropped from the PDF) | CC BY 4.0 | domains |
-| `cbad2017-bentham-simple-gt.jpg`, `cbad2017-bentham-complex-gt.jpg` | 13 | cBAD 2017 dataset (Diem, Kleber, Fiel, Grüning, Gatos), Zenodo 10.5281/zenodo.1491441; overlay drawn | CC BY-SA 4.0 ⚑2 | lines |
-| `cbad2017-abp-kraken-vs-gt.jpg` | 13 | Page: cBAD 2017 (Diem et al.); baselines: our run of Kraken 7.2 (red) against ground truth (blue) | CC BY-SA 4.0 ⚑2 | lines |
-| `arunet-stage1.png` | 15 | Redrawn from Grüning et al. 2019, Figs. 3.2–3.4 | Drawn for this project | lines |
-| `orli-fig1-architecture.png` | 15 | Kiessling 2026, Fig. 1, HAL hal-05641347 | CC BY 4.0 ⚑3 | lines |
-| `fest-fig5-top3-qualitative.jpg` | 17 | Zottin et al., FEST (ICDAR 2025), arXiv 2509.12965, Fig. 5; manuscripts BnF/Gallica | CC BY 4.0 ⚑1 | lines |
-| `indicdlp-fig1-top-two-rows.jpg` (crop of `indicdlp-fig1-domains-scripts.jpg`) | 18 | IndicDLP (Nath, Kukkala, Khapra, Sarvadevabhatla, ICDAR 2025), Fig. 1, top half, from the official repository github.com/AI4Bharat/IndicDLP | MIT ⚑3 | scripts-structure |
-| `badam-beinecke-gt.jpg` | 18 | BADAM (Kiessling, Stökl Ben Ezra, Miller 2019); overlay drawn | CC BY-SA 4.0 ⚑2 ⚑4 | scripts-structure |
-| `vmlmoc-page.jpg` | 18 | VML-MOC (Kurar Barakat, Cohen, El-Sana, Rabaev 2019) | CC BY 4.0 ⚑4 | scripts-structure |
-| `mdpbench-fig7-arabic-reading-order.png` | 21 | Li et al., MDPBench, arXiv 2603.28130, Fig. 7 | CC BY 4.0 ⚑1 | scripts-structure |
-| `chronicling-germany-fig5-ood-gt-pred.jpg` | 22 | Schultze et al., Chronicling Germany, arXiv 2401.16845, Fig. 5 (two panels placed side by side) | CC BY 4.0 | scripts-structure |
-| `glosat-rainfall-page-cells-gt.jpg` | 22 | GloSAT Historical Measurement Table Dataset, © 2021 University of Southampton; Ziomek and Middleton, HIP 2021; doi 10.5281/zenodo.5363457; overlay drawn | BSD-3-Clause-Attribution ⚑5 | scripts-structure |
-| `layoutreader-fig3-architecture.png`, `layoutreader-fig2-readingbank-pipeline.png` | 24 | Wang, Xu, Cui, Shang, Wei, LayoutReader, EMNLP 2021 (ACL Anthology 2021.emnlp-main.389), Figs. 3 and 2 | CC BY 4.0 ⚑3 | scripts-structure |
-| `pubtables1m-fig4-object-classes.jpg` | 26 | Smock, Pesala, Abraham, PubTables-1M, CVPR 2022, arXiv 2110.00061, Fig. 4 | CC BY 4.0 | scripts-structure |
-| `smock2023-fig2-icdar2013-columns.jpg` | 26 | Smock, Pesala, Abraham, ICDAR 2023, arXiv 2303.00716, Fig. 2 (two sub-figures stacked) | CC BY 4.0 | scripts-structure |
-| `real5-fig1-samples.jpg` | 27 | Zhou et al., Real5-OmniDocBench, arXiv 2603.04205, Fig. 1 | CC BY 4.0 ⚑1 | degradation |
-| `docptbench-fig6-layout-three-conditions.jpg` | 27 | Du et al., DocPTBench, arXiv 2511.18434, Fig. 6 (top two rows) | CC BY 4.0 ⚑1 | degradation |
-| `augraphy-fig1-clean-vs-augmented.png` | 29 | Groleau et al., Augraphy, arXiv 2208.14558, Fig. 1 (right two panels) | CC BY 4.0 | degradation |
-| `sdadds-guelma-hw12-binary-gt-vs-degraded.jpg` | 29 | Kefali et al., SDADDS-Guelma, Zenodo doi 10.5281/zenodo.10896124 (two images placed side by side) | CC BY 4.0 | degradation |
-| `rtdoclayout-fig3-augmentation.png`, `rtdoclayout-fig2-architecture.png` | 31 | Cui et al., RT-DocLayout, arXiv 2606.23344, Figs. 3 and 2 | CC BY 4.0 | degradation |
-| `docentr-fig1-architecture.png`, `docentr-fig2-degraded-vs-binarised.jpg` | 32 | Souibgui et al., DocEnTr, ICPR 2022, arXiv 2201.10252, Figs. 1 and 2 (ground-truth panel left out) | CC BY 4.0 ⚑1 | degradation |
+| `doclayout-yolo-2026-fig2-mesh-candidate-bestfit.png`, `doclayout-yolo-2026-fig3-synthetic-pages.png` | 12 | Figures 2 and 3 of Zhao et al., arXiv 2610.28171 (Figure 3 cropped from the PDF) | CC BY 4.0 | domains |
+| `cbad2017-bentham-simple-gt.jpg`, `cbad2017-bentham-complex-gt.jpg` | 14 | cBAD 2017 dataset (Diem, Kleber, Fiel, Grüning, Gatos), Zenodo 10.5281/zenodo.1491441; overlay drawn | CC BY-SA 4.0 ⚑2 | lines |
+| `cbad2017-abp-kraken-vs-gt.jpg` | 14 | Page: cBAD 2017 (Diem et al.); baselines: our run of Kraken 7.2 (red) against ground truth (blue) | CC BY-SA 4.0 ⚑2 | lines |
+| `arunet-stage1.png` | 16 | Redrawn from Grüning et al. 2019, Figs. 3.2–3.4 | Drawn for this project | lines |
+| `orli-fig1-architecture.png` | 16 | Kiessling 2026, Fig. 1, HAL hal-05641347 | CC BY 4.0 ⚑3 | lines |
+| `fest-fig5-top3-qualitative.jpg` | 18 | Zottin et al., FEST (ICDAR 2025), arXiv 2509.12965, Fig. 5; manuscripts BnF/Gallica | CC BY 4.0 ⚑1 | lines |
+| `indicdlp-fig1-top-two-rows.jpg` (crop of `indicdlp-fig1-domains-scripts.jpg`) | 19 | IndicDLP (Nath, Kukkala, Khapra, Sarvadevabhatla, ICDAR 2025), Fig. 1, top half, from the official repository github.com/AI4Bharat/IndicDLP | MIT ⚑3 | scripts-structure |
+| `badam-beinecke-gt.jpg` | 19 | BADAM (Kiessling, Stökl Ben Ezra, Miller 2019); overlay drawn | CC BY-SA 4.0 ⚑2 ⚑4 | scripts-structure |
+| `vmlmoc-page.jpg` | 19 | VML-MOC (Kurar Barakat, Cohen, El-Sana, Rabaev 2019) | CC BY 4.0 ⚑4 | scripts-structure |
+| `mdpbench-fig7-arabic-reading-order.png` | 22 | Li et al., MDPBench, arXiv 2603.28130, Fig. 7 | CC BY 4.0 ⚑1 | scripts-structure |
+| `chronicling-germany-fig5-ood-gt-pred.jpg` | 23 | Schultze et al., Chronicling Germany, arXiv 2401.16845, Fig. 5 (two panels placed side by side) | CC BY 4.0 | scripts-structure |
+| `glosat-rainfall-page-cells-gt.jpg` | 23 | GloSAT Historical Measurement Table Dataset, © 2021 University of Southampton; Ziomek and Middleton, HIP 2021; doi 10.5281/zenodo.5363457; overlay drawn | BSD-3-Clause-Attribution ⚑5 | scripts-structure |
+| `layoutreader-fig3-architecture.png`, `layoutreader-fig2-readingbank-pipeline.png` | 25 | Wang, Xu, Cui, Shang, Wei, LayoutReader, EMNLP 2021 (ACL Anthology 2021.emnlp-main.389), Figs. 3 and 2 | CC BY 4.0 ⚑3 | scripts-structure |
+| `pubtables1m-fig4-object-classes.jpg` | 28 | Smock, Pesala, Abraham, PubTables-1M, CVPR 2022, arXiv 2110.00061, Fig. 4 | CC BY 4.0 | scripts-structure |
+| `smock2023-fig2-icdar2013-columns.jpg` | 28 | Smock, Pesala, Abraham, ICDAR 2023, arXiv 2303.00716, Fig. 2 (two sub-figures stacked) | CC BY 4.0 | scripts-structure |
+| `real5-fig1-samples.jpg` | 30 | Zhou et al., Real5-OmniDocBench, arXiv 2603.04205, Fig. 1 | CC BY 4.0 ⚑1 | degradation |
+| `docptbench-fig6-layout-three-conditions.jpg` | 30 | Du et al., DocPTBench, arXiv 2511.18434, Fig. 6 (top two rows) | CC BY 4.0 ⚑1 | degradation |
+| `augraphy-fig1-clean-vs-augmented.png` | 32 | Groleau et al., Augraphy, arXiv 2208.14558, Fig. 1 (right two panels) | CC BY 4.0 | degradation |
+| `sdadds-guelma-hw12-binary-gt-vs-degraded.jpg` | 32 | Kefali et al., SDADDS-Guelma, Zenodo doi 10.5281/zenodo.10896124 (two images placed side by side) | CC BY 4.0 | degradation |
+| `rtdoclayout-fig3-augmentation.png`, `rtdoclayout-fig2-architecture.png` | 34 | Cui et al., RT-DocLayout, arXiv 2606.23344, Figs. 3 and 2 | CC BY 4.0 | degradation |
+| `docentr-fig1-architecture.png`, `docentr-fig2-degraded-vs-binarised.jpg` | 35 | Souibgui et al., DocEnTr, ICPR 2022, arXiv 2201.10252, Figs. 1 and 2 (ground-truth panel left out) | CC BY 4.0 ⚑1 | degradation |
 
 ### Licence flags
 
@@ -122,8 +125,8 @@ for this deck. ⚑ marks a point to know before sharing the deck; the flags are 
 
 Where a paper’s figure is under the arXiv non-exclusive licence, an NC or ND licence, or publisher
 copyright, it was not copied. The method was drawn for this deck from the paper’s text: the two
-adaptation pipelines on slide 12 (Tewes 2025; Li 2020), the XY-Cut++ pipeline on slide 24 (Liu 2025)
-and the ARU-Net diagram on slide 15 (redrawn for the historical deck). The step lists they were
+adaptation pipelines on slide 13 (Tewes 2025; Li 2020), the XY-Cut++ pipeline on slide 25 (Liu 2025)
+and the ARU-Net diagram on slide 16 (redrawn for the historical deck). The step lists they were
 drawn from are the fact sheets in `figures/manifest-*.md`.
 
 No page is shown for M6Doc (CC BY-NC-ND), HJDataset (images not released), OmniDocBench layout types
@@ -140,10 +143,14 @@ or RoDLA’s perturbation grid, for the same reason.
   `sources.md`.
 - The licences were read by those agents, not by a person. Check the flagged rows before sharing the
   deck outside the group.
+- Our own runs use class mappings we wrote (DocLayNet and PP-DocLayoutV2 labels onto HORAE-LSv2,
+  TextBite and OmniDocBench classes). The scores depend on them; the mapping files are in the run
+  folders. The fine-tuning curves have three draws at 10 and 50 pages and one run on all pages. None
+  of these results is in `results/results.csv` yet.
 - Some papers were read from their abstract only; each section’s reference list says which.
 - Rows from different papers are not one experiment: detectors, splits, class mappings and metrics
-  differ. Each chart compares numbers inside one paper, except slide 14, which sets five systems on
+  differ. Each chart compares numbers inside one paper, except slide 15, which sets five systems on
   the same benchmark side by side.
-- The chart on slide 14 rounds F-values to three decimals; the exact values are in `sources.md`.
+- The chart on slide 15 rounds F-values to three decimals; the exact values are in `sources.md`.
 - The synthetic-pre-training slide shows figures from the 2026 DocLayout-YOLO paper beside numbers
   from the 2024 paper that introduced the method.

@@ -170,3 +170,86 @@ def boxes_vs_reading():
 
 
 boxes_vs_reading()
+
+
+# G. Our DGX run E-B7-03: detectors trained on modern documents, scored on historical pages,
+#    then DocLayout-YOLO fine-tuned on 10, 50 and all training pages (three draws at 10 and 50).
+#    COCO mAP, "mapped" view. Numbers: runs/2026112*-experimenter-*-{horae-lsv2,textbite}-*/metrics.json.
+def historical_fewshot():
+    panels = [
+        ("HORAE-LSv2 · 109 test pages",
+         [6.50, 6.82, 7.60, 11.96], {10: [24.08, 38.71, 30.48], 50: [46.68, 49.88, 45.79]}, 60.38, "378", 6.50),
+        ("TextBite · 964 test pages",
+         [8.07, 10.19, 10.58], {10: [23.78, 29.22, 25.24], 50: [40.57, 38.21, 43.82]}, 61.94, "6,485", 10.19),
+    ]
+    W, H = 1000, 540
+    top, bottom = 118, H - 74
+    sy = lambda v: bottom - v / 70 * (bottom - top)
+    b = []
+    b.append(f'<rect x="60" y="14" width="22" height="22" rx="4" fill="{RUB}"/>')
+    b.append(t(92, 33, "released weights, no target pages", 22, INK))
+    b.append(f'<circle cx="531" cy="25" r="11" fill="{BLUE}"/>')
+    b.append(t(552, 33, "fine-tuned on target pages", 22, INK))
+    for p, (title, zero, draws, full, nfull, yolo0) in enumerate(panels):
+        px0 = 70 + p * 490
+        px1 = px0 + 400
+        xs = [px0 + 40 + k * (px1 - px0 - 80) / 3 for k in range(4)]
+        b.append(t(px0 - 10, 78, title, 22, INK, weight=600))
+        for v in [0, 20, 40, 60]:
+            b.append(f'<line x1="{px0}" y1="{sy(v):.1f}" x2="{px1}" y2="{sy(v):.1f}" stroke="{GRID}" stroke-width="1.5"/>')
+            if p == 0:
+                b.append(t(px0 - 12, sy(v) + 8, f"{v}", 22, MUTE, "end", mono=True))
+        for x, lab in zip(xs, ["0", "10", "50", nfull]):
+            b.append(t(x, bottom + 32, lab, 22, MUTE, "middle", mono=True))
+        b.append(t((px0 + px1) / 2, bottom + 62, "labelled target pages used for training", 20, MUTE, "middle"))
+        means = {n: sum(v) / len(v) for n, v in draws.items()}
+        line = [(xs[0], yolo0), (xs[1], means[10]), (xs[2], means[50]), (xs[3], full)]
+        b.append('<polyline fill="none" stroke="%s" stroke-width="3" points="%s"/>' % (
+            GRAY, " ".join(f"{x:.1f},{sy(v):.1f}" for x, v in line)))
+        for k, n in enumerate([10, 50]):
+            for v in draws[n]:
+                b.append(f'<circle cx="{xs[k + 1]:.1f}" cy="{sy(v):.1f}" r="7" fill="{BG}" stroke="{BLUE}" stroke-width="2.5"/>')
+            b.append(f'<circle cx="{xs[k + 1]:.1f}" cy="{sy(means[n]):.1f}" r="11" fill="{BLUE}" stroke="{BG}" stroke-width="2"/>')
+            b.append(t(xs[k + 1] + 20, sy(means[n]) + 22, f"{means[n]:.2f}", 22, BLUE, "start", 500, mono=True, halo=True))
+        b.append(f'<circle cx="{xs[3]:.1f}" cy="{sy(full):.1f}" r="11" fill="{BLUE}" stroke="{BG}" stroke-width="2"/>')
+        b.append(t(xs[3] - 20, sy(full) + 4, f"{full:.2f}", 22, BLUE, "end", 500, mono=True, halo=True))
+        for v in zero:
+            b.append(f'<rect x="{xs[0] - 10:.1f}" y="{sy(v) - 10:.1f}" width="20" height="20" rx="4" fill="{RUB}" fill-opacity="0.8" stroke="{BG}" stroke-width="1.5"/>')
+        b.append(t(xs[0] + 24, sy(2.2), f"{min(zero):.1f} to {max(zero):.1f}", 22, RUB, "start", 500, mono=True, halo=True))
+    svg("chart-historical-fewshot.svg", W, H, b)
+
+
+historical_fewshot()
+
+
+# H. Our DGX run E-B6-01: layout stage of PaddleOCR-VL (PP-DocLayoutV2) on OmniDocBench v1.5, by page source.
+#    COCO mAP x 100, our class map. Numbers: runs/20261128-experimenter-paddleocrvl-omnidocbench/metrics.json.
+def parser_by_source():
+    rows = [("Research reports", 81, 70.0), ("Academic papers", 129, 62.5), ("Magazines", 139, 55.9),
+            ("Exam papers", 184, 50.1), ("Books", 176, 50.0), ("Slides", 241, 49.9),
+            ("Colourful textbooks", 138, 44.6), ("Newspapers", 151, 41.7), ("Notes", 116, 37.5)]
+    W, H = 940, 540
+    x0, x1 = 300, 860
+    top, bottom = 58, H - 56
+    sx = lambda v: x0 + v / 80 * (x1 - x0)
+    b = []
+    for v in [0, 20, 40, 60, 80]:
+        b.append(f'<line x1="{sx(v):.1f}" y1="{top}" x2="{sx(v):.1f}" y2="{bottom}" stroke="{GRID}" stroke-width="1.5"/>')
+        b.append(t(sx(v), bottom + 32, f"{v}", 22, MUTE, "middle", mono=True))
+    xr = sx(49.9)
+    b.append(f'<line x1="{xr:.1f}" y1="{top - 10}" x2="{xr:.1f}" y2="{bottom}" stroke="{SOFT}" stroke-width="2"/>')
+    b.append(t(xr + 10, top - 16, "all 1,355 pages: 49.9", 22, INK))
+    step = (bottom - top) / len(rows)
+    for k, (name, pages, v) in enumerate(rows):
+        y = top + k * step + 7
+        c = RUB if k >= len(rows) - 2 else BLUE
+        b.append(t(x0 - 16, y + 24, name, 22, INK, "end", 600))
+        b.append(f'<rect x="{x0}" y="{y:.1f}" width="{sx(v) - x0:.1f}" height="{step - 14:.1f}" rx="4" fill="{c}"/>')
+        b.append(t(sx(v) - 12, y + 24, f"{v:.1f}", 22, BG, "end", 500, mono=True))
+        b.append(t(18, y + 24, f"{pages}", 20, MUTE, mono=True))
+    b.append(t(18, 34, "pages", 20, MUTE))
+    b.append(f'<line x1="{x0}" y1="{top}" x2="{x0}" y2="{bottom}" stroke="{SOFT}" stroke-width="2"/>')
+    svg("chart-parser-by-source.svg", W, H, b)
+
+
+parser_by_source()

@@ -100,6 +100,7 @@ Abbreviations: Tab. = table, Sec. = section, App. = appendix.
 - Chronicling Germany in- against out-of-distribution, table 0.90 / 0.67, header 0.80 / 0.40 (pixel F1): Schultze24 Tab. 9 (Tab. 10 in the numbering used by `sections/layout-structure.md`)
 - PubLayNet detector “failed to find any regions” on German printed books: Toselli21 Sec. 5.1
 - Title range “7 to 72”: smallest 7.39 (Tewes25 Tab. 1), largest 81.991 − 9.411 = 72.58 (Shen20).
+- “We ran it on two of them: 6 to 12 mAP”: **measured**, see historical-measured.
 
 ### 9 labels
 - 72 mAP with 11 classes, 78 with 5: Pfitzmann22 Tab. 3 ✓
@@ -111,81 +112,92 @@ Abbreviations: Tab. = table, Sec. = section, App. = appendix.
 - **Measured:** DocLayout-YOLO 78.35 (val), 76.28 (test); heron 68.90 (test); Aryn Deformable DETR 74.43 (test); Title AP 35.07 (heron) and 82.91 (DocLayout-YOLO): `runs/20261128-experimenter-*-doclaynet/metrics*.json`, rows r-0189 to r-0196 of `results/results.csv`.
 - Printed 79.7 (DocLayNet val): Zhao24 Tab. 2 and Sec. 5.1. Printed 69.9: Livathinos25 Tab. 3.
 
-### 11 synthetic-pretraining
+### 11 historical-measured
+All **measured**, experiment E-B7-03, COCO mAP in percent (pycocotools, default parameters), “mapped” view unless stated. One file per run: `runs/<run>/metrics.json`.
+- Released weights on HORAE-LSv2 test (109 pages): DocLayout-YOLO 6.50, Aryn Deformable DETR 6.82, PaddleOCR-VL layout stage 7.60, Docling heron 11.96 (`runs/20261128-experimenter-*-horae-lsv2-zeroshot`).
+- Released weights on TextBite test (964 pages): Aryn 8.07, DocLayout-YOLO 10.19, heron 10.58 (`runs/20261128-experimenter-*-textbite-zeroshot`). The PaddleOCR-VL run was stopped and has no score.
+- DocLayout-YOLO fine-tuned from the DocLayNet weights, HORAE-LSv2: 10 pages 24.08 / 38.71 / 30.48 (mean 31.09); 50 pages 46.68 / 49.88 / 45.79 (mean 47.45); all 378 pages 60.38 (`runs/20261128-experimenter-doclayout-yolo-ft-doclaynet-horae-lsv2-*`).
+- Same on TextBite: 10 pages 23.78 / 29.22 / 25.24 (mean 26.08); 50 pages 40.57 / 38.21 / 43.82 (mean 40.87); all 6,485 pages 61.94 (`runs/2026112*-experimenter-doclayout-yolo-ft-doclaynet-textbite-*`).
+- Single-class scores of the released weights: HORAE-LSv2 “agnostic-blocks” view 4.60 to 13.22; TextBite “agnostic” view 9.73 to 13.60 (same metrics files).
+- Per class on HORAE-LSv2, released weights: text 30.02 to 35.25 AP; rubrication at most 0.55; miniature at most 3.00.
+- 69 to 76 on DocLayNet: the `measured` slide (heron 68.90, Aryn 74.43, DocLayout-YOLO 76.28).
+- The class mapping is ours: `experiments/E-B7-03/mapping_horae-lsv2.json`, `mapping_textbite.json`.
+
+### 12 synthetic-pretraining
 - About 2,800 M6Doc pages as element source; DocSynth-300K: Zhao24 Sec. 3.1–3.2 (`figures/manifest-domains.md`, fact sheet 1).
 - 76.7 → 79.3 mAP on DocLayNet with pre-training: Zhao24 Tab. 1 (also on the what-helps slide).
 - Images: Zhao26 Figs. 2 and 3. The figures are from the 2026 paper, the numbers from the 2024 paper.
 
-### 12 adaptation-methods
+### 13 adaptation-methods
 - SFDLA steps: Tewes25 Sec. 4, Algorithm 1; 36.15 → 40.36 mAP50, oracle 70.85: Tewes25 Tab. 2.
 - Adversarial alignment steps: LiK20 Sec. 4.1–4.5; Legal → PubMed 64.9 → 70.7 mAP@0.5: LiK20 Tab. 2; target-trained 86.1: LiK20 Tab. 5. **Read once** (`figures/manifest-domains.md`, fact sheet 3); LiK20 is not in the research sections.
 - No image: both flows are drawn in HTML from the fact sheets.
 
-### 13 pages-cbad
+### 14 pages-cbad
 - 32 and 173 baselines: counted in the pages’ PAGE XML (`figures/manifest-lines.md`).
 - 201 predicted baselines for 293 in the ground truth, page F 0.8752 (P 0.9065, R 0.8459): **measured**, `runs/20261128-experimenter-kraken-cbad2017/eval/complex.txt`.
 - Images: three cBAD 2017 pages with overlays.
 
-### 14 handwriting
+### 15 handwriting
 - ARU-Net 0.9781 / 0.9223: Grüning19 Tab. 4.3
 - DMRZ 0.971 / 0.859: Diem17 Tabs. I–II
 - docExtractor off the shelf 0.900 / 0.812, fine-tuned 0.963 / 0.914: Monnier20 Tabs. I–II ✓
 - **Measured:** Kraken default model 0.9545 / 0.8677: `runs/20261128-experimenter-kraken-cbad2017/metrics.json`. Caveats from its `notes.md`: model partly trained on cBAD 2019; dataset v4, not v3.
 - Track sizes 539 and 1,010 pages: file index of the cBAD 2017 v4 archive (`experiments/E-B3-02/README.md`).
 
-### 15 line-architectures
+### 16 line-architectures
 - ARU-Net description: the redrawn figure, after Grüning19 Figs. 3.2–3.4; cBAD 2017 F 0.9781 / 0.9223: Grüning19 Tab. 4.3.
 - Orli description: Kiessling26 Fig. 1; cBAD 2019 F1 0.9340 with no cBAD training: Kiessling26 Tab. 3; training corpus 147,596 + 49,095 pages: Kiessling26 Sec. 4.1.
 - Images: ARU-Net redrawn, Orli Fig. 1 (HAL copy).
 
-### 16 conventions
+### 17 conventions
 - Doc-UFCN on ScribbleLens, AP@.5 0.94 (collection-trained) against 0.06 (generic); page CER 25.2 % against 9.5 %: Boillet22 Tab. 5 and Sec. 6.1.2
 - PERO, Line IU 0.961 without training on target pages: Zottin25 Sec. 3 and Tab. 2
 - Orli, cBAD 2019 F1 0.9340 with no cBAD training: Kiessling26 Tab. 3
 - Three pages plus a connectivity-aware loss, DIVA-HisDB baseline F1 87.65 → 89.79: Sterzinger25 Tab. 3
 
-### 17 fest-pero
+### 18 fest-pero
 - Line IU 0.961 with no training on the target pages; development pages used only for post-processing parameters: Zottin25 Sec. 3 and Tab. 2.
 - PERO layout dataset, 683 pages of print and handwriting: Kodym21 Sec. 4.2. **Read once** (`figures/manifest-lines.md`, fact sheet 2).
 - Image: Zottin25 Fig. 5.
 
-### 18 pages-scripts
+### 19 pages-scripts
 - IndicDLP: 121,198 pages, 42 labels, 12 domains, 11 Indic languages plus English: Nath25 Tab. 1 and Sec. 1.
 - Note: BADAM 0.924 against cBAD 2017 simple 0.954 with the same detector: Kiessling19 Tab. 1 (`sections/languages-scripts.md`).
 - Images: IndicDLP Fig. 1 (top half), BADAM page, VML-MOC page.
 
-### 19 languages
+### 20 languages
 - Hindi 0.45 / 0.18, Tamil 0.49 / 0.18, English 0.39 / 0.18, Gujarati 0.42 / 0.19, Marathi 0.55 / 0.27, Assamese 0.55 / 0.26; all-language model 0.50 on English: Nath25 Tab. 5 (✓ for the Hindi, Marathi and all-language values; the table prints “mAP” without its IoU range)
 
-### 20 boxes-reading
+### 21 boxes-reading
 - MinerU-2.5-VLM PageIoU 84.8 / 89.2 / 87.2 / 88.8 and overall score 78.4 / 1.3 / 9.0 / 8.6 (English / Arabic / Hindi / Russian): Li26 Tabs. 2 and 4 ✓
 - Two-column Arabic pages read left to right: Li26 Sec. 4.1, Fig. 7
 - LayoutXLM-large 0.9161 → 0.6896; XLM-R-base 0.8774 → 0.4144 (Chinese SER F1): Xu21 Tabs. 2–3
 - Translation into English made results worse in seven languages: Kastanas23 Tab. 4
 
-### 21 arabic-order
+### 22 arabic-order
 - Two-column Arabic pages read left to right by parsers: Li26 Sec. 4.1 and Fig. 7.
 - Image: Li26 Fig. 7.
 
-### 22 pages-newspaper-table
+### 23 pages-newspaper-table
 - Pixel F1 0.90 → 0.67 (tables) and 0.80 → 0.40 (headers), in-distribution against five other newspapers: Schultze24 Tab. 9.
 - GloSAT table detection F1 0.98, cell weighted F1 0.39 with post-processing (0.05 without): GloSAT README.
 - 239 cells: counted in the page’s ground-truth XML (`figures/manifest-scripts-structure.md`).
 - Images: Schultze24 Fig. 5, GloSAT page with cells drawn.
 
-### 23 reading-order
+### 24 reading-order
 - LayoutReader-type 0.988 / 0.595; XY-cut 0.895 / 0.702; XY-Cut++ 0.993 / 0.967 (BLEU-4, single / three-column): Liu25 Tab. 5
 - Qwen2-VL-72B 0.066 / 0.145 / 0.204 / 0.394; GPT-4o 0.109 / 0.204 / 0.254 / 0.426; MinerU 0.311 / 0.101 / 0.117 / 0.385: Ouyang25 Tab. 5 ✓ (first and last Qwen values)
 - LayoutReader BLEU 0.9819 → 0.1783 with shuffled input: Wang21 Tabs. 3–4
 - ReadingBank built from Word documents: Wang21 Sec. 3
 
-### 24 order-methods
+### 25 order-methods
 - ReadingBank: 500,000 pages from Word documents: Wang21 Sec. 3.
 - BLEU-4 0.988 (one column) and 0.595 (three columns) for the LayoutReader-type baseline; 0.967 for XY-Cut++ and 0.702 for XY-cut on three columns: Liu25 Tab. 5.
 - XY-Cut++ steps: Liu25 Sec. 4.1–4.3 (`figures/manifest-scripts-structure.md`, fact sheet). **Read once.**
 - Images: Wang21 Figs. 3 and 2 (ACL Anthology copy). The XY-Cut++ flow is drawn in HTML.
 
-### 25 page-types
+### 26 page-types
 - DiT-L 66.13 / 23.65; DocLayout-YOLO 64.64 / 57.54 (academic / newspaper mAP): Ouyang25 Tab. 6
 - YOLOv5 baseline 0.70 (Patents) / 0.35 (Others): Auer23 Tab. 1
 - Newspaper Navigator AP 75.1 (validation) / 12.1 (1850–1875): Lee20 Tabs. 2 and 4
@@ -193,59 +205,76 @@ Abbreviations: Tab. = table, Sec. = section, App. = appendix.
 - RapidTable 83.7 / 25.2 without / with rotation: Ouyang25 Tab. 7
 - GloSAT table detection F1 0.98; cells weighted F1 0.39 with post-processing: GloSAT repository README
 
-### 26 table-labels
+### 27 parser-measured
+All **measured**, experiment E-B6-01: `runs/20261128-experimenter-paddleocrvl-omnidocbench/metrics.json` and `notes.md`. OmniDocBench v1.5, 1,355 pages, OmniDocBench toolkit.
+- Layout mAP of PP-DocLayoutV2 by page source (×100): research reports 70.0, academic literature 62.5, magazines 55.9, exam papers 50.1, books 50.0, slides (PPT2PDF) 49.9, colourful textbooks 44.6, newspapers 41.7, notes 37.5; all pages 49.9.
+- AP per class: table 92.4; figure caption 21.2, formula caption 24.7, table caption 27.1.
+- Reading-order edit distance 0.046 measured, 0.043 **reported** (results.csv r-0002, PaddleOCR-VL paper, arXiv 2510.14528, Tab. 2). Text edit 0.045, table TEDS 0.877.
+- The class mapping is ours (`config.yaml` in the run folder).
+
+### 28 table-labels
 - 0.787 exact match on FinTabNet, 0.417 on ICDAR-2013, 0.810 on corrected ICDAR-2013 after alignment and joint training: Smock23 Tabs. 4 and 5.
 - Images: Smock22 Fig. 4, Smock23 Fig. 2.
 
-### 27 pages-captured
+### 29 tables-measured
+All **measured**, experiment E-B5-03: `runs/20261129-experimenter-tatr-*-glosat/notes.md` and `metrics.json`. GloSAT official test folder, 129 pages, 177 tables.
+- Table detection, released PubTables-1M weights: COCO mAP 33.37; GloSAT protocol at score ≥ 0.5 and IoU 0.1: P 0.944, R 0.475, F1 0.632. Fine-tuned 20 epochs on GloSAT train: mAP 96.64, F1 1.000.
+- Structure on ground-truth table crops, fine cells (176 tables): released v1.1-all GriTS_Top 0.5872, GriTS_Loc 0.2861, cTDaR weighted F1 0.074; fine-tuned from v1.1-all 0.8996, 0.6253, 0.279.
+- Four released structure checkpoints, GriTS_Top: v1.0 0.5806, v1.1-all 0.5872, v1.1-pub 0.5969, v1.1-fin 0.6883.
+- Train and test from the same nine sources; 25 tables need more than 125 structure objects: `runs/20261129-experimenter-tatr-str-ft-v1.1-all-glosat/notes.md`.
+- Note: GloSAT README values (CascadeTabNet F1 0.98; cell F1 0.39) are **reported**, from `sections/layout-structure.md`.
+
+### 30 pages-captured
 - Real5: 1,355 pages, five conditions: Zhou26 abstract. DocPTBench: 1,381 photographed and 1,381 unwarped images: Du25 Sec. 3.1 and Tab. 1.
 - Images: Zhou26 Fig. 1, Du25 Fig. 6 (top two rows).
 
-### 28 degradation
+### 31 degradation
 - DINO (InternImage), clean 95.4; level 1 / level 3 for illumination 92.0 / 91.6, ink bleeding 94.4 / 91.5, defocus 95.1 / 83.8, keystoning 89.2 / 74.9, warping 89.5 / 74.3, background 59.8 / 59.2, vibration 93.5 / 25.8, speckle 80.4 / 22.0, texture 1.3 / 1.6: Chen24 Tab. 11 (✓ for clean, defocus level 3, vibration level 3 and texture level 3)
 - 58 models, mean drop 3.34 (synthetic) and 11.61 (real): PureDoc26 abstract ✓
 
-### 29 synthetic-damage
+### 32 synthetic-damage
 - Augraphy reports no layout experiment: Groleau22 abstract and Tabs. 3–4. Effects: Groleau22 Tab. 2.
 - SDADDS-Guelma partial release, 26,316 degraded images from 84 handwritten and 120 printed pages and 25 backgrounds: Kefali25 Zenodo record.
 - Images: Groleau22 Fig. 1 (right two panels), one SDADDS-Guelma page pair.
 
-### 30 restoration
+### 33 restoration
 - DocTr++ before Faster R-CNN: 68.8 → 41.2 (PubLayNet-P), 50.6 → 22.4 (DocLayNet-P): Chen24 Tab. 21 ✓
 - MinerU2.5 reading-order edit 4.5 (original), 29.0 (photographed), 8.30 (unwarped): Du25 Tab. 2
 - RT-DocLayout augmentation: skew 77.55 → 91.66, clean 94.39 → 94.50: Cui26 Tab. 3 ✓
 - Layout model alone, skew 48.74 (DocLayout-YOLO) against 91.66: Cui26 Tab. 2 ✓
 
-### 31 robust-detector
+### 34 robust-detector
 - 77.55 → 91.66 on Real5 skew with the augmentation; clean 94.39 → 94.50: Cui26 Tab. 3.
 - DocLayout-YOLO 48.74 on Real5 skew with the same recogniser: Cui26 Tab. 2.
 - Augmentation and heads: Cui26 Sec. 3.4 and Figs. 2–3.
 - Images: Cui26 Figs. 3 and 2.
 
-### 32 enhancement
+### 35 enhancement
 - DE-GAN and DocEnTr report DIBCO and H-DIBCO results: Souibgui20 and Souibgui22 abstracts. No before-and-after layout study found: `sections/degradation-restoration.md`, gaps.
 - Binarisation-free line segmentation: Garz12 and Rabaev13 abstracts.
 - Images: Souibgui22 Figs. 1 and 2.
 
-### 33 what-helps
+### 36 what-helps
 - 38.959 → 81.638 with 4 labelled pages from HJDataset weights: Shen20 Tab. 5 ✓
 - 63 against 19 points lost: Pfitzmann22 Tab. 5 (differences)
 - 0.39 → 0.50: Nath25 Tab. 5 ✓
 - 77.55 → 91.66: Cui26 Tab. 3 ✓
 - DocSynth-300K pre-training, DocLayNet 76.7 → 79.3: Zhao24 Tab. 1
 - PubLayNet → DocLayNet 36.15 → 40.36, target-trained 70.85 (mAP50): Tewes25 Tab. 2 ✓
+- “ten pages lift HORAE-LSv2 from 6.5 to 31 mAP”: **measured**, DocLayout-YOLO 6.50 released, 31.09 mean of three draws; see historical-measured.
 
-### 34 tools
+### 37 tools
 - Licences as read on each repository on 2026-11-29: the “Tools and code” tables of the five section files.
 
-### 35 gaps
+### 38 gaps
 - The “Open questions” parts of the five section files; experiment ids from `resources/experiments.csv`.
+- First card, “6 to 12 mAP”: **measured**, see historical-measured.
 
-### 36 checked
+### 39 checked
 - 95 references: 17 + 20 + 20 + 18 + 20. 11 of 12 claims and 15 of 15 identifiers: `research/domain-transfer/verification.md`.
 
-### 37 sources
+### 40 sources
 - No numbers.
 
-### 38 credits
+### 41 credits
 - Licences as read by the gathering agents on 2026-11-29; the URL for each is in `figures/manifest-*.md`.

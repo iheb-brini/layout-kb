@@ -57,7 +57,9 @@ fi
 [[ "$SKIP_LR" != 1 && ! -f "$W_LR/model.safetensors" ]] && { echo "NOTE: LayoutReader weights missing (licence gate in setup.sh); LayoutReader skipped"; SKIP_LR=1; }
 [[ "$SKIP_PVL" != 1 && ! -x "$PYP" ]] && die "PaddleOCR-VL venv missing ($PYP); run E-B6-01/setup.sh or set SKIP_PVL=1"
 
-RUN_ID="$(date +%Y%m%d)-experimenter-reading-order-historical"
+# RUN_SUFFIX: a second run on the same day (e.g. more datasets, rules only) gets its own folder,
+# because step 6 rewrites metrics.json/notes.md for the datasets of this call only.
+RUN_ID="$(date +%Y%m%d)-experimenter-reading-order-historical${RUN_SUFFIX:+-$RUN_SUFFIX}"
 [[ "$LIMIT" -gt 0 ]] && RUN_ID="${RUN_ID}-smoke${LIMIT}"
 RUN_DIR="$KB_ROOT/runs/$RUN_ID"
 PRED="$DATA_ROOT/_preds/E-B4-03/$RUN_ID"      # large outputs stay outside the repository

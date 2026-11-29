@@ -1,0 +1,60 @@
+=== 2026-11-29T20:40:36+01:00 E-B4-03 20261129-experimenter-reading-order-historical-ocrd datasets:ocrd-dta LIMIT=0 GPU_IDS=0 PVL_MAX_PAGES=500
+................/home/ihebri/Projects/post-icdar/layout-kb/experiments/E-B4-03/ro_data.py:314: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp20xig3w_/annotations/book_1_unified.json' mode='r' encoding='utf-8'>
+  for r in json.load(open(f, encoding="utf-8")):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+...../home/ihebri/Projects/post-icdar/layout-kb/experiments/E-B4-03/pvl_match.py:41: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpmv65g8cp/raw/46f8bd1b2dd44bdc17bd87055fc4519399ad30cd/p1_res.json' mode='r' encoding='utf-8'>
+  raw = json.load(open(files[0], encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ihebri/Projects/post-icdar/layout-kb/experiments/E-B4-03/pvl_match.py:80: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpmv65g8cp/pages.jsonl' mode='r' encoding='utf-8'>
+  for line in open(a.pages, encoding="utf-8"):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+PaddleOCR-VL rows for 1 pages (0 without result JSON) -> /tmp/tmpmv65g8cp/pvl.jsonl
+.........
+----------------------------------------------------------------------
+Ran 30 tests in 0.008s
+
+OK
+{
+ "creator:Deutsches": 4412,
+ "gt_items": 20600,
+ "gt_pairs": 55308,
+ "pages_ro_equals_xml_order": 1959,
+ "pages_with_reading_order": 4412,
+ "pages_without_pairs": 13,
+ "pages_without_reading_order": 1,
+ "pages_written": 4412,
+ "regions_not_in_ro": 3172,
+ "ro_regions": 20600,
+ "xml_files": 4413
+}
+prepare ocrd-dta: 0 warning line(s) in /home/ihebri/data/layout-kb/_preds/E-B4-03/20261129-experimenter-reading-order-historical-ocrd/prepare_ocrd-dta.err
+rule-based orders written for 4412 pages x 6 methods -> /home/ihebri/data/layout-kb/_preds/E-B4-03/20261129-experimenter-reading-order-historical-ocrd/rules_ocrd-dta.jsonl
+WARNING: prediction file missing, skipped: /home/ihebri/data/layout-kb/_preds/E-B4-03/20261129-experimenter-reading-order-historical-ocrd/lr_ocrd-dta.jsonl
+WARNING: prediction file missing, skipped: /home/ihebri/data/layout-kb/_preds/E-B4-03/20261129-experimenter-reading-order-historical-ocrd/pvl_ocrd-dta.jsonl
+ocrd-dta   columns                      pages=4399 tau=0.8526777962444537 ned=0.17808404201367878 exact=0.642191407137986
+ocrd-dta   columns-rtl                  pages=4399 tau=0.8390432878217345 ned=0.18231373272389825 exact=0.6376449192998409
+ocrd-dta   naive                        pages=4399 tau=0.8858194684098779 ned=0.13949732558107086 exact=0.7085701295749034
+ocrd-dta   naive-rtl                    pages=4399 tau=0.8842513171943319 ned=0.14190952737257825 exact=0.7024323709934076
+ocrd-dta   xycut                        pages=4399 tau=0.8826460227669425 ned=0.14371997461644762 exact=0.7026596953853148
+ocrd-dta   xycut-rtl                    pages=4399 tau=0.8526622664453232 ned=0.17370391407860536 exact=0.6474198681518527
+# E-B4-03 reading order on historical pages
+
+## What was run
+- datasets: ocrd-dta; LIMIT=0; PaddleOCR-VL max pages per dataset: 500
+- methods: rules (naive, xycut, columns, each also -rtl), LayoutReader layout-only (+ mirrored), PaddleOCR-VL (own blocks, IoU-matched)
+
+## Results (kendall-tau macro / ro-edit-distance macro / exact-order-rate)
+### ocrd-dta (gold, region)
+- columns: pages 4399, tau 0.8526777962444537, ned 0.17808404201367878, exact 0.642191407137986
+- columns-rtl: pages 4399, tau 0.8390432878217345, ned 0.18231373272389825, exact 0.6376449192998409
+- naive: pages 4399, tau 0.8858194684098779, ned 0.13949732558107086, exact 0.7085701295749034
+- naive-rtl: pages 4399, tau 0.8842513171943319, ned 0.14190952737257825, exact 0.7024323709934076
+- xycut: pages 4399, tau 0.8826460227669425, ned 0.14371997461644762, exact 0.7026596953853148
+- xycut-rtl: pages 4399, tau 0.8526622664453232, ned 0.17370391407860536, exact 0.6474198681518527
+
+## To fill in after the run
+- cBAD 2019 is silver: say how many pages had a ReadingOrder and how many equal the XML order (data_stats_cbad2019.json).
+- PaddleOCR-VL scores cover matched GT items only; compare with naive@pvl-matched / columns@pvl-matched, not with the full-page rows.
+- Reported numbers come only through read_paper leads; none are entered here.
+
+=== 2026-11-29T20:40:46+01:00 done. Run folder: /home/ihebri/Projects/post-icdar/layout-kb/runs/20261129-experimenter-reading-order-historical-ocrd  (large outputs: /home/ihebri/data/layout-kb/_preds/E-B4-03/20261129-experimenter-reading-order-historical-ocrd)

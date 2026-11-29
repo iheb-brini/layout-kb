@@ -1,0 +1,34 @@
+<section id="adaptation-methods" class="alt" data-transition="fade">
+<p class="eyebrow">Historical ↔ modern ↔ industrial · method</p>
+<h2>Adapting a detector without target labels</h2>
+<div style="display:flex; flex-direction:column; gap:14px">
+<h3>Source-free: a trained model and unlabelled target pages</h3>
+<div class="flow">
+<div class="node"><p class="t">Three copies of the model</p><p class="d">A student and two teachers. No source data is used.</p></div>
+<div class="arr"><x-shape kind="arrow-right" style="width:36px; height:20px; background:#5F6A75"></x-shape></div>
+<div class="node"><p class="t">Teachers predict</p><p class="d">Both label a lightly augmented target page.</p></div>
+<div class="arr"><x-shape kind="arrow-right" style="width:36px; height:20px; background:#5F6A75"></x-shape></div>
+<div class="node"><p class="t">Keep the agreement</p><p class="d">Boxes that match in place and class become pseudo-labels.</p></div>
+<div class="arr"><x-shape kind="arrow-right" style="width:36px; height:20px; background:#5F6A75"></x-shape></div>
+<div class="node"><p class="t">Student trains</p><p class="d">On a heavily augmented copy. The teachers follow slowly.</p></div>
+<div class="arr"><x-shape kind="arrow-right" style="width:36px; height:20px; background:#5F6A75"></x-shape></div>
+<div class="node rub"><p class="t">36.15 → 40.36</p><p class="d">mAP50, PubLayNet → DocLayNet. Trained on the target: 70.85.</p></div>
+</div>
+</div>
+<div style="display:flex; flex-direction:column; gap:14px">
+<h3>Adversarial alignment: labelled source pages, unlabelled target pages</h3>
+<div class="flow">
+<div class="node"><p class="t">One detector, two domains</p><p class="d">It sees labelled source pages and unlabelled target pages.</p></div>
+<div class="arr"><x-shape kind="arrow-right" style="width:36px; height:20px; background:#5F6A75"></x-shape></div>
+<div class="node"><p class="t">Align features</p><p class="d">A domain classifier on each pyramid level, trained adversarially.</p></div>
+<div class="arr"><x-shape kind="arrow-right" style="width:36px; height:20px; background:#5F6A75"></x-shape></div>
+<div class="node"><p class="t">Align regions</p><p class="d">A second domain classifier on the region proposals.</p></div>
+<div class="arr"><x-shape kind="arrow-right" style="width:36px; height:20px; background:#5F6A75"></x-shape></div>
+<div class="node"><p class="t">Predict render layers</p><p class="d">An extra mask of background, text and raster areas.</p></div>
+<div class="arr"><x-shape kind="arrow-right" style="width:36px; height:20px; background:#5F6A75"></x-shape></div>
+<div class="node rub"><p class="t">64.9 → 70.7</p><p class="d">mAP at IoU 0.5, Legal → PubMed. Trained on the target: 86.1.</p></div>
+</div>
+</div>
+<div class="foot"><p>Drawn for this deck from Tewes et al., SFDLA, ICDAR 2025, Sec. 4, Algorithm 1 and Table 2 · Li et al., CVPR 2020, arXiv 2003.13197, Sec. 4, Tables 2 and 5. The papers’ own figures are not reusable and are not reproduced.</p></div>
+<aside>Both methods recover a small part of the gap to a model trained on the target: about 4 of 35 points for SFDLA and 6 of 21 for Li et al.</aside>
+</section>

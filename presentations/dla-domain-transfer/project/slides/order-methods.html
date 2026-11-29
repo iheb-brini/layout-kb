@@ -1,0 +1,28 @@
+<section id="order-methods" class="alt" data-transition="fade">
+<p class="eyebrow">Layout structure · reading-order methods</p>
+<h2>Learned order against rule-based order</h2>
+<div style="display:flex; gap:40px; align-items:flex-start">
+<div class="fig" style="flex:0 0 465px"><img src="/_blob/b4b6a5797f11d2eb7d5e68d26d3a825c" alt="LayoutReader architecture: token, position, segment and layout embeddings feed transformer blocks; a sequence-to-sequence attention mask lets the target segment attend to the source." style="width:465px; height:270px"><p class="cap">LayoutReader: a LayoutLM encoder; the decoder points at the next word.</p></div>
+<div class="fig" style="flex:0 0 494px"><img src="/_blob/1c5a8dca2df492c95dd44b4e6a37321b" alt="How ReadingBank is built: a DocX file gives each word and its index, a coloured PDF gives each word and its box, and the two are matched." style="width:494px; height:270px"><p class="cap">Its training data: word order from the Word file, boxes from a coloured PDF.</p></div>
+<div class="col" style="gap:16px">
+<h3>Learned from 500,000 Word pages</h3>
+<p class="body">BLEU-4 0.988 on one-column pages, 0.595 on three-column pages.</p>
+</div>
+</div>
+<div style="display:flex; flex-direction:column; gap:14px">
+<h3>XY-Cut++: rules, with spanning elements handled first</h3>
+<div class="flow">
+<div class="node"><p class="t">Detect blocks</p><p class="d">Titles, figures, tables and text.</p></div>
+<div class="arr"><x-shape kind="arrow-right" style="width:36px; height:20px; background:#5F6A75"></x-shape></div>
+<div class="node"><p class="t">Set spanning blocks aside</p><p class="d">Titles, figures, tables and blocks wider than a column.</p></div>
+<div class="arr"><x-shape kind="arrow-right" style="width:36px; height:20px; background:#5F6A75"></x-shape></div>
+<div class="node"><p class="t">Cut recursively</p><p class="d">Horizontal or vertical first, chosen by density.</p></div>
+<div class="arr"><x-shape kind="arrow-right" style="width:36px; height:20px; background:#5F6A75"></x-shape></div>
+<div class="node"><p class="t">Put them back</p><p class="d">Each next to its nearest ordered block.</p></div>
+<div class="arr"><x-shape kind="arrow-right" style="width:36px; height:20px; background:#5F6A75"></x-shape></div>
+<div class="node blue"><p class="t">0.967</p><p class="d">BLEU-4 on three-column pages. Plain XY-cut: 0.702.</p></div>
+</div>
+</div>
+<div class="foot"><p>Wang, Xu, Cui, Shang, Wei, LayoutReader, EMNLP 2021 (ACL Anthology 2021.emnlp-main.389), Figs. 3 and 2, CC BY 4.0; Sec. 3. · XY-Cut++ drawn from Liu et al., arXiv 2504.10258, Sec. 4; scores from its Table 5.</p></div>
+<aside>The 0.988 and 0.595 are for a LayoutReader-type baseline as run by the XY-Cut++ authors on OmniDocBench pages; they do not name the checkpoint.</aside>
+</section>

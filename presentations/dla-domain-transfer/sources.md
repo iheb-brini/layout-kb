@@ -156,48 +156,56 @@ All **measured**, experiment E-B7-03, COCO mAP in percent (pycocotools, default 
 - Orli, cBAD 2019 F1 0.9340 with no cBAD training: Kiessling26 Tab. 3
 - Three pages plus a connectivity-aware loss, DIVA-HisDB baseline F1 87.65 → 89.79: Sterzinger25 Tab. 3
 
-### 18 fest-pero
+### 18 diva-measured
+All **measured**, experiment E-B7-04: `runs/20261129-experimenter-e-b7-04-*/metrics.json` and `runs/20261129-experimenter-e-b7-04-summary/table.md`. DIVA-HisDB, 10 test pages and 20 training pages per manuscript.
+- Kraken 7.2 baseline F, every predicted line counted (`lines.test.all.F`), CB55 / CSG18 / CSG863: default model 0.5638 / 0.5083 / 0.7208; 3 pages, mean of three draws, 0.9492 / 0.8740 / 0.6979 (draws 0.9714, 0.9096, 0.9665; 0.9116, 0.9027, 0.8077; 0.7123, 0.6887, 0.6928); 10 pages 0.9882 / 0.9543 / 0.9410; 20 pages 0.9844 / 0.9510 / 0.9600.
+- Default model, same view: recall 0.9988 / 0.9468 / 0.9884, precision 0.3928 / 0.3474 / 0.5673.
+- Region mean IU, official DIVA evaluator, average over test pages: U-Net 3 pages 0.9373 / 0.8783 / 0.7648; U-Net 20 pages 0.9504 / 0.8852 / 0.8639; Kraken 20 pages 0.6394 / 0.6751 / 0.5986.
+- Note: lines inside the ground-truth main-text region only (`lines.test.region_filtered.F`): default model 0.9699 / 0.7165 / 0.7986; 3 pages 0.9787 / 0.8974 / 0.7551 (mean 0.877). 87.65 **reported**: Sterzinger25 Tab. 3, three pages, protocol not the same.
+- “Fragmented region polygons”: the run summary’s notes, stated there as probable, not tested.
+
+### 19 fest-pero
 - Line IU 0.961 with no training on the target pages; development pages used only for post-processing parameters: Zottin25 Sec. 3 and Tab. 2.
 - PERO layout dataset, 683 pages of print and handwriting: Kodym21 Sec. 4.2. **Read once** (`figures/manifest-lines.md`, fact sheet 2).
 - Image: Zottin25 Fig. 5.
 
-### 19 pages-scripts
+### 20 pages-scripts
 - IndicDLP: 121,198 pages, 42 labels, 12 domains, 11 Indic languages plus English: Nath25 Tab. 1 and Sec. 1.
 - Note: BADAM 0.924 against cBAD 2017 simple 0.954 with the same detector: Kiessling19 Tab. 1 (`sections/languages-scripts.md`).
 - Images: IndicDLP Fig. 1 (top half), BADAM page, VML-MOC page.
 
-### 20 languages
+### 21 languages
 - Hindi 0.45 / 0.18, Tamil 0.49 / 0.18, English 0.39 / 0.18, Gujarati 0.42 / 0.19, Marathi 0.55 / 0.27, Assamese 0.55 / 0.26; all-language model 0.50 on English: Nath25 Tab. 5 (✓ for the Hindi, Marathi and all-language values; the table prints “mAP” without its IoU range)
 
-### 21 boxes-reading
+### 22 boxes-reading
 - MinerU-2.5-VLM PageIoU 84.8 / 89.2 / 87.2 / 88.8 and overall score 78.4 / 1.3 / 9.0 / 8.6 (English / Arabic / Hindi / Russian): Li26 Tabs. 2 and 4 ✓
 - Two-column Arabic pages read left to right: Li26 Sec. 4.1, Fig. 7
 - LayoutXLM-large 0.9161 → 0.6896; XLM-R-base 0.8774 → 0.4144 (Chinese SER F1): Xu21 Tabs. 2–3
 - Translation into English made results worse in seven languages: Kastanas23 Tab. 4
 
-### 22 arabic-order
+### 23 arabic-order
 - Two-column Arabic pages read left to right by parsers: Li26 Sec. 4.1 and Fig. 7.
 - Image: Li26 Fig. 7.
 
-### 23 pages-newspaper-table
+### 24 pages-newspaper-table
 - Pixel F1 0.90 → 0.67 (tables) and 0.80 → 0.40 (headers), in-distribution against five other newspapers: Schultze24 Tab. 9.
 - GloSAT table detection F1 0.98, cell weighted F1 0.39 with post-processing (0.05 without): GloSAT README.
 - 239 cells: counted in the page’s ground-truth XML (`figures/manifest-scripts-structure.md`).
 - Images: Schultze24 Fig. 5, GloSAT page with cells drawn.
 
-### 24 reading-order
+### 25 reading-order
 - LayoutReader-type 0.988 / 0.595; XY-cut 0.895 / 0.702; XY-Cut++ 0.993 / 0.967 (BLEU-4, single / three-column): Liu25 Tab. 5
 - Qwen2-VL-72B 0.066 / 0.145 / 0.204 / 0.394; GPT-4o 0.109 / 0.204 / 0.254 / 0.426; MinerU 0.311 / 0.101 / 0.117 / 0.385: Ouyang25 Tab. 5 ✓ (first and last Qwen values)
 - LayoutReader BLEU 0.9819 → 0.1783 with shuffled input: Wang21 Tabs. 3–4
 - ReadingBank built from Word documents: Wang21 Sec. 3
 
-### 25 order-methods
+### 26 order-methods
 - ReadingBank: 500,000 pages from Word documents: Wang21 Sec. 3.
 - BLEU-4 0.988 (one column) and 0.595 (three columns) for the LayoutReader-type baseline; 0.967 for XY-Cut++ and 0.702 for XY-cut on three columns: Liu25 Tab. 5.
 - XY-Cut++ steps: Liu25 Sec. 4.1–4.3 (`figures/manifest-scripts-structure.md`, fact sheet). **Read once.**
 - Images: Wang21 Figs. 3 and 2 (ACL Anthology copy). The XY-Cut++ flow is drawn in HTML.
 
-### 26 page-types
+### 27 page-types
 - DiT-L 66.13 / 23.65; DocLayout-YOLO 64.64 / 57.54 (academic / newspaper mAP): Ouyang25 Tab. 6
 - YOLOv5 baseline 0.70 (Patents) / 0.35 (Others): Auer23 Tab. 1
 - Newspaper Navigator AP 75.1 (validation) / 12.1 (1850–1875): Lee20 Tabs. 2 and 4
@@ -205,18 +213,18 @@ All **measured**, experiment E-B7-03, COCO mAP in percent (pycocotools, default 
 - RapidTable 83.7 / 25.2 without / with rotation: Ouyang25 Tab. 7
 - GloSAT table detection F1 0.98; cells weighted F1 0.39 with post-processing: GloSAT repository README
 
-### 27 parser-measured
+### 28 parser-measured
 All **measured**, experiment E-B6-01: `runs/20261128-experimenter-paddleocrvl-omnidocbench/metrics.json` and `notes.md`. OmniDocBench v1.5, 1,355 pages, OmniDocBench toolkit.
 - Layout mAP of PP-DocLayoutV2 by page source (×100): research reports 70.0, academic literature 62.5, magazines 55.9, exam papers 50.1, books 50.0, slides (PPT2PDF) 49.9, colourful textbooks 44.6, newspapers 41.7, notes 37.5; all pages 49.9.
 - AP per class: table 92.4; figure caption 21.2, formula caption 24.7, table caption 27.1.
 - Reading-order edit distance 0.046 measured, 0.043 **reported** (results.csv r-0002, PaddleOCR-VL paper, arXiv 2510.14528, Tab. 2). Text edit 0.045, table TEDS 0.877.
 - The class mapping is ours (`config.yaml` in the run folder).
 
-### 28 table-labels
+### 29 table-labels
 - 0.787 exact match on FinTabNet, 0.417 on ICDAR-2013, 0.810 on corrected ICDAR-2013 after alignment and joint training: Smock23 Tabs. 4 and 5.
 - Images: Smock22 Fig. 4, Smock23 Fig. 2.
 
-### 29 tables-measured
+### 30 tables-measured
 All **measured**, experiment E-B5-03: `runs/20261129-experimenter-tatr-*-glosat/notes.md` and `metrics.json`. GloSAT official test folder, 129 pages, 177 tables.
 - Table detection, released PubTables-1M weights: COCO mAP 33.37; GloSAT protocol at score ≥ 0.5 and IoU 0.1: P 0.944, R 0.475, F1 0.632. Fine-tuned 20 epochs on GloSAT train: mAP 96.64, F1 1.000.
 - Structure on ground-truth table crops, fine cells (176 tables): released v1.1-all GriTS_Top 0.5872, GriTS_Loc 0.2861, cTDaR weighted F1 0.074; fine-tuned from v1.1-all 0.8996, 0.6253, 0.279.
@@ -224,37 +232,37 @@ All **measured**, experiment E-B5-03: `runs/20261129-experimenter-tatr-*-glosat/
 - Train and test from the same nine sources; 25 tables need more than 125 structure objects: `runs/20261129-experimenter-tatr-str-ft-v1.1-all-glosat/notes.md`.
 - Note: GloSAT README values (CascadeTabNet F1 0.98; cell F1 0.39) are **reported**, from `sections/layout-structure.md`.
 
-### 30 pages-captured
+### 31 pages-captured
 - Real5: 1,355 pages, five conditions: Zhou26 abstract. DocPTBench: 1,381 photographed and 1,381 unwarped images: Du25 Sec. 3.1 and Tab. 1.
 - Images: Zhou26 Fig. 1, Du25 Fig. 6 (top two rows).
 
-### 31 degradation
+### 32 degradation
 - DINO (InternImage), clean 95.4; level 1 / level 3 for illumination 92.0 / 91.6, ink bleeding 94.4 / 91.5, defocus 95.1 / 83.8, keystoning 89.2 / 74.9, warping 89.5 / 74.3, background 59.8 / 59.2, vibration 93.5 / 25.8, speckle 80.4 / 22.0, texture 1.3 / 1.6: Chen24 Tab. 11 (✓ for clean, defocus level 3, vibration level 3 and texture level 3)
 - 58 models, mean drop 3.34 (synthetic) and 11.61 (real): PureDoc26 abstract ✓
 
-### 32 synthetic-damage
+### 33 synthetic-damage
 - Augraphy reports no layout experiment: Groleau22 abstract and Tabs. 3–4. Effects: Groleau22 Tab. 2.
 - SDADDS-Guelma partial release, 26,316 degraded images from 84 handwritten and 120 printed pages and 25 backgrounds: Kefali25 Zenodo record.
 - Images: Groleau22 Fig. 1 (right two panels), one SDADDS-Guelma page pair.
 
-### 33 restoration
+### 34 restoration
 - DocTr++ before Faster R-CNN: 68.8 → 41.2 (PubLayNet-P), 50.6 → 22.4 (DocLayNet-P): Chen24 Tab. 21 ✓
 - MinerU2.5 reading-order edit 4.5 (original), 29.0 (photographed), 8.30 (unwarped): Du25 Tab. 2
 - RT-DocLayout augmentation: skew 77.55 → 91.66, clean 94.39 → 94.50: Cui26 Tab. 3 ✓
 - Layout model alone, skew 48.74 (DocLayout-YOLO) against 91.66: Cui26 Tab. 2 ✓
 
-### 34 robust-detector
+### 35 robust-detector
 - 77.55 → 91.66 on Real5 skew with the augmentation; clean 94.39 → 94.50: Cui26 Tab. 3.
 - DocLayout-YOLO 48.74 on Real5 skew with the same recogniser: Cui26 Tab. 2.
 - Augmentation and heads: Cui26 Sec. 3.4 and Figs. 2–3.
 - Images: Cui26 Figs. 3 and 2.
 
-### 35 enhancement
+### 36 enhancement
 - DE-GAN and DocEnTr report DIBCO and H-DIBCO results: Souibgui20 and Souibgui22 abstracts. No before-and-after layout study found: `sections/degradation-restoration.md`, gaps.
 - Binarisation-free line segmentation: Garz12 and Rabaev13 abstracts.
 - Images: Souibgui22 Figs. 1 and 2.
 
-### 36 what-helps
+### 37 what-helps
 - 38.959 → 81.638 with 4 labelled pages from HJDataset weights: Shen20 Tab. 5 ✓
 - 63 against 19 points lost: Pfitzmann22 Tab. 5 (differences)
 - 0.39 → 0.50: Nath25 Tab. 5 ✓
@@ -263,18 +271,19 @@ All **measured**, experiment E-B5-03: `runs/20261129-experimenter-tatr-*-glosat/
 - PubLayNet → DocLayNet 36.15 → 40.36, target-trained 70.85 (mAP50): Tewes25 Tab. 2 ✓
 - “ten pages lift HORAE-LSv2 from 6.5 to 31 mAP”: **measured**, DocLayout-YOLO 6.50 released, 31.09 mean of three draws; see historical-measured.
 
-### 37 tools
+### 38 tools
 - Licences as read on each repository on 2026-11-29: the “Tools and code” tables of the five section files.
 
-### 38 gaps
+### 39 gaps
 - The “Open questions” parts of the five section files; experiment ids from `resources/experiments.csv`.
 - First card, “6 to 12 mAP”: **measured**, see historical-measured.
+- Last card, “Kraken on … DIVA-HisDB”: **measured**, see diva-measured.
 
-### 39 checked
+### 40 checked
 - 95 references: 17 + 20 + 20 + 18 + 20. 11 of 12 claims and 15 of 15 identifiers: `research/domain-transfer/verification.md`.
 
-### 40 sources
+### 41 sources
 - No numbers.
 
-### 41 credits
+### 42 credits
 - Licences as read by the gathering agents on 2026-11-29; the URL for each is in `figures/manifest-*.md`.

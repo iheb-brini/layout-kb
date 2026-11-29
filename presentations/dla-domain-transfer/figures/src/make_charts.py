@@ -253,3 +253,54 @@ def parser_by_source():
 
 
 parser_by_source()
+
+
+# I. Our DGX run E-B7-04: Kraken 7.2 on DIVA-HisDB, default model, then fine-tuned on 3 (three draws),
+#    10 and all 20 training pages of each manuscript. cBAD baseline F on the 10 test pages, every
+#    predicted line counted. Numbers: runs/20261129-experimenter-e-b7-04-kraken*/metrics.json (lines.test.all.F).
+def diva_fewshot():
+    panels = [("CB55", 0.5638, [0.9714, 0.9096, 0.9665], 0.9882, 0.9844),
+              ("CSG18", 0.5083, [0.9116, 0.9027, 0.8077], 0.9543, 0.9510),
+              ("CSG863", 0.7208, [0.7123, 0.6887, 0.6928], 0.9410, 0.9600)]
+    W, H = 1000, 540
+    top, bottom = 120, H - 74
+    sy = lambda v: bottom - (v - 0.4) / 0.6 * (bottom - top)
+    d3 = lambda v: f"{v:.3f}"[1:]
+    b = []
+    b.append(f'<rect x="60" y="14" width="22" height="22" rx="4" fill="{RUB}"/>')
+    b.append(t(92, 33, "default model, no training", 22, INK))
+    b.append(f'<circle cx="451" cy="25" r="11" fill="{BLUE}"/>')
+    b.append(t(472, 33, "fine-tuned on pages of the manuscript", 22, INK))
+    for p, (name, zero, draws, ten, full) in enumerate(panels):
+        px0 = 70 + p * 316
+        px1 = px0 + 270
+        xs = [px0 + 30 + k * (px1 - px0 - 60) / 3 for k in range(4)]
+        b.append(t(px0 - 10, 80, name, 22, INK, weight=600))
+        for v in [0.4, 0.6, 0.8, 1.0]:
+            b.append(f'<line x1="{px0}" y1="{sy(v):.1f}" x2="{px1}" y2="{sy(v):.1f}" stroke="{GRID}" stroke-width="1.5"/>')
+            if p == 0:
+                b.append(t(px0 - 12, sy(v) + 8, f"{v:.1f}", 22, MUTE, "end", mono=True))
+        for x, lab in zip(xs, ["0", "3", "10", "20"]):
+            b.append(t(x, bottom + 32, lab, 22, MUTE, "middle", mono=True))
+        if p == 1:
+            b.append(t((px0 + px1) / 2, bottom + 62, "labelled pages of the manuscript used for training", 20, MUTE, "middle"))
+        mean = sum(draws) / 3
+        line = [(xs[0], zero), (xs[1], mean), (xs[2], ten), (xs[3], full)]
+        b.append('<polyline fill="none" stroke="%s" stroke-width="3" points="%s"/>' % (
+            GRAY, " ".join(f"{x:.1f},{sy(v):.1f}" for x, v in line)))
+        for v in draws:
+            b.append(f'<circle cx="{xs[1]:.1f}" cy="{sy(v):.1f}" r="7" fill="{BG}" stroke="{BLUE}" stroke-width="2.5"/>')
+        for x, v in line[1:]:
+            b.append(f'<circle cx="{x:.1f}" cy="{sy(v):.1f}" r="11" fill="{BLUE}" stroke="{BG}" stroke-width="2"/>')
+        b.append(t(xs[1] + 16, sy(mean) + 34, d3(mean), 22, BLUE, "start", 500, mono=True, halo=True))
+        b.append(t(xs[2], sy(ten) - 20, d3(ten), 22, BLUE, "middle", 500, mono=True, halo=True))
+        b.append(t(xs[3], sy(full) + 40, d3(full), 22, BLUE, "middle", 500, mono=True, halo=True))
+        b.append(f'<rect x="{xs[0] - 10:.1f}" y="{sy(zero) - 10:.1f}" width="20" height="20" rx="4" fill="{RUB}" stroke="{BG}" stroke-width="1.5"/>')
+        if mean < zero + 0.05:      # flat start: the label goes above the square, clear of the next point
+            b.append(t(xs[0] - 12, sy(zero) - 20, d3(zero), 22, RUB, "start", 500, mono=True, halo=True))
+        else:
+            b.append(t(xs[0] + 18, sy(zero) + 30, d3(zero), 22, RUB, "start", 500, mono=True, halo=True))
+    svg("chart-diva-fewshot.svg", W, H, b)
+
+
+diva_fewshot()

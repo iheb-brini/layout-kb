@@ -1,6 +1,6 @@
 # Outline
 
-41 slides, 16:9. Each slide: what it shows, its figure, and the key numbers. Speaker notes are one or
+42 slides, 16:9. Each slide: what it shows, its figure, and the key numbers. Speaker notes are one or
 two lines in each slide file (`project/slides/<id>.html`, the `<aside>`). Sources per slide are in
 [sources.md](sources.md). Image credits and licences are in [README.md](README.md).
 
@@ -23,39 +23,40 @@ two lines in each slide file (`project/slides/<id>.html`, the `<aside>`). Source
 | 15 | handwriting | Complex handwriting costs every line detector | Dumbbell chart, five systems | cBAD 2017 simple against complex; docExtractor trained on synthetic print; our Kraken run and its caveat |
 | 16 | line-architectures | Two ways to find text lines | ARU-Net (redrawn), Orli Fig. 1 | Pixel labelling then grouping, against one curve per step in reading order |
 | 17 | conventions | A model can score AP 0.06 and still read the page best | Two number pairs | Doc-UFCN on ScribbleLens: AP against CER; mixed training (PERO, Orli); three-page fix |
-| 18 | fest-pero | A model that never trained on these pages won | FEST Fig. 5 | PERO Line IU 0.961 without target training; 683 training pages of print and handwriting |
-| 19 | pages-scripts | Other scripts, other layouts | IndicDLP pages, BADAM page, VML-MOC page | Indic scripts in six domains; slanted and curved Arabic lines |
-| 20 | languages | One language does not transfer, even within a script | Dumbbell chart, six language pairs | IndicDLP: 0.21–0.31 mAP lost; same script helps little; all-language training wins |
-| 21 | boxes-reading | Boxes survive a new script; reading does not | Bar chart, four languages | MinerU-2.5 PageIoU against end-to-end; LayoutXLM against XLM-R |
-| 22 | arabic-order | Parsers read two-column Arabic left to right | MDPBench Fig. 7 | Two parsers start with the left column |
-| 23 | pages-newspaper-table | Dense newspapers and handwritten tables | Chronicling Germany Fig. 5, GloSAT page | Out-of-distribution newspaper; tables found (0.98) but cells not (0.39) |
-| 24 | reading-order | Reading order breaks as columns are added | Dumbbell chart, three methods; table | BLEU-4 single against three columns; VLM edit distance by layout |
-| 25 | order-methods | Learned order against rule-based order | LayoutReader Figs. 3 and 2; drawn XY-Cut++ pipeline | 500,000 Word pages; 0.988 → 0.595; XY-Cut++ 0.967 against 0.702 |
-| 26 | page-types | Newspapers are hardest; tables lose exact structure | Table, 7 rows | Page types (OmniDocBench, ICDAR 2023, Newspaper Navigator); table structure and rotation; GloSAT |
-| 27 | parser-measured | One layout model: 70 on reports, 37 on notes | Bar chart, nine page sources | Our run E-B6-01: PP-DocLayoutV2 on OmniDocBench v1.5 by source; reading-order edit 0.046 against 0.043 printed |
-| 28 | table-labels | Table datasets annotate the same structure differently | PubTables-1M Fig. 4, Smock 2023 Fig. 2 | Object classes; a corrected column annotation; 0.787 / 0.417 / 0.810 exact match |
-| 29 | tables-measured | Released table models miss half of GloSAT’s tables | Table, 5 rows | Our run E-B5-03: Table Transformer released against fine-tuned (33.37 → 96.64 mAP; GriTS topology 0.587 → 0.900) |
-| 30 | pages-captured | The same page, scanned, photographed and unwarped | Real5 Fig. 1, DocPTBench Fig. 6 | Five recapture conditions; layout regions before and after unwarping |
-| 31 | degradation | Mild damage barely matters; severe damage breaks it | Dumbbell chart, nine perturbations | DINO on RoDLA at severity 1 and 3; PureDocBench synthetic against real |
-| 32 | synthetic-damage | Degraded pages can be generated from clean ones | Augraphy Fig. 1, SDADDS-Guelma page pair | No layout experiment in the Augraphy paper; no controlled study on historical lines |
-| 33 | restoration | Restoration is not a safe default | Three number pairs | Rectifier hurts (68.8 → 41.2); unwarping helps on photos (29.0 → 8.30); training augmentation (77.55 → 91.66) |
-| 34 | robust-detector | Train on warped pages and skip the rectifier | RT-DocLayout Figs. 3 and 2 | Augmentation 77.55 → 91.66 on skew; clean unchanged; DocLayout-YOLO 48.74 |
-| 35 | enhancement | Enhancement is scored on pixels, not on layout | DocEnTr Figs. 1 and 2 | No before-and-after layout study; DIBCO benchmarks only |
-| 36 | what-helps | A few labelled target pages recover the most | Table, 6 rows | Six kinds of fix with before and after |
-| 37 | tools | Tools for measuring and reducing the gap | Table, 9 rows | Tool, purpose, licence as stated |
-| 38 | gaps | Five things no paper found has measured | 6 cards | Five gaps, each with the planned experiment that covers it |
-| 39 | checked | What stands behind this deck, and what does not | Three numbers | 95 references; 11 of 12 claims confirmed; 15 of 15 identifiers resolve; limits |
-| 40 | sources | Papers behind the numbers | Two tables | 23 papers with arXiv ids; nine more in the footer |
-| 41 | credits | Where the pictures come from | Two tables | 24 image sources with their licences; two licence flags |
+| 18 | diva-measured | Ten labelled pages lift Kraken from .51–.72 to .94–.99 | Line chart, three manuscripts; table | Our run E-B7-04: Kraken on DIVA-HisDB with 0, 3, 10 and 20 pages; U-Net and Kraken region mean IU |
+| 19 | fest-pero | A model that never trained on these pages won | FEST Fig. 5 | PERO Line IU 0.961 without target training; 683 training pages of print and handwriting |
+| 20 | pages-scripts | Other scripts, other layouts | IndicDLP pages, BADAM page, VML-MOC page | Indic scripts in six domains; slanted and curved Arabic lines |
+| 21 | languages | One language does not transfer, even within a script | Dumbbell chart, six language pairs | IndicDLP: 0.21–0.31 mAP lost; same script helps little; all-language training wins |
+| 22 | boxes-reading | Boxes survive a new script; reading does not | Bar chart, four languages | MinerU-2.5 PageIoU against end-to-end; LayoutXLM against XLM-R |
+| 23 | arabic-order | Parsers read two-column Arabic left to right | MDPBench Fig. 7 | Two parsers start with the left column |
+| 24 | pages-newspaper-table | Dense newspapers and handwritten tables | Chronicling Germany Fig. 5, GloSAT page | Out-of-distribution newspaper; tables found (0.98) but cells not (0.39) |
+| 25 | reading-order | Reading order breaks as columns are added | Dumbbell chart, three methods; table | BLEU-4 single against three columns; VLM edit distance by layout |
+| 26 | order-methods | Learned order against rule-based order | LayoutReader Figs. 3 and 2; drawn XY-Cut++ pipeline | 500,000 Word pages; 0.988 → 0.595; XY-Cut++ 0.967 against 0.702 |
+| 27 | page-types | Newspapers are hardest; tables lose exact structure | Table, 7 rows | Page types (OmniDocBench, ICDAR 2023, Newspaper Navigator); table structure and rotation; GloSAT |
+| 28 | parser-measured | One layout model: 70 on reports, 37 on notes | Bar chart, nine page sources | Our run E-B6-01: PP-DocLayoutV2 on OmniDocBench v1.5 by source; reading-order edit 0.046 against 0.043 printed |
+| 29 | table-labels | Table datasets annotate the same structure differently | PubTables-1M Fig. 4, Smock 2023 Fig. 2 | Object classes; a corrected column annotation; 0.787 / 0.417 / 0.810 exact match |
+| 30 | tables-measured | Released table models miss half of GloSAT’s tables | Table, 5 rows | Our run E-B5-03: Table Transformer released against fine-tuned (33.37 → 96.64 mAP; GriTS topology 0.587 → 0.900) |
+| 31 | pages-captured | The same page, scanned, photographed and unwarped | Real5 Fig. 1, DocPTBench Fig. 6 | Five recapture conditions; layout regions before and after unwarping |
+| 32 | degradation | Mild damage barely matters; severe damage breaks it | Dumbbell chart, nine perturbations | DINO on RoDLA at severity 1 and 3; PureDocBench synthetic against real |
+| 33 | synthetic-damage | Degraded pages can be generated from clean ones | Augraphy Fig. 1, SDADDS-Guelma page pair | No layout experiment in the Augraphy paper; no controlled study on historical lines |
+| 34 | restoration | Restoration is not a safe default | Three number pairs | Rectifier hurts (68.8 → 41.2); unwarping helps on photos (29.0 → 8.30); training augmentation (77.55 → 91.66) |
+| 35 | robust-detector | Train on warped pages and skip the rectifier | RT-DocLayout Figs. 3 and 2 | Augmentation 77.55 → 91.66 on skew; clean unchanged; DocLayout-YOLO 48.74 |
+| 36 | enhancement | Enhancement is scored on pixels, not on layout | DocEnTr Figs. 1 and 2 | No before-and-after layout study; DIBCO benchmarks only |
+| 37 | what-helps | A few labelled target pages recover the most | Table, 6 rows | Six kinds of fix with before and after |
+| 38 | tools | Tools for measuring and reducing the gap | Table, 9 rows | Tool, purpose, licence as stated |
+| 39 | gaps | Five things no paper found has measured | 6 cards | Five gaps, each with the planned experiment that covers it |
+| 40 | checked | What stands behind this deck, and what does not | Three numbers | 95 references; 11 of 12 claims confirmed; 15 of 15 identifiers resolve; limits |
+| 41 | sources | Papers behind the numbers | Two tables | 23 papers with arXiv ids; nine more in the footer |
+| 42 | credits | Where the pictures come from | Two tables | 24 image sources with their licences; two licence flags |
 
 ## Sections in the deck index
 
-intro (1–4) · domains (5–13) · handwriting (14–18) · scripts (19–22) ·
-structure (23–29) · degradation (30–35) · practice (36–41).
+intro (1–4) · domains (5–13) · handwriting (14–19) · scripts (20–23) ·
+structure (24–30) · degradation (31–36) · practice (37–42).
 
 ## Kinds of slide
 
-- **Pages** (5, 6, 14, 19, 23, 30): example pages from the datasets, with ground truth drawn where it was available.
+- **Pages** (5, 6, 14, 20, 24, 31): example pages from the datasets, with ground truth drawn where it was available.
 - **Numbers from papers** (the original 21 slides): one chart or table per finding.
-- **Our own runs** (10, 11, 27, 29, and the Kraken rows on 14, 15): measured on the DGX, from the `runs/` folder.
-- **Methods and architectures** (12, 13, 16, 18, 22, 25, 28, 32, 34, 35): figures from openly licensed papers, or pipelines drawn for this deck where the paper’s figure is not reusable.
+- **Our own runs** (10, 11, 18, 28, 30, and the Kraken rows on 14, 15): measured on the DGX, from the `runs/` folder.
+- **Methods and architectures** (12, 13, 16, 19, 23, 26, 29, 33, 35, 36): figures from openly licensed papers, or pipelines drawn for this deck where the paper’s figure is not reusable.

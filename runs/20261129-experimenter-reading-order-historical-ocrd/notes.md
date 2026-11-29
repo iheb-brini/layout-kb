@@ -27,8 +27,8 @@
   The archive was deleted after extraction (`KEEP_ARCHIVES=0`, the owner's request).
 - OCR-D-DTA: 4,412 of 4,413 pages have a ReadingOrder; 13 have no ordered pair, so 4,399 are scored. In 1,959 pages the
   ReadingOrder equals the XML region order. 3,172 regions are outside the ReadingOrder and are not scored.
-- Unlike TextBite, `naive` (top-to-bottom) is the best rule here (tau 0.886) and the `-rtl` variants lose little: DTA prints
-  are mostly single-column, so column logic buys nothing and sometimes splits a column wrongly.
+- Unlike TextBite, `naive` (top-to-bottom) is the best rule here (tau 0.886) and the `-rtl` variants lose little. Probably (not checked): DTA prints
+  are mostly single-column, so column logic buys nothing and can split a column wrongly.
 - cBAD 2019 was dropped: none of its 3,021 PAGE files (train 755, eval 755, test 1,511) contains a ReadingOrder element, so
   there is no ground truth to score. The attempt is in $DATA_ROOT/_aborted_runs/E-B4-03/ (moved, not deleted).
 - LayoutReader stays skipped (CC BY-NC-SA 4.0 gate not approved).

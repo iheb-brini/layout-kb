@@ -1,0 +1,58 @@
+experiment: E-B6-01
+tier: T2
+machine: DGX
+gpu_id: '3'
+parser:
+  name: PaddleOCR-VL
+  paper: arXiv:2510.14528
+  pipeline_version: v1
+  paddleocr: 3.7.0
+  paddlepaddle_gpu: 3.2.1
+  vl_rec_backend: native (pipeline default)
+  vl_weights: PaddlePaddle/PaddleOCR-VL@dae2996584399c9fb7eabfeecf8acd2c7cae95b7
+  layout_weights: PaddlePaddle/PP-DocLayoutV2@b73668227b14316a38f8b345d6b474e4f1f0b84d
+  layout_threshold: pipeline default (PaddleX configs/pipelines/PaddleOCR-VL.yaml)
+  use_doc_orientation_classify: false
+  use_doc_unwarping: false
+dataset:
+  name: OmniDocBench
+  version: v1.5
+  hf_revision: 91fe284bbfacfa687959ae3eb00846ca852aa907
+  pages: all 1355
+toolkit:
+  repo: opendatalab/OmniDocBench
+  commit: 59b103c4b47d3a01fada83491585d6512a40c0bc
+  layout_task: detection_eval / COCODet (mmeval COCODetection, bbox, classwise)
+  layout_config: layout_detection.yaml in this pack (official v1_5 file, loader detection_dataset)
+  e2e_config: end2end.yaml in this pack (official v1_5 file without CDM)
+  e2e_run: true
+prediction_boxes: layout_det_res.boxes (layout stage output, before the VLM)
+label_map_pp_doclayoutv2_to_omnidocbench:
+  doc_title: title
+  paragraph_title: title
+  text: text
+  abstract: text
+  content: text
+  reference: text
+  reference_content: text
+  vertical_text: text
+  header: abandon
+  header_image: abandon
+  footer: abandon
+  footer_image: abandon
+  number: abandon
+  footnote: abandon
+  aside_text: abandon
+  image: figure
+  chart: figure
+  seal: figure
+  algorithm: figure
+  table: table
+  display_formula: isolate_formula
+  formula_number: formula_caption
+  figure_title: CAPTION
+  vision_footnote: FOOTNOTE
+  inline_formula: null
+label_map_notes: 'CAPTION: figure_title -> table_caption if the nearest table is nearer
+  than the nearest figure, else figure_caption. FOOTNOTE: vision_footnote -> table_footnote
+  if nearer a table, else dropped.'

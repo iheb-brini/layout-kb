@@ -25,6 +25,7 @@ Options for `run.sh`, all set through the environment:
 - `LAYOUT_THRESHOLD` (empty keeps the pipeline defaults)
 - `SKIP_E2E=1`
 - `RESUME=1` (continue an interrupted run; pages already predicted are skipped)
+- `RUN_ID` (name of the run to continue; needed when a `RESUME=1` call starts on a later day than the run, because the default run id carries today's date)
 
 Outputs:
 - `$KB_ROOT/runs/<YYYYMMDD>-experimenter-paddleocrvl-omnidocbench/` contains `config.yaml`, `command.txt`, `env.txt`, `log.txt`, `metrics.json`, `notes.md`, `layout_metrics.json`, `e2e_metric_result.json`, `conversion_stats.json`, the filled toolkit configs, `paddlex_pipeline_config.yaml`, `gpu_mem_baseline.csv`, and `examples/` (3 pages: GT boxes in green, PaddleOCR-VL boxes in red).

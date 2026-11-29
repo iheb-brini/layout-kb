@@ -31,6 +31,11 @@ B403_ZIP="$KB_ROOT/experiments/E-B4-03/textbite_zip.py"
 # ---------------------------------------------------------------- environments of the earlier packs
 ENVS="$DATA_ROOT/_envs"
 W="$DATA_ROOT/_weights"
+# yolov8n.pt for the fork's AMP check (job.sh copies it into each fine-tune cwd; setup.sh fetches it).
+# Ultralytics assets v8.1.0, AGPL-3.0 like the fork. sha256 recorded on the DGX, 2026-11-28.
+W_YOLOV8N="$W/E-B7-03/yolov8n.pt"
+YOLOV8N_URL="https://github.com/ultralytics/assets/releases/download/v8.1.0/yolov8n.pt"
+YOLOV8N_SHA256="31e20dde3def09e2cf938c7be6fe23d9150bbbe503982af13345706515f2ef95"
 # E-B2-02 (setup.sh: make_env writes $ENVS/<name>/.ok, hf_get writes <weights dir>/.ok)
 ENV_SCORER="$ENVS/E-B2-02-scorer"
 PY_STD="$ENV_SCORER/bin/python"          # also runs our standard-library helpers

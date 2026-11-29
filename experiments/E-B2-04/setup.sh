@@ -4,6 +4,9 @@
 #   ACCEPT_RTDETR_WEIGHTS=1  also download the RT-DETRv2 COCO checkpoint (no explicit licence; see README)
 #   PYTHON=python3.10        interpreter for the venvs (DocLayout-YOLO README uses python=3.10)
 #   TORCH_INDEX_URL=...      PyTorch wheel index (default cu121, from pytorch.org/get-started/previous-versions)
+#   SKIP_DOCLAYNET=1         skip sections 3-4 (full DocLayNet, 30 GB, and its YOLO labels). For packs that
+#                            only reuse this pack's venv, clone and weights (E-B7-03). train_*.sh needs them.
+#   SKIP_DETR=1              do not build the RT-DETRv2 venv (only E-B2-04's own train_detr.sh uses it)
 set -euo pipefail
 source "$(dirname "${BASH_SOURCE[0]}")/common.sh"
 
@@ -58,13 +61,17 @@ if [ ! -f "$ENV_YOLO/.e-b2-04-ok" ]; then
   # DocLayout-YOLO README, "1. Environment Setup": pip install -e .   (editable, so the dataset yaml
   # we place in doclayout_yolo/cfg/datasets/ is found by name)
   "$ENV_YOLO/bin/python" -m pip install --quiet -c "$CONSTRAINTS" -e "$SRC_YOLO" || die "pip install -e DocLayout-YOLO failed"
-  "$ENV_YOLO/bin/python" -m pip install --quiet -c "$CONSTRAINTS" pycocotools pyyaml || die "pycocotools install failed"
+  # huggingface_hub: doclayout_yolo/models/yolov10/model.py imports PyTorchModelHubMixin, but the clone's
+  # pyproject.toml at 32a8ec27 does not list it (import failed on the DGX, 2026-11-28). Version as in E-B2-02.
+  "$ENV_YOLO/bin/python" -m pip install --quiet -c "$CONSTRAINTS" pycocotools pyyaml huggingface-hub==0.36.2 || die "pycocotools install failed"
   "$ENV_YOLO/bin/python" -c "import doclayout_yolo, torch; from doclayout_yolo import YOLOv10; print('doclayout_yolo', doclayout_yolo.__version__, 'torch', torch.__version__)" \
     || die "doclayout_yolo import failed (opencv-python needs libGL.so.1 on headless hosts; see README risks)"
   touch "$ENV_YOLO/.e-b2-04-ok"
 fi
 
-if [ ! -f "$ENV_DETR/.e-b2-04-ok" ]; then
+if [ "${SKIP_DETR:-0}" = "1" ]; then
+  info "SKIP_DETR=1: RT-DETRv2 venv not built"
+elif [ ! -f "$ENV_DETR/.e-b2-04-ok" ]; then
   make_venv "$ENV_DETR"
   # rtdetrv2_pytorch/README.md, "Setup": pip install -r requirements.txt
   "$ENV_DETR/bin/python" -m pip install --quiet -c "$CONSTRAINTS" -r "$SRC_DETR/rtdetrv2_pytorch/requirements.txt" \
@@ -75,6 +82,9 @@ if [ ! -f "$ENV_DETR/.e-b2-04-ok" ]; then
 fi
 
 # ---------------------------------------------------------------- 3. DocLayNet (shared downloader)
+if [ "${SKIP_DOCLAYNET:-0}" = "1" ]; then
+  info "SKIP_DOCLAYNET=1: DocLayNet and YOLO labels skipped (sections 3-4); train_yolo.sh / train_detr.sh will not run"
+else
 GET_DLN="$KB_ROOT/experiments/shared/get_doclaynet.sh"
 [ -f "$GET_DLN" ] || die "$GET_DLN not found. It is written by another pack; pull it first."
 bash "$KB_ROOT/experiments/shared/get_doclaynet.sh"
@@ -102,6 +112,7 @@ for s in train val test; do
 done
 # Register the dataset by name inside the editable install (train.py passes data=f'{args.data}.yaml').
 cp "$DLN_YOLO/doclaynet_kb.yaml" "$SRC_YOLO/doclayout_yolo/cfg/datasets/doclaynet_kb.yaml"
+fi  # SKIP_DOCLAYNET
 
 # ---------------------------------------------------------------- 5. weights
 fetch() {  # url dest sha256|"" size

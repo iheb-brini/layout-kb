@@ -11,6 +11,11 @@
 #                             ZS_METHODS without paddleocr-vl)
 #   DATASETS                  "horae-lsv2 textbite" (default)
 #   PREP_WORKERS=8            processes for the resized training copies
+#   HORAE_SIZE_MISMATCH=drop  drop (default), keep or scale: what prep_data.py horae does with pages whose CSV
+#                             width/height differ from the JPEG (47 on the DGX, 2026-11-28; see prep_data.py)
+#   HORAE_NO_README=1         go on without the HORAE record README.md (Zenodo blocked; provenance only)
+#   SKIP_YOLO_COPIES=1        stop before the YOLO training copies (section 5); zero-shot jobs only
+#   NO_ZS_DETECTORS=1         do not require the E-B2-02 detector venvs (their zero-shot runs are done)
 set -euo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 source "$HERE/common.sh"
@@ -18,6 +23,9 @@ DATASETS="${DATASETS:-horae-lsv2 textbite}"
 for t in curl md5sum sha256sum git; do command -v "$t" >/dev/null || die "$t not found"; done
 
 # ---------------------------------------------------------------- 1. earlier packs (reused by path)
+# NO_ZS_DETECTORS=1: do not require the three E-B2-02 detector venvs (only the scorer). On the DGX, 2026-11-28, they
+# were deleted to free quota after all six detector zero-shot runs had finished; the fine-tuning steps do not use them.
+[ "${NO_ZS_DETECTORS:-0}" = 1 ] && E_B2_02_METHODS=""
 MISSING="$( { check_e_b2_02 || true; check_e_b2_04 || true; [ "${NO_PADDLE:-0}" = 1 ] || check_e_b6_01 || true; } 2>&1 )"
 if [ -n "$MISSING" ]; then
   echo "$MISSING" >&2
@@ -27,6 +35,14 @@ if [ -n "$MISSING" ]; then
   Set NO_PADDLE=1 to go on without PaddleOCR-VL."
 fi
 info "earlier packs: environments and weights present"
+# yolov8n.pt for the AMP check of the fine-tuning jobs (see job.sh): the fork's own URL does not exist.
+if ! { [ -f "$W_YOLOV8N" ] && echo "$YOLOV8N_SHA256  $W_YOLOV8N" | sha256sum -c --quiet - 2>/dev/null; }; then
+  mkdir -p "$(dirname "$W_YOLOV8N")"
+  curl -fsSL --retry 3 -o "$W_YOLOV8N.part" "$YOLOV8N_URL" || die "download failed: $YOLOV8N_URL"
+  echo "$YOLOV8N_SHA256  $W_YOLOV8N.part" | sha256sum -c --quiet - || die "sha256 mismatch for yolov8n.pt"
+  mv "$W_YOLOV8N.part" "$W_YOLOV8N"
+fi
+info "ok: $W_YOLOV8N"
 "$PY_STD" -I "$PACK_DIR/views.py" check-mapping "$PACK_DIR/mapping_horae-lsv2.json" "$PACK_DIR/mapping_textbite.json" \
   || die "mapping check failed"
 "$PY_YOLO" -c "import PIL; print('Pillow', PIL.__version__)" || die "Pillow missing in $ENV_YOLO"
@@ -55,7 +71,13 @@ for DS in $DATASETS; do
   horae-lsv2)
     # Record 16919911 (v2.0, 2025-08-21, cc-by-4.0). We need README.md, metadata.zip, images.zip;
     # labels.zip (YOLO, another 14-class ontology) and extras.zip (HTML views) are not used.
-    fetch_zenodo 16919911 README.md "$RAW/README.md" 066c951402b61dd5027e63c15d73179a 17640
+    # HORAE_NO_README=1: go on without the record's README.md (provenance only, not read by any script).
+    # Used on the DGX on 2026-11-28, where Zenodo answered 403 and the owner copied the zips in by hand.
+    if [ "${HORAE_NO_README:-0}" = "1" ] && [ ! -f "$RAW/README.md.md5ok" ]; then
+      info "HORAE_NO_README=1: README.md not fetched (see Zenodo record 16919911 for the licence text)"
+    else
+      fetch_zenodo 16919911 README.md "$RAW/README.md" 066c951402b61dd5027e63c15d73179a 17640
+    fi
     fetch_zenodo 16919911 metadata.zip "$RAW/metadata.zip" a4de7cc226b8aeda32f35b297499dde5 3892857
     if [ ! -f "$RAW/images.zip.md5ok" ]; then
       [ "${ACCEPT_HORAE_IMAGES:-0}" = "1" ] || die "HORAE-LSv2 images keep the terms of each holding library (Zenodo README.md, 'License';
@@ -68,7 +90,8 @@ for DS in $DATASETS; do
     [ "$n" -eq 555 ] || die "expected 555 JPEG files in $RAW/images (Zenodo description), found $n"
     if [ ! -f "$DS_COCO/all.json" ]; then
       "$PY_YOLO" -I "$PACK_DIR/prep_data.py" horae --csv "$RAW/metadata/HORAE_LSv2_elements.csv" --images-dir "$RAW/images" \
-        --out "$DS_COCO/all.json" --stats "$DS_COCO/convert_stats.json" || die "HORAE conversion failed"
+        --out "$DS_COCO/all.json" --stats "$DS_COCO/convert_stats.json" --on-size-mismatch "${HORAE_SIZE_MISMATCH:-drop}" \
+        || die "HORAE conversion failed"
     fi
     # Measured on 2026-11-28 from metadata.zip (md5 a4de7cc2...): 22,964 CSV rows, 546 page names,
     # 542 matching an image of images.zip, 22,711 boxes after dropping 18 degenerate ones.
@@ -77,9 +100,11 @@ import json, sys
 s = json.load(open(sys.argv[1]))
 print({k: (len(v) if isinstance(v, list) else v) for k, v in s.items() if k != "per_class"})
 assert s["csv_rows"] == 22964 and s["csv_pages"] == 546, "CSV changed"
+dropped = [m for m in s["pages_size_mismatch"] if m.get("action", "dropped") == "dropped"]
 if s["pages_size_mismatch"]:
-    print(f"WARNING: {len(s['pages_size_mismatch'])} pages dropped: CSV width/height differ from the JPEG")
-assert s["pages_matched"] + len(s["pages_size_mismatch"]) == 542, "page/image matching changed"
+    print(f"WARNING: {len(s['pages_size_mismatch'])} pages have CSV width/height != JPEG; {len(dropped)} dropped "
+          "(HORAE_SIZE_MISMATCH=scale keeps them, see convert_stats.json 'action')")
+assert s["pages_matched"] + len(dropped) == 542, "page/image matching changed"
 EOF
     ;;
   # ---------------------------------------------------------------- 3. TextBite
@@ -127,7 +152,11 @@ EOF
   "$PY_YOLO" -I "$PACK_DIR/prep_data.py" pagelist --gt "$DS_COCO/test.json" --out "$DS_COCO/test_pagelist.json"
 
   # ---------------------------------------------------------------- 5. YOLO training copies (train + val pages)
-  if [ ! -f "$DS_DIR/yolo/.ok" ]; then
+  # SKIP_YOLO_COPIES=1: stop after section 4 (enough for the zero-shot jobs). Used on the DGX, 2026-11-28, to run
+  # the zero-shot detectors before freeing the quota the training copies need; re-run without it before fine-tuning.
+  if [ "${SKIP_YOLO_COPIES:-0}" = "1" ]; then
+    info "SKIP_YOLO_COPIES=1: $DS training copies not made (zero-shot inputs are ready)"
+  elif [ ! -f "$DS_DIR/yolo/.ok" ]; then
     "$PY_YOLO" -I "$PACK_DIR/prep_data.py" yolo-images --coco "$DS_COCO/train.json" "$DS_COCO/val.json" \
       --images-dir "$DS_IMAGES" --out "$DS_DIR/yolo/images" --max-side 1600 --workers "${PREP_WORKERS:-8}" || die "resizing failed"
     "$PY_YOLO" -I "$PACK_DIR/prep_data.py" yolo-labels --coco "$DS_COCO/train.json" "$DS_COCO/val.json" \

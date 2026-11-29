@@ -210,7 +210,10 @@ All **measured**, experiment E-B4-03: `runs/20261129-experimenter-reading-order-
 - Kendall tau, macro over pages, printed (677 pages) / handwritten (163): top-to-bottom sort 0.405 / 0.219; XY-cut 0.822 / 0.717; column-aware rule 0.887 / 0.754 (`by_group`).
 - Exact-order rate, all 840 pages: column-aware 0.817, XY-cut 0.723, top-to-bottom 0.382.
 - PaddleOCR-VL on its own blocks, 153 scored pages of a 225-page sample, matched to ground truth at IoU 0.5: tau 0.987; column-aware rule on the same matched items 0.925; match rate 0.535 (2,215 of 4,138 ground-truth boxes).
-- Rule definitions: `experiments/E-B4-03/README.md`. LayoutReader, OCR-D-LAYOUT-GT-DTA and cBAD 2019 were not run (run notes).
+- Kendall tau on all 840 TextBite pages: top-to-bottom 0.369, XY-cut 0.802, column-aware 0.861.
+- OCR-D-LAYOUT-GT-DTA, 4,399 scored pages, PAGE regions, same rules: top-to-bottom 0.886, XY-cut 0.883, column-aware 0.853; exact-order rate 0.709, 0.703, 0.642 (`runs/20261129-experimenter-reading-order-historical-ocrd/metrics_ocrd-dta.json`). **Measured.**
+- “Mostly single-column” as the reason for the flipped ranking: the OCR-D run notes, marked there as not checked.
+- Rule definitions: `experiments/E-B4-03/README.md`. LayoutReader was not run; cBAD 2019 was dropped because its files hold no reading order (run notes).
 
 ### 28 page-types
 - DiT-L 66.13 / 23.65; DocLayout-YOLO 64.64 / 57.54 (academic / newspaper mAP): Ouyang25 Tab. 6

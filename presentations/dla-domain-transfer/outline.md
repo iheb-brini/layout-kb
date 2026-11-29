@@ -32,7 +32,7 @@ two lines in each slide file (`project/slides/<id>.html`, the `<aside>`). Source
 | 24 | pages-newspaper-table | Dense newspapers and handwritten tables | Chronicling Germany Fig. 5, GloSAT page | Out-of-distribution newspaper; tables found (0.98) but cells not (0.39) |
 | 25 | reading-order | Reading order breaks as columns are added | Dumbbell chart, three methods; table | BLEU-4 single against three columns; VLM edit distance by layout |
 | 26 | order-methods | Learned order against rule-based order | LayoutReader Figs. 3 and 2; drawn XY-Cut++ pipeline | 500,000 Word pages; 0.988 → 0.595; XY-Cut++ 0.967 against 0.702 |
-| 27 | order-measured | Every ordering rule does worse on handwritten pages | Bar chart, three rules | Our run E-B4-03: Kendall tau on TextBite, printed against handwritten; exact order 38%, 72%, 82%; PaddleOCR-VL 0.987 on matched blocks |
+| 27 | order-measured | Every ordering rule does worse on handwritten pages | Bar chart, three rules | Our run E-B4-03: Kendall tau on TextBite, printed against handwritten; the rule ranking flips on OCR-D DTA (0.886, 0.883, 0.853); PaddleOCR-VL 0.987 on matched blocks |
 | 28 | page-types | Newspapers are hardest; tables lose exact structure | Table, 7 rows | Page types (OmniDocBench, ICDAR 2023, Newspaper Navigator); table structure and rotation; GloSAT |
 | 29 | parser-measured | One layout model: 70 on reports, 37 on notes | Bar chart, nine page sources | Our run E-B6-01: PP-DocLayoutV2 on OmniDocBench v1.5 by source; reading-order edit 0.046 against 0.043 printed |
 | 30 | table-labels | Table datasets annotate the same structure differently | PubTables-1M Fig. 4, Smock 2023 Fig. 2 | Object classes; a corrected column annotation; 0.787 / 0.417 / 0.810 exact match |

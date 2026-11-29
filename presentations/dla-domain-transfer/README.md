@@ -19,7 +19,7 @@ It follows the knowledge base’s rules (`HANDOVER.md` §7). Every number on a s
 [sources.md](sources.md) with its source and location; numbers are as reported by their authors,
 except the numbers marked “our run”, which were measured on the DGX (`runs/2026112*`: DocLayNet
 detectors, Kraken on cBAD 2017 and DIVA-HisDB, detectors on HORAE-LSv2 and TextBite, Table Transformer on GloSAT,
-PaddleOCR-VL on OmniDocBench, reading order on TextBite). It writes no cards, leads or results.
+PaddleOCR-VL on OmniDocBench, reading order on TextBite and OCR-D). It writes no cards, leads or results.
 
 ## Outline
 
@@ -151,7 +151,8 @@ or RoDLA’s perturbation grid, for the same reason.
   run at the other sizes. None of these results is in `results/results.csv` yet.
 - The reading-order run gives the methods the ground-truth boxes, so detection errors are excluded.
   PaddleOCR-VL is scored only on the 54% of ground-truth boxes that match one of its blocks, on 153
-  pages; LayoutReader and two further datasets were not run.
+  pages; LayoutReader was not run, and cBAD 2019 has no reading-order ground truth. Why the rule
+  ranking differs between TextBite and OCR-D was not checked.
 - The DIVA-HisDB line scores count every predicted baseline against ground truth that holds main-text
   lines only. Scores restricted to the main-text region are higher and are in `sources.md`.
 - Some papers were read from their abstract only; each section’s reference list says which.

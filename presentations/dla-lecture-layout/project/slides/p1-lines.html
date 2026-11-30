@@ -1,0 +1,22 @@
+<section id="p1-lines" class="alt" data-transition="fade">
+<p class="eyebrow">P1 · Solution 3 · text lines</p>
+<h2>Two architectures for finding text lines</h2>
+<div style="display:flex; gap:44px; align-items:center">
+<div class="fig" style="flex:0 0 820px"><img src="/_blob/52772cf6f90973e53eb1ddb75f950451" alt="ARU-Net: the page at three scales through a residual U-Net and an attention network with shared weights; a softmax over scales weights the outputs; a classifier gives a baseline map and a separator map." style="width:820px; height:328px"></div>
+<div class="col" style="gap:12px">
+<h3>ARU-Net: label pixels, then group them</h3>
+<p class="body">The page at three scales; attention weights the scales per pixel. Output: a baseline map and a separator map. A second stage builds the lines.</p>
+<p class="small">cBAD 2017 baseline F: 0.978 simple pages, 0.922 complex pages.</p>
+</div>
+</div>
+<div style="display:flex; gap:44px; align-items:center">
+<div class="fig" style="flex:0 0 820px"><img src="/_blob/82f1f0b37026b3f202531bb9de881f61" alt="Orli: a backbone and hybrid encoder fill a memory; an autoregressive transformer decoder with a curve regression head predicts the next line from the previous one." style="width:820px; height:175px"></div>
+<div class="col" style="gap:12px">
+<h3>Orli: write the lines one by one</h3>
+<p class="body">An encoder stores the page; a decoder emits one baseline curve per step, already in reading order.</p>
+<p class="small">cBAD 2019 F1 0.934 with no cBAD training.</p>
+</div>
+</div>
+<div class="foot"><p>ARU-Net: redrawn from Grüning et al., IJDAR 2019, Figs. 3.2–3.4; Table 4.3. Orli: Kiessling 2026, Fig. 1, HAL hal-05641347, CC BY 4.0; Table 3.</p></div>
+<aside>Two families. Pixel labelling then grouping (ARU-Net, dhSegment, Kraken’s segmenter) needs post-processing to turn maps into lines. Sequence models such as Orli predict lines directly and in order, so they also answer P4. Orli was trained on a large mix of print and handwriting.</aside>
+</section>

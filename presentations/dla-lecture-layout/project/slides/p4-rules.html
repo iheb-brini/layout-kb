@@ -1,0 +1,23 @@
+<section id="p4-rules" class="alt" data-transition="fade">
+<p class="eyebrow">P4 · Reading order · solution 1</p>
+<h2>Ordering rules, and how far they get</h2>
+<div class="cols" style="align-items:flex-start">
+<div class="col" style="flex:0 0 640px; gap:18px">
+<div class="card"><h3>Top to bottom</h3><p class="body">Sort by height, then left to right. The positional sort from the five-line example.</p></div>
+<div class="card"><h3>XY-cut</h3><p class="body">Cut at the widest gaps, recursively. The order of the cuts is the reading order.</p></div>
+<div class="card"><h3>Column-aware</h3><p class="body">Group boxes into columns; wide boxes cut the page into bands. Read each band column by column.</p></div>
+</div>
+<div class="col" style="gap:18px">
+<table>
+<tr class="head"><th style="width:34%">Kendall tau</th><th class="num" style="width:22%">TextBite printed</th><th class="num" style="width:22%">TextBite handwritten</th><th class="num" style="width:22%">OCR-D DTA</th></tr>
+<tr class="band"><td>Top to bottom</td><td class="num">0.405</td><td class="num">0.219</td><td class="num">0.886</td></tr>
+<tr><td>XY-cut</td><td class="num">0.822</td><td class="num">0.717</td><td class="num">0.883</td></tr>
+<tr class="hl"><td>Column-aware</td><td class="num">0.887</td><td class="num">0.754</td><td class="num">0.853</td></tr>
+</table>
+<p class="body">Every rule does worse on handwritten pages. And the best rule on TextBite is the worst on OCR-D, the other way round for the simplest rule.</p>
+<p class="small">1 = same order as the annotation. The rules get the true regions, so detection errors are excluded.</p>
+</div>
+</div>
+<div class="foot"><p>Our runs, experiment E-B4-03: TextBite test (677 printed, 163 handwritten pages), OCR-D-LAYOUT-GT-DTA (4,399 pages). layout-kb repository.</p></div>
+<aside>Our own measurements. Why the ranking flips was not checked; the run notes suggest the OCR-D pages are mostly single-column, where column logic gains nothing. Lesson: test the rule on the collection you will process.</aside>
+</section>

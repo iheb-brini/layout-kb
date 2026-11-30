@@ -1,0 +1,18 @@
+<section id="m-few-pages" data-transition="fade">
+<p class="eyebrow">P1 · How much training data?</p>
+<h2>Three labelled pages already go a long way</h2>
+<div class="cols" style="align-items:flex-start">
+<div class="fig" style="flex:0 0 900px"><img src="/_blob/bba71f739283b8c2aaab7ab6309698e4" alt="Three small line charts, one per DIVA-HisDB manuscript, of Kraken text-line F-score against the number of training pages. CB55: 0.564 with no training, 0.949 with 3 pages, 0.988 with 10, 0.984 with 20. CSG18: 0.508, 0.874, 0.954, 0.951. CSG863: 0.721, 0.698, 0.941, 0.960." style="width:900px; height:486px"><p class="cap">Text lines: Kraken, from its default model to fine-tuned on 3, 10 or 20 pages. Baseline F-score.</p></div>
+<div class="col" style="gap:20px">
+<table>
+<tr class="head"><th style="width:40%">Regions, mean IU</th><th class="num" style="width:20%">CB55</th><th class="num" style="width:20%">CSG18</th><th class="num" style="width:20%">CSG863</th></tr>
+<tr class="band"><td>U-Net, 3 pages</td><td class="num">.937</td><td class="num">.878</td><td class="num">.765</td></tr>
+<tr class="hl"><td>U-Net, 20 pages</td><td class="num">.950</td><td class="num">.885</td><td class="num">.864</td></tr>
+</table>
+<p class="body">For text lines, the default model finds almost every line but adds many others; a few pages of the manuscript fix that.</p>
+<p class="small">Three pages are not always enough: on CSG863 they score below the default model.</p>
+</div>
+</div>
+<div class="foot"><p>Our runs on a GPU server, experiment E-B7-04 (layout-kb repository). DIVA-HisDB test pages; regions with the official DIVA evaluator, lines with the cBAD evaluator. 3-page values: mean of three draws.</p></div>
+<aside>These are our own measurements, not from a paper. Before training, recall is 0.95 to 1.00 and precision 0.35 to 0.57: the default model finds the main-text lines and also returns gloss lines the ground truth does not count. That is a classification problem, not a detection problem.</aside>
+</section>

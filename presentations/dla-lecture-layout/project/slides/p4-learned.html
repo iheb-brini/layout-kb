@@ -1,0 +1,28 @@
+<section id="p4-learned" class="alt" data-transition="fade">
+<p class="eyebrow">P4 · Reading order · solution 2</p>
+<h2>Learned reading order</h2>
+<div class="cols" style="align-items:flex-start">
+<div class="col" style="gap:14px">
+<div class="fig"><img src="/_blob/34cc7c8289f04fa7a0eace8d5a138749" alt="LayoutReader architecture: token, position, segment and layout embeddings feed a stack of transformer blocks; a sequence-to-sequence attention mask lets the output attend to the input; the model predicts the index of the next word." style="width:620px; height:360px"></div>
+<h3>Sequence to sequence: LayoutReader</h3>
+<p class="body">Encode every word with its box; decode the index of the next word. Trained on 500,000 pages exported from Word.</p>
+<p class="small">BLEU-4 0.988 on one-column pages, 0.595 on three-column pages, below plain XY-cut (0.702).</p>
+</div>
+<div class="col" style="gap:14px">
+<div class="flow">
+<div class="node"><p class="t">Pair</p><p class="d">Regions A and B</p></div>
+<div class="arr"><x-shape kind="arrow-right" style="width:36px; height:20px; background:#5F6A75"></x-shape></div>
+<div class="node blue"><p class="t">Describe</p><p class="d">Position, size, type</p></div>
+<div class="arr"><x-shape kind="arrow-right" style="width:36px; height:20px; background:#5F6A75"></x-shape></div>
+<div class="node"><p class="t">Decide</p><p class="d">A before B?</p></div>
+<div class="arr"><x-shape kind="arrow-right" style="width:36px; height:20px; background:#5F6A75"></x-shape></div>
+<div class="node blue"><p class="t">Sort</p><p class="d">With that test</p></div>
+</div>
+<h3>Learned comparison, then sort</h3>
+<p class="body">Reading order as a sorting problem whose order relation is learned from annotated pages, for regions and for lines in handwritten documents.</p>
+<p class="small">Learns layout conventions a rule cannot state, such as witnesses on the left read before the names on the right.</p>
+</div>
+</div>
+<div class="foot"><p>Wang et al., LayoutReader, EMNLP 2021 (ACL Anthology), Fig. 3, CC BY 4.0. Scores: Liu et al., XY-Cut++, arXiv 2504.10258, Table 5. Quirós &amp; Vidal, Neural Computing and Applications 2022, abstract.</p></div>
+<aside>A learned model is only as general as its training pages: ReadingBank pages come from Word documents, mostly one column, and LayoutReader falls below a plain rule on three-column pages. The pairwise approach is the one behind the five-line figure.</aside>
+</section>

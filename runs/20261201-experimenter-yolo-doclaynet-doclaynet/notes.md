@@ -15,6 +15,8 @@ PROVISIONAL (reported value quoted from the hantian/yolo-doclaynet README table,
 
 Against the other three E-B2-02 methods on the same test split and scorer (2026-11-28 runs): DocLayout-YOLO 76.28 / 90.52, Aryn Deformable DETR 74.43 / 90.75, Docling Heron 68.90 / 86.19. YOLO26-L has the highest mAP (+1.03 over DocLayout-YOLO) but a lower AP50 than DocLayout-YOLO and Aryn (88.36 vs 90.52 and 90.75): its gain is in tighter boxes (AP75 82.6), not in finding more regions.
 
+CURATOR, 2026-12-01 (rows in results/results.csv, kind `reproduced` = from our run): r-0199 (mAP 77.31) and r-0200 (AP50 88.36). No reported row and no method card for this model; the README's 0.82 is on test but with the Ultralytics validator and the author's box conversion. No verdict.
+
 ## Surprises / problems
 - Added as method 4 on 2026-12-01 at the owner's request. AGPL-3.0 weights accepted for research use (owner's standing rule); no licence gate.
 - Setup (2026-12-01): env E-B2-02-yolo-doclaynet with ultralytics 8.4.212, torch 2.5.1+cu124 (TORCH_INDEX_URL cu124, driver CUDA 12.5). Weight sha256 check passed. DocLayNet test re-fetched (the 2026-11-28 copy had been archived and deleted under the disk rule): 4,999 images / 66,531 boxes, 11 classes, 0 PNGs missing.

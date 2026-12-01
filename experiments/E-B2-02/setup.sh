@@ -78,6 +78,15 @@ for m in $METHODS; do
         doclayout_yolo_doclaynet_imgsz1120_docsynth_pretrain.pt \
         0ddfc7f411ec23aab661091ca8da6b25abe7bdce6afa3a515811c92d7ccfb1db
       ;;
+    yolo-doclaynet)
+      # 4th method, added 2026-12-01: hantian/yolo-doclaynet (AGPL-3.0 weights; owner: research use, no licence gate).
+      # YOLO26-L = best released size by the repo's reported test mAP50-95 (0.82; the X model is paid).
+      # YOLO26 needs Ultralytics 8.4.x; 8.4.212 (PyPI 2026-11-13) pinned.
+      make_env E-B2-02-yolo-doclaynet ultralytics==8.4.212 numpy==1.26.4 huggingface-hub==0.36.2
+      hf_get E-B2-02-yolo-doclaynet hantian/yolo-doclaynet \
+        49b97586dbd3bdae169e8f5e165710d0facf5f1e "$W/hantian-yolo-doclaynet" \
+        yolo26l-doclaynet.pt 073e36227b23d9125636a68babbdf5ae0326581f5464cdbb160c0a15cc2ce95b README.md
+      ;;
     aryn-deformable-detr)
       # config.json has use_timm_backbone, so timm is needed. transformers 4.57.6 requires timm<=1.0.19, !=1.0.18.
       make_env E-B2-02-aryn-deformable-detr transformers==4.57.6 timm==1.0.19 huggingface-hub==0.36.2 \

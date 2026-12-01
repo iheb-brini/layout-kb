@@ -23,6 +23,9 @@ bash run.sh                            # all three methods, one after the other,
 CUDA_VISIBLE_DEVICES=0 METHODS=doclayout-yolo       bash run.sh
 CUDA_VISIBLE_DEVICES=1 METHODS=aryn-deformable-detr bash run.sh
 CUDA_VISIBLE_DEVICES=2 METHODS=docling-heron        bash run.sh
+# 4th method (added later; not in the default METHODS):
+METHODS=yolo-doclaynet DOCLAYNET_SPLITS=test bash setup.sh
+CUDA_VISIBLE_DEVICES=0 METHODS=yolo-doclaynet       bash run.sh
 ```
 
 Output: `$KB_ROOT/runs/<YYYYMMDD>-experimenter-<method>-doclaynet/` with `config.yaml`, `command.txt`, `env.txt`, `log.txt`, `metrics.json` (test first; every scored split under `splits`), `metrics_<split>.json`, `predict_stats_<split>.json`, `notes.md`. Predictions stay in `$DATA_ROOT/_preds/E-B2-02/` (too large for the repo). Delete the `-smoke` folders before committing.
@@ -78,9 +81,20 @@ Chosen: three released checkpoints trained or fine-tuned on DocLayNet, with weig
 | Eval setting | `preprocessor_config.json`: resize 640×640, rescale 1/255, no normalisation. Inference code from the model card "Inference code example". Threshold 0.0, matching the "all scores, no post-processing" row of arXiv 2509.11720 Table 3 |
 | Reported | arXiv 2509.11720 Table 3, DocLayNet (11 classes), COCO tools: 0.699 (direct, all scores), 0.660 (score > 0.5), 0.564 (docling post-processing). Training corpus "unifies a post-processed version of the DocLayNet" plus other sets (Data section); exclusion of DocLayNet test pages is not stated |
 
+### 4. hantian YOLO26-L on DocLayNet (`yolo-doclaynet`, added 2026-12-01)
+
+| | |
+| --- | --- |
+| Weights | https://huggingface.co/hantian/yolo-doclaynet, file `yolo26l-doclaynet.pt`, revision `49b97586dbd3bdae169e8f5e165710d0facf5f1e`, sha256 `073e3622…2cc0a15cc2ce95b`, 53,098,213 bytes (HF API `?blobs=true`, 2026-12-01) |
+| Licence | **AGPL-3.0** (model card metadata). The owner accepted it on 2026-12-01: all use is research, no licence gate. Code: Ultralytics (AGPL-3.0) |
+| Why this size | Best released model by the repo's reported test mAP50-95: YOLO26-L 0.82 (the X model, 0.819, is sold separately) |
+| Class mapping | Repo `convert_dataset.py`: YOLO class = DocLayNet `category_id - 1`, names Caption … Title. `predict.py` maps by name and stops on any mismatch |
+| Eval setting | imgsz 1024: `train.py` default; Ultralytics stores it in the checkpoint and the repo's `eval.py` (`model.val(split="test")`) reuses it. conf 0.001, iou 0.7, max_det 300: Ultralytics val defaults. Package `ultralytics==8.4.212` (PyPI 2026-11-13; YOLO26 needs 8.4.x) |
+| Reported | Repo README (https://github.com/ppaanngggg/yolo-doclaynet), "Detailed Model Performance Metrics": YOLO26 Large, 24.8M params, mAP50-95 **0.82 on the DocLayNet test split**, Ultralytics validator on the author's YOLO-format labels (boxes divided by 1025). Single-author release, no paper |
+
 ### Checked and not chosen
 
-- `hantian/yolo-doclaynet` (https://huggingface.co/hantian/yolo-doclaynet, YOLOv8/10/11/12/26 on DocLayNet, **AGPL-3.0 weights**, reports Ultralytics mAP50-95 on the test split in https://github.com/ppaanngggg/yolo-doclaynet README "Detail Results"). A good fourth run (Ultralytics, test split); left out to keep 3 methods and because it is a single-author release rather than a paper's. Easy to add as a 4th `case` if the owner wants it.
+- (Added later as method 4, see above.) `hantian/yolo-doclaynet` (https://huggingface.co/hantian/yolo-doclaynet, YOLOv8/10/11/12/26 on DocLayNet, **AGPL-3.0 weights**, reports Ultralytics mAP50-95 on the test split in https://github.com/ppaanngggg/yolo-doclaynet README "Detail Results"). A good fourth run (Ultralytics, test split); left out to keep 3 methods and because it is a single-author release rather than a paper's. Easy to add as a 4th `case` if the owner wants it.
 - LayoutParser / Detectron2 model zoo, DiT and LayoutLMv3 official checkpoints: no DocLayNet-trained official weights found (official releases are PubLayNet). The many community LayoutLMv3/LiLT "DocLayNet" checkpoints on HF are token/line classifiers or tests, not box detectors with a stated eval. So no Detectron2 run in this pack; `detect-detectron2` from the experiments row is not used.
 - DocLayNet paper baselines (Mask R-CNN, Faster R-CNN, YOLOv5): no weights linked from https://github.com/DS4SD/DocLayNet.
 
@@ -94,6 +108,7 @@ One venv per method under `$DATA_ROOT/_envs/` plus one scorer venv, so every met
 | `E-B2-02-doclayout-yolo` | torch==2.5.1, torchvision==0.20.1, doclayout-yolo==0.0.4, numpy==1.26.4, huggingface-hub==0.36.2 | PyPI; doclayout-yolo requires torch>=2.0.1 |
 | `E-B2-02-aryn-deformable-detr` | torch 2.5.1, transformers==4.57.6, timm==1.0.19, huggingface-hub==0.36.2, pillow==11.3.0 | transformers 4.57.6 metadata: huggingface-hub>=0.34,<1.0; timm<=1.0.19 |
 | `E-B2-02-docling-heron` | torch 2.5.1, transformers==4.57.6, huggingface-hub==0.36.2, pillow==11.3.0 | heron `config.json` written by transformers 4.53.0.dev0 |
+| `E-B2-02-yolo-doclaynet` | torch 2.5.1, ultralytics==8.4.212, numpy==1.26.4, huggingface-hub==0.36.2 | YOLO26 support starts in Ultralytics 8.4 |
 
 torch 2.5.1 is chosen on purpose: torch 2.6 changed the `torch.load` default to `weights_only=True`, which older Ultralytics forks do not expect (UNVERIFIED for this fork; avoided rather than tested).
 
@@ -113,6 +128,6 @@ Three run folders with `metrics.json`. Then, for each method, compare with its r
 
 ## Owner decisions
 
-1. Add `hantian/yolo-doclaynet` (AGPL weights) as a 4th method?
+1. Add `hantian/yolo-doclaynet` (AGPL weights) as a 4th method? **Decided 2026-12-01: yes** (zero-shot inference, research use; YOLO26-L).
 2. Heron may have seen DocLayNet test pages in training (not stated). Accept as is, or ask the docling authors?
 3. `resources/storage.csv` DocLayNet row: change 30 GB "estimate" to the measured 30.0 GB download / 32.3 GB extracted.

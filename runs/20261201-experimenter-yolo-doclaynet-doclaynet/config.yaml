@@ -1,0 +1,16 @@
+experiment: E-B2-02
+tier: T1
+machine: DGX
+method: yolo-doclaynet
+weights_repo: https://huggingface.co/hantian/yolo-doclaynet
+weights_revision: 49b97586dbd3bdae169e8f5e165710d0facf5f1e
+weights_path: /home/ihebri/data/layout-kb/_weights/hantian-yolo-doclaynet/yolo26l-doclaynet.pt
+dataset: DocLayNet v1.0 (DocLayNet_core.zip, COCO/<split>.json)
+splits: [test]
+input_size: "longest side 1024 (letterbox)"
+predict_args: "--imgsz 1024 --conf 0.001 --iou 0.7 --max-det 300"
+batch: 8
+precision: fp32
+smoke_limit: 0
+scorer: experiments/E-B2-02/eval_coco.py (pycocotools COCOeval bbox, default params)
+class_mapping: by name to GT categories; non-DocLayNet classes dropped (predict.py DROP)

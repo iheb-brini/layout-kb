@@ -42,6 +42,14 @@ method_settings() {
       ARGS=(--imgsz 1120 --conf 0.001 --iou 0.7 --max-det 300)
       INPUT="longest side 1120 (letterbox)"
       EXTRA_SPLITS="val" ;;
+    yolo-doclaynet)
+      WEIGHTS="$W/hantian-yolo-doclaynet/yolo26l-doclaynet.pt"
+      REPO="hantian/yolo-doclaynet"; REV="49b97586dbd3bdae169e8f5e165710d0facf5f1e"
+      # imgsz 1024: the repo's train.py default, which Ultralytics keeps in the checkpoint and its
+      # eval.py (model.val) reuses. conf 0.001 / iou 0.7 / max_det 300: Ultralytics val defaults.
+      ARGS=(--imgsz 1024 --conf 0.001 --iou 0.7 --max-det 300)
+      INPUT="longest side 1024 (letterbox)"
+      EXTRA_SPLITS="" ;;
     aryn-deformable-detr)
       WEIGHTS="$W/aryn-deformable-detr-doclaynet"
       REPO="Aryn/deformable-detr-DocLayNet"; REV="d5503a90ae08dd43565de6984a5dd7924cad2400"
@@ -169,6 +177,7 @@ Scorer: experiments/E-B2-02/eval_coco.py, pycocotools COCOeval bbox, default par
 ## Known differences from the reported setting (written before the run)
 $(case "$m" in
   doclayout-yolo) echo "- Reported 79.7 mAP is on DocLayNet **val** with the authors' YOLO-format split (69,103/6,480/4,994 pages, arXiv 2410.12628 Sec. 5.1) and scored by the Ultralytics-fork validator, not pycocotools. We score official COCO val (6,489) and test (4,999) with pycocotools." ;;
+  yolo-doclaynet) echo "- Reported 0.82 mAP50-95 (YOLO26-L) is on DocLayNet **test**, from the repo README table, scored by the Ultralytics validator on the author's YOLO-format conversion (boxes divided by 1025), not pycocotools. Single-author release, no paper. AGPL-3.0 weights." ;;
   aryn-deformable-detr) echo "- Model card states 57.1 box mAP on DocLayNet without naming the split or scorer." ;;
   docling-heron) echo "- Trained on a unified corpus that includes post-processed DocLayNet plus other data (arXiv 2509.11720, Data section); whether DocLayNet test pages were excluded is not stated. Classes 11-16 are dropped before scoring." ;;
 esac)

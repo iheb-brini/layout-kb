@@ -383,7 +383,7 @@ def eb4_03(live):
         prog, pct = "Full run scored.", 100
     else:
         prog, pct = "Smoke test only.", None
-    prog += " OCR-D and cBAD 2019 not downloaded yet." if not os.listdir(os.path.join(DATA, "ocrd-layout-gt-dta", "raw")) else ""
+    prog += " OCR-D and cBAD 2019 not downloaded yet." if not (os.path.isdir(os.path.join(DATA, "ocrd-layout-gt-dta", "raw")) and os.listdir(os.path.join(DATA, "ocrd-layout-gt-dta", "raw"))) else ""
     res = None
     if m:
         names = {"columns": "Columns rule", "xycut": "XY-cut", "naive": "Naive top-to-bottom",

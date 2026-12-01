@@ -44,6 +44,22 @@
   (`ACCEPT_LAYOUTREADER_NC=1`, `ACCEPT_ARAMS=1`) on 2026-12-01 ("it's non commercial anyway").
 - PaddleOCR-VL on AraMS-28k was **not run**: its venv (`$DATA_ROOT/_envs/vlm-parser-paddleocr-vl`, from E-B6-01) had been
   deleted to free space. Rebuilding it means re-running experiments/E-B6-01/setup.sh sections 1-2.
+- **Added later (2026-12-01, evening): PaddleOCR-VL on AraMS-28k was tried and dropped, by owner decision.**
+  - Setup: AraMS restored from the owner's Drive archive (MD5 matched the upload record, 3,940 files); the E-B6-01 venv
+    rebuilt (sections 1-2 only: paddlepaddle-gpu 3.2.1 cu126, paddleocr 3.7.0; both weights re-fetched at the pinned
+    revisions, sha256 ok); E-B4-03 setup with `ACCEPT_ARAMS=1 DATASETS=arams` (30 unit tests ok).
+  - Smoke test: `DATASETS=arams SKIP_LR=1 LIMIT=8 GPU_IDS="4 7" RUN_SUFFIX=pvl-arams bash run.sh` on physical GPUs 4 and 7.
+    8 of 8 pages parsed, 0 failed, **38.7 s/page** (so the 313 test pages would take about 3.4 GPU-h).
+  - **Finding: the pack's PaddleOCR-VL metric cannot score AraMS.** AraMS GT is line-level (about 22 lines per page in
+    book_03), while PaddleOCR-VL returned 1-3 `text` blocks per page, each covering most of the main text. The pack
+    scores PaddleOCR-VL only on GT items matched one-to-one to a block at IoU >= 0.5, so 2 of 174 GT lines matched
+    (GT match rate 0.012) and no page had two matched items: tau, edit distance and exact-order rate are all empty.
+    On TextBite the same metric works because its GT is region-level, close to PaddleOCR-VL's blocks.
+  - Options put to the owner: skip, run all 313 pages anyway (text and block counts only, no order score), or add a
+    line-to-block metric (assign each GT line to the block containing most of it, order lines by block, ties inside a
+    block). **Owner: "Skip and record it".** The full run was not started.
+  - The smoke run folder (`20261201-...-pvl-arams-smoke8`) and its predictions were kept outside the repository and
+    archived with the DGX data; they were not committed.
 - TextBite test pages had been deleted as well; they were fetched again with textbite_zip.py (964 images, verify ok).
   Zenodo's api URL gives 403 from the DGX, so the `records/15746283/files/textbite-dataset.zip?download=1` form was
   used; Zenodo answered HTTP 429 to 8 parallel range requests, so the last 180 images were fetched with `-j 2`.

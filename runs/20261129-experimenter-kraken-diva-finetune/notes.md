@@ -42,8 +42,14 @@
   `test_region_UNVERIFIED` (hypotheses kept only inside the GT text region) is the fairer number.
 - **Fine-tuned F is below zero-shot (0.577 vs 0.603).** The model learns the glosses from the training GT, so it
   predicts even more lines that the main-text-only test GT does not have (P 0.412 vs 0.436; R 0.965 vs 0.978).
-  This does not show that fine-tuning hurts. Scoring both models on the public-test split, whose GT follows the
-  training convention, would be the fair check; it was not run.
+  This does not show that fine-tuning hurts; see the public-test check below.
+- **Public-test check (added 2026-12-01).** `experiments/E-B3-05/public_test_diva.sh` scored both DIVA models on
+  the ICDAR 2017 public test (30 pages, 2,897 GT lines, about 97 per page, glosses included like the training GT;
+  no page shared with the private test). Results are `public_test*` in metrics.json and eval/:
+  zero-shot P 0.912 / R 0.862 / F 0.887, fine-tuned P 0.903 / R 0.920 / F 0.911 (+0.025, from recall).
+  With the GT convention of the training data, fine-tuning helps; the private-test drop is a GT-convention
+  effect. GT-against-GT sanity on these lists read 1.0. 7 min on GPU 3 for both models; predictions in
+  `$DATA_ROOT/diva-hisdb/work/e-b3-05/pred/{blla-7.2,ft-ep50-lim0-val0-seed42}-public_test/`.
 - **Time.** 1.67 GPU-hours for 50 epochs (60 train / 30 val pages), peak 5.7 GB.
 - **Replication.** Predictions are kept (kraken JSON) in `$DATA_ROOT/diva-hisdb/work/e-b3-05/pred/ft-ep50-lim0-val0-seed42/`; `eb305.py convert`
   and the evaluator jar rescore them without a GPU (command.txt has the exact calls).

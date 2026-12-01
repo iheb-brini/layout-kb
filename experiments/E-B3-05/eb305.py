@@ -385,6 +385,30 @@ def cmd_extra_testset(a):
     print(f"extra test set: {len(keys)} pages in {out}")
 
 
+def cmd_split_testset(a):
+    """Build a test folder (same layout as prepare's test/) from another DIVA-HisDB split, e.g. public_test."""
+    raw, out = Path(a.raw), Path(a.out)
+    recs = sorted((r for r in read_diva(raw) if r["split"] == a.split), key=lambda r: r["key"])
+    if not recs:
+        die(f"DIVA-HisDB: split '{a.split}' is empty")
+    if out.exists():
+        shutil.rmtree(out)
+    for sub in ("img", "gt_txt", "gt_xml", "xml"):
+        (out / sub).mkdir(parents=True)
+    with open(out / "manifest.tsv", "w", encoding="utf-8") as man:
+        man.write("key\timage\tgt_xml\tgt_lines\n")
+        for r in recs:
+            fixed = fixed_page_xml(r["xml"].read_text(encoding="utf-8", errors="replace"), r["image"].resolve(), "diva")
+            tmp = out / "xml" / f"{r['key']}.xml"
+            tmp.write_text(fixed, encoding="utf-8")
+            bls = ce().page_baselines(tmp)
+            ce().write_txt(out / "gt_txt" / f"{r['key']}.txt", bls)
+            (out / "gt_xml" / f"{r['key']}.xml").write_text(http_namespace(fixed), encoding="utf-8")
+            (out / "img" / (r["key"] + r["image"].suffix)).symlink_to(r["image"].resolve())
+            man.write(f"{r['key']}\t{r['image']}\t{r['xml']}\t{len(bls)}\n")
+    print(f"{a.split}: {len(recs)} pages in {out}")
+
+
 # ---------------------------------------------------------------- unpack DIVA
 DIVA_ZIP = re.compile(r"^(PAGE-gt|img)-(CB55|CSG18|CSG863)-(.+)\.zip$")
 DIVA_WHOLE_ZIP = re.compile(r"^(PAGE-gt|img)-(CB55|CS18|CS863|CSG18|CSG863)\.zip$")
@@ -643,6 +667,8 @@ def main():
     p.add_argument("--work", required=True); p.add_argument("--keys", required=True)
     p.add_argument("--out", required=True); p.add_argument("--muharaf-split", required=True)
     p.add_argument("--limit", type=int, default=0)
+    p = sp.add_parser("split-testset"); p.add_argument("--raw", required=True)
+    p.add_argument("--split", default="public_test"); p.add_argument("--out", required=True)
     p = sp.add_parser("convert"); p.add_argument("--test-dir", required=True)
     p.add_argument("--pred", required=True); p.add_argument("--out", required=True); p.add_argument("--subsets")
     p = sp.add_parser("expfile"); p.add_argument("--model", required=True); p.add_argument("--out", required=True)
@@ -653,6 +679,7 @@ def main():
     p.add_argument("--out", required=True)
     a = ap.parse_args()
     {"unpack-diva": cmd_unpack_diva, "prepare": cmd_prepare, "extra-testset": cmd_extra_testset,
+     "split-testset": cmd_split_testset,
      "convert": cmd_convert, "expfile": cmd_expfile, "ckpts": cmd_ckpts,
      "metrics": cmd_metrics}[a.cmd](a)
 

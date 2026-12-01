@@ -219,6 +219,15 @@ def fixed_page_xml(text, image_abs, dataset):
     - BADAM only: the Metadata block in the release is not well-formed XML
       (`</LastChange>...</Created>`), so it is replaced by a minimal valid one.
     """
+    # BADAM writes every points value with a trailing space ("682,539 694,676 "). kraken splits
+    # on single spaces (kraken/lib/xml/common.py parse_page_coords), fails on the empty last item
+    # and drops the line as "TextLine ... without baseline", so the fine-tune saw 0 baselines.
+    text = re.sub(r'points="\s*([^"]*?)\s*"', r'points="\1"', text)
+    if dataset == "diva":
+        # DIVA-HisDB's 2017 PAGE files put custom="0" on every region and line. kraken reads custom
+        # as Transkribus-style "key {k:v;}" and fails on the bare "0" (parse_page_custom: "not enough
+        # values to unpack"), so ketos drops every training page. The value carries no information.
+        text = re.sub(r'\s+custom="0"', "", text)
     if dataset == "badam":
         text = BADAM_META.sub("<Metadata><Creator>kraken</Creator>"
                               "<Created>2019-07-24T15:45:08</Created>"
@@ -352,7 +361,8 @@ def cmd_prepare(a):
 def cmd_extra_testset(a):
     """Build a second test folder from a list of keys (Muharaf blla_test_all)."""
     work, out = Path(a.work), Path(a.out)
-    keys = [k for k in Path(a.keys).read_text().split() if k]
+    # one key per line: some Muharaf page names contain spaces ("2015 5-07b El-Khouri_Letter ...")
+    keys = [k.strip() for k in Path(a.keys).read_text(encoding="utf-8").splitlines() if k.strip()]
     if a.limit and a.limit > 0:
         keys = keys[: a.limit]
     raw = Path(a.raw)
@@ -377,6 +387,8 @@ def cmd_extra_testset(a):
 
 # ---------------------------------------------------------------- unpack DIVA
 DIVA_ZIP = re.compile(r"^(PAGE-gt|img)-(CB55|CSG18|CSG863)-(.+)\.zip$")
+DIVA_WHOLE_ZIP = re.compile(r"^(PAGE-gt|img)-(CB55|CS18|CS863|CSG18|CSG863)\.zip$")
+DIVA_OLD_NAMES = {"CS18": "CSG18", "CS863": "CSG863"}
 
 
 def safe_extract(zf, dest):
@@ -403,6 +415,35 @@ def cmd_unpack_diva(a):
                 if m and diva_split(m.group(3)):
                     found.setdefault((m.group(1), m.group(2), diva_split(m.group(3))), (p, name))
     summary = {}
+    # Train / validation / public test come as one zip per manuscript with the split as a folder
+    # inside (PAGE-gt-CB55.zip: PAGE-gt/{training,validation,public-test}/*.xml; img-CB55.zip:
+    # img/<split>/*.jpg), and CSG18 / CSG863 are named CS18 / CS863 there (DIVAHisDB.tar.gz of
+    # Zenodo 19127869, checked 2026-11-29). The *-TASK-2.zip files are a different task; skipped.
+    for p in sorted(raw.rglob("*.zip")):
+        m = DIVA_WHOLE_ZIP.match(p.name)
+        if not m:
+            continue
+        kind, ms = m.group(1), DIVA_OLD_NAMES.get(m.group(2), m.group(2))
+        with zipfile.ZipFile(p) as z:
+            members = [n for n in z.namelist() if not n.endswith("/")]
+            for split in ("train", "val", "public_test"):
+                if (kind, ms, split) in found:
+                    continue
+                pick = [n for n in members if len(Path(n).parts) >= 3 and diva_split(Path(n).parts[-2]) == split]
+                if not pick:
+                    continue
+                dest = out / split / ("page" if kind == "PAGE-gt" else "img") / ms
+                if (dest / ".ok").is_file():
+                    summary[f"{kind}/{ms}/{split}"] = "already unpacked"
+                    continue
+                if dest.exists():
+                    shutil.rmtree(dest)
+                dest.mkdir(parents=True)
+                for n in pick:
+                    with z.open(n) as fi, open(dest / Path(n).name, "wb") as fo:
+                        shutil.copyfileobj(fi, fo)
+                (dest / ".ok").write_text(f"{p.relative_to(raw)}\n")
+                summary[f"{kind}/{ms}/{split}"] = f"{len(pick)} files from {p.relative_to(raw)}"
     for (kind, ms, split), src in sorted(found.items(), key=lambda kv: kv[0]):
         dest = out / split / ("page" if kind == "PAGE-gt" else "img") / ms
         if (dest / ".ok").is_file():

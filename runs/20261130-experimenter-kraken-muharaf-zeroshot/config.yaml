@@ -1,0 +1,17 @@
+experiment: E-B3-05
+tier: T2
+machine: DGX
+dataset: muharaf
+setting: zeroshot
+method: "kraken 7.2 segment -bl; stock default model (kraken/blla.mlmodel, kraken 7.2)"
+kraken_version: "7.2"
+device: "cuda:0"
+limit_pages_per_split: 0
+val_limit: 0
+seed: 42
+segtrain: none
+splits: splits/ (keys used), prepare_summary.json (counts)
+evaluator: TranskribusBaseLineEvaluationScheme v0.1.3 (prebuilt jar from E-B3-02 setup)
+evaluator_options: {tolerance: "dynamic (tool default)", region_filter: "off for main numbers"}
+evaluator_input_format: "txt, one baseline per line x1,y1;x2,y2;... (eb305.py convert, E-B3-02 reader)"
+score_definition: "P and R averaged over pages; F_1 from the averaged P and R (tool output)"

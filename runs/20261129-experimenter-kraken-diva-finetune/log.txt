@@ -1,0 +1,1661 @@
+# log.txt trimmed for the repository: dropped kraken INFO messages {'blob': 10603, 'filtered': 58} (one per page or line, no information for the result). Full log (1870383 bytes): $DATA_ROOT/diva-hisdb/work/e-b3-05/logs/20261129-experimenter-kraken-diva-finetune.log.txt
+[run 22:15:33] run 20261129-experimenter-kraken-diva-finetune  device=cuda:0  CUDA_VISIBLE_DEVICES=3  limit=0
+[run 22:15:47] == fine-tune: ketos segtrain from the default model, 50 epochs
+[11/29/26 22:15:51] INFO     Parsing 60 XML files for training data  blla.py:145
+[11/29/26 22:15:52] INFO     Parsing 30 XML files for evaluation     blla.py:145
+                             data                                               
+                  Training Class Summary                   
+┏━━━━━━━━━━━┳━━━━━━━━━┳━━━━━━━━━━━━━┳━━━━━━━━━━━━━┳━━━━━━━┓
+┃ Category  ┃ Class   ┃ Label Index ┃ Merged With ┃ Count ┃
+┡━━━━━━━━━━━╇━━━━━━━━━╇━━━━━━━━━━━━━╇━━━━━━━━━━━━━╇━━━━━━━┩
+│ baselines │ default │           2 │             │  6037 │
+│ regions   │ text    │           3 │ graphic     │  5051 │
+└───────────┴─────────┴─────────────┴─────────────┴───────┘
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+`Trainer(val_check_interval=1.0)` was configured so validation will run at the end of the training epoch..
+You are using a CUDA device ('NVIDIA A100-SXM4-40GB') that has Tensor Cores. To properly utilize them, you should set `torch.set_float32_matmul_precision('medium' | 'high')` which will trade-off precision for performance. For more details, read https://pytorch.org/docs/stable/generated/torch.set_float32_matmul_precision.html#torch.set_float32_matmul_precision
+[11/29/26 22:15:55] INFO     Training line types:                    blla.py:603
+                    INFO       default       2       6037            blla.py:605
+                    INFO     Training region types:                  blla.py:606
+                    INFO       text  3       4340                    blla.py:608
+                    INFO       graphic       3       711             blla.py:608
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [3]
+┏━━━┳━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━┳━━━━━━━━┳━━━━━━━┳━━━━━━━━┳━━━━━━━━┳━━━━━━━━━┓
+┃   ┃                   ┃         ┃        ┃       ┃        ┃     In ┃     Out ┃
+┃   ┃ Name              ┃ Type    ┃ Params ┃ Mode  ┃  FLOPs ┃  sizes ┃   sizes ┃
+┡━━━╇━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━╇━━━━━━━━╇━━━━━━━╇━━━━━━━━╇━━━━━━━━╇━━━━━━━━━┩
+│ 0 │ net               │ TorchV… │  1.3 M │ train │ 77.3 B │ [1, 3, │ [[1, 4, │
+│   │                   │         │        │       │        │  1800, │    450, │
+│   │                   │         │        │       │        │   300] │    75], │
+│   │                   │         │        │       │        │        │    '?'] │
+│ 1 │ net.nn            │ MultiP… │  1.3 M │ train │ 77.3 B │   [[1, │ [[1, 4, │
+│   │                   │         │        │       │        │     3, │    450, │
+│   │                   │         │        │       │        │  1800, │    75], │
+│   │                   │         │        │       │        │  300], │    '?'] │
+│   │                   │         │        │       │        │   '?'] │         │
+│ 2 │ net._aux_layers   │ Module… │      0 │ train │      0 │      ? │       ? │
+│ 3 │ net.criterion     │ BCEWit… │      0 │ train │      0 │      ? │       ? │
+│ 4 │ criterion         │ BCEWit… │      0 │ train │      0 │      ? │       ? │
+│ 5 │ dice              │ SoftDi… │      0 │ train │      0 │      ? │       ? │
+│ 6 │ val_px_accuracy   │ Multil… │      0 │ train │      0 │      ? │       ? │
+│ 7 │ val_mean_accuracy │ Multil… │      0 │ train │      0 │      ? │       ? │
+│ 8 │ val_mean_iu       │ Multil… │      0 │ train │      0 │      ? │       ? │
+│ 9 │ val_freq_iu       │ Multil… │      0 │ train │      0 │      ? │       ? │
+└───┴───────────────────┴─────────┴────────┴───────┴────────┴────────┴─────────┘
+Trainable params: 1.3 M                                                         
+Non-trainable params: 0                                                         
+Total params: 1.3 M                                                             
+Total estimated model params size (MB): 5.046                                   
+Modules in train mode: 44                                                       
+Modules in eval mode: 0                                                         
+Total FLOPs: 77.3 B                                                             
+[11/29/26 22:15:57] INFO     Upgrading "im_mode" from b'1'   segmentation.py:242
+                             to b'R'                                            
+[11/29/26 22:16:12] INFO     Upgrading "im_mode" from b'1'   segmentation.py:242
+                             to b'R'                                            
+                    INFO     validation run: accuracy                blla.py:421
+                             0.9828327298164368 mean_acc                        
+                             0.982832670211792 mean_iu                          
+                             0.5930655002593994 freq_iu                         
+                             0.9075252413749695                                 
+                    INFO     validation bl detection: P 0.9716 R     blla.py:434
+                             0.9125 F1 0.9402                                   
+[11/29/26 22:19:47] INFO     validation run: accuracy                blla.py:421
+                             0.9860132932662964 mean_acc                        
+                             0.9860132932662964 mean_iu                         
+                             0.623366117477417 freq_iu                          
+                             0.9245961308479309                                 
+                    INFO     validation bl detection: P 0.9688 R     blla.py:434
+                             0.9086 F1 0.9362                                   
+[11/29/26 22:21:41] INFO     validation run: accuracy                blla.py:421
+                             0.9865670800209045 mean_acc                        
+                             0.9865671396255493 mean_iu                         
+                             0.6263856291770935 freq_iu                         
+                             0.9273238182067871                                 
+                    INFO     validation bl detection: P 0.9629 R     blla.py:434
+                             0.9083 F1 0.9325                                   
+                    INFO     validation run: accuracy                blla.py:421
+                             0.9874289035797119 mean_acc                        
+                             0.9874289035797119 mean_iu                         
+                             0.6256672143936157 freq_iu                         
+                             0.932830810546875                                  
+                    INFO     validation bl detection: P 0.9658 R     blla.py:434
+                             0.9087 F1 0.9336                                   
+[11/29/26 22:25:28] INFO     validation run: accuracy                blla.py:421
+                             0.9877123832702637 mean_acc                        
+                             0.9877123832702637 mean_iu                         
+                             0.6285874247550964 freq_iu                         
+                             0.93417888879776                                   
+                    INFO     validation bl detection: P 0.9705 R     blla.py:434
+                             0.9037 F1 0.9332                                   
+                    INFO     validation run: accuracy                blla.py:421
+                             0.9876960515975952 mean_acc                        
+                             0.9876960515975952 mean_iu                         
+                             0.632013738155365 freq_iu                          
+                             0.933842658996582                                  
+                    INFO     validation bl detection: P 0.9645 R     blla.py:434
+                             0.9044 F1 0.9309                                   
+                    INFO     validation run: accuracy                blla.py:421
+                             0.9883484840393066 mean_acc                        
+                             0.9883484840393066 mean_iu                         
+                             0.6382120847702026 freq_iu                         
+                             0.9370961785316467                                 
+                    INFO     validation bl detection: P 0.9653 R     blla.py:434
+                             0.9031 F1 0.9304                                   
+                    INFO     validation run: accuracy                blla.py:421
+                             0.9888566732406616 mean_acc                        
+                             0.9888566732406616 mean_iu                         
+                             0.6489452719688416 freq_iu                         
+                             0.9402713179588318                                 
+                    INFO     validation bl detection: P 0.9619 R     blla.py:434
+                             0.9040 F1 0.9296                                   
+[11/29/26 22:33:13] INFO     validation run: accuracy                blla.py:421
+                             0.9883430600166321 mean_acc                        
+                             0.9883431196212769 mean_iu                         
+                             0.6379454135894775 freq_iu                         
+                             0.9379660487174988                                 
+                    INFO     validation bl detection: P 0.9654 R     blla.py:434
+                             0.9031 F1 0.9307                                   
+[11/29/26 22:35:07] INFO     validation run: accuracy                blla.py:421
+                             0.9884219169616699 mean_acc                        
+                             0.9884219169616699 mean_iu                         
+                             0.6364202499389648 freq_iu                         
+                             0.9376094937324524                                 
+                    INFO     validation bl detection: P 0.9685 R     blla.py:434
+                             0.9085 F1 0.9349                                   
+                    INFO     validation run: accuracy                blla.py:421
+                             0.9889695048332214 mean_acc                        
+                             0.9889695048332214 mean_iu                         
+                             0.6458966135978699 freq_iu                         
+                             0.9407753348350525                                 
+                    INFO     validation bl detection: P 0.9650 R     blla.py:434
+                             0.9026 F1 0.9302                                   
+[11/29/26 22:39:10] INFO     validation run: accuracy                blla.py:421
+                             0.9885608553886414 mean_acc                        
+                             0.9885608553886414 mean_iu                         
+                             0.6379731893539429 freq_iu                         
+                             0.9388626217842102                                 
+                    INFO     validation bl detection: P 0.9678 R     blla.py:434
+                             0.9048 F1 0.9324                                   
+                    INFO     validation run: accuracy                blla.py:421
+                             0.9876686930656433 mean_acc                        
+                             0.9876686334609985 mean_iu                         
+                             0.6362977623939514 freq_iu                         
+                             0.9329552054405212                                 
+                    INFO     validation bl detection: P 0.9694 R     blla.py:434
+                             0.9001 F1 0.9309                                   
+                    INFO     validation run: accuracy                blla.py:421
+                             0.9886170029640198 mean_acc                        
+                             0.988616943359375 mean_iu                          
+                             0.637779176235199 freq_iu                          
+                             0.9399046301841736                                 
+                    INFO     validation bl detection: P 0.9695 R     blla.py:434
+                             0.9033 F1 0.9328                                   
+[11/29/26 22:45:10] INFO     validation run: accuracy                blla.py:421
+                             0.989054262638092 mean_acc                         
+                             0.9890543222427368 mean_iu                         
+                             0.6432687044143677 freq_iu                         
+                             0.9413354396820068                                 
+                    INFO     validation bl detection: P 0.9679 R     blla.py:434
+                             0.9047 F1 0.9331                                   
+                    INFO     validation run: accuracy                blla.py:421
+                             0.989255964756012 mean_acc                         
+                             0.9892559051513672 mean_iu                         
+                             0.6514168977737427 freq_iu                         
+                             0.9425116777420044                                 
+                    INFO     validation bl detection: P 0.9700 R     blla.py:434
+                             0.9006 F1 0.9316                                   
+[11/29/26 22:49:15] INFO     validation run: accuracy                blla.py:421
+                             0.9884712100028992 mean_acc                        
+                             0.9884712100028992 mean_iu                         
+                             0.6430585384368896 freq_iu                         
+                             0.9375817775726318                                 
+                    INFO     validation bl detection: P 0.9702 R     blla.py:434
+                             0.9032 F1 0.9332                                   
+[11/29/26 22:51:20] INFO     validation run: accuracy                blla.py:421
+                             0.9891159534454346 mean_acc                        
+                             0.9891159534454346 mean_iu                         
+                             0.640971839427948 freq_iu                          
+                             0.9417716860771179                                 
+                    INFO     validation bl detection: P 0.9704 R     blla.py:434
+                             0.9096 F1 0.9370                                   
+[11/29/26 22:53:20] INFO     validation run: accuracy                blla.py:421
+                             0.9892314672470093 mean_acc                        
+                             0.9892314672470093 mean_iu                         
+                             0.6460902690887451 freq_iu                         
+                             0.9424663186073303                                 
+                    INFO     validation bl detection: P 0.9652 R     blla.py:434
+                             0.9030 F1 0.9305                                   
+                    INFO     validation run: accuracy                blla.py:421
+                             0.989256739616394 mean_acc                         
+                             0.989256739616394 mean_iu                          
+                             0.6480580568313599 freq_iu                         
+                             0.9424891471862793                                 
+                    INFO     validation bl detection: P 0.9665 R     blla.py:434
+                             0.9051 F1 0.9324                                   
+[11/29/26 22:57:24] INFO     validation run: accuracy                blla.py:421
+                             0.9893719553947449 mean_acc                        
+                             0.9893719553947449 mean_iu                         
+                             0.6485368609428406 freq_iu                         
+                             0.9429730772972107                                 
+                    INFO     validation bl detection: P 0.9688 R     blla.py:434
+                             0.8972 F1 0.9289                                   
+                    INFO     validation run: accuracy                blla.py:421
+                             0.9893046617507935 mean_acc                        
+                             0.9893046617507935 mean_iu                         
+                             0.6421412825584412 freq_iu                         
+                             0.9429624080657959                                 
+                    INFO     validation bl detection: P 0.9713 R     blla.py:434
+                             0.9022 F1 0.9328                                   
+[11/29/26 23:01:28] INFO     validation run: accuracy                blla.py:421
+                             0.9893874526023865 mean_acc                        
+                             0.9893873929977417 mean_iu                         
+                             0.6458775401115417 freq_iu                         
+                             0.9426931142807007                                 
+                    INFO     validation bl detection: P 0.9700 R     blla.py:434
+                             0.9004 F1 0.9313                                   
+                    INFO     validation run: accuracy                blla.py:421
+                             0.9891876578330994 mean_acc                        
+                             0.9891875982284546 mean_iu                         
+                             0.6431484222412109 freq_iu                         
+                             0.9424403309822083                                 
+                    INFO     validation bl detection: P 0.9645 R     blla.py:434
+                             0.9026 F1 0.9300                                   
+[11/29/26 23:05:32] INFO     validation run: accuracy                blla.py:421
+                             0.9891602993011475 mean_acc                        
+                             0.9891602993011475 mean_iu                         
+                             0.6439425945281982 freq_iu                         
+                             0.9420788288116455                                 
+                    INFO     validation bl detection: P 0.9667 R     blla.py:434
+                             0.9001 F1 0.9296                                   
+[11/29/26 23:07:34] INFO     validation run: accuracy                blla.py:421
+                             0.9894843101501465 mean_acc                        
+                             0.9894843101501465 mean_iu                         
+                             0.654181957244873 freq_iu                          
+                             0.9433829188346863                                 
+                    INFO     validation bl detection: P 0.9638 R     blla.py:434
+                             0.9019 F1 0.9293                                   
+[11/29/26 23:09:34] INFO     validation run: accuracy                blla.py:421
+                             0.9890786409378052 mean_acc                        
+                             0.9890786409378052 mean_iu                         
+                             0.6460932493209839 freq_iu                         
+                             0.9418725371360779                                 
+                    INFO     validation bl detection: P 0.9654 R     blla.py:434
+                             0.9060 F1 0.9318                                   
+                    INFO     validation run: accuracy                blla.py:421
+                             0.9893563389778137 mean_acc                        
+                             0.989356279373169 mean_iu                          
+                             0.6458372473716736 freq_iu                         
+                             0.9433220028877258                                 
+                    INFO     validation bl detection: P 0.9638 R     blla.py:434
+                             0.9051 F1 0.9309                                   
+                    INFO     validation run: accuracy                blla.py:421
+                             0.9895609021186829 mean_acc                        
+                             0.9895609617233276 mean_iu                         
+                             0.6444962024688721 freq_iu                         
+                             0.9443264603614807                                 
+                    INFO     validation bl detection: P 0.9717 R     blla.py:434
+                             0.8957 F1 0.9292                                   
+[11/29/26 23:15:37] INFO     validation run: accuracy                blla.py:421
+                             0.9893848299980164 mean_acc                        
+                             0.9893847703933716 mean_iu                         
+                             0.6437410116195679 freq_iu                         
+                             0.9432966113090515                                 
+                    INFO     validation bl detection: P 0.9670 R     blla.py:434
+                             0.8997 F1 0.9296                                   
+                    INFO     validation run: accuracy                blla.py:421
+                             0.9894137978553772 mean_acc                        
+                             0.989413857460022 mean_iu                          
+                             0.646213710308075 freq_iu                          
+                             0.9434597492218018                                 
+                    INFO     validation bl detection: P 0.9656 R     blla.py:434
+                             0.9014 F1 0.9298                                   
+[11/29/26 23:19:40] INFO     validation run: accuracy                blla.py:421
+                             0.9891138672828674 mean_acc                        
+                             0.9891139268875122 mean_iu                         
+                             0.6451868414878845 freq_iu                         
+                             0.9418147802352905                                 
+                    INFO     validation bl detection: P 0.9614 R     blla.py:434
+                             0.9023 F1 0.9284                                   
+                    INFO     validation run: accuracy                blla.py:421
+                             0.9894830584526062 mean_acc                        
+                             0.9894829988479614 mean_iu                         
+                             0.644540011882782 freq_iu                          
+                             0.9438192248344421                                 
+                    INFO     validation bl detection: P 0.9656 R     blla.py:434
+                             0.9011 F1 0.9293                                   
+[11/29/26 23:23:35] INFO     validation run: accuracy                blla.py:421
+                             0.9894240498542786 mean_acc                        
+                             0.9894240498542786 mean_iu                         
+                             0.6484209895133972 freq_iu                         
+                             0.943449854850769                                  
+                    INFO     validation bl detection: P 0.9644 R     blla.py:434
+                             0.9005 F1 0.9289                                   
+                    INFO     validation run: accuracy                blla.py:421
+                             0.9896634221076965 mean_acc                        
+                             0.9896634221076965 mean_iu                         
+                             0.6507561802864075 freq_iu                         
+                             0.9448198676109314                                 
+                    INFO     validation bl detection: P 0.9633 R     blla.py:434
+                             0.9000 F1 0.9279                                   
+                    INFO     validation run: accuracy                blla.py:421
+                             0.9895833730697632 mean_acc                        
+                             0.9895833730697632 mean_iu                         
+                             0.6468305587768555 freq_iu                         
+                             0.9446824193000793                                 
+                    INFO     validation bl detection: P 0.9625 R     blla.py:434
+                             0.9018 F1 0.9286                                   
+[11/29/26 23:29:23] INFO     validation run: accuracy                blla.py:421
+                             0.9894585609436035 mean_acc                        
+                             0.9894585609436035 mean_iu                         
+                             0.6476437449455261 freq_iu                         
+                             0.9439072608947754                                 
+                    INFO     validation bl detection: P 0.9664 R     blla.py:434
+                             0.9017 F1 0.9303                                   
+[11/29/26 23:31:22] INFO     validation run: accuracy                blla.py:421
+                             0.9892030358314514 mean_acc                        
+                             0.9892030358314514 mean_iu                         
+                             0.6429263353347778 freq_iu                         
+                             0.9423748254776001                                 
+                    INFO     validation bl detection: P 0.9630 R     blla.py:434
+                             0.9042 F1 0.9300                                   
+                    INFO     validation run: accuracy                blla.py:421
+                             0.9895836114883423 mean_acc                        
+                             0.9895836114883423 mean_iu                         
+                             0.6462318301200867 freq_iu                         
+                             0.9445332884788513                                 
+                    INFO     validation bl detection: P 0.9629 R     blla.py:434
+                             0.9021 F1 0.9289                                   
+[11/29/26 23:35:30] INFO     validation run: accuracy                blla.py:421
+                             0.9894123077392578 mean_acc                        
+                             0.9894123077392578 mean_iu                         
+                             0.6452708840370178 freq_iu                         
+                             0.9435606002807617                                 
+                    INFO     validation bl detection: P 0.9628 R     blla.py:434
+                             0.9014 F1 0.9286                                   
+[11/29/26 23:37:33] INFO     validation run: accuracy                blla.py:421
+                             0.9895087480545044 mean_acc                        
+                             0.9895087480545044 mean_iu                         
+                             0.6484428644180298 freq_iu                         
+                             0.9439927339553833                                 
+                    INFO     validation bl detection: P 0.9621 R     blla.py:434
+                             0.9019 F1 0.9284                                   
+[11/29/26 23:39:37] INFO     validation run: accuracy                blla.py:421
+                             0.9895042181015015 mean_acc                        
+                             0.9895042181015015 mean_iu                         
+                             0.6462597846984863 freq_iu                         
+                             0.944105863571167                                  
+                    INFO     validation bl detection: P 0.9629 R     blla.py:434
+                             0.9013 F1 0.9283                                   
+[11/29/26 23:41:37] INFO     validation run: accuracy                blla.py:421
+                             0.9894492626190186 mean_acc                        
+                             0.9894492626190186 mean_iu                         
+                             0.644663393497467 freq_iu                          
+                             0.9438079595565796                                 
+                    INFO     validation bl detection: P 0.9618 R     blla.py:434
+                             0.9017 F1 0.9281                                   
+[11/29/26 23:43:42] INFO     validation run: accuracy                blla.py:421
+                             0.9893461465835571 mean_acc                        
+                             0.9893461465835571 mean_iu                         
+                             0.6466125845909119 freq_iu                         
+                             0.9431942701339722                                 
+                    INFO     validation bl detection: P 0.9637 R     blla.py:434
+                             0.9010 F1 0.9288                                   
+                    INFO     validation run: accuracy                blla.py:421
+                             0.9894432425498962 mean_acc                        
+                             0.989443302154541 mean_iu                          
+                             0.6455522775650024 freq_iu                         
+                             0.9438168406486511                                 
+                    INFO     validation bl detection: P 0.9639 R     blla.py:434
+                             0.9009 F1 0.9289                                   
+                    INFO     validation run: accuracy                blla.py:421
+                             0.9894916415214539 mean_acc                        
+                             0.9894917011260986 mean_iu                         
+                             0.6459497809410095 freq_iu                         
+                             0.9440261125564575                                 
+                    INFO     validation bl detection: P 0.9621 R     blla.py:434
+                             0.9008 F1 0.9280                                   
+                    INFO     validation run: accuracy                blla.py:421
+                             0.9894269108772278 mean_acc                        
+                             0.9894269704818726 mean_iu                         
+                             0.6448126435279846 freq_iu                         
+                             0.9435957074165344                                 
+                    INFO     validation bl detection: P 0.9623 R     blla.py:434
+                             0.9002 F1 0.9275                                   
+[11/29/26 23:51:51] INFO     validation run: accuracy                blla.py:421
+                             0.9894577860832214 mean_acc                        
+                             0.9894577264785767 mean_iu                         
+                             0.6455004215240479 freq_iu                         
+                             0.9437593221664429                                 
+                    INFO     validation bl detection: P 0.9633 R     blla.py:434
+                             0.8993 F1 0.9276                                   
+                    INFO     validation run: accuracy                blla.py:421
+                             0.9894821643829346 mean_acc                        
+                             0.9894821643829346 mean_iu                         
+                             0.6463258862495422 freq_iu                         
+                             0.9439050555229187                                 
+                    INFO     validation bl detection: P 0.9634 R     blla.py:434
+                             0.9001 F1 0.9281                                   
+                    INFO     validation run: accuracy                blla.py:421
+                             0.9894542098045349 mean_acc                        
+                             0.9894542694091797 mean_iu                         
+                             0.6453855633735657 freq_iu                         
+                             0.943832516670227                                  
+                    INFO     validation bl detection: P 0.9642 R     blla.py:434
+                             0.9020 F1 0.9296                                   
+`Trainer.fit` stopped: `max_epochs=50` reached.
+[run 23:55:55] == diva / finetune: segment test split
+[run 23:55:55] segment: 30 pages, 30 to do -> /home/ihebri/data/layout-kb/diva-hisdb/work/e-b3-05/pred/ft-ep50-lim0-val0-seed42
+Segmenting /home/ihebri/data/layout-kb/diva-hisdb/work/e-b3-05/pred/ft-ep50-lim0-val0-seed42/../chunk-1089603/CSG863__e-codices_csg-0863_026_max.jpg	You are using a CUDA device ('NVIDIA A100-SXM4-40GB') that has Tensor Cores. To properly utilize them, you should set `torch.set_float32_matmul_precision('medium' | 'high')` which will trade-off precision for performance. For more details, read https://pytorch.org/docs/stable/generated/torch.set_float32_matmul_precision.html#torch.set_float32_matmul_precision
+✓
+Segmenting /home/ihebri/data/layout-kb/diva-hisdb/work/e-b3-05/pred/ft-ep50-lim0-val0-seed42/../chunk-1089603/CB55__e-codices_fmb-cb-0055_0032r_max.jpg	✓
+Segmenting /home/ihebri/data/layout-kb/diva-hisdb/work/e-b3-05/pred/ft-ep50-lim0-val0-seed42/../chunk-1089603/CSG863__e-codices_csg-0863_160_max.jpg	✓
+Segmenting /home/ihebri/data/layout-kb/diva-hisdb/work/e-b3-05/pred/ft-ep50-lim0-val0-seed42/../chunk-1089603/CSG863__e-codices_csg-0863_004_max.jpg	[11/29/26 23:56:22] WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             855.43243243243239                                 
+                             599.56756756756761. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+[11/29/26 23:56:23] WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             1039.4230769230769                                 
+                             975.30769230769226. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             396.20833333333331                                 
+                             413.29166666666669. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             382.69890510948903                                 
+                             538.55018248175179. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             1078.3282442748091                                 
+                             577.48346055979641. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             419.22222222222223                                 
+                             755.22222222222217. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             965.89473684210532                                 
+                             968.42105263157896. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+[11/29/26 23:56:24] WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             831.70123589468028                                 
+                             847.97528210639439. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+[11/29/26 23:56:26] WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at 954 967.                      
+                             This can occur if the input                        
+                             geometry is invalid.                               
+[11/29/26 23:56:27] WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             714.00203689034743                                 
+                             820.97487835238201. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             291.24542124542126                                 
+                             1124.4188034188035. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+✓
+Segmenting /home/ihebri/data/layout-kb/diva-hisdb/work/e-b3-05/pred/ft-ep50-lim0-val0-seed42/../chunk-1089603/CSG18__e-codices_csg-0018_049_max.jpg	[11/29/26 23:56:33] WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             892.50657894736844                                 
+                             821.41776315789468. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             245.50541516245488                                 
+                             851.02888086642599. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             782.28571428571433                                 
+                             357.71428571428572. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             310.19407894736844                                 
+                             631.83881578947364. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             958.95180722891564                                 
+                             740.74698795180723. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+[11/29/26 23:56:34] WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             702.03393665158376                                 
+                             379.64932126696834. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at 797                           
+                             302.60000000000002. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             974.71428571428567 625. This                       
+                             can occur if the input geometry                    
+                             is invalid.                                        
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             951.55555555555554                                 
+                             730.92592592592598. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+[11/29/26 23:56:36] WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             448.71830985915494                                 
+                             384.74647887323943. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+[11/29/26 23:56:38] WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             807.13997569866342                                 
+                             456.30473876063184. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             836.24433020864831                                 
+                             519.04082249773205. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at 513                           
+                             354.72222222222223. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             513.08695652173913                                 
+                             359.22608695652173. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             640.73333333333335                                 
+                             461.73333333333335. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+✓
+Segmenting /home/ihebri/data/layout-kb/diva-hisdb/work/e-b3-05/pred/ft-ep50-lim0-val0-seed42/../chunk-1089603/CB55__e-codices_fmb-cb-0055_0089r_max.jpg	[11/29/26 23:56:46] WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             282.94279176201371                                 
+                             798.23569794050343. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+✓
+Segmenting /home/ihebri/data/layout-kb/diva-hisdb/work/e-b3-05/pred/ft-ep50-lim0-val0-seed42/../chunk-1089603/CB55__e-codices_fmb-cb-0055_0025v_max.jpg	✓
+Segmenting /home/ihebri/data/layout-kb/diva-hisdb/work/e-b3-05/pred/ft-ep50-lim0-val0-seed42/../chunk-1089603/CB55__e-codices_fmb-cb-0055_0132v_max.jpg	✓
+Segmenting /home/ihebri/data/layout-kb/diva-hisdb/work/e-b3-05/pred/ft-ep50-lim0-val0-seed42/../chunk-1089603/CB55__e-codices_fmb-cb-0055_0019r_max.jpg	✓
+Segmenting /home/ihebri/data/layout-kb/diva-hisdb/work/e-b3-05/pred/ft-ep50-lim0-val0-seed42/../chunk-1089603/CSG18__e-codices_csg-0018_048_max.jpg	[11/29/26 23:57:04] WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             530.4545454545455                                  
+                             834.09090909090912. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             967.66423357664235                                 
+                             967.8467153284671. This can                        
+                             occur if the input geometry is                     
+                             invalid.                                           
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             501.40740740740739                                 
+                             432.25925925925924. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             1023.6938775510204                                 
+                             1255.9387755102041. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             940.37090327737815                                 
+                             1134.0383693045565. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+[11/29/26 23:57:05] WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             910.72965116279067                                 
+                             1252.2877906976744. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             451.74209245742094                                 
+                             1316.2992700729926. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             903.32620320855619                                 
+                             703.82887700534764. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             638.11282843894901                                 
+                             1123.8562596599691. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             686.92307692307691 1120. This                      
+                             can occur if the input geometry                    
+                             is invalid.                                        
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at 886 1151.                     
+                             This can occur if the input                        
+                             geometry is invalid.                               
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at 642.5                         
+                             1127. This can occur if the                        
+                             input geometry is invalid.                         
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             628.41121495327104                                 
+                             316.99065420560748. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             722.60893854748599                                 
+                             1085.4748603351954. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             492.1142857142857                                  
+                             1238.4857142857143. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             439.41495778045839                                 
+                             1228.9167671893847. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             533.90909090909088                                 
+                             1325.4545454545455. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at 647                           
+                             1046.8. This can occur if the                      
+                             input geometry is invalid.                         
+[11/29/26 23:57:06] WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at 846 608.                      
+                             This can occur if the input                        
+                             geometry is invalid.                               
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             810.39495798319331                                 
+                             961.26050420168065. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             857.39823008849555                                 
+                             608.53982300884957. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+[11/29/26 23:57:07] WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             821.02912621359224                                 
+                             1031.990291262136. This can                        
+                             occur if the input geometry is                     
+                             invalid.                                           
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             627.35714285714289                                 
+                             326.07142857142856. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             858.97411561691115                                 
+                             1159.0750647109578. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             700.75862068965512                                 
+                             1162.3517241379311. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+[11/29/26 23:57:08] WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             859.84972677595624                                 
+                             1164.2076502732241. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+[11/29/26 23:57:09] WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             419.59574468085106                                 
+                             608.40425531914889. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             855.84143222506395                                 
+                             1316.3350383631714. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             746.60597539543062                                 
+                             944.94024604569415. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             645.92503176620073                                 
+                             1275.551461245235. This can                        
+                             occur if the input geometry is                     
+                             invalid.                                           
+[11/29/26 23:57:10] WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             806.99286987522282                                 
+                             1069.3992869875224. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             559.91557669441147                                 
+                             525.00713436385251. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at 843.5 609.                    
+                             This can occur if the input                        
+                             geometry is invalid.                               
+[11/29/26 23:57:11] WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             833.22137404580155                                 
+                             569.85496183206112. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+✓
+Segmenting /home/ihebri/data/layout-kb/diva-hisdb/work/e-b3-05/pred/ft-ep50-lim0-val0-seed42/../chunk-1089603/CB55__e-codices_fmb-cb-0055_0137v_max.jpg	✓
+Segmenting /home/ihebri/data/layout-kb/diva-hisdb/work/e-b3-05/pred/ft-ep50-lim0-val0-seed42/../chunk-1089603/CB55__e-codices_fmb-cb-0055_0122v_max.jpg	✓
+Segmenting /home/ihebri/data/layout-kb/diva-hisdb/work/e-b3-05/pred/ft-ep50-lim0-val0-seed42/../chunk-1089603/CSG863__e-codices_csg-0863_007_max.jpg	[11/29/26 23:57:27] WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             934.92827004219407                                 
+                             1348.7524613220817. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+[11/29/26 23:57:28] WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             210.93258426966293                                 
+                             649.30337078651689. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+[11/29/26 23:57:29] WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at 320 1057.                     
+                             This can occur if the input                        
+                             geometry is invalid.                               
+[11/29/26 23:57:30] WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             Sub-geometries may have                            
+                             coordinate sequences, but                          
+                             multi-part geometries do not                       
+[11/29/26 23:57:31] WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             784.90909090909088                                 
+                             977.18181818181813. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+[11/29/26 23:57:33] WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             322.7641509433962                                  
+                             1053.1037735849056. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             233.09999999999999                                 
+                             649.89999999999998. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+✓
+Segmenting /home/ihebri/data/layout-kb/diva-hisdb/work/e-b3-05/pred/ft-ep50-lim0-val0-seed42/../chunk-1089603/CB55__e-codices_fmb-cb-0055_0032v_max.jpg	✓
+Segmenting /home/ihebri/data/layout-kb/diva-hisdb/work/e-b3-05/pred/ft-ep50-lim0-val0-seed42/../chunk-1089603/CSG18__e-codices_csg-0018_107_max.jpg	[11/29/26 23:57:46] WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             278.33333333333331                                 
+                             1101.6666666666667. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+[11/29/26 23:57:47] WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             644.26373626373629                                 
+                             469.24175824175825. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at 439.5625                      
+                             1057. This can occur if the                        
+                             input geometry is invalid.                         
+[11/29/26 23:57:51] WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at 760.75                        
+                             597. This can occur if the                         
+                             input geometry is invalid.                         
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             364.8217821782178                                  
+                             502.62376237623761. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+[11/29/26 23:57:52] WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at 975.5                         
+                             1509. This can occur if the                        
+                             input geometry is invalid.                         
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             465.16819929777631                                 
+                             849.04597893328878. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at 760 404.                      
+                             This can occur if the input                        
+                             geometry is invalid.                               
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             589.22641509433959                                 
+                             1214.3584905660377. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+[11/29/26 23:57:53] WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             554.87375415282395                                 
+                             838.9169435215947. This can                        
+                             occur if the input geometry is                     
+                             invalid.                                           
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at 513                           
+                             1099.9268292682927. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             439.34210526315792                                 
+                             1044.921052631579. This can                        
+                             occur if the input geometry is                     
+                             invalid.                                           
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             428.85106382978722                                 
+                             1257.8510638297873. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+[11/29/26 23:57:54] WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at 429 1260.                     
+                             This can occur if the input                        
+                             geometry is invalid.                               
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             609.10584958217271                                 
+                             1209.8105849582173. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             437.13333333333333                                 
+                             711.20000000000005. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             559.5454545454545                                  
+                             540.4545454545455. This can                        
+                             occur if the input geometry is                     
+                             invalid.                                           
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             758.36363636363637                                 
+                             487.36363636363637. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+[11/29/26 23:57:55] WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at 360.5                         
+                             496.5. This can occur if the                       
+                             input geometry is invalid.                         
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             758.4545454545455                                  
+                             649.36363636363637. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+[11/29/26 23:57:56] WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at 766                           
+                             1007.7142857142857. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+✓
+Segmenting /home/ihebri/data/layout-kb/diva-hisdb/work/e-b3-05/pred/ft-ep50-lim0-val0-seed42/../chunk-1089603/CSG863__e-codices_csg-0863_131_max.jpg	[11/29/26 23:58:02] WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             744.8039215686274                                  
+                             1166.4509803921569. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+✓
+Segmenting /home/ihebri/data/layout-kb/diva-hisdb/work/e-b3-05/pred/ft-ep50-lim0-val0-seed42/../chunk-1089603/CSG863__e-codices_csg-0863_105_max.jpg	✓
+Segmenting /home/ihebri/data/layout-kb/diva-hisdb/work/e-b3-05/pred/ft-ep50-lim0-val0-seed42/../chunk-1089603/CSG18__e-codices_csg-0018_093_max.jpg	✓
+Segmenting /home/ihebri/data/layout-kb/diva-hisdb/work/e-b3-05/pred/ft-ep50-lim0-val0-seed42/../chunk-1089603/CSG18__e-codices_csg-0018_076_max.jpg	✓
+Segmenting /home/ihebri/data/layout-kb/diva-hisdb/work/e-b3-05/pred/ft-ep50-lim0-val0-seed42/../chunk-1089603/CSG18__e-codices_csg-0018_063_max.jpg	[11/29/26 23:58:15] WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             223.73224043715848                                 
+                             795.28415300546453. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             773.74226804123714                                 
+                             783.46391752577324. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             349.24876604146101                                 
+                             660.72951628825274. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             609.51851851851848                                 
+                             693.51851851851848. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             646.05237315875615                                 
+                             507.56792144026184. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             811.80519480519479                                 
+                             740.07792207792204. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             473.15384615384613 518. This                       
+                             can occur if the input geometry                    
+                             is invalid.                                        
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             614.70588235294122                                 
+                             705.17647058823525. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at 276 503.                      
+                             This can occur if the input                        
+                             geometry is invalid.                               
+[11/29/26 23:58:16] WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             429.73131955484899                                 
+                             400.10492845786962. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             299.62660185594342                                 
+                             743.68272205037556. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at 486                           
+                             705.06666666666672. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             223.82443125618201                                 
+                             786.01533135509396. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             79.998906267089581                                 
+                             777.11177950344529. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             369.60000000000002                                 
+                             734.39999999999998. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+[11/29/26 23:58:18] WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             429.85245901639342                                 
+                             392.1639344262295. This can                        
+                             occur if the input geometry is                     
+                             invalid.                                           
+✓
+Segmenting /home/ihebri/data/layout-kb/diva-hisdb/work/e-b3-05/pred/ft-ep50-lim0-val0-seed42/../chunk-1089603/CSG18__e-codices_csg-0018_109_max.jpg	[11/29/26 23:58:21] WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at 821                           
+                             769.66666666666663. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             108.14084507042253                                 
+                             1309.1901408450703. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             288.23943661971833                                 
+                             900.2291933418694. This can                        
+                             occur if the input geometry is                     
+                             invalid.                                           
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             812.35552193645992                                 
+                             1286.3600605143722. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at 295 889.                      
+                             This can occur if the input                        
+                             geometry is invalid.                               
+[11/29/26 23:58:22] WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             829.82149148561359                                 
+                             1397.1056958308866. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+[11/29/26 23:58:23] WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             281.99017199017197                                 
+                             761.42997542997546. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             380.77457733249844                                 
+                             888.70006261740764. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+✓
+Segmenting /home/ihebri/data/layout-kb/diva-hisdb/work/e-b3-05/pred/ft-ep50-lim0-val0-seed42/../chunk-1089603/CSG863__e-codices_csg-0863_006_max.jpg	[11/29/26 23:58:29] WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             344.25531914893617                                 
+                             446.72340425531917. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             355.72985781990519                                 
+                             406.92890995260666. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+[11/29/26 23:58:31] WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             1035.6060606060605                                 
+                             480.59848484848487. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+[11/29/26 23:58:35] WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             934.18518518518522                                 
+                             716.2962962962963. This can                        
+                             occur if the input geometry is                     
+                             invalid.                                           
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             577.82706766917295                                 
+                             691.61654135338347. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             355.9304347826087                                  
+                             727.64347826086953. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+[11/29/26 23:58:36] WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             677.86253343523117                                 
+                             454.98653037829575. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             594.6926106092194                                  
+                             441.67917535325455. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at 581 693.                      
+                             This can occur if the input                        
+                             geometry is invalid.                               
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at 580.5 693.                    
+                             This can occur if the input                        
+                             geometry is invalid.                               
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             934.90909090909088                                 
+                             723.36363636363637. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+[11/29/26 23:58:37] WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             1026.090909090909                                  
+                             302.81818181818181. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+[11/29/26 23:58:38] WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at 392                           
+                             405.85000000000002. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+✓
+Segmenting /home/ihebri/data/layout-kb/diva-hisdb/work/e-b3-05/pred/ft-ep50-lim0-val0-seed42/../chunk-1089603/CSG863__e-codices_csg-0863_008_max.jpg	[11/29/26 23:58:44] WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             217.66666666666666 1428. This                      
+                             can occur if the input geometry                    
+                             is invalid.                                        
+[11/29/26 23:58:45] WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             184.23529411764707                                 
+                             1422.8823529411766. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             1018.1138211382114                                 
+                             505.15447154471542. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+[11/29/26 23:58:48] WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             980.55172413793105                                 
+                             1224.4137931034484. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             215.51304347826087                                 
+                             1416.5304347826086. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+[11/29/26 23:58:49] WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             290.9646193599682                                  
+                             1446.3508248857086. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+✓
+Segmenting /home/ihebri/data/layout-kb/diva-hisdb/work/e-b3-05/pred/ft-ep50-lim0-val0-seed42/../chunk-1089603/CSG18__e-codices_csg-0018_106_max.jpg	[11/29/26 23:58:53] WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             415.7578125 813.55357142857144.                    
+                             This can occur if the input                        
+                             geometry is invalid.                               
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             968.71732522796356                                 
+                             1001.1519756838906. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at 319                           
+                             1177.8571428571429. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             926.39726027397262                                 
+                             507.1232876712329. This can                        
+                             occur if the input geometry is                     
+                             invalid.                                           
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             312.33783783783781                                 
+                             1184.1081081081081. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             349.87819253438113                                 
+                             1186.1984282907663. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at 308 1189.                     
+                             This can occur if the input                        
+                             geometry is invalid.                               
+[11/29/26 23:58:54] WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             228.33041958041957                                 
+                             1169.9877622377621. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+[11/29/26 23:58:56] WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at 928 613.5.                    
+                             This can occur if the input                        
+                             geometry is invalid.                               
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             380.95095367847409                                 
+                             897.01362397820162. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+[11/29/26 23:58:59] WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at 761 869.                      
+                             This can occur if the input                        
+                             geometry is invalid.                               
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at 618 942.                      
+                             This can occur if the input                        
+                             geometry is invalid.                               
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             620.66666666666663                                 
+                             942.66666666666663. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             472.26101694915252                                 
+                             1287.9118644067796. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+[11/29/26 23:59:00] WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at 624                           
+                             940.83333333333337. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             754.21538461538466                                 
+                             840.83076923076919. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             467.52921719955901                                 
+                             217.98897464167587. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+[11/29/26 23:59:02] WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             929.20000000000005                                 
+                             508.60000000000002. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+✓
+Segmenting /home/ihebri/data/layout-kb/diva-hisdb/work/e-b3-05/pred/ft-ep50-lim0-val0-seed42/../chunk-1089603/CB55__e-codices_fmb-cb-0055_0145v_max.jpg	✓
+Segmenting /home/ihebri/data/layout-kb/diva-hisdb/work/e-b3-05/pred/ft-ep50-lim0-val0-seed42/../chunk-1089603/CSG18__e-codices_csg-0018_148_max.jpg	[11/29/26 23:59:16] WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             706.33333333333337                                 
+                             1386.3333333333333. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             976.43478260869563                                 
+                             617.6521739130435. This can                        
+                             occur if the input geometry is                     
+                             invalid.                                           
+[11/29/26 23:59:17] WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             1001.4069478908189                                 
+                             753.27295285359799. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             904.53846153846155                                 
+                             1343.8461538461538. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             298.78723404255317                                 
+                             1341.7659574468084. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             257.82682512733447                                 
+                             1276.1171477079797. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+[11/29/26 23:59:21] WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             271.44444444444446 1206. This                      
+                             can occur if the input geometry                    
+                             is invalid.                                        
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             886.33333333333337 1374. This                      
+                             can occur if the input geometry                    
+                             is invalid.                                        
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             915.98461538461538                                 
+                             1301.5538461538461. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+✓
+Segmenting /home/ihebri/data/layout-kb/diva-hisdb/work/e-b3-05/pred/ft-ep50-lim0-val0-seed42/../chunk-1089603/CSG863__e-codices_csg-0863_005_max.jpg	[11/29/26 23:59:26] WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at 45 905.                       
+                             This can occur if the input                        
+                             geometry is invalid.                               
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at 154                           
+                             841.625. This can occur if the                     
+                             input geometry is invalid.                         
+[11/29/26 23:59:28] WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             166.66666666666666                                 
+                             830.66666666666663. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+✓
+Segmenting /home/ihebri/data/layout-kb/diva-hisdb/work/e-b3-05/pred/ft-ep50-lim0-val0-seed42/../chunk-1089603/CSG863__e-codices_csg-0863_188_max.jpg	✓
+Segmenting /home/ihebri/data/layout-kb/diva-hisdb/work/e-b3-05/pred/ft-ep50-lim0-val0-seed42/../chunk-1089603/CB55__e-codices_fmb-cb-0055_0109r_max.jpg	[11/29/26 23:59:42] WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             279.14101290963259                                 
+                             467.75670307845087. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+✓
+Segmenting /home/ihebri/data/layout-kb/diva-hisdb/work/e-b3-05/pred/ft-ep50-lim0-val0-seed42/../chunk-1089603/CSG18__e-codices_csg-0018_095_max.jpg	[11/29/26 23:59:46] WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             194.52481460353678                                 
+                             685.83057615516259. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             167.16129032258064                                 
+                             434.48387096774195. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             126.98621420996818                                 
+                             661.35630965005305. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             137.21126760563379                                 
+                             598.50704225352115. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             807.19753086419757                                 
+                             282.27160493827159. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at 1004                          
+                             1292.1848739495799. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             129.33613445378151                                 
+                             606.35294117647061. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+[11/29/26 23:59:47] WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             156.18039215686275                                 
+                             410.62352941176471. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             242.11111111111111                                 
+                             408.66666666666669. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             789.46753246753246                                 
+                             965.65974025974026. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             801.41935483870964 621. This                       
+                             can occur if the input geometry                    
+                             is invalid.                                        
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at 170                           
+                             416.39999999999998. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at 239 407.                      
+                             This can occur if the input                        
+                             geometry is invalid.                               
+[11/29/26 23:59:48] WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at 146                           
+                             1299.9347826086957. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+[11/29/26 23:59:49] WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             991.75555555555559                                 
+                             299.18888888888887. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+[11/29/26 23:59:51] WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             846.25180897250357                                 
+                             1104.0072358900145. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+[11/29/26 23:59:52] WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             506.29068541300529                                 
+                             1339.9304042179263. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at 780 966.                      
+                             This can occur if the input                        
+                             geometry is invalid.                               
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             745.82222222222219                                 
+                             1149.911111111111. This can                        
+                             occur if the input geometry is                     
+                             invalid.                                           
+                    WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at 553.5                         
+                             628.85000000000002. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+✓
+{"pages": 30, "missing_predictions": 0, "unreadable_predictions": 0, "hypothesis_lines": 3038, "lists": {"test": 30, "sanity": 20}}
+{"P": 1.0, "R": 1.0, "F": 1.0, "pages_total": 20, "pages_loaded": 20, "gt_lines": 573, "hypo_lines": 573, "load_errors": 0}
+{"P": 0.4118, "R": 0.9649, "F": 0.5772, "pages_total": 30, "pages_loaded": 30, "gt_lines": 875, "hypo_lines": 3038, "load_errors": 0}
+{"P": 0.5135, "R": 0.9649, "F": 0.6703, "pages_total": 30, "pages_loaded": 30, "gt_lines": 875, "hypo_lines": 2189, "load_errors": 0}
+2.8M	/home/ihebri/Projects/post-icdar/layout-kb/runs/20261129-experimenter-kraken-diva-finetune
+[run 00:00:10] done: /home/ihebri/Projects/post-icdar/layout-kb/runs/20261129-experimenter-kraken-diva-finetune

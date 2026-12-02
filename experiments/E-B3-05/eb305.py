@@ -219,6 +219,15 @@ def fixed_page_xml(text, image_abs, dataset):
     - BADAM only: the Metadata block in the release is not well-formed XML
       (`</LastChange>...</Created>`), so it is replaced by a minimal valid one.
     """
+    # BADAM writes every points value with a trailing space ("682,539 694,676 "). kraken splits
+    # on single spaces (kraken/lib/xml/common.py parse_page_coords), fails on the empty last item
+    # and drops the line as "TextLine ... without baseline", so the fine-tune saw 0 baselines.
+    text = re.sub(r'points="\s*([^"]*?)\s*"', r'points="\1"', text)
+    if dataset == "diva":
+        # DIVA-HisDB's 2017 PAGE files put custom="0" on every region and line. kraken reads custom
+        # as Transkribus-style "key {k:v;}" and fails on the bare "0" (parse_page_custom: "not enough
+        # values to unpack"), so ketos drops every training page. The value carries no information.
+        text = re.sub(r'\s+custom="0"', "", text)
     if dataset == "badam":
         text = BADAM_META.sub("<Metadata><Creator>kraken</Creator>"
                               "<Created>2019-07-24T15:45:08</Created>"
@@ -352,7 +361,8 @@ def cmd_prepare(a):
 def cmd_extra_testset(a):
     """Build a second test folder from a list of keys (Muharaf blla_test_all)."""
     work, out = Path(a.work), Path(a.out)
-    keys = [k for k in Path(a.keys).read_text().split() if k]
+    # one key per line: some Muharaf page names contain spaces ("2015 5-07b El-Khouri_Letter ...")
+    keys = [k.strip() for k in Path(a.keys).read_text(encoding="utf-8").splitlines() if k.strip()]
     if a.limit and a.limit > 0:
         keys = keys[: a.limit]
     raw = Path(a.raw)
@@ -375,8 +385,34 @@ def cmd_extra_testset(a):
     print(f"extra test set: {len(keys)} pages in {out}")
 
 
+def cmd_split_testset(a):
+    """Build a test folder (same layout as prepare's test/) from another DIVA-HisDB split, e.g. public_test."""
+    raw, out = Path(a.raw), Path(a.out)
+    recs = sorted((r for r in read_diva(raw) if r["split"] == a.split), key=lambda r: r["key"])
+    if not recs:
+        die(f"DIVA-HisDB: split '{a.split}' is empty")
+    if out.exists():
+        shutil.rmtree(out)
+    for sub in ("img", "gt_txt", "gt_xml", "xml"):
+        (out / sub).mkdir(parents=True)
+    with open(out / "manifest.tsv", "w", encoding="utf-8") as man:
+        man.write("key\timage\tgt_xml\tgt_lines\n")
+        for r in recs:
+            fixed = fixed_page_xml(r["xml"].read_text(encoding="utf-8", errors="replace"), r["image"].resolve(), "diva")
+            tmp = out / "xml" / f"{r['key']}.xml"
+            tmp.write_text(fixed, encoding="utf-8")
+            bls = ce().page_baselines(tmp)
+            ce().write_txt(out / "gt_txt" / f"{r['key']}.txt", bls)
+            (out / "gt_xml" / f"{r['key']}.xml").write_text(http_namespace(fixed), encoding="utf-8")
+            (out / "img" / (r["key"] + r["image"].suffix)).symlink_to(r["image"].resolve())
+            man.write(f"{r['key']}\t{r['image']}\t{r['xml']}\t{len(bls)}\n")
+    print(f"{a.split}: {len(recs)} pages in {out}")
+
+
 # ---------------------------------------------------------------- unpack DIVA
 DIVA_ZIP = re.compile(r"^(PAGE-gt|img)-(CB55|CSG18|CSG863)-(.+)\.zip$")
+DIVA_WHOLE_ZIP = re.compile(r"^(PAGE-gt|img)-(CB55|CS18|CS863|CSG18|CSG863)\.zip$")
+DIVA_OLD_NAMES = {"CS18": "CSG18", "CS863": "CSG863"}
 
 
 def safe_extract(zf, dest):
@@ -403,6 +439,35 @@ def cmd_unpack_diva(a):
                 if m and diva_split(m.group(3)):
                     found.setdefault((m.group(1), m.group(2), diva_split(m.group(3))), (p, name))
     summary = {}
+    # Train / validation / public test come as one zip per manuscript with the split as a folder
+    # inside (PAGE-gt-CB55.zip: PAGE-gt/{training,validation,public-test}/*.xml; img-CB55.zip:
+    # img/<split>/*.jpg), and CSG18 / CSG863 are named CS18 / CS863 there (DIVAHisDB.tar.gz of
+    # Zenodo 19127869, checked 2026-11-29). The *-TASK-2.zip files are a different task; skipped.
+    for p in sorted(raw.rglob("*.zip")):
+        m = DIVA_WHOLE_ZIP.match(p.name)
+        if not m:
+            continue
+        kind, ms = m.group(1), DIVA_OLD_NAMES.get(m.group(2), m.group(2))
+        with zipfile.ZipFile(p) as z:
+            members = [n for n in z.namelist() if not n.endswith("/")]
+            for split in ("train", "val", "public_test"):
+                if (kind, ms, split) in found:
+                    continue
+                pick = [n for n in members if len(Path(n).parts) >= 3 and diva_split(Path(n).parts[-2]) == split]
+                if not pick:
+                    continue
+                dest = out / split / ("page" if kind == "PAGE-gt" else "img") / ms
+                if (dest / ".ok").is_file():
+                    summary[f"{kind}/{ms}/{split}"] = "already unpacked"
+                    continue
+                if dest.exists():
+                    shutil.rmtree(dest)
+                dest.mkdir(parents=True)
+                for n in pick:
+                    with z.open(n) as fi, open(dest / Path(n).name, "wb") as fo:
+                        shutil.copyfileobj(fi, fo)
+                (dest / ".ok").write_text(f"{p.relative_to(raw)}\n")
+                summary[f"{kind}/{ms}/{split}"] = f"{len(pick)} files from {p.relative_to(raw)}"
     for (kind, ms, split), src in sorted(found.items(), key=lambda kv: kv[0]):
         dest = out / split / ("page" if kind == "PAGE-gt" else "img") / ms
         if (dest / ".ok").is_file():
@@ -602,6 +667,8 @@ def main():
     p.add_argument("--work", required=True); p.add_argument("--keys", required=True)
     p.add_argument("--out", required=True); p.add_argument("--muharaf-split", required=True)
     p.add_argument("--limit", type=int, default=0)
+    p = sp.add_parser("split-testset"); p.add_argument("--raw", required=True)
+    p.add_argument("--split", default="public_test"); p.add_argument("--out", required=True)
     p = sp.add_parser("convert"); p.add_argument("--test-dir", required=True)
     p.add_argument("--pred", required=True); p.add_argument("--out", required=True); p.add_argument("--subsets")
     p = sp.add_parser("expfile"); p.add_argument("--model", required=True); p.add_argument("--out", required=True)
@@ -612,6 +679,7 @@ def main():
     p.add_argument("--out", required=True)
     a = ap.parse_args()
     {"unpack-diva": cmd_unpack_diva, "prepare": cmd_prepare, "extra-testset": cmd_extra_testset,
+     "split-testset": cmd_split_testset,
      "convert": cmd_convert, "expfile": cmd_expfile, "ckpts": cmd_ckpts,
      "metrics": cmd_metrics}[a.cmd](a)
 

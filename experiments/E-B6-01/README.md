@@ -218,7 +218,7 @@ Environments (driver 555 = CUDA 12.5, so no CUDA 13 torch from PyPI):
 - `_envs/vlm-parser-hf5` (MinerU2.5 and GLM-OCR): torch 2.14.1 + torchvision 0.29.1 from the cu126 index, transformers 5.20.2,
   accelerate 1.15.0 (newest releases for Python 3.10).
 - `_envs/vlm-parser-dots`: torch 2.6.0 cu124, transformers 4.51.3 (pinned by dots.ocr; newer versions break its remote
-  processor code), qwen_vl_utils 0.0.14, flash-attn 2.8.0.post2 prebuilt wheel. Without flash-attn the vision tower falls
+  processor code), qwen_vl_utils 0.0.14, flash-attn 2.7.4.post1 prebuilt wheel (upstream pins 2.8.0.post2, but its torch2.6 cxx11abiFALSE wheel is built with the new C++ ABI and fails to import against torch 2.6.0+cu124: undefined symbol c10::Error). Without flash-attn the vision tower falls
   back to eager attention and can run out of memory; use `DOTS_ATTN=sdpa` then.
 
 Differences between parsers that affect the score (all in each run's `config.yaml` and `notes.md`):

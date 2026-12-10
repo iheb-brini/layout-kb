@@ -1,0 +1,64 @@
+experiment: E-B6-01
+part: 2 (more parsers, layout stage only)
+tier: T2
+machine: DGX
+gpu_id: '0'
+parser: glmocr
+method: GLM-OCR 0.1.5 layout stage (PP-DocLayoutV3, GLM-OCR defaults and post-processing)
+weights: PaddlePaddle/PP-DocLayoutV3_safetensors@e4f489dc536556fc1be02b973ba06756e0d4a2ac
+batch: 8
+dots_attn: flash_attention_2
+dots_max_new_tokens: 8192
+dataset:
+  name: OmniDocBench
+  version: v1.5
+  hf_revision: 91fe284bbfacfa687959ae3eb00846ca852aa907
+  pages: all 1355
+toolkit:
+  commit: 59b103c4b47d3a01fada83491585d6512a40c0bc
+  layout_task: detection_eval / COCODet
+  layout_config: layout_detection.yaml in this pack (same file as the PaddleOCR-VL
+    run)
+label_map_to_omnidocbench:
+  doc_title: title
+  paragraph_title: title
+  text: text
+  abstract: text
+  content: text
+  reference: text
+  reference_content: text
+  vertical_text: text
+  header: abandon
+  header_image: abandon
+  footer: abandon
+  footer_image: abandon
+  number: abandon
+  footnote: abandon
+  aside_text: abandon
+  image: figure
+  chart: figure
+  seal: figure
+  algorithm: figure
+  table: table
+  display_formula: isolate_formula
+  formula_number: formula_caption
+  figure_title: CAPTION
+  vision_footnote: FOOTNOTE
+  inline_formula: null
+label_map_notes: "Convert parsers_infer.py raw page JSON into the OmniDocBench layout\
+  \ prediction list (detection_dataset format).\n\nRuns in the toolkit venv. Output\
+  \ format and the caption/footnote proximity rule are the same as\nconvert_to_omnidocbench.py\
+  \ (PaddleOCR-VL run), so the four parsers are scored the same way.\n\nAll three\
+  \ label maps below are OURS (no official map exists); they are written into config.yaml\
+  \ of each run.\nEval classes (OmniDocBench v1_5 configs/layout_detection.yaml):\
+  \ title, text, abandon, figure, figure_caption,\ntable, table_caption, table_footnote,\
+  \ isolate_formula, formula_caption.\n\nSpecial values:\n  CAPTION      -> table_caption\
+  \ if the nearest table is nearer than the nearest figure, else figure_caption\n\
+  \  FOOTNOTE     -> table_footnote if nearer a table than a figure, else dropped\
+  \ (figure_footnote is not evaluated)\n  FOOTNOTE_PG  -> table_footnote if a table\
+  \ lies within 2% of the page height above it, else abandon\n                 (dots.ocr\
+  \ has one DocLayNet 'Footnote' class for page and table footnotes)\n  (\"CONTAINER\"\
+  , fallback, child labels) -> dropped when a child box lies mostly (>=50%) inside\
+  \ it, else fallback\n                 (MinerU2.5 emits list / image_block / equation_block\
+  \ wrappers around their parts)\nBoxes without a model score (MinerU2.5, dots.ocr)\
+  \ get score 1.0; COCO mAP then has no ranking within a page.\n"

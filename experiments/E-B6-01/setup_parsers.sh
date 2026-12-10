@@ -80,13 +80,19 @@ case " $PARSERS " in *" dots "*)
     "$ENV_DOTS/bin/pip" install --quiet torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cu124
     "$ENV_DOTS/bin/pip" install --quiet transformers==4.51.3 qwen_vl_utils==0.0.14 accelerate==1.6.0 huggingface-hub \
       "torch==2.6.0" --extra-index-url https://download.pytorch.org/whl/cu124
-    # flash-attn 2.8.0.post2 (requirements.txt @c3084bd L10), prebuilt wheel matching torch's C++ ABI.
+    # flash-attn: requirements.txt @c3084bd L10 pins 2.8.0.post2, but its cu12torch2.6cxx11abiFALSE wheel is
+    # built with the new C++ ABI (needs c10::Error(SourceLocation, std::__cxx11::string); torch 2.6.0+cu124
+    # exports only the old-ABI symbol), so import fails with "undefined symbol" (found 2026-12-10).
+    # 2.7.4.post1's abiFALSE wheel really is old-ABI and has flash_attn_varlen_func, which dots.ocr uses.
     abi=$("$ENV_DOTS/bin/python" -c "import torch; print('TRUE' if torch._C._GLIBCXX_USE_CXX11_ABI else 'FALSE')")
     "$ENV_DOTS/bin/pip" install --quiet --no-deps \
-      "https://github.com/Dao-AILab/flash-attention/releases/download/v2.8.0.post2/flash_attn-2.8.0.post2+cu12torch2.6cxx11abi${abi}-cp310-cp310-linux_x86_64.whl" \
+      "https://github.com/Dao-AILab/flash-attention/releases/download/v2.7.4.post1/flash_attn-2.7.4.post1+cu12torch2.6cxx11abi${abi}-cp310-cp310-linux_x86_64.whl" \
       || say "WARNING: flash-attn wheel failed; run_parsers.sh will need DOTS_ATTN=sdpa"
+    # --no-deps above skips flash-attn's einops dependency; without it transformers' qwen2 import fails.
+    "$ENV_DOTS/bin/pip" install --quiet einops==0.8.1
     "$ENV_DOTS/bin/python" -c "import torch, transformers; assert torch.cuda.is_available(); print('torch', torch.__version__, 'transformers', transformers.__version__)"
-    "$ENV_DOTS/bin/python" -c "import flash_attn; print('flash_attn', flash_attn.__version__)" || true
+    "$ENV_DOTS/bin/python" -c "import flash_attn; from flash_attn import flash_attn_varlen_func; print('flash_attn', flash_attn.__version__)" \
+      || say "WARNING: flash_attn does not import; run_parsers.sh will need DOTS_ATTN=sdpa"
     date -Is > "$ENV_DOTS/.ok"
   fi
   # MIT (+ dots.ocr licence agreement). Directory name must not contain a period (README L1018 @c3084bd).

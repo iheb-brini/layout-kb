@@ -1,0 +1,60 @@
+# Copied from the official toolkit config, OmniDocBench branch v1_5, commit 59b103c4b47d3a01fada83491585d6512a40c0bc:
+#   https://github.com/opendatalab/OmniDocBench/blob/59b103c4b47d3a01fada83491585d6512a40c0bc/configs/layout_detection.yaml
+# Changes from the official file, and only these:
+#   1. dataset_name: detection_dataset (OmniDocBench-format predictions) instead of
+#      detection_dataset_simple_format, because the simple loader appends ".jpg" to image names
+#      and 374 of the 1355 v1.5 images are .png.
+#   2. data paths are placeholders that run.sh fills in (/home/ihebri/data/layout-kb/omnidocbench/raw/v1_5/OmniDocBench.json, /home/ihebri/data/layout-kb/omnidocbench/preds/20261210-experimenter-glm-ocr-omnidocbench/glmocr_layout_omnidocbench.json).
+#   3. pred_cat_mapping is the identity: convert_to_omnidocbench.py already writes eval class names.
+# gt_cat_mapping and eval_cat are unchanged, including the official spelling 'refernece'
+# (so GT blocks typed 'reference' are NOT mapped to text; see README "Known risks").
+detection_eval:   # layout
+  metrics:
+    - COCODet
+  dataset:
+    dataset_name: detection_dataset
+    ground_truth:
+      data_path: "/home/ihebri/data/layout-kb/omnidocbench/raw/v1_5/OmniDocBench.json"
+    prediction:
+      data_path: "/home/ihebri/data/layout-kb/omnidocbench/preds/20261210-experimenter-glm-ocr-omnidocbench/glmocr_layout_omnidocbench.json"
+  categories:
+    eval_cat:
+      block_level:
+        - title              # Title
+        - text               # Text
+        - abandon            # Includes headers, footers, page numbers, and page annotations
+        - figure             # Image
+        - figure_caption     # Image caption
+        - table              # Table
+        - table_caption      # Table caption
+        - table_footnote     # Table footnote
+        - isolate_formula    # Display formula
+        - formula_caption    # Display formula label
+    gt_cat_mapping:
+      figure_footnote: figure_footnote
+      figure_caption: figure_caption
+      page_number: abandon
+      header: abandon
+      page_footnote: abandon
+      table_footnote: table_footnote
+      code_txt: figure
+      equation_caption: formula_caption
+      equation_isolated: isolate_formula
+      table: table
+      refernece: text
+      table_caption: table_caption
+      figure: figure
+      title: title
+      text_block: text
+      footer: abandon
+    pred_cat_mapping:
+      title: title
+      text: text
+      abandon: abandon
+      figure: figure
+      figure_caption: figure_caption
+      table: table
+      table_caption: table_caption
+      table_footnote: table_footnote
+      isolate_formula: isolate_formula
+      formula_caption: formula_caption

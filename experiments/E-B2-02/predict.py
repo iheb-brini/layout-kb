@@ -53,9 +53,14 @@ def xyxy_to_coco(b):
     return [x1, y1, x2 - x1, y2 - y1]
 
 
-def run_doclayout_yolo(a, images, gt_cats):
-    from doclayout_yolo import YOLOv10  # README "Prediction" (opendatalab/DocLayout-YOLO)
-    model = YOLOv10(a.weights)
+def run_doclayout_yolo(a, images, gt_cats, kind="doclayout-yolo"):
+    if kind == "doclayout-yolo":
+        from doclayout_yolo import YOLOv10  # README "Prediction" (opendatalab/DocLayout-YOLO)
+        model = YOLOv10(a.weights)
+    else:
+        # yolo-doclaynet: plain Ultralytics (hantian/yolo-doclaynet model card "Usage": YOLO(path)).
+        from ultralytics import YOLO
+        model = YOLO(a.weights)
     cmap = build_map(model.names, gt_cats)
     print("class map:", {model.names[k]: v for k, v in cmap.items()}, flush=True)
     res, dropped = [], 0
@@ -123,16 +128,17 @@ def progress(n, total):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--method", required=True, choices=["doclayout-yolo", "aryn-deformable-detr", "docling-heron"])
+    ap.add_argument("--method", required=True,
+                    choices=["doclayout-yolo", "yolo-doclaynet", "aryn-deformable-detr", "docling-heron"])
     ap.add_argument("--gt", required=True)
     ap.add_argument("--images", required=True)
     ap.add_argument("--weights", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--device", default="cuda:0")
     ap.add_argument("--batch", type=int, default=8)
-    ap.add_argument("--imgsz", type=int, default=1120, help="doclayout-yolo only")
+    ap.add_argument("--imgsz", type=int, default=1120, help="doclayout-yolo / yolo-doclaynet only")
     ap.add_argument("--conf", type=float, default=0.0, help="score threshold before scoring")
-    ap.add_argument("--iou", type=float, default=0.7, help="doclayout-yolo only")
+    ap.add_argument("--iou", type=float, default=0.7, help="doclayout-yolo / yolo-doclaynet only")
     ap.add_argument("--max-det", type=int, default=300)
     ap.add_argument("--limit", type=int, default=0, help="first N images only (smoke test)")
     a = ap.parse_args()
@@ -145,8 +151,8 @@ def main():
     if missing:
         sys.exit(f"{len(missing)} images missing, e.g. {missing[0]}")
     t0 = time.time()
-    if a.method == "doclayout-yolo":
-        res, dropped = run_doclayout_yolo(a, images, gt["categories"])
+    if a.method in ("doclayout-yolo", "yolo-doclaynet"):
+        res, dropped = run_doclayout_yolo(a, images, gt["categories"], a.method)
     else:
         res, dropped = run_hf(a, images, gt["categories"], a.method)
     dt = time.time() - t0

@@ -1,0 +1,435 @@
+{
+ "checked": "2026-12-02",
+ "layer": "experiments/shared/arabic_lines",
+ "datasets": [
+  {
+   "slug": "badam",
+   "name": "BADAM (Baseline Detection in Arabic-script Manuscripts) v1.0",
+   "status": "kept",
+   "licence": "CC-BY-SA-4.0 (record and LICENSE file in the tar; the paper says CC-BY-SA 2.0)",
+   "access": "direct",
+   "files": [
+    {
+     "url": "https://zenodo.org/api/records/3274428/files/badam.tar/content",
+     "bytes": 4645529600,
+     "md5": "02b9f8fbc1077e0c2d23bb1304c4931f"
+    }
+   ],
+   "pages": 400,
+   "split": "official: train 320 (few-shot pool, 10 seeded to val) / test 80 (the tar's val/ folder = the paper's test set)",
+   "annotation": "baselines only (no line polygons)",
+   "format": "PAGE 2013-07-15 written by kraken (malformed Metadata repaired by E-B3-05 fixed_page_xml)",
+   "script": "Arabic script: Arabic, Persian",
+   "period": "historical manuscripts (QDL, Walters, Beinecke, UPenn)",
+   "gt_baselines": "annotated",
+   "gt_polygons": "derived from baselines (baseline_band_v1); polygon metrics and touching_rate are not computed",
+   "marginal_labels": false,
+   "redistributable_examples": true,
+   "blla_trained_pages": 0,
+   "raw_dir": "$DATA_ROOT/badam/raw (shared with E-B3-05)",
+   "sources": [
+    {
+     "url": "https://zenodo.org/api/records/3274428",
+     "where": "metadata.license, files[]"
+    },
+    {
+     "url": "https://arxiv.org/abs/1907.04041",
+     "where": "Sec. 2.2 (400 pages, 320/80 split)"
+    },
+    {
+     "url": "experiments/E-B3-05/README.md",
+     "where": "Data / BADAM (tar layout, format, defects; read 2026-11-28)"
+    }
+   ]
+  },
+  {
+   "slug": "muharaf",
+   "name": "Muharaf, PAGE XML version (Muharaf Dataset with Standard PageXML Use)",
+   "status": "kept (owner approved research use 2026-11-28)",
+   "licence": "CC-BY-NC-SA-4.0 (non-commercial; no overlays, nothing into probe/)",
+   "access": "direct",
+   "files": [
+    {
+     "url": "https://zenodo.org/api/records/21453896/files/public_data_files_corrected.tar.bz2/content",
+     "bytes": 3038458355,
+     "md5": "d8f9cbf3a4307da3c46d5f263826e49f"
+    },
+    {
+     "url": "https://zenodo.org/api/records/11492215/files/public_1100_untrained.zip/content",
+     "bytes": 96461,
+     "md5": "6b54aeada83897392038f31cd15a45ce",
+     "what": "authors' split set0"
+    }
+   ],
+   "pages": "1216 in split set0 (1100 / 50 / 66)",
+   "split": "official set0: pool 1100, val 50, test 66",
+   "annotation": "line polygons + baselines",
+   "format": "PAGE 2019-07-15",
+   "script": "Arabic",
+   "period": "historical (handwritten manuscripts)",
+   "gt_baselines": "annotated",
+   "gt_polygons": "annotated",
+   "marginal_labels": false,
+   "redistributable_examples": false,
+   "blla_trained_pages": "53 of 66 test pages in the kraken 7.2 default model's train.lst (E-B3-05)",
+   "raw_dir": "$DATA_ROOT/muharaf-pagexml/{raw,split} (shared with E-B3-05)",
+   "sources": [
+    {
+     "url": "https://zenodo.org/api/records/21453896",
+     "where": "metadata.license, files[], description"
+    },
+    {
+     "url": "https://zenodo.org/api/records/11492215",
+     "where": "split files"
+    },
+    {
+     "url": "https://zenodo.org/records/22879549",
+     "where": "train/val/test.lst of the kraken default model"
+    }
+   ]
+  },
+  {
+   "slug": "arams",
+   "name": "AraMS-28k",
+   "status": "kept, gated ACCEPT_ARAMS=1 (owner approved research use)",
+   "licence": "CC BY-NC-SA 4.0 (HF cardData.license; DATASHEET.md)",
+   "access": "direct (Hugging Face)",
+   "files": [
+    {
+     "url": "https://huggingface.co/datasets/Archatext/AraMS-28k/resolve/23ef0913232cec0a0c23bde075e5e5c005acab55/AraMS-28k.zip",
+     "bytes": 2042258305,
+     "sha256": "376c1e19bf04d678f1052505e45e805dd2753ea182cb146614a546027925fa55"
+    }
+   ],
+   "pages": "UNVERIFIED (14 books; test books book_09, book_03, book_05)",
+   "split": "official, book level (splits/splits.json): train 9 books (pool), val 2, test 3",
+   "annotation": "per line: baseline, boundary_polygon, bounding_box (each nullable); line_type main|margin",
+   "format": "per-book *_unified.json line records (schema/line_record.schema.json)",
+   "script": "Arabic",
+   "period": "UNVERIFIED",
+   "gt_baselines": "annotated where present, else derived",
+   "gt_polygons": "annotated where present, else bounding box (marked derived)",
+   "marginal_labels": true,
+   "redistributable_examples": false,
+   "blla_trained_pages": 0,
+   "raw_dir": "$DATA_ROOT/arams-28k/raw (shared with E-B4-03)",
+   "sources": [
+    {
+     "url": "https://huggingface.co/api/datasets/Archatext/AraMS-28k",
+     "where": "cardData.license, sha 23ef0913"
+    },
+    {
+     "url": "https://github.com/ArchaText/AraMS-28k-Dataset/blob/6041ed249ee596349c262a52b2c1497fa35cda6d/schema/line_record.schema.json",
+     "where": "geometry, line_type, split (read 2026-12-02)"
+    },
+    {
+     "url": "https://github.com/ArchaText/AraMS-28k-Dataset/blob/6041ed249ee596349c262a52b2c1497fa35cda6d/splits/splits.json",
+     "where": "book split"
+    }
+   ]
+  },
+  {
+   "slug": "vml-ahte",
+   "name": "VML-AHTE (Arabic handwritten text line extraction, crowded diacritics, touching lines)",
+   "status": "kept",
+   "licence": "MIT (GitHub licence field; LICENSE 'Copyright (c) 2021 Berat Kurar Barakat')",
+   "access": "direct (GitHub)",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/beratkurar/arabic_handwritten_textline_extraction_dataset/cea11557ad4501ac02085bdd66a661ae51fae139/ahte_dataset.zip",
+     "bytes": 45521082,
+     "checksum": "none published (sha256 stored on first download)"
+    }
+   ],
+   "pages": 30,
+   "split": "official: train 20 (pool 18 + val 2 seeded) / test 10",
+   "annotation": "line polygons (dense pixel contours) + pixel labels; no baselines",
+   "format": "PAGE 2018-07-15 (schemaLocation says 2017-07-15)",
+   "script": "Arabic",
+   "period": "UNVERIFIED",
+   "gt_baselines": "derived from polygons (polygon_lower_quarter_v1)",
+   "gt_polygons": "annotated",
+   "marginal_labels": false,
+   "redistributable_examples": true,
+   "blla_trained_pages": 0,
+   "raw_dir": "$DATA_ROOT/arabic-lines/_raw/vml-ahte",
+   "notes": "Shares source pages with VML-MOC (AHTE annotates main text, MOC the side notes; e.g. moc_train_11 in both, same size). AHTE's train split holds moc_test_* pages: never train on one and test on the other.",
+   "sources": [
+    {
+     "url": "https://github.com/beratkurar/arabic_handwritten_textline_extraction_dataset",
+     "where": "README, LICENSE, tree API (2026-12-02)"
+    },
+    {
+     "url": "https://beratkurar.github.io/data/ahte_dataset.zip",
+     "where": "same file, 45,521,082 bytes (HEAD)"
+    },
+    {
+     "url": "https://arxiv.org/abs/2003.08632",
+     "where": "uses and describes VML-AHTE (introducing paper UNVERIFIED)"
+    }
+   ]
+  },
+  {
+   "slug": "vml-moc",
+   "name": "VML-MOC (multiply oriented and curved handwritten text lines)",
+   "status": "kept (official Zenodo copy found; the old BGU host is dead)",
+   "licence": "CC-BY-4.0 (Zenodo metadata.license)",
+   "access": "direct",
+   "files": [
+    {
+     "url": "https://zenodo.org/api/records/3559101/files/moc_dataset.zip/content",
+     "bytes": 27133981,
+     "md5": "c13ed7fd81af7404643ab0986aee6566"
+    }
+   ],
+   "pages": 30,
+   "split": "official: train 20 (pool 18 + val 2 seeded) / test 10",
+   "annotation": "line polygons (side notes only), pixel labels; no baselines; images binarised",
+   "format": "PAGE 2018-07-15",
+   "script": "Arabic (venue ASAR 2019; record text does not say)",
+   "period": "UNVERIFIED",
+   "gt_baselines": "derived from polygons",
+   "gt_polygons": "annotated",
+   "marginal_labels": false,
+   "redistributable_examples": true,
+   "blla_trained_pages": 0,
+   "raw_dir": "$DATA_ROOT/arabic-lines/_raw/vml-moc",
+   "notes": "Only the side notes are annotated: main-text lines a method finds count as false positives. Same source pages as VML-AHTE.",
+   "sources": [
+    {
+     "url": "https://zenodo.org/api/records/3559101",
+     "where": "title, licence, files, description (30 pages, 20/10, PAGE xml) read 2026-12-02"
+    },
+    {
+     "url": "https://doi.org/10.1109/ICDARW.2019.50109",
+     "where": "paper named by the record (not read)"
+    }
+   ]
+  },
+  {
+   "slug": "rasm",
+   "name": "RASM2018 + RASM2019 ground truth (British Library Arabic scientific manuscripts)",
+   "status": "kept",
+   "licence": "Public Domain Mark 1.0 (British Library repository item page); the abstract says images out of copyright, transcriptions public domain",
+   "access": "direct, no registration (DOI 10.23636/1135)",
+   "files": [
+    {
+     "url": "https://bl.iro.bl.uk/bitstreams/ddf88f7e-4729-4d6a-8d1e-5eabf6fbbea5/download",
+     "name": "RASM2019_part_1.zip",
+     "bytes": 4007976591,
+     "crc64nvme": "Dfcq89JGzmY="
+    },
+    {
+     "url": "https://bl.iro.bl.uk/bitstreams/16fac2b4-5314-43ef-b079-a361e6fbfb97/download",
+     "name": "RASM2019_part_2.zip",
+     "bytes": 5334502505,
+     "crc64nvme": "/uozWjaSYy8="
+    }
+   ],
+   "pages": 120,
+   "split": "none in the deposit (competition splits 10+85 and 20+100; file membership UNVERIFIED): seeded val 10 / pool 20 / test 90",
+   "annotation": "line polygons (dense contours), regions paragraph / marginalia; no baselines",
+   "format": "PAGE 2013-07-15, TIFF 400 dpi (~5226 x 7773 px)",
+   "script": "Arabic",
+   "period": "10th-19th c.",
+   "gt_baselines": "derived from polygons",
+   "gt_polygons": "annotated",
+   "marginal_labels": true,
+   "redistributable_examples": true,
+   "blla_trained_pages": 0,
+   "raw_dir": "$DATA_ROOT/arabic-lines/_raw/rasm",
+   "notes": "Zips use Deflate64: extracted with unzip/7z, not Python zipfile.",
+   "sources": [
+    {
+     "url": "https://www.primaresearch.org/RASM2019/",
+     "where": "Download section: open licence, DOI 10.23636/1135"
+    },
+    {
+     "url": "https://api.datacite.org/dois/10.23636/1135",
+     "where": "title, abstract (120 TIFFs, both competitions)"
+    },
+    {
+     "url": "https://bl.iro.bl.uk/entities/product/3bf57823-04bb-43e1-be2a-0114fc380d34",
+     "where": "licence, files, sizes, checksums"
+    }
+   ]
+  },
+  {
+   "slug": "agapet",
+   "name": "Agapet (Christian Arabic HTR model) training datasets",
+   "status": "kept (2025)",
+   "licence": "CC-BY-4.0 (Zenodo metadata.license)",
+   "access": "direct",
+   "files": [
+    {
+     "url": "https://zenodo.org/api/records/15473122/files/SA-418%20(13th%20cent).zip/content",
+     "bytes": 366104900,
+     "md5": "4cf6ebb1be75511f59bd6c23726cfef0"
+    },
+    {
+     "url": "https://zenodo.org/api/records/15473122/files/Sin423%20(17th%20cent).zip/content",
+     "bytes": 63458654,
+     "md5": "c27b5ed444d587f27f330dc7684dce85"
+    },
+    {
+     "url": "https://zenodo.org/api/records/15473122/files/BnF%20Arabe%2076%20pp%2068-78.zip/content",
+     "bytes": 97007724,
+     "md5": "23348293f23da17ba20956971cb076b4"
+    }
+   ],
+   "pages": "592 (342 + 239 + 11, zip directories)",
+   "split": "none: seeded val 10 / pool 20 / test rest",
+   "annotation": "line polygons + baselines (Transkribus)",
+   "format": "PAGE 2013-07-15",
+   "script": "Arabic (Christian Arabic)",
+   "period": "13th, 14th (UNVERIFIED for BnF Arabe 76) and 17th c.",
+   "gt_baselines": "annotated",
+   "gt_polygons": "annotated",
+   "marginal_labels": "UNVERIFIED (region types not checked on all files)",
+   "redistributable_examples": true,
+   "blla_trained_pages": 0,
+   "raw_dir": "$DATA_ROOT/arabic-lines/_raw/agapet",
+   "notes": "Made for HTR training: UNVERIFIED that every line on a page is segmented (missing GT lines would count as false positives). Sin423 images are low-resolution microfilm thumbnails (1132 x 800).",
+   "sources": [
+    {
+     "url": "https://zenodo.org/api/records/15473122",
+     "where": "title, licence, files, publication_date 2025-05-20"
+    }
+   ]
+  },
+  {
+   "slug": "tq2025",
+   "name": "TranscriboQuest 2025: Arabic team - segmentation data",
+   "status": "kept (2025)",
+   "licence": "CC-BY-SA-4.0 (Zenodo metadata.license)",
+   "access": "direct",
+   "files": [
+    {
+     "url": "https://zenodo.org/api/records/17107061",
+     "what": "ten *_alto.zip (1.6-63.6 MB, md5 in get_data.sh) + TranscriboQuest_2025_Arabic_metadata.csv"
+    }
+   ],
+   "pages": "45 (metadata CSV folio_count)",
+   "split": "none: seeded val 4 / pool 10 / test 31",
+   "annotation": "line polygons + baselines; block types incl. MarginTextZone, Marginal_Material; line type InterlinearLine",
+   "format": "ALTO v4 (eScriptorium export), images in the zips",
+   "script": "Arabic",
+   "period": "manuscripts from BnF, Gotha, Berlin, Istanbul (dates UNVERIFIED)",
+   "gt_baselines": "annotated",
+   "gt_polygons": "annotated",
+   "marginal_labels": true,
+   "redistributable_examples": true,
+   "blla_trained_pages": 0,
+   "raw_dir": "$DATA_ROOT/arabic-lines/_raw/tq2025",
+   "sources": [
+    {
+     "url": "https://zenodo.org/api/records/17107061",
+     "where": "licence, files, md5; metadata CSV; one ALTO file read 2026-12-02"
+    }
+   ]
+  },
+  {
+   "slug": "makhzan",
+   "name": "OpenITI MAKHZAN v2026.1.2",
+   "status": "gated ACCEPT_MAKHZAN=1 (non-commercial; owner decision needed)",
+   "licence": "CC-BY-NC-SA-4.0 (Zenodo metadata.license)",
+   "access": "direct",
+   "files": [
+    {
+     "url": "https://zenodo.org/api/records/19861912/files/OpenITI-Makhzan_Data_2026-1-2.zip/content",
+     "bytes": 6109859716,
+     "md5": "347a06a5714091665b7292775840a0f0"
+    },
+    {
+     "url": "https://zenodo.org/api/records/19861912/files/OpenITI-Makhzan_Metadata_2026-1-2.tsv/content",
+     "bytes": 568495,
+     "md5": "26e448803e90274a228ebee2a9df7e96"
+    }
+   ],
+   "pages": "1497 page parts (TSV); used: test 123 (ACDC-Evaluation), pool 95 (Segmentation Complete, Research, manuscript)",
+   "split": "test = Dataset Source ACDC-Evaluation (Arabic 64, Ottoman 23, Persian 19, mixed 17); pool = Segmentation Complete TRUE & manuscript & Research (93 Persian, 2 Arabic); val 10 seeded from pool",
+   "annotation": "line polygons + baselines, block types Main / Marginal Material",
+   "format": "ALTO v4 (eScriptorium), images in per-document zips",
+   "script": "Arabic, Persian, Ottoman Turkish (manuscripts); Urdu print not used",
+   "period": "about 1200 to 19th c. (TSV Volume Date)",
+   "gt_baselines": "annotated",
+   "gt_polygons": "annotated",
+   "marginal_labels": true,
+   "redistributable_examples": false,
+   "blla_trained_pages": 0,
+   "raw_dir": "$DATA_ROOT/arabic-lines/_raw/makhzan",
+   "notes": "Only source of Persian and Ottoman pages. 'Segmentation Complete' is TRUE for 292 of 1497 parts; other parts may miss lines, so they are not used.",
+   "sources": [
+    {
+     "url": "https://zenodo.org/api/records/19861912",
+     "where": "licence, files, md5 (2026-12-02)"
+    },
+    {
+     "url": "https://zenodo.org/api/records/19861912/files/OpenITI-Makhzan_Metadata_2026-1-2.tsv/content",
+     "where": "columns Dataset Source, Segmentation Complete, Type, Language"
+    }
+   ]
+  }
+ ],
+ "dropped": [
+  {
+   "name": "KHATT",
+   "reason": "modern handwriting (2012), paragraph and cropped line images without page-level line geometry; access by email request under a non-commercial, no-redistribution KFUPM licence",
+   "source": "http://khatt.ideas2serve.net/ (Access section, 2026-12-02)"
+  },
+  {
+   "name": "RASAM 1+2 (calfa-co/rasam-dataset)",
+   "reason": "gated, not implemented: GT is Apache-2.0 but images come from BULAC IIIF with rights statement 'copyright not evaluated' (no image licence); image fetching by IIIF id not verified. Candidate ACCEPT_RASAM_IMAGES gate for a later pack",
+   "source": "https://github.com/calfa-co/rasam-dataset"
+  },
+  {
+   "name": "TariMa (calfa-co/tarima)",
+   "reason": "gated, not implemented: images from BULAC / BnF / MMSH IIIF, image licences not stated",
+   "source": "https://github.com/calfa-co/tarima"
+  },
+  {
+   "name": "Baybars",
+   "reason": "gated, not implemented: images from Gallica (BnF reuse terms UNVERIFIED); 536 Baybars pages are in the kraken 7.2 default model's training lists, so kraken would not be zero-shot on it",
+   "source": "https://gitlab.huma-num.fr/lipa/baybars; https://zenodo.org/records/22879549 train.lst"
+  },
+  {
+   "name": "Iskandar",
+   "reason": "gated, not implemented: images from Gallica / Gotha, image terms UNVERIFIED",
+   "source": "https://gitlab.huma-num.fr/lipa/iskandar"
+  },
+  {
+   "name": "HPMD (historical Persian manuscripts)",
+   "reason": "CC BY-NC 4.0 and line geometry is 4-point boxes with baselines added by a script, not annotated",
+   "source": "https://github.com/saeed5959/persian_handwritten_dataset (README)"
+  },
+  {
+   "name": "UrduDoc",
+   "reason": "modern printed Urdu; licence agreement by request, CC BY-NC-SA 4.0",
+   "source": "https://github.com/abdur75648/UTRNet-High-Resolution-Urdu-Text-Recognition"
+  },
+  {
+   "name": "IRHAS (Aljamiado)",
+   "reason": "Ibero-Romance in Arabic script (out of scope); licence conflict (Zenodo CC-BY-NC-SA vs HTR-United CC-BY-SA)",
+   "source": "https://zenodo.org/records/21824878"
+  },
+  {
+   "name": "TranscriboQuest 2024 Arabic",
+   "reason": "access restricted on Zenodo; 153 lines only",
+   "source": "https://zenodo.org/records/13757996"
+  },
+  {
+   "name": "OttomanNLP printed pages / HF line-image sets",
+   "reason": "line boxes are OCR output or only cropped line images, no page-level GT geometry",
+   "source": "Hugging Face cards (2026-12-02)"
+  },
+  {
+   "name": "U-DIADS-TL",
+   "reason": "Syriac and Latin, not Arabic script; no licence stated ('proprietary')",
+   "source": "cards/datasets/u-diads-tl.md"
+  }
+ ],
+ "kraken_default_model_lists": {
+  "url": "https://zenodo.org/records/22879549",
+  "top_level_folders": "batches 4413, baybars 536, bdd 3538, cbad 3021, muharaf 1216, greek 450, french 56, latin 12, others < 10 (all three lists, read 2026-12-02)"
+ }
+}

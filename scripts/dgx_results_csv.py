@@ -17,9 +17,10 @@ REPORTED = {
     ("doclayout-yolo", "val"): (79.7, "DocLayout-YOLO README table, authors' split and validator"),
     ("aryn-deformable-detr", "test"): (57.1, "model card, split and scorer not stated"),
     ("docling-heron", "test"): (69.9, "arXiv 2509.11720 Table 3, all scores"),
+    ("yolo-doclaynet", "test"): (82.0, "hantian/yolo-doclaynet README, Ultralytics validator on author's conversion"),
 }
 LABEL = {"doclayout-yolo": "DocLayout-YOLO", "aryn-deformable-detr": "Aryn Deformable DETR",
-         "docling-heron": "Docling heron", "paddleocr-vl": "PaddleOCR-VL", "kraken": "kraken",
+         "docling-heron": "Docling heron", "yolo-doclaynet": "YOLO26-L (hantian)", "paddleocr-vl": "PaddleOCR-VL", "kraken": "kraken",
          "doclayout-yolo-ft-doclaynet": "DocLayout-YOLO"}
 
 
@@ -49,7 +50,7 @@ def main():
 
     # DocLayNet (E-B2-02)
     dl, cls = [], []
-    for m in ("doclayout-yolo", "aryn-deformable-detr", "docling-heron"):
+    for m in ("doclayout-yolo", "aryn-deformable-detr", "docling-heron", "yolo-doclaynet"):
         r = next(x for x in runs if x.endswith(f"-{m}-doclaynet"))
         d = load(r)
         for split, s in d["splits"].items():
@@ -82,9 +83,9 @@ def main():
     done = len(os.listdir(preds)) if os.path.isdir(preds) else 0
     tj = os.path.join(os.path.dirname(preds), "timings.jsonl")  # summed per-process seconds (shards ran in parallel)
     pv_hours = round(sum(json.loads(l).get("seconds", 0) for l in open(tj)) / 3600, 2) if os.path.exists(tj) else ""
-    smoke = json.load(open(glob.glob(os.path.join(a.data_root, "_smoke_runs/E-B6-01/*/metrics.json"))[0]))
     pct = lambda m: round(100 * m["layout"]["all"]["coco-map"], 2)  # E-B6-01 stores fractions
-    smoke_map = pct(smoke)
+    # Smoke metrics only matter while the full run is missing; the smoke folder may be archived away.
+    smoke_map = "" if pv else pct(json.load(open(glob.glob(os.path.join(a.data_root, "_smoke_runs/E-B6-01/*/metrics.json"))[0])))
 
     exp = [
         ["E-B3-02", "Kraken baselines on cBAD 2017", "cBAD 2017 test (1,549 pages)", "done", 1549, 1549,

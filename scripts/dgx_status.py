@@ -12,7 +12,7 @@ import argparse, datetime as dt, glob, json, os, re, subprocess
 KB = os.environ.get("KB_ROOT", os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 DATA = os.environ.get("DATA_ROOT", "/home/ihebri/data/layout-kb")
 RUNS = os.path.join(KB, "runs")
-OUR_GPUS = {0, 1, 3, 4, 5, 6, 7}  # 4, 5, 7 allowed by the owner on 2026-11-29
+OUR_GPUS = {0, 1, 2, 3, 4, 5}  # 0-5 allowed by the owner on 2026-12-10 (not 6 or 7)
 
 
 def jload(p):

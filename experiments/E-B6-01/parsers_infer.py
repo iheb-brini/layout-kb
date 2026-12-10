@@ -195,7 +195,15 @@ def main():
     names = [os.path.basename(s["page_info"]["image_path"]) for s in gt]
     raw_dir = os.path.join(a.out_dir, "raw")
     os.makedirs(raw_dir, exist_ok=True)
-    todo = [n for n in names if not os.path.exists(os.path.join(raw_dir, os.path.splitext(n)[0] + ".json"))]
+    def done_ok(n):  # resume: a page counts as done only if its raw JSON parses (quota crashes left empty files)
+        f = os.path.join(raw_dir, os.path.splitext(n)[0] + ".json")
+        try:
+            with open(f, encoding="utf-8") as fh:
+                json.load(fh)
+            return True
+        except (OSError, ValueError):
+            return False
+    todo = [n for n in names if not done_ok(n)]
     print(f"{a.parser}: {len(names)} pages, {len(names) - len(todo)} done, {len(todo)} to run", flush=True)
     if not todo:
         return
@@ -228,7 +236,9 @@ def main():
             if r is not None:
                 rec = {"image": n, "width": im.size[0], "height": im.size[1], "parser": a.parser, **r}
                 tmp = os.path.join(raw_dir, ".tmp.json")
-                json.dump(rec, open(tmp, "w", encoding="utf-8"), ensure_ascii=False)
+                # explicit close: a failed flush (e.g. disk quota) must raise, not leave an empty file behind
+                with open(tmp, "w", encoding="utf-8") as fh:
+                    json.dump(rec, fh, ensure_ascii=False)
                 os.replace(tmp, os.path.join(raw_dir, os.path.splitext(n)[0] + ".json"))
             tlog.write(json.dumps({"image": n, "seconds": round(dt, 3), "status": status,
                                    "n_boxes": len(r["boxes"]) if r else None}) + "\n")

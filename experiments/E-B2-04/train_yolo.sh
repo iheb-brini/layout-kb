@@ -4,7 +4,7 @@
 #   python train.py --data doclaynet --model m-doclayout --epoch 500 --image-size 1120 --batch-size 64 \
 #     --project public_dataset/doclaynet --plot 1 --optimizer SGD --lr0 0.02 --pretrain doclayout_yolo_docsynth300k_imgsz1600.pt
 # Differences, all recorded in config.yaml and notes.md: --data (our converted copy), --project (checkpoint dir),
-# --device (visible GPUs), --epoch (schedule below) and --batch-size (8 per GPU, as in the paper's 8 x 8).
+# --device (visible GPUs, as physical ids: see YOLO_DEVICES in common.sh), --epoch (schedule below) and --batch-size (8 per GPU, as in the paper's 8 x 8).
 #
 # Schedules: SHORT=1 -> 15 epochs (first pass, ~6 GPU-h estimate); default -> 40 epochs;
 #            FULL_RECIPE=1 CONFIRM_FULL=1 -> 500 epochs (published; far above the 40 GPU-h budget).
@@ -36,6 +36,25 @@ RUN_DIR="$KB_ROOT/runs/$RUN_ID"; CK="$CKPT_ROOT/$RUN_ID"
 mkdir -p "$RUN_DIR" "$CK"
 LOG="$CK/full_log.txt"; CMD_TXT="$RUN_DIR/command.txt"; : > "$CMD_TXT"
 export YOLO_CONFIG_DIR="$CK/yolo_config"     # keep Ultralytics settings out of $HOME (doclayout_yolo/utils/__init__.py)
+
+# AMP check file (fix found on the DGX, 2026-12-11). check_amp() (doclayout_yolo/utils/checks.py) calls
+# YOLO("yolov8n.pt") relative to the cwd ($SRC_YOLO). The fork's download URL is broken
+# (github.com/doclayout_yolo/assets) and only download errors are caught, so without the file training dies with
+# FileNotFoundError under DDP. Pinned file (Ultralytics AGPL-3.0, research use):
+#   https://github.com/ultralytics/assets/releases/download/v8.1.0/yolov8n.pt  6,534,387 B
+#   sha256 31e20dde3def09e2cf938c7be6fe23d9150bbbe503982af13345706515f2ef95 (computed 2026-12-11; GitHub lists no digest)
+# The file pickles ultralytics.* classes, which the fork cannot import, so check_amp logs "checks skipped" and keeps
+# amp=True (same outcome as upstream offline). YOLO_AUTOINSTALL=false stops the fork from pip-installing
+# 'ultralytics' into the environment at that point (doclayout_yolo/nn/tasks.py torch_safe_load).
+W_YOLOV8N="$WEIGHTS_DIR/yolov8n.pt"
+W_YOLOV8N_SHA=31e20dde3def09e2cf938c7be6fe23d9150bbbe503982af13345706515f2ef95
+if [ ! -f "$W_YOLOV8N" ]; then
+  curl -fsSL -o "$W_YOLOV8N.part" https://github.com/ultralytics/assets/releases/download/v8.1.0/yolov8n.pt \
+    && mv "$W_YOLOV8N.part" "$W_YOLOV8N" || die "download of yolov8n.pt failed"
+fi
+echo "$W_YOLOV8N_SHA  $W_YOLOV8N" | sha256sum -c --quiet - || die "sha256 mismatch for $W_YOLOV8N"
+ln -sfn "$W_YOLOV8N" "$SRC_YOLO/yolov8n.pt"
+export YOLO_AUTOINSTALL=false
 info "run $RUN_ID: $EPOCHS epochs, $N_GPUS GPU(s) [$CUDA_VISIBLE_DEVICES], batch $BATCH; checkpoints in $CK"
 
 "$PY" "$PACK_DIR/runinfo.py" config "$RUN_DIR/config.yaml" \
@@ -50,6 +69,8 @@ info "run $RUN_ID: $EPOCHS epochs, $N_GPUS GPU(s) [$CUDA_VISIBLE_DEVICES], batch
   train.optimizer=SGD train.lr0=0.02 train.momentum=0.9 train.warmup_epochs=3.0 train.mosaic=1.0 \
   train.patience=100 train.save_period=10 train.val_period=1 train.workers="$WORKERS" train.amp=true train.seed=0 \
   train.pretrain="$W_DLY_PRETRAIN" train.pretrain_sha256=646d269f90b773d333beea7c7d8979e014fce53193ea50efee69f2ecd02d778f \
+  train.amp_check_file="$W_YOLOV8N" train.amp_check_file_sha256="$W_YOLOV8N_SHA" \
+  train.amp_check_note="fork cannot unpickle ultralytics yolov8n.pt -> check_amp skipped, amp stays true; YOLO_AUTOINSTALL=false" \
   gpus.n="$N_GPUS" gpus.cuda_visible_devices="$CUDA_VISIBLE_DEVICES" \
   eval.imgsz=1120 eval.conf=0.001 eval.max_det=300 eval.splits='["val","test"]' eval.scorer=experiments/E-B2-02/eval_coco.py \
   checkpoints="$CK"
@@ -58,8 +79,8 @@ write_env_txt "$RUN_DIR/env.txt" "$PY" "$SRC_YOLO"
 # ---------------------------------------------------------------- train
 TRAIN_CMD=( "$PY" train.py --data doclaynet_kb --model m-doclayout --epoch "$EPOCHS" --image-size 1120
   --batch-size "$BATCH" --project "$CK" --plot 1 --optimizer SGD --lr0 0.02 --pretrain "$W_DLY_PRETRAIN"
-  --device "$LOCAL_DEVICES" --workers "$WORKERS" )
-{ echo "cd $SRC_YOLO"; echo "export CUDA_VISIBLE_DEVICES=$CUDA_VISIBLE_DEVICES YOLO_CONFIG_DIR=$YOLO_CONFIG_DIR"; printf '%q ' "${TRAIN_CMD[@]}"; echo; } >> "$CMD_TXT"
+  --device "$YOLO_DEVICES" --workers "$WORKERS" )
+{ echo "cd $SRC_YOLO"; echo "ln -sfn $W_YOLOV8N $SRC_YOLO/yolov8n.pt"; echo "export CUDA_VISIBLE_DEVICES=$CUDA_VISIBLE_DEVICES YOLO_CONFIG_DIR=$YOLO_CONFIG_DIR YOLO_AUTOINSTALL=false";printf '%q ' "${TRAIN_CMD[@]}"; echo; } >> "$CMD_TXT"
 T0=$(date +%s)
 set +e
 ( cd "$SRC_YOLO" && "${TRAIN_CMD[@]}" ) 2>&1 | tee "$LOG"
@@ -83,7 +104,7 @@ fi
 SCORE_ARGS=()
 for s in val test; do
   P_CMD=( "$PY" "$PACK_DIR/predict_yolo.py" --weights "$BEST" --gt "$DLN_COCO/$s.json" --img-dir "$DLN_PNG"
-    --out "$CK/pred_$s.json" --imgsz 1120 --device 0 )
+    --out "$CK/pred_$s.json" --imgsz 1120 --device "$YOLO_DEVICE0" )
   printf '%q ' "${P_CMD[@]}" >> "$CMD_TXT"; echo >> "$CMD_TXT"
   "${P_CMD[@]}" 2>&1 | tee -a "$LOG"
   score_preds "$PY" "$DLN_COCO/$s.json" "$CK/pred_$s.json" "$CK/score_$s.json" "$LOG"

@@ -22,6 +22,15 @@
 > GPU-hours per epoch. **Run `SHORT=1` first:** each run writes `train_gpu_hours_per_epoch` to `metrics.json`; set
 > `YOLO_EPOCHS` / `DETR_EPOCHS` for the second pass from the measured value and the remaining budget.
 
+> **Measured on the DGX, 2026-12-11 (A100-SXM4-40GB, shared host).** RT-DETRv2-L, 2 GPUs, total batch 16:
+> 0.4583 s/it x 4336 it = 33:07 per epoch, **~1.10 GPU-h/epoch** before validation (estimate above: 0.45).
+> DocLayout-YOLO, 3 GPUs, batch 24: 2.04 it/s x 2891 it = ~23.6 min per epoch, **~1.18 GPU-h/epoch** before
+> validation (estimate above: 0.36). The SHORT pass alone is therefore ~33 GPU-h, and the default 40 / 30 epoch
+> budget pass (~85 GPU-h) does not fit the 40 GPU-h cap. Pick `YOLO_EPOCHS` / `DETR_EPOCHS` from these rates.
+> Fixes made on the DGX the same day: pinned `yolov8n.pt` for the AMP check, physical GPU ids for DocLayout-YOLO
+> `--device` (see `common.sh`, `YOLO_DEVICES`), `faster-coco-eval==1.7.2` for RT-DETRv2 validation, and
+> `--method` / `--split` passed to the scorer.
+
 ## Question
 
 Can a reported DocLayNet training result be reproduced from the published recipe (experiments.csv, E-B2-04)?
@@ -103,9 +112,23 @@ What we change (also in each run's `notes.md`): `--data doclaynet_kb` (our conve
 `nbs=64` (`accumulate = round(nbs / batch)`, trainer.py line 306), so the effective batch is 64 with 1 or 2 GPUs
 and 72 with 3.
 
-Implicit download: the Ultralytics AMP check loads `yolov8n.pt` at train start (`doclayout_yolo/utils/checks.py`,
-`check_amp`). That file is Ultralytics AGPL-3.0. UNVERIFIED: what this fork does when the download fails (upstream
-Ultralytics prints a warning and continues).
+AMP check file (checked on the DGX, 2026-12-11): the Ultralytics AMP check loads `yolov8n.pt` from the cwd at
+train start (`doclayout_yolo/utils/checks.py`, `check_amp`). The fork's download URL is broken
+(`github.com/doclayout_yolo/assets`) and `check_amp` only catches download errors, so without the file the first
+SHORT run died with `FileNotFoundError` under DDP. `train_yolo.sh` now uses a pinned file (Ultralytics AGPL-3.0,
+research use) and links it into `$SRC_YOLO/yolov8n.pt`:
+
+| Item | Value |
+| --- | --- |
+| URL | https://github.com/ultralytics/assets/releases/download/v8.1.0/yolov8n.pt |
+| Size | 6,534,387 B (GitHub releases API) |
+| sha256 | `31e20dde3def09e2cf938c7be6fe23d9150bbbe503982af13345706515f2ef95` (computed 2026-12-11; GitHub lists no digest) |
+| Local copy | `$DATA_ROOT/_weights/E-B2-04/yolov8n.pt` |
+
+The file pickles `ultralytics.*` classes that the fork cannot import, so `check_amp` logs "checks skipped" and keeps
+`amp=True` (the recipe's setting; same as upstream Ultralytics offline). `train_yolo.sh` exports
+`YOLO_AUTOINSTALL=false`, otherwise the fork would `pip install ultralytics` into the environment at that point
+(`doclayout_yolo/nn/tasks.py`, `torch_safe_load`). No hyperparameter changes.
 
 ## DETR family: RT-DETRv2-L, closest documented COCO recipe (no DocLayNet recipe published)
 

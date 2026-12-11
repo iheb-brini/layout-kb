@@ -55,6 +55,8 @@ def nested_set(d, key, value):
 SUMMARY_KEYS = {  # possible scorer keys -> top-level name
     "mAP": "map_50_95", "map": "map_50_95", "mAP@[.5:.95]": "map_50_95", "map_50_95": "map_50_95",
     "mAP@0.5": "map_50", "mAP50": "map_50", "map_50": "map_50", "AP50": "map_50",
+    # keys actually written by ../E-B2-02/eval_coco.py (checked 2026-12-10)
+    "coco-map": "map_50_95", "coco-map-50": "map_50",
 }
 
 

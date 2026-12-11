@@ -43,6 +43,10 @@ torchvision==0.19.1
 # UNVERIFIED: numpy<2 is our choice, not a documented requirement. The DocLayout-YOLO fork is
 # based on an older Ultralytics release; drop this line if numpy 2 is confirmed to work.
 numpy<2
+# faster-coco-eval 1.8.x breaks RT-DETRv2 validation at df2a96c8: its COCOeval calls cocoGt.getAnns(), but
+# rtdetrv2's CocoDetection skips FasterCocoDetection.__init__ (init_as_pycocotools), so cocoGt is a pycocotools
+# COCO -> AttributeError after epoch 0 (DGX, 2026-12-11). 1.7.2, 1.6.8 and 1.6.7 were tested and work.
+faster-coco-eval==1.7.2
 EOF
 
 make_venv() {

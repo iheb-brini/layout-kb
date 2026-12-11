@@ -1,0 +1,76 @@
+=== 2026-12-11T09:03:34+01:00 E-B4-03 20261211-experimenter-reading-order-historical-cbad datasets:cbad2019 LIMIT=0 GPU_IDS=5 PVL_MAX_PAGES=500
+................/home/ihebri/Projects/post-icdar/layout-kb/experiments/E-B4-03/ro_data.py:340: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/ihebri/data/layout-kb/_tmp/tmp4ybstiq5/annotations/book_1_unified.json' mode='r' encoding='utf-8'>
+  for r in json.load(open(f, encoding="utf-8")):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+....../home/ihebri/Projects/post-icdar/layout-kb/experiments/E-B4-03/pvl_match.py:41: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/ihebri/data/layout-kb/_tmp/tmp934dcymz/raw/46f8bd1b2dd44bdc17bd87055fc4519399ad30cd/p1_res.json' mode='r' encoding='utf-8'>
+  raw = json.load(open(files[0], encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ihebri/Projects/post-icdar/layout-kb/experiments/E-B4-03/pvl_match.py:80: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/ihebri/data/layout-kb/_tmp/tmp934dcymz/pages.jsonl' mode='r' encoding='utf-8'>
+  for line in open(a.pages, encoding="utf-8"):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+PaddleOCR-VL rows for 1 pages (0 without result JSON) -> /home/ihebri/data/layout-kb/_tmp/tmp934dcymz/pvl.jsonl
+.........
+----------------------------------------------------------------------
+Ran 31 tests in 0.140s
+
+OK
+{
+ "creator:TRP": 1473,
+ "custom_ro_region_without_index": 1,
+ "gt_items": 13403,
+ "gt_pairs": 591823,
+ "pages_ro_equals_xml_order": 1473,
+ "pages_with_reading_order": 1473,
+ "pages_without_pairs": 273,
+ "pages_without_reading_order": 38,
+ "pages_written": 1473,
+ "regions_not_in_ro": 1,
+ "ro_regions": 13403,
+ "ro_source:transkribus-custom-attr": 1473,
+ "xml_files": 1511
+}
+prepare cbad2019: 0 warning line(s) in /home/ihebri/data/layout-kb/_preds/E-B4-03/20261211-experimenter-reading-order-historical-cbad/prepare_cbad2019.err
+rule-based orders written for 1473 pages x 6 methods -> /home/ihebri/data/layout-kb/_preds/E-B4-03/20261211-experimenter-reading-order-historical-cbad/rules_cbad2019.jsonl
+`torch_dtype` is deprecated! Use `dtype` instead!
+/home/ihebri/data/layout-kb/_envs/ro-layoutreader/lib/python3.10/site-packages/transformers/modeling_utils.py:1621: FutureWarning: The `device` argument is deprecated and will be removed in v5 of Transformers.
+  warnings.warn(
+200 pages, 0.039 s/page
+400 pages, 0.039 s/page
+600 pages, 0.038 s/page
+800 pages, 0.039 s/page
+1000 pages, 0.040 s/page
+1200 pages, 0.040 s/page
+1400 pages, 0.040 s/page
+LayoutReader done: 1473 pages in 58.2 s -> /home/ihebri/data/layout-kb/_preds/E-B4-03/20261211-experimenter-reading-order-historical-cbad/lr_cbad2019.jsonl
+WARNING: prediction file missing, skipped: /home/ihebri/data/layout-kb/_preds/E-B4-03/20261211-experimenter-reading-order-historical-cbad/pvl_cbad2019.jsonl
+cbad2019   columns                      pages=1200 tau=0.2580906219147571 ned=0.5006515179718221 exact=0.27
+cbad2019   columns-rtl                  pages=1200 tau=0.6814863607000228 ned=0.3292169897312406 exact=0.4508333333333333
+cbad2019   layoutreader                 pages=1200 tau=0.7012874466061396 ned=0.3049495327067814 exact=0.4925
+cbad2019   layoutreader-mirror          pages=1200 tau=0.6620164698705953 ned=0.3394275884344336 exact=0.44416666666666665
+cbad2019   naive                        pages=1200 tau=0.8154449840251953 ned=0.17401441225339476 exact=0.6283333333333333
+cbad2019   naive-rtl                    pages=1200 tau=0.814197796882252 ned=0.18421792111006124 exact=0.5891666666666666
+cbad2019   xycut                        pages=1200 tau=0.48235074581630566 ned=0.36638644489213607 exact=0.38166666666666665
+cbad2019   xycut-rtl                    pages=1200 tau=0.7433478015344444 ned=0.26297965975858373 exact=0.5
+# E-B4-03 reading order on historical pages
+
+## What was run
+- datasets: cbad2019; LIMIT=0; PaddleOCR-VL max pages per dataset: 500
+- methods: rules (naive, xycut, columns, each also -rtl), LayoutReader layout-only (+ mirrored), PaddleOCR-VL (own blocks, IoU-matched)
+
+## Results (kendall-tau macro / ro-edit-distance macro / exact-order-rate)
+### cbad2019 (silver, region)
+- columns: pages 1200, tau 0.2580906219147571, ned 0.5006515179718221, exact 0.27
+- columns-rtl: pages 1200, tau 0.6814863607000228, ned 0.3292169897312406, exact 0.4508333333333333
+- layoutreader: pages 1200, tau 0.7012874466061396, ned 0.3049495327067814, exact 0.4925
+- layoutreader-mirror: pages 1200, tau 0.6620164698705953, ned 0.3394275884344336, exact 0.44416666666666665
+- naive: pages 1200, tau 0.8154449840251953, ned 0.17401441225339476, exact 0.6283333333333333
+- naive-rtl: pages 1200, tau 0.814197796882252, ned 0.18421792111006124, exact 0.5891666666666666
+- xycut: pages 1200, tau 0.48235074581630566, ned 0.36638644489213607, exact 0.38166666666666665
+- xycut-rtl: pages 1200, tau 0.7433478015344444, ned 0.26297965975858373, exact 0.5
+
+## To fill in after the run
+- cBAD 2019 is silver: say how many pages had a ReadingOrder and how many equal the XML order (data_stats_cbad2019.json).
+- PaddleOCR-VL scores cover matched GT items only; compare with naive@pvl-matched / columns@pvl-matched, not with the full-page rows.
+- Reported numbers come only through read_paper leads; none are entered here.
+
+=== 2026-12-11T09:04:50+01:00 done. Run folder: /home/ihebri/Projects/post-icdar/layout-kb/runs/20261211-experimenter-reading-order-historical-cbad  (large outputs: /home/ihebri/data/layout-kb/_preds/E-B4-03/20261211-experimenter-reading-order-historical-cbad)

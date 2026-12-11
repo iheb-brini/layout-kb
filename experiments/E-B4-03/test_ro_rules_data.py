@@ -124,6 +124,31 @@ class TestPage(unittest.TestCase):
             self.assertEqual(recs[0]["image"], os.path.join(d, "p.png"))
             self.assertEqual(ro_data.image_size(os.path.join(d, "p.png")), (1000, 900))
 
+    def test_transkribus_custom_reading_order(self):
+        # cBAD 2019 style: no ReadingOrder element, order only in custom="readingOrder {index:N;}"
+        xml = """<?xml version="1.0" encoding="UTF-8"?>
+<PcGts xmlns="http://schema.primaresearch.org/PAGE/gts/pagecontent/2013-07-15">
+  <Page imageFilename="p.jpg" imageWidth="100" imageHeight="200">
+    <TextRegion id="b" custom="readingOrder {index:1;} structure {type:Handwritten\\u0020text;}">
+      <Coords points="0,100 50,100 50,150 0,150"/>
+      <TextLine id="l1" custom="readingOrder {index:0;}"><Coords points="0,100 50,100 50,110 0,110"/></TextLine>
+    </TextRegion>
+    <TextRegion id="a" custom="readingOrder {index:0;}"><Coords points="0,0 50,0 50,50 0,50"/></TextRegion>
+    <TextRegion id="c" custom="readingOrder {index:2;}"><Coords points="60,0 90,0 90,50 60,50"/></TextRegion>
+  </Page>
+</PcGts>
+"""
+        with tempfile.TemporaryDirectory() as d:
+            x = os.path.join(d, "p.xml")
+            with open(x, "w") as f:
+                f.write(xml)
+            st = Counter()
+            self.assertIsNone(ro_data.parse_page_xml(x, st)["tree"])          # off by default
+            p = ro_data.parse_page_xml(x, st, custom_ro=True)
+            self.assertEqual(p["tree"], {"ordered": ["a", "b", "c"]})
+            self.assertEqual(st["ro_source:transkribus-custom-attr"], 1)
+            self.assertEqual(p["doc_order"], ["b", "a", "c"])
+
     def test_jpeg_size(self):
         # minimal JPEG header: SOI, APP0 (len 16), SOF0 with height 300, width 200
         app0 = b"\xff\xe0" + struct.pack(">H", 16) + b"JFIF\x00\x01\x01\x00\x00\x01\x00\x01\x00\x00"

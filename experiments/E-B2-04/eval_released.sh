@@ -12,7 +12,8 @@ source "$(dirname "${BASH_SOURCE[0]}")/common.sh"
 find_doclaynet
 detect_gpus
 PY="$ENV_YOLO/bin/python"
-RUN_ID="$(make_run_id doclayout-yolo-released eval)"
+METHOD="doclayout-yolo-released"
+RUN_ID="$(make_run_id "$METHOD" eval)"
 RUN_DIR="$KB_ROOT/runs/$RUN_ID"; CK="$CKPT_ROOT/$RUN_ID"
 mkdir -p "$RUN_DIR" "$CK"
 LOG="$CK/full_log.txt"; CMD_TXT="$RUN_DIR/command.txt"; : > "$CMD_TXT"
@@ -32,7 +33,7 @@ T0=$(date +%s)
 SCORE_ARGS=()
 for s in val test; do
   P_CMD=( "$PY" "$PACK_DIR/predict_yolo.py" --weights "$W_DLY_RELEASED" --gt "$DLN_COCO/$s.json" --img-dir "$DLN_PNG"
-    --out "$CK/pred_$s.json" --imgsz 1120 --device 0 )
+    --out "$CK/pred_$s.json" --imgsz 1120 --device "$YOLO_DEVICE0" )
   printf '%q ' "${P_CMD[@]}" >> "$CMD_TXT"; echo >> "$CMD_TXT"
   "${P_CMD[@]}" 2>&1 | tee -a "$LOG"
   score_preds "$PY" "$DLN_COCO/$s.json" "$CK/pred_$s.json" "$CK/score_$s.json" "$LOG"

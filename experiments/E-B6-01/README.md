@@ -191,3 +191,47 @@ On the local workstation (Python 3.11, unpinned packages), against toolkit commi
 - PaddlePaddle pip guide: `https://github.com/PaddlePaddle/docs/blob/develop/docs/install/pip/linux-pip_en.md`. Wheel index: `https://www.paddlepaddle.org.cn/packages/stable/cu126/paddlepaddle-gpu/`.
 - PyPI: `https://pypi.org/pypi/paddleocr/json` (3.7.0 uploaded 2026-06-11; it requires `paddlex[genai-client,ocr]>=3.7.0,<3.8.0` for the `doc-parser` extra) and `https://pypi.org/pypi/mmeval/0.2.1/json`.
 - mmeval: `https://github.com/open-mmlab/mmeval/blob/v0.2.1/mmeval/metrics/coco_detection.py`.
+
+## Part 2: three more parsers (layout stage only), added 2026-12-10
+
+Runs the layout stage of **MinerU2.5**, **dots.ocr** and **GLM-OCR** on the same 1355 OmniDocBench v1.5 pages and scores
+them with the same toolkit config as PaddleOCR-VL above. Zero-shot inference only; no end-to-end parsing (layout is the
+question of this experiment, and full parsing would cost far more GPU time).
+
+```bash
+bash setup_parsers.sh                                  # PARSERS="mineru dots glmocr" by default
+PARSER=glmocr GPU_ID=0 LIMIT=20 bash run_parsers.sh    # smoke test
+PARSER=glmocr GPU_ID=0 bash run_parsers.sh             # all 1355 pages; same for mineru, dots
+```
+
+| Parser | What is run | Code / weights (pinned) | Licence |
+| --- | --- | --- | --- |
+| MinerU2.5 | Stage I only: `MinerUClient.batch_layout_detect` (prompt "Layout Detection:", page stretched to 1036x1036), transformers back end | `mineru-vl-utils==2.0.10` (= git `b76a3cc0`); `opendatalab/MinerU2.5-2509-1.2B@1aa090b4` | weights AGPL-3.0 (HF card), library Apache-2.0 |
+| dots.ocr | `prompt_layout_only_en`, HF transformers back end, greedy, `max_new_tokens` 8192 | code read at `studio-dots-ai/dots.ocr@c3084bd`; `dots-studio/dots.ocr@c0111ce6` saved as `_weights/DotsOCR` (no period: README) | MIT + dots.ocr licence agreement |
+| GLM-OCR | layout stage = PP-DocLayoutV3 with GLM-OCR's own config (threshold 0.3, NMS, merge modes) and `apply_layout_postprocess`; the VLM is not started | `glmocr==0.1.5` (= git `0288f96`); `PaddlePaddle/PP-DocLayoutV3_safetensors@e4f489dc` | Apache-2.0 |
+
+Sources: `mineru_vl_utils/mineru_client.py` (L848-890, `_convert_bbox` L151-160, `prepare_for_layout` L293-298, `parse_layout_output` L300-343);
+`dots_ocr/utils/prompts.py` L23, `layout_utils.py` `post_process_cells` L146-189, `image_utils.py` `smart_resize` L29-63, `parser.py` L62-117;
+`glmocr/layout/layout_detector.py` L80-95 and L289-418, `glmocr/utils/layout_postprocess_utils.py` L179-407, `glmocr/config.yaml` L176-310.
+
+Environments (driver 555 = CUDA 12.5, so no CUDA 13 torch from PyPI):
+- `_envs/vlm-parser-hf5` (MinerU2.5 and GLM-OCR): torch 2.14.1 + torchvision 0.29.1 from the cu126 index, transformers 5.20.2,
+  accelerate 1.15.0 (newest releases for Python 3.10).
+- `_envs/vlm-parser-dots`: torch 2.6.0 cu124, transformers 4.51.3 (pinned by dots.ocr; newer versions break its remote
+  processor code), qwen_vl_utils 0.0.14, flash-attn 2.7.4.post1 prebuilt wheel (upstream pins 2.8.0.post2, but its torch2.6 cxx11abiFALSE wheel is built with the new C++ ABI and fails to import against torch 2.6.0+cu124: undefined symbol c10::Error). Without flash-attn the vision tower falls
+  back to eager attention and can run out of memory; use `DOTS_ATTN=sdpa` then.
+
+Differences between parsers that affect the score (all in each run's `config.yaml` and `notes.md`):
+- **Scores.** MinerU2.5 and dots.ocr give no per-box confidence, so every box gets 1.0 and COCO AP has no ranking inside a
+  page. PP-DocLayoutV2/V3 boxes keep their detector score. This favours the detectors in mAP.
+- **Class maps are ours** (`convert_parsers.py`). GLM-OCR reuses the PaddleOCR-VL map (same 25 labels). dots.ocr has the 11
+  DocLayNet classes: no formula-number class (formula_caption AP is 0) and one `Footnote` class (table footnote if right
+  below a table, else abandon). MinerU2.5 wrappers (`list`, `image_block`, `equation_block`) are dropped when their parts
+  are also output.
+- **GLM-OCR keeps 'abandon' labels.** GLM-OCR drops headers and footers before its VLM; here they are kept because
+  `abandon` is an evaluation class.
+- **dots.ocr output** is parsed as JSON; if that fails (for example a truncated answer), complete `{"bbox", "category"}`
+  elements are salvaged by regex. `conversion_stats.json` counts both cases and the pages that hit the token cap.
+
+Outputs: `runs/<date>-experimenter-{mineru2-5,dots-ocr,glm-ocr}-omnidocbench/` (same files as part 1, minus the
+end-to-end ones); raw page JSON in `$DATA_ROOT/omnidocbench/preds/<run-id>/raw/`.

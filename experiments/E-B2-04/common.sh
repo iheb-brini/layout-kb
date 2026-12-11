@@ -67,6 +67,11 @@ detect_gpus() {
   fi
   [ "$N_GPUS" -ge 1 ] || die "no GPU visible"
   LOCAL_DEVICES=$(seq -s, 0 $((N_GPUS - 1)))
+  # Ultralytics/DocLayout-YOLO device ids are PHYSICAL ids: select_device() (doclayout_yolo/utils/torch_utils.py)
+  # overwrites CUDA_VISIBLE_DEVICES with the --device string. Passing LOCAL_DEVICES (0,1,2) therefore ran on
+  # physical GPUs 0,1,2 although CUDA_VISIBLE_DEVICES=3,4,5 (found on the DGX, 2026-12-11). YOLO steps use these.
+  YOLO_DEVICES="$CUDA_VISIBLE_DEVICES"
+  YOLO_DEVICE0="${CUDA_VISIBLE_DEVICES%%,*}"
 }
 
 # Run folder: $KB_ROOT/runs/<YYYYMMDD>-experimenter-<method>-doclaynet-<kind>/ (HANDOVER 6.6).
@@ -110,15 +115,18 @@ trim_log() {
 
 # Score one predictions file with the E-B2-02 scorer. Never fails the run: training is the
 # expensive part, so a scorer problem is recorded and can be re-run by hand.
-# UNVERIFIED: the CLI of eval_coco.py (--gt/--pred/--out) is assumed; E-B2-02 was not written
-# when this pack was made. Check `python eval_coco.py --help` and fix the line below if needed.
+# CLI checked against ../E-B2-02/eval_coco.py on 2026-12-11: --gt --pred --out [--method] [--split].
+# eval_coco.py also takes --method (default "") and --split (default "test") and copies them into its output, so
+# both are passed here (fixed 2026-12-11: val scores were labelled "split": "test" and "method": "").
+# The split is the GT file name (val.json -> val); the method is the caller's $METHOD run slug.
 score_preds() {
-  local py="$1" gt="$2" pred="$3" out="$4" log="$5"
+  local py="$1" gt="$2" pred="$3" out="$4" log="$5" split method
+  split="$(basename "$gt" .json)"; method="${METHOD:-}"
   if [ ! -f "$EVAL_COCO" ]; then
     echo "scorer missing: $EVAL_COCO" | tee -a "$log"; return 0
   fi
-  echo "\"$py\" \"$EVAL_COCO\" --gt \"$gt\" --pred \"$pred\" --out \"$out\"" >> "${CMD_TXT:-/dev/null}"
-  if ! "$py" "$EVAL_COCO" --gt "$gt" --pred "$pred" --out "$out" >> "$log" 2>&1; then
+  echo "\"$py\" \"$EVAL_COCO\" --gt \"$gt\" --pred \"$pred\" --out \"$out\" --method \"$method\" --split \"$split\"" >> "${CMD_TXT:-/dev/null}"
+  if ! "$py" "$EVAL_COCO" --gt "$gt" --pred "$pred" --out "$out" --method "$method" --split "$split" >> "$log" 2>&1; then
     echo "scorer failed for $pred (see log); re-run it by hand" | tee -a "$log"
   fi
   return 0

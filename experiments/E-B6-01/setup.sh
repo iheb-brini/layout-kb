@@ -51,6 +51,8 @@ sha_check() {  # file expected_sha256
   say "sha256 ok: $1"
 }
 
+# SKIP_PADDLE=1: only the toolkit and the data (sections 3-4), for setup_parsers.sh (other parsers).
+if [ "${SKIP_PADDLE:-0}" != "1" ]; then
 # ---------------------------------------------------------------- 1. parser venv
 if [ ! -x "$ENV_PARSER/bin/python" ]; then
   say "creating $ENV_PARSER"
@@ -92,6 +94,8 @@ sha_check "$W_VL/model.safetensors" "$VL_SAFETENSORS_SHA256"
 sha_check "$W_LAYOUT/inference.pdiparams" "$LAYOUT_PDIPARAMS_SHA256"
 echo "$VL_REPO@$VL_REV" > "$W_VL/.pinned_revision"
 echo "$LAYOUT_REPO@$LAYOUT_REV" > "$W_LAYOUT/.pinned_revision"
+
+fi  # SKIP_PADDLE
 
 # ---------------------------------------------------------------- 3. toolkit checkout + venv
 if [ ! -d "$ODB_DIR/.git" ]; then

@@ -38,11 +38,11 @@ NEED_FREE_GB=25   # zip 4.2 + extracted 4.3 + env (torch/CUDA, estimate) + outpu
 log()  { printf '[setup %(%H:%M:%S)T] %s\n' -1 "$*"; }
 fail() { printf '[setup] FAILED: %s\n' "$*" >&2; exit 1; }
 
-mkdir -p "$ENV_DIR" "$TOOLS_DIR" "$DATA_DIR"
+mkdir -p "$ENV_DIR" "$TOOLS_DIR"; [ "${SKIP_CBAD_DATA:-0}" = 1 ] || mkdir -p "$DATA_DIR"
 
 # ---------------------------------------------------------------- disk space
 free_gb=$(df -Pk "$DATA_ROOT" | awk 'NR==2{printf "%d", $4/1024/1024}')
-if [ ! -f "$DATA_DIR/.extracted_ok" ] && [ "$free_gb" -lt "$NEED_FREE_GB" ]; then
+if [ "${SKIP_CBAD_DATA:-0}" != 1 ] && [ ! -f "$DATA_DIR/.extracted_ok" ] && [ "$free_gb" -lt "$NEED_FREE_GB" ]; then
   fail "only ${free_gb} GB free under $DATA_ROOT; need about ${NEED_FREE_GB} GB"
 fi
 log "free space under DATA_ROOT: ${free_gb} GB"
@@ -68,6 +68,12 @@ have_kraken=$(python -c 'import importlib.metadata as m; print(m.version("kraken
 if [ "$have_kraken" != "$KRAKEN_VERSION" ]; then
   log "installing kraken==$KRAKEN_VERSION (pulls torch>=2.9,<=2.14 from PyPI)"
   python -m pip install --upgrade pip
+  # KRAKEN_TORCH_CU=cu126: torch from the PyTorch index first. PyPI's torch 2.14 is cu130 and does not
+  # start on a CUDA 12.5 driver (DGX 2026-12-11: "driver too old"); 2.9.1+cu126 runs there.
+  if [ -n "${KRAKEN_TORCH_CU:-}" ]; then
+    python -m pip install "torch==2.9.1" "torchvision==0.24.1" --index-url "https://download.pytorch.org/whl/$KRAKEN_TORCH_CU" \
+      || fail "torch 2.9.1+$KRAKEN_TORCH_CU install failed"
+  fi
   python -m pip install "kraken==${KRAKEN_VERSION}" || fail "pip install kraken==${KRAKEN_VERSION} failed"
   python -m pip freeze > "$ENV_DIR/requirements.lock"
   log "wrote $ENV_DIR/requirements.lock (exact versions installed)"
@@ -152,6 +158,11 @@ else
 fi
 
 # ---------------------------------------------------------------- dataset
+# SKIP_CBAD_DATA=1: stop here (venv, Java and evaluator only; E-B3-06/E-B3-07 need no cBAD 2017 data).
+if [ "${SKIP_CBAD_DATA:-0}" = 1 ]; then
+  log "SKIP_CBAD_DATA=1: cBAD 2017 download skipped; venv, java and evaluator are ready"
+  exit 0
+fi
 # Licence: CC-BY-SA-4.0 (Zenodo record 1491441, metadata.license.id = cc-by-sa-4.0).
 ZIP="$DATA_DIR/$ZIP_NAME"
 if [ ! -f "$DATA_DIR/.extracted_ok" ]; then

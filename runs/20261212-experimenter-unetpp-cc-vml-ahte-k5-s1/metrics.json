@@ -1,0 +1,900 @@
+{
+ "experiment": "E-B3-07",
+ "status": "complete",
+ "method": "unetpp-cc",
+ "dataset": "vml-ahte",
+ "k": 5,
+ "seed": "s1",
+ "smoke": false,
+ "score_source": "experiments/shared/arabic_lines/score.py (output kept verbatim under 'score')",
+ "score": {
+  "label": "",
+  "pages_key": "test",
+  "limit": 0,
+  "page_ids": 10,
+  "gt_dir": "/home/ihebri/data/layout-kb/arabic-lines/vml-ahte/gt",
+  "pred_dir": "/home/ihebri/data/layout-kb/arabic-lines/_work/e-b3-07/unetpp-cc-vml-ahte-k5-s1/pred_for_score",
+  "split_file": "/home/ihebri/data/layout-kb/arabic-lines/_work/e-b3-07/unetpp-cc-vml-ahte-k5-s1/splits_run.json",
+  "dataset": null,
+  "gt_polygons": null,
+  "gt_baselines": null,
+  "unit": "fraction",
+  "definitions": {
+   "cbad": "Transkribus BaseLineEvaluationScheme v0.1.3, dynamic tolerance, P and R averaged over pages, F from averaged P and R (E-B3-02 README 'Evaluation'); bucket rows re-average the tool's per-page P, R",
+   "line_iou": "cards/metrics/line-iou.md (FEST, arXiv 2509.12965v1 Sec. 4): match if pixel precision and recall > 0.75, one-to-one greedy by IoU; TP/(TP+FP+FN); line = filled GT/pred polygon",
+   "dr_ra_fm": "cards/metrics/line-f-measure.md (FEST Eqs. 2-3): MatchScore = IoU of pixel sets >= 0.75; DR = M/N1, RA = M/N2, FM = 2 DR RA / (DR + RA)",
+   "pixel_iu": "union of filled line polygons; TP/(TP+FP+FN) over pixels (cards/metrics/line-iou.md companion PIU)",
+   "merge": "pred line with |pred \u2229 gt| >= 0.5 |gt| for >= 2 GT lines; merged_gt_lines = GT lines involved",
+   "split": "GT line with |pred \u2229 gt| >= 0.5 |pred| for >= 2 pred lines",
+   "aggregation": "polygon metrics pooled over pages (primary; '@page_mean' = mean of per-page values); FEST does not state its aggregation (cards)"
+  },
+  "flags": {
+   "pages": 10,
+   "pred_missing_pages": 0,
+   "pred_lines": 143,
+   "pred_baselines_derived": 0,
+   "pred_polygons_derived": 0,
+   "gt_lines": 271,
+   "gt_baselines_derived": 271,
+   "gt_pages_polygons_derived": 0,
+   "pred_baselines_derived_share": 0.0,
+   "cbad_uses_derived_pred_baselines": false,
+   "cbad_uses_derived_gt_baselines": true,
+   "polygon_metrics_skipped_pages_gt_polygons_derived": 0,
+   "baseline_rule": "polygon_lower_quarter_v1",
+   "polygon_rule": "baseline_band_v1"
+  },
+  "cbad_evaluator": {
+   "status": "ok",
+   "tool_totals_all_pages": {
+    "P": 0.7686,
+    "R": 0.4212,
+    "F": 0.5442
+   },
+   "pages_with_value": 10,
+   "work_dir": "/home/ihebri/data/layout-kb/arabic-lines/_work/e-b3-07/unetpp-cc-vml-ahte-k5-s1/score.json.cbad",
+   "command": "/usr/bin/java -Xmx8g -Djava.awt.headless=true -jar /home/ihebri/data/layout-kb/_envs/kraken/tools/TranskribusBaseLineEvaluationScheme_v0.1.3/TranskribusBaseLineEvaluationScheme-0.1.3-jar-with-dependencies.jar truth.lst reco.lst -no_s"
+  },
+  "aggregate": {
+   "overall": {
+    "pages": 10,
+    "metric/cbad-baseline-p": 0.7685500000000001,
+    "metric/cbad-baseline-r": 0.42123999999999995,
+    "metric/cbad-baseline-f": 0.5442036023163752,
+    "cbad_pages": 10,
+    "polygon_pages": 10,
+    "metric/line-iou": 0.24324324324324326,
+    "metric/line-iou@page_mean": 0.24328348201450667,
+    "metric/detection-rate": 0.2988929889298893,
+    "metric/detection-rate@page_mean": 0.29960317460317454,
+    "metric/recognition-accuracy": 0.5664335664335665,
+    "metric/recognition-accuracy@page_mean": 0.5286124401913875,
+    "metric/line-f-measure": 0.39130434782608703,
+    "metric/line-f-measure@page_mean": 0.3753776744374269,
+    "metric/pixel-iou": 0.7498870794390818,
+    "metric/pixel-iou@page_mean": 0.7510178955037866,
+    "counts": {
+     "n_gt": 271,
+     "n_pred": 143,
+     "liu_tp": 81,
+     "liu_fp": 62,
+     "liu_fn": 190,
+     "fm_matches": 81,
+     "merges": 60,
+     "merged_gt_lines": 189,
+     "splits": 0,
+     "pix_tp": 31143867,
+     "pix_fp": 9587109,
+     "pix_fn": 800433
+    },
+    "merges_per_100_gt_lines": 22.14022140221402,
+    "splits_per_100_gt_lines": 0.0
+   },
+   "blla_trained_false": {
+    "pages": 10,
+    "metric/cbad-baseline-p": 0.7685500000000001,
+    "metric/cbad-baseline-r": 0.42123999999999995,
+    "metric/cbad-baseline-f": 0.5442036023163752,
+    "cbad_pages": 10,
+    "polygon_pages": 10,
+    "metric/line-iou": 0.24324324324324326,
+    "metric/line-iou@page_mean": 0.24328348201450667,
+    "metric/detection-rate": 0.2988929889298893,
+    "metric/detection-rate@page_mean": 0.29960317460317454,
+    "metric/recognition-accuracy": 0.5664335664335665,
+    "metric/recognition-accuracy@page_mean": 0.5286124401913875,
+    "metric/line-f-measure": 0.39130434782608703,
+    "metric/line-f-measure@page_mean": 0.3753776744374269,
+    "metric/pixel-iou": 0.7498870794390818,
+    "metric/pixel-iou@page_mean": 0.7510178955037866,
+    "counts": {
+     "n_gt": 271,
+     "n_pred": 143,
+     "liu_tp": 81,
+     "liu_fp": 62,
+     "liu_fn": 190,
+     "fm_matches": 81,
+     "merges": 60,
+     "merged_gt_lines": 189,
+     "splits": 0,
+     "pix_tp": 31143867,
+     "pix_fp": 9587109,
+     "pix_fn": 800433
+    },
+    "merges_per_100_gt_lines": 22.14022140221402,
+    "splits_per_100_gt_lines": 0.0
+   }
+  },
+  "by_bucket": {
+   "line_density": {},
+   "touching_rate": {},
+   "curvature": {},
+   "orientation_spread": {},
+   "marginal_share": {}
+  },
+  "thresholds": {
+   "line_density": [
+    6.0,
+    12.0
+   ],
+   "touching_rate": [
+    0.1,
+    0.3
+   ],
+   "curvature": [
+    0.005,
+    0.02
+   ],
+   "orientation_spread": [
+    3.0,
+    10.0
+   ],
+   "marginal_share": [
+    0.05,
+    0.2
+   ]
+  },
+  "per_page": {
+   "book1_page11": {
+    "n_gt": 27,
+    "n_pred": 20,
+    "pred_missing": false,
+    "pred_baselines_derived": 0,
+    "gt_baselines_derived": 27,
+    "gt_polygons_derived": false,
+    "poly": {
+     "n_gt": 27,
+     "n_pred": 20,
+     "liu_tp": 14,
+     "liu_fp": 6,
+     "liu_fn": 13,
+     "fm_matches": 14,
+     "merges": 6,
+     "merged_gt_lines": 13,
+     "splits": 0,
+     "pix_tp": 3008858,
+     "pix_fp": 605844,
+     "pix_fn": 149023
+    },
+    "metric/line-iou": 0.42424242424242425,
+    "metric/detection-rate": 0.5185185185185185,
+    "metric/recognition-accuracy": 0.7,
+    "metric/line-f-measure": 0.5957446808510639,
+    "metric/pixel-iou": 0.7994361968528519,
+    "cbad": {
+     "P": 0.8594,
+     "R": 0.6391,
+     "F": 0.733
+    },
+    "metric/cbad-baseline-p": 0.8594,
+    "metric/cbad-baseline-r": 0.6391,
+    "metric/cbad-baseline-f": 0.733
+   },
+   "moc_test_10": {
+    "n_gt": 27,
+    "n_pred": 13,
+    "pred_missing": false,
+    "pred_baselines_derived": 0,
+    "gt_baselines_derived": 27,
+    "gt_polygons_derived": false,
+    "poly": {
+     "n_gt": 27,
+     "n_pred": 13,
+     "liu_tp": 6,
+     "liu_fp": 7,
+     "liu_fn": 21,
+     "fm_matches": 6,
+     "merges": 7,
+     "merged_gt_lines": 21,
+     "splits": 0,
+     "pix_tp": 3156984,
+     "pix_fp": 985301,
+     "pix_fn": 81970
+    },
+    "metric/line-iou": 0.17647058823529413,
+    "metric/detection-rate": 0.2222222222222222,
+    "metric/recognition-accuracy": 0.46153846153846156,
+    "metric/line-f-measure": 0.3,
+    "metric/pixel-iou": 0.7473469286300188,
+    "cbad": {
+     "P": 0.7941,
+     "R": 0.3855,
+     "F": 0.519
+    },
+    "metric/cbad-baseline-p": 0.7941,
+    "metric/cbad-baseline-r": 0.3855,
+    "metric/cbad-baseline-f": 0.519
+   },
+   "moc_test_5": {
+    "n_gt": 28,
+    "n_pred": 10,
+    "pred_missing": false,
+    "pred_baselines_derived": 0,
+    "gt_baselines_derived": 28,
+    "gt_polygons_derived": false,
+    "poly": {
+     "n_gt": 28,
+     "n_pred": 10,
+     "liu_tp": 3,
+     "liu_fp": 7,
+     "liu_fn": 25,
+     "fm_matches": 3,
+     "merges": 7,
+     "merged_gt_lines": 25,
+     "splits": 0,
+     "pix_tp": 3173930,
+     "pix_fp": 1056452,
+     "pix_fn": 73248
+    },
+    "metric/line-iou": 0.08571428571428572,
+    "metric/detection-rate": 0.10714285714285714,
+    "metric/recognition-accuracy": 0.3,
+    "metric/line-f-measure": 0.15789473684210525,
+    "metric/pixel-iou": 0.7375006680407006,
+    "cbad": {
+     "P": 0.5628,
+     "R": 0.2057,
+     "F": 0.3013
+    },
+    "metric/cbad-baseline-p": 0.5628,
+    "metric/cbad-baseline-r": 0.2057,
+    "metric/cbad-baseline-f": 0.3013
+   },
+   "moc_test_6": {
+    "n_gt": 27,
+    "n_pred": 6,
+    "pred_missing": false,
+    "pred_baselines_derived": 0,
+    "gt_baselines_derived": 27,
+    "gt_polygons_derived": false,
+    "poly": {
+     "n_gt": 27,
+     "n_pred": 6,
+     "liu_tp": 2,
+     "liu_fp": 4,
+     "liu_fn": 25,
+     "fm_matches": 2,
+     "merges": 4,
+     "merged_gt_lines": 25,
+     "splits": 0,
+     "pix_tp": 3387914,
+     "pix_fp": 1132540,
+     "pix_fn": 41665
+    },
+    "metric/line-iou": 0.06451612903225806,
+    "metric/detection-rate": 0.07407407407407407,
+    "metric/recognition-accuracy": 0.3333333333333333,
+    "metric/line-f-measure": 0.12121212121212122,
+    "metric/pixel-iou": 0.7426185068824377,
+    "cbad": {
+     "P": 0.6732,
+     "R": 0.156,
+     "F": 0.2534
+    },
+    "metric/cbad-baseline-p": 0.6732,
+    "metric/cbad-baseline-r": 0.156,
+    "metric/cbad-baseline-f": 0.2534
+   },
+   "moc_train_1": {
+    "n_gt": 27,
+    "n_pred": 13,
+    "pred_missing": false,
+    "pred_baselines_derived": 0,
+    "gt_baselines_derived": 27,
+    "gt_polygons_derived": false,
+    "poly": {
+     "n_gt": 27,
+     "n_pred": 13,
+     "liu_tp": 7,
+     "liu_fp": 6,
+     "liu_fn": 20,
+     "fm_matches": 7,
+     "merges": 6,
+     "merged_gt_lines": 20,
+     "splits": 0,
+     "pix_tp": 3102929,
+     "pix_fp": 1134906,
+     "pix_fn": 50326
+    },
+    "metric/line-iou": 0.21212121212121213,
+    "metric/detection-rate": 0.25925925925925924,
+    "metric/recognition-accuracy": 0.5384615384615384,
+    "metric/line-f-measure": 0.35000000000000003,
+    "metric/pixel-iou": 0.7236036613364097,
+    "cbad": {
+     "P": 0.8358,
+     "R": 0.4056,
+     "F": 0.5462
+    },
+    "metric/cbad-baseline-p": 0.8358,
+    "metric/cbad-baseline-r": 0.4056,
+    "metric/cbad-baseline-f": 0.5462
+   },
+   "moc_train_15": {
+    "n_gt": 27,
+    "n_pred": 16,
+    "pred_missing": false,
+    "pred_baselines_derived": 0,
+    "gt_baselines_derived": 27,
+    "gt_polygons_derived": false,
+    "poly": {
+     "n_gt": 27,
+     "n_pred": 16,
+     "liu_tp": 8,
+     "liu_fp": 8,
+     "liu_fn": 19,
+     "fm_matches": 8,
+     "merges": 8,
+     "merged_gt_lines": 19,
+     "splits": 0,
+     "pix_tp": 3034751,
+     "pix_fp": 919554,
+     "pix_fn": 69132
+    },
+    "metric/line-iou": 0.22857142857142856,
+    "metric/detection-rate": 0.2962962962962963,
+    "metric/recognition-accuracy": 0.5,
+    "metric/line-f-measure": 0.37209302325581395,
+    "metric/pixel-iou": 0.7542683034430513,
+    "cbad": {
+     "P": 0.7258,
+     "R": 0.4374,
+     "F": 0.5458
+    },
+    "metric/cbad-baseline-p": 0.7258,
+    "metric/cbad-baseline-r": 0.4374,
+    "metric/cbad-baseline-f": 0.5458
+   },
+   "moc_train_16": {
+    "n_gt": 27,
+    "n_pred": 11,
+    "pred_missing": false,
+    "pred_baselines_derived": 0,
+    "gt_baselines_derived": 27,
+    "gt_polygons_derived": false,
+    "poly": {
+     "n_gt": 27,
+     "n_pred": 11,
+     "liu_tp": 5,
+     "liu_fp": 6,
+     "liu_fn": 22,
+     "fm_matches": 5,
+     "merges": 6,
+     "merged_gt_lines": 22,
+     "splits": 0,
+     "pix_tp": 3068337,
+     "pix_fp": 1172754,
+     "pix_fn": 53273
+    },
+    "metric/line-iou": 0.15151515151515152,
+    "metric/detection-rate": 0.18518518518518517,
+    "metric/recognition-accuracy": 0.45454545454545453,
+    "metric/line-f-measure": 0.2631578947368421,
+    "metric/pixel-iou": 0.7145032419236004,
+    "cbad": {
+     "P": 0.7194,
+     "R": 0.3003,
+     "F": 0.4237
+    },
+    "metric/cbad-baseline-p": 0.7194,
+    "metric/cbad-baseline-r": 0.3003,
+    "metric/cbad-baseline-f": 0.4237
+   },
+   "moc_train_17": {
+    "n_gt": 27,
+    "n_pred": 19,
+    "pred_missing": false,
+    "pred_baselines_derived": 0,
+    "gt_baselines_derived": 27,
+    "gt_polygons_derived": false,
+    "poly": {
+     "n_gt": 27,
+     "n_pred": 19,
+     "liu_tp": 12,
+     "liu_fp": 7,
+     "liu_fn": 15,
+     "fm_matches": 12,
+     "merges": 6,
+     "merged_gt_lines": 15,
+     "splits": 0,
+     "pix_tp": 3102366,
+     "pix_fp": 756317,
+     "pix_fn": 105638
+    },
+    "metric/line-iou": 0.35294117647058826,
+    "metric/detection-rate": 0.4444444444444444,
+    "metric/recognition-accuracy": 0.631578947368421,
+    "metric/line-f-measure": 0.5217391304347826,
+    "metric/pixel-iou": 0.7825718452163687,
+    "cbad": {
+     "P": 0.7616,
+     "R": 0.5389,
+     "F": 0.6312
+    },
+    "metric/cbad-baseline-p": 0.7616,
+    "metric/cbad-baseline-r": 0.5389,
+    "metric/cbad-baseline-f": 0.6312
+   },
+   "moc_train_20": {
+    "n_gt": 27,
+    "n_pred": 20,
+    "pred_missing": false,
+    "pred_baselines_derived": 0,
+    "gt_baselines_derived": 27,
+    "gt_polygons_derived": false,
+    "poly": {
+     "n_gt": 27,
+     "n_pred": 20,
+     "liu_tp": 14,
+     "liu_fp": 6,
+     "liu_fn": 13,
+     "fm_matches": 14,
+     "merges": 5,
+     "merged_gt_lines": 12,
+     "splits": 0,
+     "pix_tp": 3123157,
+     "pix_fp": 713873,
+     "pix_fn": 122518
+    },
+    "metric/line-iou": 0.42424242424242425,
+    "metric/detection-rate": 0.5185185185185185,
+    "metric/recognition-accuracy": 0.7,
+    "metric/line-f-measure": 0.5957446808510639,
+    "metric/pixel-iou": 0.7887660409723534,
+    "cbad": {
+     "P": 0.8863,
+     "R": 0.6603,
+     "F": 0.7568
+    },
+    "metric/cbad-baseline-p": 0.8863,
+    "metric/cbad-baseline-r": 0.6603,
+    "metric/cbad-baseline-f": 0.7568
+   },
+   "moc_train_3": {
+    "n_gt": 27,
+    "n_pred": 15,
+    "pred_missing": false,
+    "pred_baselines_derived": 0,
+    "gt_baselines_derived": 27,
+    "gt_polygons_derived": false,
+    "poly": {
+     "n_gt": 27,
+     "n_pred": 15,
+     "liu_tp": 10,
+     "liu_fp": 5,
+     "liu_fn": 17,
+     "fm_matches": 10,
+     "merges": 5,
+     "merged_gt_lines": 17,
+     "splits": 0,
+     "pix_tp": 2984641,
+     "pix_fp": 1109568,
+     "pix_fn": 53640
+    },
+    "metric/line-iou": 0.3125,
+    "metric/detection-rate": 0.37037037037037035,
+    "metric/recognition-accuracy": 0.6666666666666666,
+    "metric/line-f-measure": 0.47619047619047616,
+    "metric/pixel-iou": 0.719563561740073,
+    "cbad": {
+     "P": 0.8671,
+     "R": 0.4836,
+     "F": 0.6209
+    },
+    "metric/cbad-baseline-p": 0.8671,
+    "metric/cbad-baseline-r": 0.4836,
+    "metric/cbad-baseline-f": 0.6209
+   }
+  }
+ },
+ "train": {
+  "arch": "unetpp",
+  "train_ids": [
+   "book2_page5",
+   "book2_page6",
+   "moc_test_9",
+   "moc_train_19",
+   "moc_train_4"
+  ],
+  "val_pages": 2,
+  "result": {
+   "stage1": {
+    "best_val_iou": 0.8627245068430458,
+    "best_epoch": 16,
+    "epochs_run": 26,
+    "history": [
+     {
+      "epoch": 0,
+      "val_iou": 0.15846769091116347,
+      "train_loss": 0.21856621094048023
+     },
+     {
+      "epoch": 1,
+      "val_iou": 0.8179743446487121,
+      "train_loss": 0.1070571057498455
+     },
+     {
+      "epoch": 2,
+      "val_iou": 0.8514439479767588,
+      "train_loss": 0.08110990189015865
+     },
+     {
+      "epoch": 3,
+      "val_iou": 0.8487245962720273,
+      "train_loss": 0.0660740528255701
+     },
+     {
+      "epoch": 4,
+      "val_iou": 0.8508559299399767,
+      "train_loss": 0.055160678923130035
+     },
+     {
+      "epoch": 5,
+      "val_iou": 0.8551980012283885,
+      "train_loss": 0.04756816104054451
+     },
+     {
+      "epoch": 6,
+      "val_iou": 0.856321861007628,
+      "train_loss": 0.04504825361073017
+     },
+     {
+      "epoch": 7,
+      "val_iou": 0.8548066476152859,
+      "train_loss": 0.03843121975660324
+     },
+     {
+      "epoch": 8,
+      "val_iou": 0.8603401013155813,
+      "train_loss": 0.03728976286947727
+     },
+     {
+      "epoch": 9,
+      "val_iou": 0.8602419949632734,
+      "train_loss": 0.03494283743202686
+     },
+     {
+      "epoch": 10,
+      "val_iou": 0.8588866337097919,
+      "train_loss": 0.03258366324007511
+     },
+     {
+      "epoch": 11,
+      "val_iou": 0.8574021030777216,
+      "train_loss": 0.03196347877383232
+     },
+     {
+      "epoch": 12,
+      "val_iou": 0.8582552893956609,
+      "train_loss": 0.030059047043323517
+     },
+     {
+      "epoch": 13,
+      "val_iou": 0.861143145611163,
+      "train_loss": 0.028366947546601295
+     },
+     {
+      "epoch": 14,
+      "val_iou": 0.8567373909481643,
+      "train_loss": 0.029448293149471283
+     },
+     {
+      "epoch": 15,
+      "val_iou": 0.8599585463803845,
+      "train_loss": 0.0280563123524189
+     },
+     {
+      "epoch": 16,
+      "val_iou": 0.8627245068430458,
+      "train_loss": 0.026242805644869804
+     },
+     {
+      "epoch": 17,
+      "val_iou": 0.8610132059314013,
+      "train_loss": 0.025032762438058853
+     },
+     {
+      "epoch": 18,
+      "val_iou": 0.8567033170311721,
+      "train_loss": 0.024487439543008804
+     },
+     {
+      "epoch": 19,
+      "val_iou": 0.8600583513321546,
+      "train_loss": 0.024023747071623802
+     },
+     {
+      "epoch": 20,
+      "val_iou": 0.8600016488064787,
+      "train_loss": 0.022516030818223953
+     },
+     {
+      "epoch": 21,
+      "val_iou": 0.8613573764127485,
+      "train_loss": 0.023008082062005997
+     },
+     {
+      "epoch": 22,
+      "val_iou": 0.8594544503317155,
+      "train_loss": 0.0228879377245903
+     },
+     {
+      "epoch": 23,
+      "val_iou": 0.8610919924267736,
+      "train_loss": 0.02103465236723423
+     },
+     {
+      "epoch": 24,
+      "val_iou": 0.861918283142456,
+      "train_loss": 0.02104976959526539
+     },
+     {
+      "epoch": 25,
+      "val_iou": 0.8586761334438976,
+      "train_loss": 0.020688261836767197
+     },
+     {
+      "epoch": 26,
+      "val_iou": 0.8613147025467986
+     }
+    ],
+    "seconds": 323.0706307888031,
+    "cc_seconds": 0.0,
+    "steps_per_epoch": 32
+   },
+   "stage2": {
+    "best_val_iou": 0.8627245068430458,
+    "best_epoch": 0,
+    "epochs_run": 30,
+    "history": [
+     {
+      "epoch": 0,
+      "val_iou": 0.8627245068430458,
+      "train_loss": 0.04380535031668842
+     },
+     {
+      "epoch": 1,
+      "val_iou": 0.8514201430147564,
+      "train_loss": 0.038707095896825194
+     },
+     {
+      "epoch": 2,
+      "val_iou": 0.8546678962421662,
+      "train_loss": 0.03409691376145929
+     },
+     {
+      "epoch": 3,
+      "val_iou": 0.8500654953725537,
+      "train_loss": 0.03319055319298059
+     },
+     {
+      "epoch": 4,
+      "val_iou": 0.8582073021820169,
+      "train_loss": 0.030574964883271605
+     },
+     {
+      "epoch": 5,
+      "val_iou": 0.8548684932304423,
+      "train_loss": 0.029412229370791465
+     },
+     {
+      "epoch": 6,
+      "val_iou": 0.8481069128499958,
+      "train_loss": 0.03211869177175686
+     },
+     {
+      "epoch": 7,
+      "val_iou": 0.8424530676579188,
+      "train_loss": 0.031501061050221324
+     },
+     {
+      "epoch": 8,
+      "val_iou": 0.857328883129033,
+      "train_loss": 0.02700818347511813
+     },
+     {
+      "epoch": 9,
+      "val_iou": 0.8594548335437514,
+      "train_loss": 0.030697041482198983
+     },
+     {
+      "epoch": 10,
+      "val_iou": 0.8578759131936176,
+      "train_loss": 0.03032188821816817
+     },
+     {
+      "epoch": 11,
+      "val_iou": 0.8555049211332516,
+      "train_loss": 0.031139977683778852
+     },
+     {
+      "epoch": 12,
+      "val_iou": 0.8425127270781713,
+      "train_loss": 0.03173006477300078
+     },
+     {
+      "epoch": 13,
+      "val_iou": 0.8547543028893867,
+      "train_loss": 0.02745002106530592
+     },
+     {
+      "epoch": 14,
+      "val_iou": 0.8571068312738545,
+      "train_loss": 0.027495700283907354
+     },
+     {
+      "epoch": 15,
+      "val_iou": 0.8580120439200397,
+      "train_loss": 0.024692327016964555
+     },
+     {
+      "epoch": 16,
+      "val_iou": 0.8579617542304223,
+      "train_loss": 0.02575097477529198
+     },
+     {
+      "epoch": 17,
+      "val_iou": 0.8596381997028445,
+      "train_loss": 0.02645795082207769
+     },
+     {
+      "epoch": 18,
+      "val_iou": 0.8559276884010996,
+      "train_loss": 0.025960194529034197
+     },
+     {
+      "epoch": 19,
+      "val_iou": 0.8554493801359232,
+      "train_loss": 0.03128789609763771
+     },
+     {
+      "epoch": 20,
+      "val_iou": 0.8603109988059867,
+      "train_loss": 0.02878250554203987
+     },
+     {
+      "epoch": 21,
+      "val_iou": 0.8592076267857617,
+      "train_loss": 0.026122171781025827
+     },
+     {
+      "epoch": 22,
+      "val_iou": 0.8589355957339087,
+      "train_loss": 0.024713693477679044
+     },
+     {
+      "epoch": 23,
+      "val_iou": 0.8607291030011883,
+      "train_loss": 0.02638278208905831
+     },
+     {
+      "epoch": 24,
+      "val_iou": 0.8578689007025934,
+      "train_loss": 0.025058547616936266
+     },
+     {
+      "epoch": 25,
+      "val_iou": 0.8463693621784286,
+      "train_loss": 0.02502919116523117
+     },
+     {
+      "epoch": 26,
+      "val_iou": 0.8597649782884222,
+      "train_loss": 0.024925965175498277
+     },
+     {
+      "epoch": 27,
+      "val_iou": 0.8556940332315915,
+      "train_loss": 0.025532405939884484
+     },
+     {
+      "epoch": 28,
+      "val_iou": 0.8570707984837043,
+      "train_loss": 0.02366113691823557
+     },
+     {
+      "epoch": 29,
+      "val_iou": 0.8605962247717035,
+      "train_loss": 0.02364709647372365
+     },
+     {
+      "epoch": 30,
+      "val_iou": 0.8585955532993313
+     }
+    ],
+    "seconds": 497.5428092479706,
+    "cc_seconds": 123.6452145576477,
+    "steps_per_epoch": 32
+   }
+  },
+  "train_seconds": 824.2050642967224,
+  "peak_torch_memory_mib": 8459.7421875,
+  "fallback_lines_train": 0,
+  "target_fg_fraction_train": 0.2335021197795868,
+  "args": {
+   "arch": "unetpp",
+   "images_dir": "/home/ihebri/data/layout-kb/arabic-lines/vml-ahte/images",
+   "gt_dir": "/home/ihebri/data/layout-kb/arabic-lines/vml-ahte/gt",
+   "train_ids": "/home/ihebri/data/layout-kb/arabic-lines/_work/e-b3-07/unetpp-cc-vml-ahte-k5-s1/train.txt",
+   "val_ids": "/home/ihebri/data/layout-kb/arabic-lines/_work/e-b3-07/unetpp-cc-vml-ahte-k5-s1/val.txt",
+   "test_ids": "/home/ihebri/data/layout-kb/arabic-lines/_work/e-b3-07/unetpp-cc-vml-ahte-k5-s1/test.txt",
+   "work_dir": "/home/ihebri/data/layout-kb/arabic-lines/_work/e-b3-07/unetpp-cc-vml-ahte-k5-s1/model",
+   "prob_dir": "/home/ihebri/data/layout-kb/arabic-lines/_work/e-b3-07/unetpp-cc-vml-ahte-k5-s1/prob",
+   "encoder_weights": "/home/ihebri/data/layout-kb/_weights/smp-resnet34-imagenet/model.safetensors",
+   "max_side": 2048,
+   "edge_px": 1,
+   "seed": 1,
+   "batch": 8,
+   "lr": 0.0003,
+   "unet_steps": 3000,
+   "unet_val_every": 250,
+   "epochs1": 100,
+   "patience1": 10,
+   "epochs2": 100,
+   "patience2": 30,
+   "epoch_patches": 256,
+   "cc_weight": 10.0,
+   "cc_alpha": 1.0,
+   "cc_beta": 0.0,
+   "cc_workers": 4,
+   "val_stride": 224,
+   "test_stride": 112
+  }
+ },
+ "predict": {
+  "pages_predicted_now": 10,
+  "predict_seconds_now": 28.42124581336975
+ },
+ "postprocess": {
+  "pages": 10,
+  "missing": [],
+  "lines": 143,
+  "components": 184,
+  "merged": 0,
+  "dropped_short": 0,
+  "params": {
+   "frac": 0.7370416310277184
+  }
+ },
+ "calibration": {
+  "frac": 0.7370416310277184,
+  "source": "median over training lines",
+  "lines_total": 123,
+  "lines_used": 123,
+  "per_line_quartiles": [
+   0.7322214076246334,
+   0.7370416310277184,
+   0.7430501930501932
+  ]
+ },
+ "timing": {
+  "train_seconds": 824,
+  "predict_seconds_this_session": 28,
+  "wall_seconds_this_session": 944,
+  "test_pages": 10,
+  "val_pages": 2,
+  "train_pages": 5
+ },
+ "peak_gpu_memory_used_mib": 13917,
+ "run_id": "20261212-experimenter-unetpp-cc-vml-ahte-k5-s1"
+}

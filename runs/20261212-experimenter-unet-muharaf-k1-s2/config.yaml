@@ -1,0 +1,23 @@
+experiment: E-B3-07
+tier: T2
+machine: DGX
+method: unet
+method_description: "U-Net ResNet-34 (E-B7-04 recipe), one line-mask channel"
+dataset: muharaf
+dataset_licence: "CC-BY-NC-SA-4.0 (non-commercial; no overlays, nothing into probe/)"
+k: 1
+seed: s2
+smoke: 0
+fewshot_pages: "EAK1A_192v"
+val_pages: 5
+val_limit: 5
+test_pages: 66
+test_limit: 0
+data_dir: "/home/ihebri/data/layout-kb/arabic-lines/muharaf"
+splits_sha256: "1e975a4ce8f38bd96109eca1a230b6c90acc987243713954036ea2647da676d9"
+scorer: "/home/ihebri/Projects/post-icdar/layout-kb/experiments/shared/arabic_lines/score.py"
+kraken: {steps: 1000, quit: fixed, epoch_pages: 20, min_steps: 300, lag: 10, workers: 4, experiment_file: ketos_experiment.yml}
+unet: {steps: 3000, val_every: 250, crop: 768, batch: 8, lr: 3.0e-4, weight_decay: 1.0e-4, loss: "BCE + Dice"}
+unetpp: {epochs1: 100, patience1: 10, epochs2: 100, patience2: 30, epoch_patches: 256, patch: 448, batch: 8, lr: 3.0e-4, weight_decay: 0.01, cc_weight: 10, cc_alpha: 1, cc_beta: 0, val_stride: 224, test_stride: 112}
+pixel_common: {max_side: 2048, edge_px: 1, encoder: resnet34, encoder_weights: "/home/ihebri/data/layout-kb/_weights/smp-resnet34-imagenet/model.safetensors", selection: "pooled foreground IoU on val pages"}
+postprocess: {defaults: "postprocess.py DEFAULTS", calibration: calib.json, extra_args: ""}

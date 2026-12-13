@@ -1,0 +1,122 @@
+[kraken-ft-vml-ahte-k5-s2 22:48:11] run 20261212-experimenter-kraken-ft-vml-ahte-k5-s2  CUDA_VISIBLE_DEVICES=0  work /home/ihebri/data/layout-kb/arabic-lines/_work/e-b3-07/kraken-ft-vml-ahte-k5-s2
+[kraken-ft-vml-ahte-k5-s2 22:48:11] train pages (5): book2_page2 book2_page6 moc_test_4 moc_test_7 moc_test_8 ; val 2; test 10
+[kraken-ft-vml-ahte-k5-s2 22:48:43] == kraken: 5 page(s) x 4 copies per epoch, up to 50 epochs (quit=fixed, min 15, lag 10)
+{"pages": 5, "repeat": 4, "manifest_entries": 20}
+{"pages": 2, "repeat": 1, "manifest_entries": 2}
+{"quit": "fixed", "epochs": 50, "cos_t_max": 50, "freq": 1.0}
+[12/12/26 22:50:15] INFO     Parsing 20 XML files for training data  blla.py:145
+[12/12/26 22:50:20] INFO     Parsing 2 XML files for evaluation data blla.py:145
+                  Training Class Summary                   
+┏━━━━━━━━━━━┳━━━━━━━━━┳━━━━━━━━━━━━━┳━━━━━━━━━━━━━┳━━━━━━━┓
+┃ Category  ┃ Class   ┃ Label Index ┃ Merged With ┃ Count ┃
+┡━━━━━━━━━━━╇━━━━━━━━━╇━━━━━━━━━━━━━╇━━━━━━━━━━━━━╇━━━━━━━┩
+│ baselines │ default │           2 │             │   476 │
+│ regions   │ text    │           3 │ paragraph   │    20 │
+└───────────┴─────────┴─────────────┴─────────────┴───────┘
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+`Trainer(val_check_interval=1.0)` was configured so validation will run at the end of the training epoch..
+You are using a CUDA device ('NVIDIA A100-SXM4-40GB') that has Tensor Cores. To properly utilize them, you should set `torch.set_float32_matmul_precision('medium' | 'high')` which will trade-off precision for performance. For more details, read https://pytorch.org/docs/stable/generated/torch.set_float32_matmul_precision.html#torch.set_float32_matmul_precision
+[12/12/26 22:50:27] INFO     Training line types:                    blla.py:603
+                    INFO       default       2       476             blla.py:605
+                    INFO     Training region types:                  blla.py:606
+                    INFO       text  3       0                       blla.py:608
+                    INFO       paragraph     3       20              blla.py:608
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+┏━━━┳━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━┳━━━━━━━━┳━━━━━━━┳━━━━━━━━┳━━━━━━━━┳━━━━━━━━━┓
+┃   ┃                   ┃         ┃        ┃       ┃        ┃     In ┃     Out ┃
+┃   ┃ Name              ┃ Type    ┃ Params ┃ Mode  ┃  FLOPs ┃  sizes ┃   sizes ┃
+┡━━━╇━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━╇━━━━━━━━╇━━━━━━━╇━━━━━━━━╇━━━━━━━━╇━━━━━━━━━┩
+│ 0 │ net               │ TorchV… │  1.3 M │ train │ 77.3 B │ [1, 3, │ [[1, 4, │
+│   │                   │         │        │       │        │  1800, │    450, │
+│   │                   │         │        │       │        │   300] │    75], │
+│   │                   │         │        │       │        │        │    '?'] │
+│ 1 │ net.nn            │ MultiP… │  1.3 M │ train │ 77.3 B │   [[1, │ [[1, 4, │
+│   │                   │         │        │       │        │     3, │    450, │
+│   │                   │         │        │       │        │  1800, │    75], │
+│   │                   │         │        │       │        │  300], │    '?'] │
+│   │                   │         │        │       │        │   '?'] │         │
+│ 2 │ net._aux_layers   │ Module… │      0 │ train │      0 │      ? │       ? │
+│ 3 │ net.criterion     │ BCEWit… │      0 │ train │      0 │      ? │       ? │
+│ 4 │ criterion         │ BCEWit… │      0 │ train │      0 │      ? │       ? │
+│ 5 │ dice              │ SoftDi… │      0 │ train │      0 │      ? │       ? │
+│ 6 │ val_px_accuracy   │ Multil… │      0 │ train │      0 │      ? │       ? │
+│ 7 │ val_mean_accuracy │ Multil… │      0 │ train │      0 │      ? │       ? │
+│ 8 │ val_mean_iu       │ Multil… │      0 │ train │      0 │      ? │       ? │
+│ 9 │ val_freq_iu       │ Multil… │      0 │ train │      0 │      ? │       ? │
+└───┴───────────────────┴─────────┴────────┴───────┴────────┴────────┴─────────┘
+Trainable params: 1.3 M                                                         
+Non-trainable params: 0                                                         
+Total params: 1.3 M                                                             
+Total estimated model params size (MB): 5.046                                   
+Modules in train mode: 44                                                       
+Modules in eval mode: 0                                                         
+Total FLOPs: 77.3 B                                                             
+[12/12/26 22:50:36] INFO     Upgrading "im_mode" from b'1'   segmentation.py:242
+                             to b'R'                                            
+[12/12/26 22:52:43] INFO     Upgrading "im_mode" from b'1'   segmentation.py:242
+                             to b'R'                                            
+[12/12/26 22:52:50] INFO     Skipping baseline extension for segmentation.py:237
+                             very small blob of area 2.0                        
+[12/12/26 22:52:52] INFO     validation run: accuracy                blla.py:421
+                             0.9936054944992065 mean_acc                        
+                             0.9936054944992065 mean_iu                         
+                             0.519568681716919 freq_iu                          
+                             0.9683198928833008                                 
+                    INFO     validation bl detection: P 0.9626 R     blla.py:434
+                             0.9971 F1 0.9792                                   
+[12/12/26 22:55:02] INFO     Skipping baseline extension for segmentation.py:237
+                             very small blob of area 3.0                        
+[12/12/26 22:55:05] INFO     Skipping baseline extension for segmentation.py:237
+                             very small blob of area 2.0                        
+[12/12/26 22:55:08] INFO     validation run: accuracy                blla.py:421
+                             0.9935824275016785 mean_acc                        
+                             0.9935824871063232 mean_iu                         
+                             0.5335319638252258 freq_iu                         
+                             0.9675559997558594                                 
+                    INFO     validation bl detection: P 0.9633 R     blla.py:434
+                             0.9976 F1 0.9798                                   
+[12/12/26 22:58:05] INFO     validation run: accuracy                blla.py:421
+                             0.9936274290084839 mean_acc                        
+                             0.9936274290084839 mean_iu                         
+                             0.551025390625 freq_iu                             
+                             0.9674845337867737                                 
+                    INFO     validation bl detection: P 0.9807 R     blla.py:434
+                             0.9986 F1 0.9895                                   
+[12/12/26 23:00:53] INFO     Skipping baseline extension for segmentation.py:237
+                             very small blob of area 2.0                        
+[12/12/26 23:00:58] INFO     validation run: accuracy                blla.py:421
+                             0.9939599633216858 mean_acc                        
+                             0.993959903717041 mean_iu                          
+                             0.5537903308868408 freq_iu                         
+                             0.9690619111061096                                 
+                    INFO     validation bl detection: P 0.9805 R     blla.py:434
+                             0.9983 F1 0.9892                                   
+[12/12/26 23:03:13] INFO     Skipping baseline extension for segmentation.py:237
+                             very small blob of area 3.0                        
+[12/12/26 23:03:16] INFO     validation run: accuracy                blla.py:421
+                             0.994112491607666 mean_acc                         
+                             0.994112491607666 mean_iu                          
+                             0.5592983961105347 freq_iu                         
+                             0.9694175124168396                                 
+                    INFO     validation bl detection: P 0.9611 R     blla.py:434
+                             0.9967 F1 0.9786                                   
+[12/12/26 23:05:40] INFO     validation run: accuracy                blla.py:421
+                             0.9942101240158081 mean_acc                        
+                             0.9942101240158081 mean_iu                         
+                             0.56657874584198 freq_iu                           
+                             0.9694481492042542                                 
+                    INFO     validation bl detection: P 0.9441 R     blla.py:434
+                             0.9962 F1 0.9693                                   
+[12/12/26 23:08:29] INFO     Skipping baseline extension for segmentation.py:237
+                             very small blob of area 1.0                        
+[12/12/26 23:08:34] INFO     Skipping baseline extension for segmentation.py:237
+                             very small blob of area 1.0                        
+[12/12/26 23:08:41] INFO     validation run: accuracy                blla.py:421
+                             0.994307816028595 mean_acc                         
+                             0.9943077564239502 mean_iu                         
+                             0.5600910186767578 freq_iu                         
+                             0.9702303409576416                                 
+                    INFO     validation bl detection: P 0.8961 R     blla.py:434
+                             0.9957 F1 0.9433                                   

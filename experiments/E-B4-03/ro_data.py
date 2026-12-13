@@ -33,6 +33,7 @@ import hashlib
 import json
 import os
 import random
+import re
 import struct
 import sys
 import xml.etree.ElementTree as ET
@@ -143,7 +144,28 @@ def _prune(node, known, seen, stats):
     return {key: kids}
 
 
-def parse_page_xml(path, stats):
+CUSTOM_RO = re.compile(r"readingOrder\s*\{\s*index\s*:\s*(-?\d+)\s*;?\s*\}")
+
+
+def _custom_ro_tree(page, regions, stats):
+    """Transkribus (TRP) export: no PAGE ReadingOrder element, but each top-level region carries
+    custom="readingOrder {index:N;}". One ordered group by that index (ties: XML order). cBAD 2019 only."""
+    idx = []
+    for pos, el in enumerate(c for c in page if local(c.tag).endswith("Region")):
+        m = CUSTOM_RO.search(el.get("custom") or "")
+        if m and el.get("id") in regions:
+            idx.append((int(m.group(1)), pos, el.get("id")))
+        else:
+            stats["custom_ro_region_without_index"] += 1
+    if not idx:
+        return None
+    if len({i for i, _, _ in idx}) < len(idx):
+        stats["custom_ro_pages_with_duplicate_index"] += 1
+    stats["ro_source:transkribus-custom-attr"] += 1
+    return {"ordered": [r for _, _, r in sorted(idx)]}
+
+
+def parse_page_xml(path, stats, custom_ro=False):
     root = ET.parse(path).getroot()
     page = next((e for e in root.iter() if local(e.tag) == "Page"), None)
     if page is None:
@@ -162,6 +184,8 @@ def parse_page_xml(path, stats):
         grp = next((c for c in ro if local(c.tag) in ORDERED + UNORDERED), None)
         if grp is not None:
             tree = _prune(_ro_node(grp), set(regions), set(), stats)
+    if tree is None and custom_ro:
+        tree = _custom_ro_tree(page, regions, stats)
     return {
         "image_filename": page.get("imageFilename"),
         "width": int(float(page.get("imageWidth", 0))),
@@ -189,11 +213,11 @@ def _find_image(xml_path, image_filename):
     return None
 
 
-def page_records(xml_files, dataset, quality, script, raw, stats):
+def page_records(xml_files, dataset, quality, script, raw, stats, custom_ro=False):
     for x in xml_files:
         stats["xml_files"] += 1
         try:
-            p = parse_page_xml(x, stats)
+            p = parse_page_xml(x, stats, custom_ro=custom_ro)
         except Exception as e:  # fail loudly per file, keep going
             stats["xml_parse_error"] += 1
             print(f"WARNING: cannot parse {x}: {e!r}", file=sys.stderr)
@@ -240,7 +264,9 @@ def prep_cbad(raw, a, stats):
     files = []
     for s in a.splits.split(","):
         files += sorted(glob.glob(os.path.join(raw, "**", s, "page", "*.xml"), recursive=True))
-    return page_records(files, "cbad2019", "silver", "latin", raw, stats)
+    # cBAD 2019 PAGE files are TRP exports without a ReadingOrder element; their only order is the
+    # Transkribus custom="readingOrder {index:N;}" attribute on each region (checked 2026-12-11).
+    return page_records(files, "cbad2019", "silver", "latin", raw, stats, custom_ro=True)
 
 
 def prep_textbite(raw, a, stats):

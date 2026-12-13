@@ -71,3 +71,6 @@
 - Cleanup after the run: deleted $DATA_ROOT/_envs/vlm-parser-hf5 (6.8 GB), $DATA_ROOT/_weights/MinerU2.5-2509-1.2B
   (2.2 GB) and $DATA_ROOT/_weights/PP-DocLayoutV3_safetensors (128 MB); MinerU2.5 and GLM-OCR were the only users.
   Weights revision is recorded in config.yaml and the env in env.txt, so both can be re-created.
+
+## Archive / cleanup (2026-12-11)
+- Large outputs (all E-B6-01 omnidocbench preds, _smoke_runs/E-B6-01, 16 parser logs; 4195 files) archived to Drive as E-B6-01-parsers-outputs.tar.zst (6434453 B, md5 9d6cbb46fd84d9ce41f3776fbfb11e7a, https://drive.google.com/file/d/1MXQ9Q46uAPuCAbvBnKuCOQ51cpd3Bsr0/view) + .sha256 (https://drive.google.com/file/d/1sD2Y1kiR5__-mLOQYsJTzrBBtoo062Ey/view). Local preds, envs, weights and OmniDocBench GT/src deleted after MD5 verification; OmniDocBench raw GT (1.2 GB) was not archived (re-downloadable).

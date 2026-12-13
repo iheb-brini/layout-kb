@@ -1,0 +1,499 @@
+[kraken-ft-vml-ahte-k3-s0 18:02:37] run 20261211-experimenter-kraken-ft-vml-ahte-k3-s0  CUDA_VISIBLE_DEVICES=1  work /home/ihebri/data/layout-kb/arabic-lines/_work/e-b3-07/kraken-ft-vml-ahte-k3-s0
+tee: /home/ihebri/data/layout-kb/arabic-lines/_work/e-b3-07/kraken-ft-vml-ahte-k3-s0/log_full.txt: Disk quota exceeded
+[kraken-ft-vml-ahte-k3-s0 18:02:39] train pages (3): book1_page19 moc_test_1 moc_test_3 ; val 2; test 10
+[kraken-ft-vml-ahte-k3-s0 18:03:21] == kraken: 3 page(s) x 7 copies per epoch, up to 48 epochs (quit=fixed, min 15, lag 10)
+{"pages": 3, "repeat": 7, "manifest_entries": 21}
+{"pages": 2, "repeat": 1, "manifest_entries": 2}
+{"quit": "fixed", "epochs": 48, "cos_t_max": 48, "freq": 1.0}
+[12/12/26 18:05:01] INFO     Parsing 21 XML files for training data  blla.py:145
+[12/12/26 18:05:08] INFO     Parsing 2 XML files for evaluation data blla.py:145
+                  Training Class Summary                   
+┏━━━━━━━━━━━┳━━━━━━━━━┳━━━━━━━━━━━━━┳━━━━━━━━━━━━━┳━━━━━━━┓
+┃ Category  ┃ Class   ┃ Label Index ┃ Merged With ┃ Count ┃
+┡━━━━━━━━━━━╇━━━━━━━━━╇━━━━━━━━━━━━━╇━━━━━━━━━━━━━╇━━━━━━━┩
+│ baselines │ default │           2 │             │   574 │
+│ regions   │ text    │           3 │ paragraph   │    21 │
+└───────────┴─────────┴─────────────┴─────────────┴───────┘
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+`Trainer(val_check_interval=1.0)` was configured so validation will run at the end of the training epoch..
+You are using a CUDA device ('NVIDIA A100-SXM4-40GB') that has Tensor Cores. To properly utilize them, you should set `torch.set_float32_matmul_precision('medium' | 'high')` which will trade-off precision for performance. For more details, read https://pytorch.org/docs/stable/generated/torch.set_float32_matmul_precision.html#torch.set_float32_matmul_precision
+[12/12/26 18:05:19] INFO     Training line types:                    blla.py:603
+                    INFO       default       2       574             blla.py:605
+                    INFO     Training region types:                  blla.py:606
+                    INFO       text  3       0                       blla.py:608
+                    INFO       paragraph     3       21              blla.py:608
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [1]
+┏━━━┳━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━┳━━━━━━━━┳━━━━━━━┳━━━━━━━━┳━━━━━━━━┳━━━━━━━━━┓
+┃   ┃                   ┃         ┃        ┃       ┃        ┃     In ┃     Out ┃
+┃   ┃ Name              ┃ Type    ┃ Params ┃ Mode  ┃  FLOPs ┃  sizes ┃   sizes ┃
+┡━━━╇━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━╇━━━━━━━━╇━━━━━━━╇━━━━━━━━╇━━━━━━━━╇━━━━━━━━━┩
+│ 0 │ net               │ TorchV… │  1.3 M │ train │ 77.3 B │ [1, 3, │ [[1, 4, │
+│   │                   │         │        │       │        │  1800, │    450, │
+│   │                   │         │        │       │        │   300] │    75], │
+│   │                   │         │        │       │        │        │    '?'] │
+│ 1 │ net.nn            │ MultiP… │  1.3 M │ train │ 77.3 B │   [[1, │ [[1, 4, │
+│   │                   │         │        │       │        │     3, │    450, │
+│   │                   │         │        │       │        │  1800, │    75], │
+│   │                   │         │        │       │        │  300], │    '?'] │
+│   │                   │         │        │       │        │   '?'] │         │
+│ 2 │ net._aux_layers   │ Module… │      0 │ train │      0 │      ? │       ? │
+│ 3 │ net.criterion     │ BCEWit… │      0 │ train │      0 │      ? │       ? │
+│ 4 │ criterion         │ BCEWit… │      0 │ train │      0 │      ? │       ? │
+│ 5 │ dice              │ SoftDi… │      0 │ train │      0 │      ? │       ? │
+│ 6 │ val_px_accuracy   │ Multil… │      0 │ train │      0 │      ? │       ? │
+│ 7 │ val_mean_accuracy │ Multil… │      0 │ train │      0 │      ? │       ? │
+│ 8 │ val_mean_iu       │ Multil… │      0 │ train │      0 │      ? │       ? │
+│ 9 │ val_freq_iu       │ Multil… │      0 │ train │      0 │      ? │       ? │
+└───┴───────────────────┴─────────┴────────┴───────┴────────┴────────┴─────────┘
+Trainable params: 1.3 M                                                         
+Non-trainable params: 0                                                         
+Total params: 1.3 M                                                             
+Total estimated model params size (MB): 5.046                                   
+Modules in train mode: 44                                                       
+Modules in eval mode: 0                                                         
+Total FLOPs: 77.3 B                                                             
+[12/12/26 18:05:48] INFO     Upgrading "im_mode" from b'1'   segmentation.py:242
+                             to b'R'                                            
+[12/12/26 18:09:27] INFO     Upgrading "im_mode" from b'1'   segmentation.py:242
+                             to b'R'                                            
+[12/12/26 18:09:38] INFO     validation run: accuracy                blla.py:421
+                             0.9936241507530212 mean_acc                        
+                             0.9936240911483765 mean_iu                         
+                             0.5276250839233398 freq_iu                         
+                             0.9681151509284973                                 
+                    INFO     validation bl detection: P 0.9469 R     blla.py:434
+                             0.9966 F1 0.9704                                   
+[12/12/26 18:13:40] INFO     Skipping baseline extension for segmentation.py:237
+                             very small blob of area 5.0                        
+[12/12/26 18:13:47] INFO     validation run: accuracy                blla.py:421
+                             0.9937251210212708 mean_acc                        
+                             0.993725061416626 mean_iu                          
+                             0.5511218309402466 freq_iu                         
+                             0.9683542251586914                                 
+                    INFO     validation bl detection: P 0.9991 R     blla.py:434
+                             0.9991 F1 0.9991                                   
+[12/12/26 18:16:31] INFO     validation run: accuracy                blla.py:421
+                             0.9940630793571472 mean_acc                        
+                             0.994063138961792 mean_iu                          
+                             0.5564351677894592 freq_iu                         
+                             0.969595730304718                                  
+                    INFO     validation bl detection: P 0.9802 R     blla.py:434
+                             0.9980 F1 0.9890                                   
+[12/12/26 18:19:38] INFO     Skipping baseline extension for segmentation.py:237
+                             very small blob of area 1.0                        
+[12/12/26 18:19:40] INFO     validation run: accuracy                blla.py:421
+                             0.9943945407867432 mean_acc                        
+                             0.9943945407867432 mean_iu                         
+                             0.5622142553329468 freq_iu                         
+                             0.971171498298645                                  
+                    INFO     validation bl detection: P 0.9805 R     blla.py:434
+                             0.9983 F1 0.9892                                   
+[12/12/26 18:23:13] INFO     validation run: accuracy                blla.py:421
+                             0.9947061538696289 mean_acc                        
+                             0.9947061538696289 mean_iu                         
+                             0.5683648586273193 freq_iu                         
+                             0.9725549221038818                                 
+                    INFO     validation bl detection: P 0.9291 R     blla.py:434
+                             0.9966 F1 0.9614                                   
+[12/12/26 18:26:23] INFO     Skipping baseline extension for segmentation.py:237
+                             very small blob of area 2.0                        
+[12/12/26 18:26:30] INFO     validation run: accuracy                blla.py:421
+                             0.9946874976158142 mean_acc                        
+                             0.994687557220459 mean_iu                          
+                             0.5699207186698914 freq_iu                         
+                             0.9721683859825134                                 
+                    INFO     validation bl detection: P 0.9131 R     blla.py:434
+                             0.9949 F1 0.9516                                   
+[12/12/26 18:30:56] INFO     validation run: accuracy                blla.py:421
+                             0.9948598146438599 mean_acc                        
+                             0.9948598146438599 mean_iu                         
+                             0.5711110830307007 freq_iu                         
+                             0.9729622602462769                                 
+                    INFO     validation bl detection: P 0.8992 R     blla.py:434
+                             0.9943 F1 0.9433                                   
+[12/12/26 18:34:08] INFO     Skipping baseline extension for segmentation.py:237
+                             very small blob of area 2.0                        
+[12/12/26 18:34:10] INFO     validation run: accuracy                blla.py:421
+                             0.9947555661201477 mean_acc                        
+                             0.9947555065155029 mean_iu                         
+                             0.5758487582206726 freq_iu                         
+                             0.9721208214759827                                 
+                    INFO     validation bl detection: P 0.8236 R     blla.py:434
+                             0.9890 F1 0.8983                                   
+[12/12/26 18:38:05] INFO     Skipping baseline extension for segmentation.py:237
+                             very small blob of area 5.0                        
+[12/12/26 18:38:15] INFO     validation run: accuracy                blla.py:421
+                             0.9948071241378784 mean_acc                        
+                             0.9948071241378784 mean_iu                         
+                             0.5832992792129517 freq_iu                         
+                             0.9722489714622498                                 
+                    INFO     validation bl detection: P 0.8620 R     blla.py:434
+                             0.9886 F1 0.9207                                   
+[12/12/26 18:42:01] INFO     Skipping baseline extension for segmentation.py:237
+                             very small blob of area 4.0                        
+[12/12/26 18:42:04] INFO     validation run: accuracy                blla.py:421
+                             0.9950178265571594 mean_acc                        
+                             0.9950177669525146 mean_iu                         
+                             0.5797979831695557 freq_iu                         
+                             0.9736877679824829                                 
+                    INFO     validation bl detection: P 0.8469 R     blla.py:434
+                             0.9878 F1 0.9119                                   
+[12/12/26 18:45:28] INFO     Skipping baseline extension for segmentation.py:237
+                             very small blob of area 1.0                        
+[12/12/26 18:45:36] INFO     validation run: accuracy                blla.py:421
+                             0.9947983622550964 mean_acc                        
+                             0.9947983026504517 mean_iu                         
+                             0.5794141292572021 freq_iu                         
+                             0.9726637005805969                                 
+                    INFO     validation bl detection: P 0.8619 R     blla.py:434
+                             0.9895 F1 0.9213                                   
+[12/12/26 18:49:28] INFO     Skipping baseline extension for segmentation.py:237
+                             very small blob of area 5.0                        
+[12/12/26 18:49:33] INFO     validation run: accuracy                blla.py:421
+                             0.9950265884399414 mean_acc                        
+                             0.9950266480445862 mean_iu                         
+                             0.5800071358680725 freq_iu                         
+                             0.9736390709877014                                 
+                    INFO     validation bl detection: P 0.9274 R     blla.py:434
+                             0.9961 F1 0.9605                                   
+[12/12/26 18:52:26] INFO     Skipping baseline extension for segmentation.py:237
+                             very small blob of area 1.0                        
+[12/12/26 18:52:29] INFO     validation run: accuracy                blla.py:421
+                             0.9949508905410767 mean_acc                        
+                             0.9949508905410767 mean_iu                         
+                             0.5751026272773743 freq_iu                         
+                             0.9733319878578186                                 
+                    INFO     validation bl detection: P 0.9069 R     blla.py:434
+                             0.9906 F1 0.9469                                   
+[12/12/26 18:55:40] INFO     Skipping baseline extension for segmentation.py:237
+                             very small blob of area 5.0                        
+[12/12/26 18:55:45] INFO     validation run: accuracy                blla.py:421
+                             0.9950222373008728 mean_acc                        
+                             0.9950222373008728 mean_iu                         
+                             0.577419638633728 freq_iu                          
+                             0.9738472104072571                                 
+                    INFO     validation bl detection: P 0.8911 R     blla.py:434
+                             0.9901 F1 0.9380                                   
+[12/12/26 18:58:34] INFO     Skipping baseline extension for segmentation.py:237
+                             very small blob of area 1.0                        
+[12/12/26 18:58:38] INFO     Skipping baseline extension for segmentation.py:237
+                             very small blob of area 4.0                        
+[12/12/26 18:58:39] INFO     validation run: accuracy                blla.py:421
+                             0.994932234287262 mean_acc                         
+                             0.9949321746826172 mean_iu                         
+                             0.5831286311149597 freq_iu                         
+                             0.973143994808197                                  
+                    INFO     validation bl detection: P 0.9264 R     blla.py:434
+                             0.9938 F1 0.9586                                   
+[12/12/26 19:02:17] INFO     Skipping baseline extension for segmentation.py:237
+                             very small blob of area 4.0                        
+[12/12/26 19:02:25] INFO     validation run: accuracy                blla.py:421
+                             0.9950167536735535 mean_acc                        
+                             0.9950166940689087 mean_iu                         
+                             0.580549955368042 freq_iu                          
+                             0.9735353589057922                                 
+                    INFO     validation bl detection: P 0.9265 R     blla.py:434
+                             0.9939 F1 0.9587                                   
+[12/12/26 19:05:22] INFO     Skipping baseline extension for segmentation.py:237
+                             very small blob of area 5.0                        
+[12/12/26 19:05:26] INFO     validation run: accuracy                blla.py:421
+                             0.9951978325843811 mean_acc                        
+                             0.9951977729797363 mean_iu                         
+                             0.5766218900680542 freq_iu                         
+                             0.9749033451080322                                 
+                    INFO     validation bl detection: P 0.8794 R     blla.py:434
+                             0.9910 F1 0.9313                                   
+[12/12/26 19:08:22] INFO     Skipping baseline extension for segmentation.py:237
+                             very small blob of area 4.0                        
+[12/12/26 19:08:29] INFO     validation run: accuracy                blla.py:421
+                             0.9950924515724182 mean_acc                        
+                             0.995092511177063 mean_iu                          
+                             0.5690446496009827 freq_iu                         
+                             0.9747694730758667                                 
+                    INFO     validation bl detection: P 0.8634 R     blla.py:434
+                             0.9869 F1 0.9201                                   
+[12/12/26 19:11:36] INFO     Skipping baseline extension for segmentation.py:237
+                             very small blob of area 4.0                        
+[12/12/26 19:11:42] INFO     validation run: accuracy                blla.py:421
+                             0.994907021522522 mean_acc                         
+                             0.994907021522522 mean_iu                          
+                             0.5708600878715515 freq_iu                         
+                             0.9733014106750488                                 
+                    INFO     validation bl detection: P 0.8661 R     blla.py:434
+                             0.9901 F1 0.9230                                   
+[12/12/26 19:15:16] INFO     validation run: accuracy                blla.py:421
+                             0.9950573444366455 mean_acc                        
+                             0.9950573444366455 mean_iu                         
+                             0.5765663385391235 freq_iu                         
+                             0.9742377400398254                                 
+                    INFO     validation bl detection: P 0.8640 R     blla.py:434
+                             0.9877 F1 0.9208                                   
+[12/12/26 19:18:18] INFO     validation run: accuracy                blla.py:421
+                             0.9951637983322144 mean_acc                        
+                             0.9951637983322144 mean_iu                         
+                             0.5781484842300415 freq_iu                         
+                             0.9748384952545166                                 
+                    INFO     validation bl detection: P 0.8658 R     blla.py:434
+                             0.9899 F1 0.9228                                   
+[12/12/26 19:20:51] INFO     Skipping baseline extension for segmentation.py:237
+                             very small blob of area 5.0                        
+[12/12/26 19:21:03] INFO     validation run: accuracy                blla.py:421
+                             0.9952021837234497 mean_acc                        
+                             0.9952021837234497 mean_iu                         
+                             0.5818970203399658 freq_iu                         
+                             0.9749816060066223                                 
+                    INFO     validation bl detection: P 0.8646 R     blla.py:434
+                             0.9884 F1 0.9214                                   
+[12/12/26 19:24:46] INFO     Skipping baseline extension for segmentation.py:237
+                             very small blob of area 4.0                        
+[12/12/26 19:24:51] INFO     Skipping baseline extension for segmentation.py:237
+                             very small blob of area 1.0                        
+[12/12/26 19:24:55] INFO     validation run: accuracy                blla.py:421
+                             0.9951155185699463 mean_acc                        
+                             0.9951155185699463 mean_iu                         
+                             0.5731813311576843 freq_iu                         
+                             0.9745277166366577                                 
+                    INFO     validation bl detection: P 0.8645 R     blla.py:434
+                             0.9884 F1 0.9214                                   
+[12/12/26 19:28:02] INFO     Skipping baseline extension for segmentation.py:237
+                             very small blob of area 2.0                        
+                    INFO     Skipping baseline extension for segmentation.py:237
+                             very small blob of area 1.0                        
+[12/12/26 19:28:07] INFO     validation run: accuracy                blla.py:421
+                             0.9951198697090149 mean_acc                        
+                             0.9951198697090149 mean_iu                         
+                             0.5702377557754517 freq_iu                         
+                             0.9747726917266846                                 
+                    INFO     validation bl detection: P 0.8768 R     blla.py:434
+                             0.9879 F1 0.9285                                   
+[12/12/26 19:31:12] INFO     Skipping baseline extension for segmentation.py:237
+                             very small blob of area 5.0                        
+[12/12/26 19:31:19] INFO     Skipping baseline extension for segmentation.py:237
+                             very small blob of area 1.0                        
+                    INFO     validation run: accuracy                blla.py:421
+                             0.9952427744865417 mean_acc                        
+                             0.9952428340911865 mean_iu                         
+                             0.5764884352684021 freq_iu                         
+                             0.9752784967422485                                 
+                    INFO     validation bl detection: P 0.8793 R     blla.py:434
+                             0.9909 F1 0.9312                                   
+[12/12/26 19:33:55] INFO     Skipping baseline extension for segmentation.py:237
+                             very small blob of area 2.0                        
+[12/12/26 19:34:02] INFO     validation run: accuracy                blla.py:421
+                             0.995320737361908 mean_acc                         
+                             0.995320737361908 mean_iu                          
+                             0.575858473777771 freq_iu                          
+                             0.9758931994438171                                 
+                    INFO     validation bl detection: P 0.8777 R     blla.py:434
+                             0.9912 F1 0.9310                                   
+[12/12/26 19:37:20] INFO     validation run: accuracy                blla.py:421
+                             0.9952965974807739 mean_acc                        
+                             0.9952965974807739 mean_iu                         
+                             0.5788103342056274 freq_iu                         
+                             0.9752501249313354                                 
+                    INFO     validation bl detection: P 0.8966 R     blla.py:434
+                             0.9916 F1 0.9407                                   
+[12/12/26 19:40:15] INFO     Skipping baseline extension for segmentation.py:237
+                             very small blob of area 1.0                        
+                    INFO     Skipping baseline extension for segmentation.py:237
+                             very small blob of area 2.0                        
+[12/12/26 19:40:25] INFO     validation run: accuracy                blla.py:421
+                             0.995167076587677 mean_acc                         
+                             0.9951670169830322 mean_iu                         
+                             0.5710396766662598 freq_iu                         
+                             0.9749464392662048                                 
+                    INFO     validation bl detection: P 0.8740 R     blla.py:434
+                             0.9870 F1 0.9270                                   
+[12/12/26 19:44:06] INFO     validation run: accuracy                blla.py:421
+                             0.9953876733779907 mean_acc                        
+                             0.9953876733779907 mean_iu                         
+                             0.582973062992096 freq_iu                          
+                             0.9761016964912415                                 
+                    INFO     validation bl detection: P 0.8775 R     blla.py:434
+                             0.9888 F1 0.9292                                   
+[12/12/26 19:47:07] INFO     validation run: accuracy                blla.py:421
+                             0.9952998757362366 mean_acc                        
+                             0.9952998757362366 mean_iu                         
+                             0.5820268392562866 freq_iu                         
+                             0.9755720496177673                                 
+                    INFO     validation bl detection: P 0.8959 R     blla.py:434
+                             0.9908 F1 0.9399                                   
+[12/12/26 19:50:12] INFO     validation run: accuracy                blla.py:421
+                             0.9953020811080933 mean_acc                        
+                             0.9953020811080933 mean_iu                         
+                             0.5785589814186096 freq_iu                         
+                             0.9754951596260071                                 
+                    INFO     validation bl detection: P 0.8657 R     blla.py:434
+                             0.9897 F1 0.9226                                   
+[12/12/26 19:53:26] INFO     validation run: accuracy                blla.py:421
+                             0.9952669143676758 mean_acc                        
+                             0.9952669143676758 mean_iu                         
+                             0.5796273946762085 freq_iu                         
+                             0.9754616618156433                                 
+                    INFO     validation bl detection: P 0.8958 R     blla.py:434
+                             0.9907 F1 0.9398                                   
+[12/12/26 19:56:31] INFO     validation run: accuracy                blla.py:421
+                             0.9953712224960327 mean_acc                        
+                             0.9953712224960327 mean_iu                         
+                             0.5779119729995728 freq_iu                         
+                             0.976021409034729                                  
+                    INFO     validation bl detection: P 0.8393 R     blla.py:434
+                             0.9855 F1 0.9046                                   
+[12/12/26 19:59:56] INFO     validation run: accuracy                blla.py:421
+                             0.9953722953796387 mean_acc                        
+                             0.9953722953796387 mean_iu                         
+                             0.5770537853240967 freq_iu                         
+                             0.9760385751724243                                 
+                    INFO     validation bl detection: P 0.8568 R     blla.py:434
+                             0.9865 F1 0.9143                                   
+[12/12/26 20:02:48] INFO     validation run: accuracy                blla.py:421
+                             0.9954359531402588 mean_acc                        
+                             0.9954359531402588 mean_iu                         
+                             0.5778690576553345 freq_iu                         
+                             0.9762789607048035                                 
+                    INFO     validation bl detection: P 0.8512 R     blla.py:434
+                             0.9864 F1 0.9123                                   
+[12/12/26 20:05:35] INFO     validation run: accuracy                blla.py:421
+                             0.9954008460044861 mean_acc                        
+                             0.9954007863998413 mean_iu                         
+                             0.5779128670692444 freq_iu                         
+                             0.9762527346611023                                 
+                    INFO     validation bl detection: P 0.8569 R     blla.py:434
+                             0.9866 F1 0.9144                                   
+[12/12/26 20:08:23] INFO     validation run: accuracy                blla.py:421
+                             0.9954074025154114 mean_acc                        
+                             0.9954074621200562 mean_iu                         
+                             0.5782257914543152 freq_iu                         
+                             0.976211428642273                                  
+                    INFO     validation bl detection: P 0.8822 R     blla.py:434
+                             0.9896 F1 0.9313                                   
+[12/12/26 20:11:26] INFO     validation run: accuracy                blla.py:421
+                             0.9954611659049988 mean_acc                        
+                             0.995461106300354 mean_iu                          
+                             0.5751903057098389 freq_iu                         
+                             0.9765838384628296                                 
+[12/12/26 20:11:27] INFO     validation bl detection: P 0.8389 R     blla.py:434
+                             0.9850 F1 0.9041                                   
+[12/12/26 20:14:11] INFO     validation run: accuracy                blla.py:421
+                             0.9953668117523193 mean_acc                        
+                             0.9953668117523193 mean_iu                         
+                             0.574291467666626 freq_iu                          
+                             0.9760187864303589                                 
+                    INFO     validation bl detection: P 0.8822 R     blla.py:434
+                             0.9895 F1 0.9312                                   
+[12/12/26 20:17:16] INFO     validation run: accuracy                blla.py:421
+                             0.9953492283821106 mean_acc                        
+                             0.9953492879867554 mean_iu                         
+                             0.5746481418609619 freq_iu                         
+                             0.9758623838424683                                 
+                    INFO     validation bl detection: P 0.8822 R     blla.py:434
+                             0.9896 F1 0.9313                                   
+[12/12/26 20:20:07] INFO     validation run: accuracy                blla.py:421
+                             0.9954491257667542 mean_acc                        
+                             0.9954491853713989 mean_iu                         
+                             0.5787156224250793 freq_iu                         
+                             0.9764189720153809                                 
+                    INFO     validation bl detection: P 0.8822 R     blla.py:434
+                             0.9896 F1 0.9313                                   
+[12/12/26 20:23:10] INFO     Skipping baseline extension for segmentation.py:237
+                             very small blob of area 2.0                        
+[12/12/26 20:23:11] INFO     validation run: accuracy                blla.py:421
+                             0.9953964352607727 mean_acc                        
+                             0.9953963756561279 mean_iu                         
+                             0.5728480219841003 freq_iu                         
+                             0.9763617515563965                                 
+                    INFO     validation bl detection: P 0.8515 R     blla.py:434
+                             0.9867 F1 0.9127                                   
+[12/12/26 20:25:38] INFO     validation run: accuracy                blla.py:421
+                             0.9954282641410828 mean_acc                        
+                             0.9954283237457275 mean_iu                         
+                             0.5793769359588623 freq_iu                         
+                             0.9761790037155151                                 
+                    INFO     validation bl detection: P 0.8822 R     blla.py:434
+                             0.9895 F1 0.9312                                   
+[12/12/26 20:28:56] INFO     validation run: accuracy                blla.py:421
+                             0.9954140186309814 mean_acc                        
+                             0.9954139590263367 mean_iu                         
+                             0.5747459530830383 freq_iu                         
+                             0.9761829972267151                                 
+                    INFO     validation bl detection: P 0.8822 R     blla.py:434
+                             0.9895 F1 0.9312                                   
+[12/12/26 20:31:42] INFO     validation run: accuracy                blla.py:421
+                             0.995401918888092 mean_acc                         
+                             0.995401918888092 mean_iu                          
+                             0.5740930438041687 freq_iu                         
+                             0.9762628674507141                                 
+                    INFO     validation bl detection: P 0.8948 R     blla.py:434
+                             0.9895 F1 0.9387                                   
+[12/12/26 20:34:29] INFO     Skipping baseline extension for segmentation.py:237
+                             very small blob of area 1.0                        
+[12/12/26 20:34:32] INFO     validation run: accuracy                blla.py:421
+                             0.9954436421394348 mean_acc                        
+                             0.99544358253479 mean_iu                           
+                             0.57748943567276 freq_iu                           
+                             0.9765040874481201                                 
+                    INFO     validation bl detection: P 0.8954 R     blla.py:434
+                             0.9902 F1 0.9394                                   
+[12/12/26 20:37:24] INFO     validation run: accuracy                blla.py:421
+                             0.9954008460044861 mean_acc                        
+                             0.9954007863998413 mean_iu                         
+                             0.5772860050201416 freq_iu                         
+                             0.976083517074585                                  
+                    INFO     validation bl detection: P 0.9095 R     blla.py:434
+                             0.9910 F1 0.9479                                   
+[12/12/26 20:40:29] INFO     Skipping baseline extension for segmentation.py:237
+                             very small blob of area 1.0                        
+[12/12/26 20:40:30] INFO     validation run: accuracy                blla.py:421
+                             0.9954074025154114 mean_acc                        
+                             0.9954074025154114 mean_iu                         
+                             0.5728903412818909 freq_iu                         
+                             0.9762707948684692                                 
+                    INFO     validation bl detection: P 0.8815 R     blla.py:434
+                             0.9887 F1 0.9305                                   
+`Trainer.fit` stopped: `max_epochs=48` reached.
+[kraken-ft-vml-ahte-k3-s0 20:40:47] == kraken segment: 10 of 10 test pages to do
+Segmenting /home/ihebri/data/layout-kb/arabic-lines/_work/e-b3-07/kraken-ft-vml-ahte-k3-s0/chunk/moc_train_17.png	You are using a CUDA device ('NVIDIA A100-SXM4-40GB') that has Tensor Cores. To properly utilize them, you should set `torch.set_float32_matmul_precision('medium' | 'high')` which will trade-off precision for performance. For more details, read https://pytorch.org/docs/stable/generated/torch.set_float32_matmul_precision.html#torch.set_float32_matmul_precision
+[12/12/26 20:41:49] WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             938.85396383866487                                 
+                             1540.7385257301808. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+✓
+Segmenting /home/ihebri/data/layout-kb/arabic-lines/_work/e-b3-07/kraken-ft-vml-ahte-k3-s0/chunk/moc_train_20.png	✓
+Segmenting /home/ihebri/data/layout-kb/arabic-lines/_work/e-b3-07/kraken-ft-vml-ahte-k3-s0/chunk/moc_train_15.png	✓
+Segmenting /home/ihebri/data/layout-kb/arabic-lines/_work/e-b3-07/kraken-ft-vml-ahte-k3-s0/chunk/moc_test_5.png	[12/12/26 20:42:47] WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             751.39739413680786                                 
+                             1465.5765472312703. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+✓
+Segmenting /home/ihebri/data/layout-kb/arabic-lines/_work/e-b3-07/kraken-ft-vml-ahte-k3-s0/chunk/book1_page11.png	✓
+Segmenting /home/ihebri/data/layout-kb/arabic-lines/_work/e-b3-07/kraken-ft-vml-ahte-k3-s0/chunk/moc_train_16.png	✓
+Segmenting /home/ihebri/data/layout-kb/arabic-lines/_work/e-b3-07/kraken-ft-vml-ahte-k3-s0/chunk/moc_test_10.png	[12/12/26 20:43:43] WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             611.06306306306305                                 
+                             703.46846846846847. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+✓
+Segmenting /home/ihebri/data/layout-kb/arabic-lines/_work/e-b3-07/kraken-ft-vml-ahte-k3-s0/chunk/moc_train_1.png	✓
+Segmenting /home/ihebri/data/layout-kb/arabic-lines/_work/e-b3-07/kraken-ft-vml-ahte-k3-s0/chunk/moc_test_6.png	[12/12/26 20:44:18] WARNING  Polygonizer failed on line 0:   segmentation.py:851
+                             TopologyException: side                            
+                             location conflict at                               
+                             73.898440623750503                                 
+                             1303.4998000799681. This can                       
+                             occur if the input geometry is                     
+                             invalid.                                           
+✓
+Segmenting /home/ihebri/data/layout-kb/arabic-lines/_work/e-b3-07/kraken-ft-vml-ahte-k3-s0/chunk/moc_train_3.png	✓
+{"pages_written": 10, "pages_missing_json": [], "lines_without_boundary": 0}
+[kraken-ft-vml-ahte-k3-s0 20:44:52] == score.py
+{"pages": 10, "cbad_F": 0.8968481870424657, "LIU": 0.04770318021201413, "FM": 0.02360876897133221, "PIU": 0.684706907511548, "pred_baselines_derived_share": 0.0}
+[kraken-ft-vml-ahte-k3-s0 20:45:19] done: /home/ihebri/Projects/post-icdar/layout-kb/runs/20261211-experimenter-kraken-ft-vml-ahte-k3-s0

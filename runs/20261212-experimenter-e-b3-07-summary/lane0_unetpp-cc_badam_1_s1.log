@@ -1,0 +1,33 @@
+[unetpp-cc-badam-k1-s1 23:10:34] run 20261212-experimenter-unetpp-cc-badam-k1-s1  CUDA_VISIBLE_DEVICES=1  work /home/ihebri/data/layout-kb/arabic-lines/_work/e-b3-07/unetpp-cc-badam-k1-s1
+[unetpp-cc-badam-k1-s1 23:10:35] train pages (1): qdl__81055_vdc_100030345542.0x000001__img-1998 ; val 5; test 80
+{"frac": 0.7543859649122807, "source": "median over training lines", "lines_total": 13, "lines_used": 13, "per_line_quartiles": [0.7543859649122807, 0.7543859649122807, 0.7543859649122807]}
+[pixel_train 23:11:43] encoder initialised from /home/ihebri/data/layout-kb/_weights/smp-resnet34-imagenet/model.safetensors
+[pixel_train 23:11:45] training already finished; reusing final.pt
+[pixel_train 23:11:47] {"pages_predicted_now": 0, "predict_seconds_now": 0.12946486473083496}
+Traceback (most recent call last):
+  File "/usr/lib/python3.10/xml/etree/ElementTree.py", line 757, in _get_writer
+    write = file_or_filename.write
+AttributeError: 'str' object has no attribute 'write'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/ihebri/Projects/post-icdar/layout-kb/experiments/E-B3-07/postprocess.py", line 424, in <module>
+    sys.exit(main())
+  File "/home/ihebri/Projects/post-icdar/layout-kb/experiments/E-B3-07/postprocess.py", line 420, in main
+    return {"lines": cmd_lines, "calibrate": cmd_calibrate}[a.cmd](a)
+  File "/home/ihebri/Projects/post-icdar/layout-kb/experiments/E-B3-07/postprocess.py", line 384, in cmd_lines
+    pagexml.write_page(out / f"{pid}.xml", meta["image"], meta["width"], meta["height"], lines,
+  File "/home/ihebri/Projects/post-icdar/layout-kb/experiments/E-B3-07/pagexml.py", line 94, in write_page
+    ET.ElementTree(root).write(str(path), encoding="utf-8", xml_declaration=True)
+  File "/usr/lib/python3.10/xml/etree/ElementTree.py", line 731, in write
+    with _get_writer(file_or_filename, encoding) as (write, declared_encoding):
+  File "/usr/lib/python3.10/contextlib.py", line 142, in __exit__
+    next(self.gen)
+  File "/usr/lib/python3.10/xml/etree/ElementTree.py", line 762, in _get_writer
+    with open(file_or_filename, "w", encoding=encoding,
+OSError: [Errno 122] Disk quota exceeded
+[unetpp-cc-badam-k1-s1 23:30:43] post-processing reported missing pages
+[unetpp-cc-badam-k1-s1 23:30:43] == score.py
+{"pages": 80, "cbad_F": 0.388400479561947, "LIU": null, "FM": null, "PIU": null, "pred_baselines_derived_share": 0.0}
+[unetpp-cc-badam-k1-s1 23:31:10] done: /home/ihebri/Projects/post-icdar/layout-kb/runs/20261212-experimenter-unetpp-cc-badam-k1-s1

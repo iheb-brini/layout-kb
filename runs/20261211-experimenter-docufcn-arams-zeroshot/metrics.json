@@ -1,0 +1,6493 @@
+{
+ "label": "docufcn arams zeroshot",
+ "pages_key": "test",
+ "limit": 0,
+ "page_ids": 314,
+ "gt_dir": "/home/ihebri/data/layout-kb/arabic-lines/arams/gt",
+ "pred_dir": "/home/ihebri/data/layout-kb/_preds/E-B3-06/docufcn/arams/page",
+ "split_file": "/home/ihebri/data/layout-kb/arabic-lines/arams/splits.json",
+ "dataset": "arams",
+ "gt_polygons": "annotated",
+ "gt_baselines": "annotated",
+ "unit": "fraction",
+ "definitions": {
+  "cbad": "Transkribus BaseLineEvaluationScheme v0.1.3, dynamic tolerance, P and R averaged over pages, F from averaged P and R (E-B3-02 README 'Evaluation'); bucket rows re-average the tool's per-page P, R",
+  "line_iou": "cards/metrics/line-iou.md (FEST, arXiv 2509.12965v1 Sec. 4): match if pixel precision and recall > 0.75, one-to-one greedy by IoU; TP/(TP+FP+FN); line = filled GT/pred polygon",
+  "dr_ra_fm": "cards/metrics/line-f-measure.md (FEST Eqs. 2-3): MatchScore = IoU of pixel sets >= 0.75; DR = M/N1, RA = M/N2, FM = 2 DR RA / (DR + RA)",
+  "pixel_iu": "union of filled line polygons; TP/(TP+FP+FN) over pixels (cards/metrics/line-iou.md companion PIU)",
+  "merge": "pred line with |pred \u2229 gt| >= 0.5 |gt| for >= 2 GT lines; merged_gt_lines = GT lines involved",
+  "split": "GT line with |pred \u2229 gt| >= 0.5 |pred| for >= 2 pred lines",
+  "aggregation": "polygon metrics pooled over pages (primary; '@page_mean' = mean of per-page values); FEST does not state its aggregation (cards)"
+ },
+ "flags": {
+  "pages": 314,
+  "pred_missing_pages": 0,
+  "pred_lines": 7511,
+  "pred_baselines_derived": 7511,
+  "pred_polygons_derived": 0,
+  "gt_lines": 6995,
+  "gt_baselines_derived": 0,
+  "gt_pages_polygons_derived": 261,
+  "pred_baselines_derived_share": 1.0,
+  "cbad_uses_derived_pred_baselines": true,
+  "cbad_uses_derived_gt_baselines": false,
+  "polygon_metrics_skipped_pages_gt_polygons_derived": 261,
+  "baseline_rule": "polygon_lower_quarter_v1",
+  "polygon_rule": "baseline_band_v1"
+ },
+ "cbad_evaluator": {
+  "status": "ok",
+  "tool_totals_all_pages": {
+   "P": 0.7832,
+   "R": 0.8342,
+   "F": 0.8079
+  },
+  "pages_with_value": 314,
+  "work_dir": "/home/ihebri/data/layout-kb/_preds/E-B3-06/docufcn/arams/cbad",
+  "command": "/usr/bin/java -Xmx8g -Djava.awt.headless=true -jar /home/ihebri/data/layout-kb/_envs/kraken/tools/TranskribusBaseLineEvaluationScheme_v0.1.3/TranskribusBaseLineEvaluationScheme-0.1.3-jar-with-dependencies.jar truth.lst reco.lst -no_s"
+ },
+ "aggregate": {
+  "overall": {
+   "pages": 314,
+   "metric/cbad-baseline-p": 0.7832302547770701,
+   "metric/cbad-baseline-r": 0.8341939490445861,
+   "metric/cbad-baseline-f": 0.807909190056518,
+   "cbad_pages": 314,
+   "polygon_pages": 53,
+   "metric/line-iou": 0.1871069182389937,
+   "metric/line-iou@page_mean": 0.28146728289568235,
+   "metric/detection-rate": 0.23934723481414324,
+   "metric/detection-rate@page_mean": 0.23672444591230482,
+   "metric/recognition-accuracy": 0.22719449225473323,
+   "metric/recognition-accuracy@page_mean": 0.23040942991927404,
+   "metric/line-f-measure": 0.23311258278145697,
+   "metric/line-f-measure@page_mean": 0.2329005043229253,
+   "metric/pixel-iou": 0.6293753115700583,
+   "metric/pixel-iou@page_mean": 0.608560590203768,
+   "counts": {
+    "n_gt": 1103,
+    "n_pred": 1162,
+    "liu_tp": 357,
+    "liu_fp": 805,
+    "liu_fn": 746,
+    "fm_matches": 264,
+    "merges": 33,
+    "merged_gt_lines": 119,
+    "splits": 32,
+    "pix_tp": 22478948,
+    "pix_fp": 1533948,
+    "pix_fn": 11703389
+   },
+   "merges_per_100_gt_lines": 2.9918404351767904,
+   "splits_per_100_gt_lines": 2.901178603807797
+  },
+  "blla_trained_false": {
+   "pages": 314,
+   "metric/cbad-baseline-p": 0.7832302547770701,
+   "metric/cbad-baseline-r": 0.8341939490445861,
+   "metric/cbad-baseline-f": 0.807909190056518,
+   "cbad_pages": 314,
+   "polygon_pages": 53,
+   "metric/line-iou": 0.1871069182389937,
+   "metric/line-iou@page_mean": 0.28146728289568235,
+   "metric/detection-rate": 0.23934723481414324,
+   "metric/detection-rate@page_mean": 0.23672444591230482,
+   "metric/recognition-accuracy": 0.22719449225473323,
+   "metric/recognition-accuracy@page_mean": 0.23040942991927404,
+   "metric/line-f-measure": 0.23311258278145697,
+   "metric/line-f-measure@page_mean": 0.2329005043229253,
+   "metric/pixel-iou": 0.6293753115700583,
+   "metric/pixel-iou@page_mean": 0.608560590203768,
+   "counts": {
+    "n_gt": 1103,
+    "n_pred": 1162,
+    "liu_tp": 357,
+    "liu_fp": 805,
+    "liu_fn": 746,
+    "fm_matches": 264,
+    "merges": 33,
+    "merged_gt_lines": 119,
+    "splits": 32,
+    "pix_tp": 22478948,
+    "pix_fp": 1533948,
+    "pix_fn": 11703389
+   },
+   "merges_per_100_gt_lines": 2.9918404351767904,
+   "splits_per_100_gt_lines": 2.901178603807797
+  }
+ },
+ "by_bucket": {
+  "line_density": {
+   "low": {
+    "pages": 1,
+    "metric/cbad-baseline-p": 0.0,
+    "metric/cbad-baseline-r": 0.0,
+    "metric/cbad-baseline-f": 0.0,
+    "cbad_pages": 1,
+    "polygon_pages": 1,
+    "metric/line-iou": 0.0,
+    "metric/line-iou@page_mean": 0.0,
+    "metric/detection-rate": 0.0,
+    "metric/detection-rate@page_mean": 0.0,
+    "metric/recognition-accuracy": 0.0,
+    "metric/recognition-accuracy@page_mean": 0.0,
+    "metric/line-f-measure": 0.0,
+    "metric/line-f-measure@page_mean": 0.0,
+    "metric/pixel-iou": 0.0,
+    "metric/pixel-iou@page_mean": 0.0,
+    "counts": {
+     "n_gt": 1,
+     "n_pred": 6,
+     "liu_tp": 0,
+     "liu_fp": 6,
+     "liu_fn": 1,
+     "fm_matches": 0,
+     "merges": 0,
+     "merged_gt_lines": 0,
+     "splits": 0,
+     "pix_tp": 0,
+     "pix_fp": 14525,
+     "pix_fn": 216
+    },
+    "merges_per_100_gt_lines": 0.0,
+    "splits_per_100_gt_lines": 0.0
+   },
+   "high": {
+    "pages": 313,
+    "metric/cbad-baseline-p": 0.7857325878594249,
+    "metric/cbad-baseline-r": 0.83685910543131,
+    "metric/cbad-baseline-f": 0.8104903695774653,
+    "cbad_pages": 313,
+    "polygon_pages": 52,
+    "metric/line-iou": 0.18779589689637033,
+    "metric/line-iou@page_mean": 0.2868801152590609,
+    "metric/detection-rate": 0.2395644283121597,
+    "metric/detection-rate@page_mean": 0.24127683910292605,
+    "metric/recognition-accuracy": 0.22837370242214533,
+    "metric/recognition-accuracy@page_mean": 0.2348403804946447,
+    "metric/line-f-measure": 0.2338352524357839,
+    "metric/line-f-measure@page_mean": 0.23737936017528924,
+    "metric/pixel-iou": 0.6296351776830716,
+    "metric/pixel-iou@page_mean": 0.6202636784769174,
+    "counts": {
+     "n_gt": 1102,
+     "n_pred": 1156,
+     "liu_tp": 357,
+     "liu_fp": 799,
+     "liu_fn": 745,
+     "fm_matches": 264,
+     "merges": 33,
+     "merged_gt_lines": 119,
+     "splits": 32,
+     "pix_tp": 22478948,
+     "pix_fp": 1519423,
+     "pix_fn": 11703173
+    },
+    "merges_per_100_gt_lines": 2.9945553539019962,
+    "splits_per_100_gt_lines": 2.9038112522686026
+   }
+  },
+  "touching_rate": {
+   "high": {
+    "pages": 52,
+    "metric/cbad-baseline-p": 0.8108423076923077,
+    "metric/cbad-baseline-r": 0.8651596153846153,
+    "metric/cbad-baseline-f": 0.837120780592868,
+    "cbad_pages": 52,
+    "polygon_pages": 52,
+    "metric/line-iou": 0.18779589689637033,
+    "metric/line-iou@page_mean": 0.2868801152590609,
+    "metric/detection-rate": 0.2395644283121597,
+    "metric/detection-rate@page_mean": 0.24127683910292605,
+    "metric/recognition-accuracy": 0.22837370242214533,
+    "metric/recognition-accuracy@page_mean": 0.2348403804946447,
+    "metric/line-f-measure": 0.2338352524357839,
+    "metric/line-f-measure@page_mean": 0.23737936017528924,
+    "metric/pixel-iou": 0.6296351776830716,
+    "metric/pixel-iou@page_mean": 0.6202636784769174,
+    "counts": {
+     "n_gt": 1102,
+     "n_pred": 1156,
+     "liu_tp": 357,
+     "liu_fp": 799,
+     "liu_fn": 745,
+     "fm_matches": 264,
+     "merges": 33,
+     "merged_gt_lines": 119,
+     "splits": 32,
+     "pix_tp": 22478948,
+     "pix_fp": 1519423,
+     "pix_fn": 11703173
+    },
+    "merges_per_100_gt_lines": 2.9945553539019962,
+    "splits_per_100_gt_lines": 2.9038112522686026
+   },
+   "na": {
+    "pages": 262,
+    "metric/cbad-baseline-p": 0.7777499999999999,
+    "metric/cbad-baseline-r": 0.8280480916030535,
+    "metric/cbad-baseline-f": 0.802111307283173,
+    "cbad_pages": 262,
+    "polygon_pages": 1,
+    "metric/line-iou": 0.0,
+    "metric/line-iou@page_mean": 0.0,
+    "metric/detection-rate": 0.0,
+    "metric/detection-rate@page_mean": 0.0,
+    "metric/recognition-accuracy": 0.0,
+    "metric/recognition-accuracy@page_mean": 0.0,
+    "metric/line-f-measure": 0.0,
+    "metric/line-f-measure@page_mean": 0.0,
+    "metric/pixel-iou": 0.0,
+    "metric/pixel-iou@page_mean": 0.0,
+    "counts": {
+     "n_gt": 1,
+     "n_pred": 6,
+     "liu_tp": 0,
+     "liu_fp": 6,
+     "liu_fn": 1,
+     "fm_matches": 0,
+     "merges": 0,
+     "merged_gt_lines": 0,
+     "splits": 0,
+     "pix_tp": 0,
+     "pix_fp": 14525,
+     "pix_fn": 216
+    },
+    "merges_per_100_gt_lines": 0.0,
+    "splits_per_100_gt_lines": 0.0
+   }
+  },
+  "curvature": {
+   "low": {
+    "pages": 300,
+    "metric/cbad-baseline-p": 0.785943,
+    "metric/cbad-baseline-r": 0.8417383333333334,
+    "metric/cbad-baseline-f": 0.8128843617812986,
+    "cbad_pages": 300,
+    "polygon_pages": 49,
+    "metric/line-iou": 0.19680547632629777,
+    "metric/line-iou@page_mean": 0.2975046465162228,
+    "metric/detection-rate": 0.2583826429980276,
+    "metric/detection-rate@page_mean": 0.25419360290700127,
+    "metric/recognition-accuracy": 0.24169741697416974,
+    "metric/recognition-accuracy@page_mean": 0.24758570991268417,
+    "metric/line-f-measure": 0.24976167778836988,
+    "metric/line-f-measure@page_mean": 0.2501759254313534,
+    "metric/pixel-iou": 0.6232314256287286,
+    "metric/pixel-iou@page_mean": 0.6028067987542213,
+    "counts": {
+     "n_gt": 1014,
+     "n_pred": 1084,
+     "liu_tp": 345,
+     "liu_fp": 739,
+     "liu_fn": 669,
+     "fm_matches": 262,
+     "merges": 23,
+     "merged_gt_lines": 88,
+     "splits": 30,
+     "pix_tp": 19528154,
+     "pix_fp": 1283180,
+     "pix_fn": 10522378
+    },
+    "merges_per_100_gt_lines": 2.2682445759368837,
+    "splits_per_100_gt_lines": 2.9585798816568047
+   },
+   "mid": {
+    "pages": 14,
+    "metric/cbad-baseline-p": 0.7251000000000001,
+    "metric/cbad-baseline-r": 0.6725285714285715,
+    "metric/cbad-baseline-f": 0.6978255555328413,
+    "cbad_pages": 14,
+    "polygon_pages": 4,
+    "metric/line-iou": 0.07741935483870968,
+    "metric/line-iou@page_mean": 0.08500957854406131,
+    "metric/detection-rate": 0.02247191011235955,
+    "metric/detection-rate@page_mean": 0.022727272727272728,
+    "metric/recognition-accuracy": 0.02564102564102564,
+    "metric/recognition-accuracy@page_mean": 0.02,
+    "metric/line-f-measure": 0.023952095808383235,
+    "metric/line-f-measure@page_mean": 0.02127659574468085,
+    "metric/pixel-iou": 0.6733017339357497,
+    "metric/pixel-iou@page_mean": 0.6790445354607157,
+    "counts": {
+     "n_gt": 89,
+     "n_pred": 78,
+     "liu_tp": 12,
+     "liu_fp": 66,
+     "liu_fn": 77,
+     "fm_matches": 2,
+     "merges": 10,
+     "merged_gt_lines": 31,
+     "splits": 2,
+     "pix_tp": 2950794,
+     "pix_fp": 250768,
+     "pix_fn": 1181011
+    },
+    "merges_per_100_gt_lines": 11.235955056179776,
+    "splits_per_100_gt_lines": 2.247191011235955
+   }
+  },
+  "orientation_spread": {
+   "low": {
+    "pages": 314,
+    "metric/cbad-baseline-p": 0.7832302547770701,
+    "metric/cbad-baseline-r": 0.8341939490445861,
+    "metric/cbad-baseline-f": 0.807909190056518,
+    "cbad_pages": 314,
+    "polygon_pages": 53,
+    "metric/line-iou": 0.1871069182389937,
+    "metric/line-iou@page_mean": 0.28146728289568235,
+    "metric/detection-rate": 0.23934723481414324,
+    "metric/detection-rate@page_mean": 0.23672444591230482,
+    "metric/recognition-accuracy": 0.22719449225473323,
+    "metric/recognition-accuracy@page_mean": 0.23040942991927404,
+    "metric/line-f-measure": 0.23311258278145697,
+    "metric/line-f-measure@page_mean": 0.2329005043229253,
+    "metric/pixel-iou": 0.6293753115700583,
+    "metric/pixel-iou@page_mean": 0.608560590203768,
+    "counts": {
+     "n_gt": 1103,
+     "n_pred": 1162,
+     "liu_tp": 357,
+     "liu_fp": 805,
+     "liu_fn": 746,
+     "fm_matches": 264,
+     "merges": 33,
+     "merged_gt_lines": 119,
+     "splits": 32,
+     "pix_tp": 22478948,
+     "pix_fp": 1533948,
+     "pix_fn": 11703389
+    },
+    "merges_per_100_gt_lines": 2.9918404351767904,
+    "splits_per_100_gt_lines": 2.901178603807797
+   }
+  },
+  "marginal_share": {
+   "low": {
+    "pages": 254,
+    "metric/cbad-baseline-p": 0.7864129921259844,
+    "metric/cbad-baseline-r": 0.8303086614173227,
+    "metric/cbad-baseline-f": 0.8077649203030566,
+    "cbad_pages": 254,
+    "polygon_pages": 53,
+    "metric/line-iou": 0.1871069182389937,
+    "metric/line-iou@page_mean": 0.28146728289568235,
+    "metric/detection-rate": 0.23934723481414324,
+    "metric/detection-rate@page_mean": 0.23672444591230482,
+    "metric/recognition-accuracy": 0.22719449225473323,
+    "metric/recognition-accuracy@page_mean": 0.23040942991927404,
+    "metric/line-f-measure": 0.23311258278145697,
+    "metric/line-f-measure@page_mean": 0.2329005043229253,
+    "metric/pixel-iou": 0.6293753115700583,
+    "metric/pixel-iou@page_mean": 0.608560590203768,
+    "counts": {
+     "n_gt": 1103,
+     "n_pred": 1162,
+     "liu_tp": 357,
+     "liu_fp": 805,
+     "liu_fn": 746,
+     "fm_matches": 264,
+     "merges": 33,
+     "merged_gt_lines": 119,
+     "splits": 32,
+     "pix_tp": 22478948,
+     "pix_fp": 1533948,
+     "pix_fn": 11703389
+    },
+    "merges_per_100_gt_lines": 2.9918404351767904,
+    "splits_per_100_gt_lines": 2.901178603807797
+   },
+   "mid": {
+    "pages": 60,
+    "metric/cbad-baseline-p": 0.7697566666666666,
+    "metric/cbad-baseline-r": 0.8506416666666666,
+    "metric/cbad-baseline-f": 0.8081804089666568,
+    "cbad_pages": 60,
+    "polygon_pages": 0,
+    "metric/line-iou": null,
+    "metric/detection-rate": null,
+    "metric/recognition-accuracy": null,
+    "metric/line-f-measure": null,
+    "metric/pixel-iou": null
+   }
+  }
+ },
+ "thresholds": {
+  "line_density": [
+   6.0,
+   12.0
+  ],
+  "touching_rate": [
+   0.1,
+   0.3
+  ],
+  "curvature": [
+   0.005,
+   0.02
+  ],
+  "orientation_spread": [
+   3.0,
+   10.0
+  ],
+  "marginal_share": [
+   0.05,
+   0.2
+  ]
+ },
+ "per_page": {
+  "book_03_page_001": {
+   "n_gt": 20,
+   "n_pred": 35,
+   "pred_missing": false,
+   "pred_baselines_derived": 35,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.4847,
+    "R": 0.8508,
+    "F": 0.6175
+   },
+   "metric/cbad-baseline-p": 0.4847,
+   "metric/cbad-baseline-r": 0.8508,
+   "metric/cbad-baseline-f": 0.6175
+  },
+  "book_03_page_002": {
+   "n_gt": 22,
+   "n_pred": 21,
+   "pred_missing": false,
+   "pred_baselines_derived": 21,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.716,
+    "R": 0.6994,
+    "F": 0.7076
+   },
+   "metric/cbad-baseline-p": 0.716,
+   "metric/cbad-baseline-r": 0.6994,
+   "metric/cbad-baseline-f": 0.7076
+  },
+  "book_03_page_003": {
+   "n_gt": 22,
+   "n_pred": 29,
+   "pred_missing": false,
+   "pred_baselines_derived": 29,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.7368,
+    "R": 0.9356,
+    "F": 0.8244
+   },
+   "metric/cbad-baseline-p": 0.7368,
+   "metric/cbad-baseline-r": 0.9356,
+   "metric/cbad-baseline-f": 0.8244
+  },
+  "book_03_page_004": {
+   "n_gt": 21,
+   "n_pred": 21,
+   "pred_missing": false,
+   "pred_baselines_derived": 21,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": false,
+   "poly": {
+    "n_gt": 21,
+    "n_pred": 21,
+    "liu_tp": 20,
+    "liu_fp": 1,
+    "liu_fn": 1,
+    "fm_matches": 6,
+    "merges": 0,
+    "merged_gt_lines": 0,
+    "splits": 0,
+    "pix_tp": 514851,
+    "pix_fp": 55984,
+    "pix_fn": 83136
+   },
+   "metric/line-iou": 0.9090909090909091,
+   "metric/detection-rate": 0.2857142857142857,
+   "metric/recognition-accuracy": 0.2857142857142857,
+   "metric/line-f-measure": 0.2857142857142857,
+   "metric/pixel-iou": 0.7872688544293248,
+   "cbad": {
+    "P": 0.8422,
+    "R": 0.875,
+    "F": 0.8583
+   },
+   "metric/cbad-baseline-p": 0.8422,
+   "metric/cbad-baseline-r": 0.875,
+   "metric/cbad-baseline-f": 0.8583
+  },
+  "book_03_page_005": {
+   "n_gt": 22,
+   "n_pred": 22,
+   "pred_missing": false,
+   "pred_baselines_derived": 22,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.9807,
+    "R": 0.9701,
+    "F": 0.9754
+   },
+   "metric/cbad-baseline-p": 0.9807,
+   "metric/cbad-baseline-r": 0.9701,
+   "metric/cbad-baseline-f": 0.9754
+  },
+  "book_03_page_006": {
+   "n_gt": 22,
+   "n_pred": 28,
+   "pred_missing": false,
+   "pred_baselines_derived": 28,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.6831,
+    "R": 0.8832,
+    "F": 0.7704
+   },
+   "metric/cbad-baseline-p": 0.6831,
+   "metric/cbad-baseline-r": 0.8832,
+   "metric/cbad-baseline-f": 0.7704
+  },
+  "book_03_page_007": {
+   "n_gt": 22,
+   "n_pred": 25,
+   "pred_missing": false,
+   "pred_baselines_derived": 25,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.7986,
+    "R": 0.917,
+    "F": 0.8537
+   },
+   "metric/cbad-baseline-p": 0.7986,
+   "metric/cbad-baseline-r": 0.917,
+   "metric/cbad-baseline-f": 0.8537
+  },
+  "book_03_page_008": {
+   "n_gt": 21,
+   "n_pred": 21,
+   "pred_missing": false,
+   "pred_baselines_derived": 21,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": false,
+   "poly": {
+    "n_gt": 21,
+    "n_pred": 21,
+    "liu_tp": 20,
+    "liu_fp": 1,
+    "liu_fn": 1,
+    "fm_matches": 7,
+    "merges": 0,
+    "merged_gt_lines": 0,
+    "splits": 0,
+    "pix_tp": 529908,
+    "pix_fp": 65561,
+    "pix_fn": 70658
+   },
+   "metric/line-iou": 0.9090909090909091,
+   "metric/detection-rate": 0.3333333333333333,
+   "metric/recognition-accuracy": 0.3333333333333333,
+   "metric/line-f-measure": 0.3333333333333333,
+   "metric/pixel-iou": 0.7955059620763008,
+   "cbad": {
+    "P": 0.8603,
+    "R": 0.8882,
+    "F": 0.874
+   },
+   "metric/cbad-baseline-p": 0.8603,
+   "metric/cbad-baseline-r": 0.8882,
+   "metric/cbad-baseline-f": 0.874
+  },
+  "book_03_page_009": {
+   "n_gt": 24,
+   "n_pred": 24,
+   "pred_missing": false,
+   "pred_baselines_derived": 24,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.8613,
+    "R": 0.8631,
+    "F": 0.8622
+   },
+   "metric/cbad-baseline-p": 0.8613,
+   "metric/cbad-baseline-r": 0.8631,
+   "metric/cbad-baseline-f": 0.8622
+  },
+  "book_03_page_010": {
+   "n_gt": 22,
+   "n_pred": 21,
+   "pred_missing": false,
+   "pred_baselines_derived": 21,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.8883,
+    "R": 0.8727,
+    "F": 0.8805
+   },
+   "metric/cbad-baseline-p": 0.8883,
+   "metric/cbad-baseline-r": 0.8727,
+   "metric/cbad-baseline-f": 0.8805
+  },
+  "book_03_page_011": {
+   "n_gt": 23,
+   "n_pred": 26,
+   "pred_missing": false,
+   "pred_baselines_derived": 26,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.819,
+    "R": 0.9091,
+    "F": 0.8617
+   },
+   "metric/cbad-baseline-p": 0.819,
+   "metric/cbad-baseline-r": 0.9091,
+   "metric/cbad-baseline-f": 0.8617
+  },
+  "book_03_page_012": {
+   "n_gt": 21,
+   "n_pred": 23,
+   "pred_missing": false,
+   "pred_baselines_derived": 23,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": false,
+   "poly": {
+    "n_gt": 21,
+    "n_pred": 23,
+    "liu_tp": 20,
+    "liu_fp": 3,
+    "liu_fn": 1,
+    "fm_matches": 9,
+    "merges": 0,
+    "merged_gt_lines": 0,
+    "splits": 0,
+    "pix_tp": 515506,
+    "pix_fp": 51263,
+    "pix_fn": 85540
+   },
+   "metric/line-iou": 0.8333333333333334,
+   "metric/detection-rate": 0.42857142857142855,
+   "metric/recognition-accuracy": 0.391304347826087,
+   "metric/line-f-measure": 0.4090909090909091,
+   "metric/pixel-iou": 0.790278840242891,
+   "cbad": {
+    "P": 0.8077,
+    "R": 0.9135,
+    "F": 0.8573
+   },
+   "metric/cbad-baseline-p": 0.8077,
+   "metric/cbad-baseline-r": 0.9135,
+   "metric/cbad-baseline-f": 0.8573
+  },
+  "book_03_page_013": {
+   "n_gt": 23,
+   "n_pred": 21,
+   "pred_missing": false,
+   "pred_baselines_derived": 21,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.7217,
+    "R": 0.6666,
+    "F": 0.6931
+   },
+   "metric/cbad-baseline-p": 0.7217,
+   "metric/cbad-baseline-r": 0.6666,
+   "metric/cbad-baseline-f": 0.6931
+  },
+  "book_03_page_014": {
+   "n_gt": 22,
+   "n_pred": 28,
+   "pred_missing": false,
+   "pred_baselines_derived": 28,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.5424,
+    "R": 0.7691,
+    "F": 0.6361
+   },
+   "metric/cbad-baseline-p": 0.5424,
+   "metric/cbad-baseline-r": 0.7691,
+   "metric/cbad-baseline-f": 0.6361
+  },
+  "book_03_page_015": {
+   "n_gt": 22,
+   "n_pred": 24,
+   "pred_missing": false,
+   "pred_baselines_derived": 24,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.8149,
+    "R": 0.8828,
+    "F": 0.8475
+   },
+   "metric/cbad-baseline-p": 0.8149,
+   "metric/cbad-baseline-r": 0.8828,
+   "metric/cbad-baseline-f": 0.8475
+  },
+  "book_03_page_016": {
+   "n_gt": 21,
+   "n_pred": 22,
+   "pred_missing": false,
+   "pred_baselines_derived": 22,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": false,
+   "poly": {
+    "n_gt": 21,
+    "n_pred": 22,
+    "liu_tp": 10,
+    "liu_fp": 12,
+    "liu_fn": 11,
+    "fm_matches": 2,
+    "merges": 1,
+    "merged_gt_lines": 2,
+    "splits": 1,
+    "pix_tp": 491744,
+    "pix_fp": 39868,
+    "pix_fn": 116030
+   },
+   "metric/line-iou": 0.30303030303030304,
+   "metric/detection-rate": 0.09523809523809523,
+   "metric/recognition-accuracy": 0.09090909090909091,
+   "metric/line-f-measure": 0.09302325581395349,
+   "metric/pixel-iou": 0.7592836783284592,
+   "cbad": {
+    "P": 0.8327,
+    "R": 0.8914,
+    "F": 0.861
+   },
+   "metric/cbad-baseline-p": 0.8327,
+   "metric/cbad-baseline-r": 0.8914,
+   "metric/cbad-baseline-f": 0.861
+  },
+  "book_03_page_017": {
+   "n_gt": 24,
+   "n_pred": 27,
+   "pred_missing": false,
+   "pred_baselines_derived": 27,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.8317,
+    "R": 0.9215,
+    "F": 0.8743
+   },
+   "metric/cbad-baseline-p": 0.8317,
+   "metric/cbad-baseline-r": 0.9215,
+   "metric/cbad-baseline-f": 0.8743
+  },
+  "book_03_page_018": {
+   "n_gt": 20,
+   "n_pred": 28,
+   "pred_missing": false,
+   "pred_baselines_derived": 28,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": false,
+   "poly": {
+    "n_gt": 20,
+    "n_pred": 28,
+    "liu_tp": 0,
+    "liu_fp": 28,
+    "liu_fn": 20,
+    "fm_matches": 0,
+    "merges": 0,
+    "merged_gt_lines": 0,
+    "splits": 2,
+    "pix_tp": 241350,
+    "pix_fp": 16413,
+    "pix_fn": 345784
+   },
+   "metric/line-iou": 0.0,
+   "metric/detection-rate": 0.0,
+   "metric/recognition-accuracy": 0.0,
+   "metric/line-f-measure": 0.0,
+   "metric/pixel-iou": 0.39988600722064727,
+   "cbad": {
+    "P": 0.695,
+    "R": 0.9504,
+    "F": 0.8028
+   },
+   "metric/cbad-baseline-p": 0.695,
+   "metric/cbad-baseline-r": 0.9504,
+   "metric/cbad-baseline-f": 0.8028
+  },
+  "book_03_page_019": {
+   "n_gt": 22,
+   "n_pred": 26,
+   "pred_missing": false,
+   "pred_baselines_derived": 26,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.7539,
+    "R": 0.8732,
+    "F": 0.8092
+   },
+   "metric/cbad-baseline-p": 0.7539,
+   "metric/cbad-baseline-r": 0.8732,
+   "metric/cbad-baseline-f": 0.8092
+  },
+  "book_03_page_020": {
+   "n_gt": 24,
+   "n_pred": 25,
+   "pred_missing": false,
+   "pred_baselines_derived": 25,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.8573,
+    "R": 0.8816,
+    "F": 0.8693
+   },
+   "metric/cbad-baseline-p": 0.8573,
+   "metric/cbad-baseline-r": 0.8816,
+   "metric/cbad-baseline-f": 0.8693
+  },
+  "book_03_page_021": {
+   "n_gt": 25,
+   "n_pred": 30,
+   "pred_missing": false,
+   "pred_baselines_derived": 30,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.7441,
+    "R": 0.8315,
+    "F": 0.7854
+   },
+   "metric/cbad-baseline-p": 0.7441,
+   "metric/cbad-baseline-r": 0.8315,
+   "metric/cbad-baseline-f": 0.7854
+  },
+  "book_03_page_022": {
+   "n_gt": 22,
+   "n_pred": 23,
+   "pred_missing": false,
+   "pred_baselines_derived": 23,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.9342,
+    "R": 0.9593,
+    "F": 0.9466
+   },
+   "metric/cbad-baseline-p": 0.9342,
+   "metric/cbad-baseline-r": 0.9593,
+   "metric/cbad-baseline-f": 0.9466
+  },
+  "book_03_page_023": {
+   "n_gt": 25,
+   "n_pred": 29,
+   "pred_missing": false,
+   "pred_baselines_derived": 29,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.7985,
+    "R": 0.9073,
+    "F": 0.8494
+   },
+   "metric/cbad-baseline-p": 0.7985,
+   "metric/cbad-baseline-r": 0.9073,
+   "metric/cbad-baseline-f": 0.8494
+  },
+  "book_03_page_024": {
+   "n_gt": 22,
+   "n_pred": 26,
+   "pred_missing": false,
+   "pred_baselines_derived": 26,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.798,
+    "R": 0.9204,
+    "F": 0.8548
+   },
+   "metric/cbad-baseline-p": 0.798,
+   "metric/cbad-baseline-r": 0.9204,
+   "metric/cbad-baseline-f": 0.8548
+  },
+  "book_03_page_025": {
+   "n_gt": 23,
+   "n_pred": 28,
+   "pred_missing": false,
+   "pred_baselines_derived": 28,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.7643,
+    "R": 0.8913,
+    "F": 0.8229
+   },
+   "metric/cbad-baseline-p": 0.7643,
+   "metric/cbad-baseline-r": 0.8913,
+   "metric/cbad-baseline-f": 0.8229
+  },
+  "book_03_page_026": {
+   "n_gt": 22,
+   "n_pred": 26,
+   "pred_missing": false,
+   "pred_baselines_derived": 26,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.8372,
+    "R": 0.9626,
+    "F": 0.8956
+   },
+   "metric/cbad-baseline-p": 0.8372,
+   "metric/cbad-baseline-r": 0.9626,
+   "metric/cbad-baseline-f": 0.8956
+  },
+  "book_03_page_027": {
+   "n_gt": 22,
+   "n_pred": 32,
+   "pred_missing": false,
+   "pred_baselines_derived": 32,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.6635,
+    "R": 0.9263,
+    "F": 0.7732
+   },
+   "metric/cbad-baseline-p": 0.6635,
+   "metric/cbad-baseline-r": 0.9263,
+   "metric/cbad-baseline-f": 0.7732
+  },
+  "book_03_page_028": {
+   "n_gt": 21,
+   "n_pred": 22,
+   "pred_missing": false,
+   "pred_baselines_derived": 22,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.9406,
+    "R": 0.9594,
+    "F": 0.9499
+   },
+   "metric/cbad-baseline-p": 0.9406,
+   "metric/cbad-baseline-r": 0.9594,
+   "metric/cbad-baseline-f": 0.9499
+  },
+  "book_03_page_029": {
+   "n_gt": 22,
+   "n_pred": 32,
+   "pred_missing": false,
+   "pred_baselines_derived": 32,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.6324,
+    "R": 0.901,
+    "F": 0.7432
+   },
+   "metric/cbad-baseline-p": 0.6324,
+   "metric/cbad-baseline-r": 0.901,
+   "metric/cbad-baseline-f": 0.7432
+  },
+  "book_03_page_030": {
+   "n_gt": 23,
+   "n_pred": 24,
+   "pred_missing": false,
+   "pred_baselines_derived": 24,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.824,
+    "R": 0.8561,
+    "F": 0.8398
+   },
+   "metric/cbad-baseline-p": 0.824,
+   "metric/cbad-baseline-r": 0.8561,
+   "metric/cbad-baseline-f": 0.8398
+  },
+  "book_03_page_031": {
+   "n_gt": 22,
+   "n_pred": 25,
+   "pred_missing": false,
+   "pred_baselines_derived": 25,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.8242,
+    "R": 0.9224,
+    "F": 0.8706
+   },
+   "metric/cbad-baseline-p": 0.8242,
+   "metric/cbad-baseline-r": 0.9224,
+   "metric/cbad-baseline-f": 0.8706
+  },
+  "book_03_page_032": {
+   "n_gt": 21,
+   "n_pred": 23,
+   "pred_missing": false,
+   "pred_baselines_derived": 23,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": false,
+   "poly": {
+    "n_gt": 21,
+    "n_pred": 23,
+    "liu_tp": 1,
+    "liu_fp": 22,
+    "liu_fn": 20,
+    "fm_matches": 0,
+    "merges": 0,
+    "merged_gt_lines": 0,
+    "splits": 1,
+    "pix_tp": 295956,
+    "pix_fp": 9523,
+    "pix_fn": 307344
+   },
+   "metric/line-iou": 0.023255813953488372,
+   "metric/detection-rate": 0.0,
+   "metric/recognition-accuracy": 0.0,
+   "metric/line-f-measure": 0.0,
+   "metric/pixel-iou": 0.48293879309360127,
+   "cbad": {
+    "P": 0.8993,
+    "R": 0.9733,
+    "F": 0.9348
+   },
+   "metric/cbad-baseline-p": 0.8993,
+   "metric/cbad-baseline-r": 0.9733,
+   "metric/cbad-baseline-f": 0.9348
+  },
+  "book_03_page_033": {
+   "n_gt": 23,
+   "n_pred": 27,
+   "pred_missing": false,
+   "pred_baselines_derived": 27,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.7805,
+    "R": 0.8887,
+    "F": 0.8311
+   },
+   "metric/cbad-baseline-p": 0.7805,
+   "metric/cbad-baseline-r": 0.8887,
+   "metric/cbad-baseline-f": 0.8311
+  },
+  "book_03_page_034": {
+   "n_gt": 22,
+   "n_pred": 26,
+   "pred_missing": false,
+   "pred_baselines_derived": 26,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.8021,
+    "R": 0.9376,
+    "F": 0.8646
+   },
+   "metric/cbad-baseline-p": 0.8021,
+   "metric/cbad-baseline-r": 0.9376,
+   "metric/cbad-baseline-f": 0.8646
+  },
+  "book_03_page_035": {
+   "n_gt": 24,
+   "n_pred": 30,
+   "pred_missing": false,
+   "pred_baselines_derived": 30,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.7637,
+    "R": 0.9027,
+    "F": 0.8274
+   },
+   "metric/cbad-baseline-p": 0.7637,
+   "metric/cbad-baseline-r": 0.9027,
+   "metric/cbad-baseline-f": 0.8274
+  },
+  "book_03_page_036": {
+   "n_gt": 21,
+   "n_pred": 24,
+   "pred_missing": false,
+   "pred_baselines_derived": 24,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": false,
+   "poly": {
+    "n_gt": 21,
+    "n_pred": 24,
+    "liu_tp": 1,
+    "liu_fp": 23,
+    "liu_fn": 20,
+    "fm_matches": 0,
+    "merges": 0,
+    "merged_gt_lines": 0,
+    "splits": 0,
+    "pix_tp": 270864,
+    "pix_fp": 11725,
+    "pix_fn": 331961
+   },
+   "metric/line-iou": 0.022727272727272728,
+   "metric/detection-rate": 0.0,
+   "metric/recognition-accuracy": 0.0,
+   "metric/line-f-measure": 0.0,
+   "metric/pixel-iou": 0.44075176958750306,
+   "cbad": {
+    "P": 0.8586,
+    "R": 0.9753,
+    "F": 0.9132
+   },
+   "metric/cbad-baseline-p": 0.8586,
+   "metric/cbad-baseline-r": 0.9753,
+   "metric/cbad-baseline-f": 0.9132
+  },
+  "book_03_page_037": {
+   "n_gt": 25,
+   "n_pred": 21,
+   "pred_missing": false,
+   "pred_baselines_derived": 21,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.7498,
+    "R": 0.6196,
+    "F": 0.6785
+   },
+   "metric/cbad-baseline-p": 0.7498,
+   "metric/cbad-baseline-r": 0.6196,
+   "metric/cbad-baseline-f": 0.6785
+  },
+  "book_03_page_038": {
+   "n_gt": 22,
+   "n_pred": 27,
+   "pred_missing": false,
+   "pred_baselines_derived": 27,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.8058,
+    "R": 0.9613,
+    "F": 0.8767
+   },
+   "metric/cbad-baseline-p": 0.8058,
+   "metric/cbad-baseline-r": 0.9613,
+   "metric/cbad-baseline-f": 0.8767
+  },
+  "book_03_page_039": {
+   "n_gt": 22,
+   "n_pred": 17,
+   "pred_missing": false,
+   "pred_baselines_derived": 17,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.8857,
+    "R": 0.6768,
+    "F": 0.7673
+   },
+   "metric/cbad-baseline-p": 0.8857,
+   "metric/cbad-baseline-r": 0.6768,
+   "metric/cbad-baseline-f": 0.7673
+  },
+  "book_03_page_040": {
+   "n_gt": 21,
+   "n_pred": 27,
+   "pred_missing": false,
+   "pred_baselines_derived": 27,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": false,
+   "poly": {
+    "n_gt": 21,
+    "n_pred": 27,
+    "liu_tp": 0,
+    "liu_fp": 27,
+    "liu_fn": 21,
+    "fm_matches": 0,
+    "merges": 0,
+    "merged_gt_lines": 0,
+    "splits": 0,
+    "pix_tp": 301870,
+    "pix_fp": 11213,
+    "pix_fn": 301623
+   },
+   "metric/line-iou": 0.0,
+   "metric/detection-rate": 0.0,
+   "metric/recognition-accuracy": 0.0,
+   "metric/line-f-measure": 0.0,
+   "metric/pixel-iou": 0.4910802887884615,
+   "cbad": {
+    "P": 0.768,
+    "R": 0.9834,
+    "F": 0.8625
+   },
+   "metric/cbad-baseline-p": 0.768,
+   "metric/cbad-baseline-r": 0.9834,
+   "metric/cbad-baseline-f": 0.8625
+  },
+  "book_03_page_041": {
+   "n_gt": 22,
+   "n_pred": 19,
+   "pred_missing": false,
+   "pred_baselines_derived": 19,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.9438,
+    "R": 0.8102,
+    "F": 0.8719
+   },
+   "metric/cbad-baseline-p": 0.9438,
+   "metric/cbad-baseline-r": 0.8102,
+   "metric/cbad-baseline-f": 0.8719
+  },
+  "book_03_page_042": {
+   "n_gt": 21,
+   "n_pred": 25,
+   "pred_missing": false,
+   "pred_baselines_derived": 25,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": false,
+   "poly": {
+    "n_gt": 21,
+    "n_pred": 25,
+    "liu_tp": 0,
+    "liu_fp": 25,
+    "liu_fn": 21,
+    "fm_matches": 0,
+    "merges": 0,
+    "merged_gt_lines": 0,
+    "splits": 1,
+    "pix_tp": 262003,
+    "pix_fp": 5667,
+    "pix_fn": 342939
+   },
+   "metric/line-iou": 0.0,
+   "metric/detection-rate": 0.0,
+   "metric/recognition-accuracy": 0.0,
+   "metric/line-f-measure": 0.0,
+   "metric/pixel-iou": 0.4290847334382559,
+   "cbad": {
+    "P": 0.8265,
+    "R": 0.9715,
+    "F": 0.8931
+   },
+   "metric/cbad-baseline-p": 0.8265,
+   "metric/cbad-baseline-r": 0.9715,
+   "metric/cbad-baseline-f": 0.8931
+  },
+  "book_03_page_043": {
+   "n_gt": 22,
+   "n_pred": 29,
+   "pred_missing": false,
+   "pred_baselines_derived": 29,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.7075,
+    "R": 0.9059,
+    "F": 0.7945
+   },
+   "metric/cbad-baseline-p": 0.7075,
+   "metric/cbad-baseline-r": 0.9059,
+   "metric/cbad-baseline-f": 0.7945
+  },
+  "book_03_page_044": {
+   "n_gt": 21,
+   "n_pred": 27,
+   "pred_missing": false,
+   "pred_baselines_derived": 27,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": false,
+   "poly": {
+    "n_gt": 21,
+    "n_pred": 27,
+    "liu_tp": 0,
+    "liu_fp": 27,
+    "liu_fn": 21,
+    "fm_matches": 0,
+    "merges": 0,
+    "merged_gt_lines": 0,
+    "splits": 1,
+    "pix_tp": 252965,
+    "pix_fp": 6333,
+    "pix_fn": 352846
+   },
+   "metric/line-iou": 0.0,
+   "metric/detection-rate": 0.0,
+   "metric/recognition-accuracy": 0.0,
+   "metric/line-f-measure": 0.0,
+   "metric/pixel-iou": 0.413244269322251,
+   "cbad": {
+    "P": 0.7744,
+    "R": 0.9787,
+    "F": 0.8646
+   },
+   "metric/cbad-baseline-p": 0.7744,
+   "metric/cbad-baseline-r": 0.9787,
+   "metric/cbad-baseline-f": 0.8646
+  },
+  "book_03_page_045": {
+   "n_gt": 24,
+   "n_pred": 33,
+   "pred_missing": false,
+   "pred_baselines_derived": 33,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.6688,
+    "R": 0.8667,
+    "F": 0.755
+   },
+   "metric/cbad-baseline-p": 0.6688,
+   "metric/cbad-baseline-r": 0.8667,
+   "metric/cbad-baseline-f": 0.755
+  },
+  "book_03_page_046": {
+   "n_gt": 21,
+   "n_pred": 26,
+   "pred_missing": false,
+   "pred_baselines_derived": 26,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": false,
+   "poly": {
+    "n_gt": 21,
+    "n_pred": 26,
+    "liu_tp": 0,
+    "liu_fp": 26,
+    "liu_fn": 21,
+    "fm_matches": 0,
+    "merges": 0,
+    "merged_gt_lines": 0,
+    "splits": 1,
+    "pix_tp": 304489,
+    "pix_fp": 7018,
+    "pix_fn": 292926
+   },
+   "metric/line-iou": 0.0,
+   "metric/detection-rate": 0.0,
+   "metric/recognition-accuracy": 0.0,
+   "metric/line-f-measure": 0.0,
+   "metric/pixel-iou": 0.5037597219212054,
+   "cbad": {
+    "P": 0.7955,
+    "R": 0.9712,
+    "F": 0.8746
+   },
+   "metric/cbad-baseline-p": 0.7955,
+   "metric/cbad-baseline-r": 0.9712,
+   "metric/cbad-baseline-f": 0.8746
+  },
+  "book_03_page_047": {
+   "n_gt": 22,
+   "n_pred": 30,
+   "pred_missing": false,
+   "pred_baselines_derived": 30,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.694,
+    "R": 0.9256,
+    "F": 0.7932
+   },
+   "metric/cbad-baseline-p": 0.694,
+   "metric/cbad-baseline-r": 0.9256,
+   "metric/cbad-baseline-f": 0.7932
+  },
+  "book_03_page_048": {
+   "n_gt": 21,
+   "n_pred": 23,
+   "pred_missing": false,
+   "pred_baselines_derived": 23,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": false,
+   "poly": {
+    "n_gt": 21,
+    "n_pred": 23,
+    "liu_tp": 0,
+    "liu_fp": 23,
+    "liu_fn": 21,
+    "fm_matches": 0,
+    "merges": 0,
+    "merged_gt_lines": 0,
+    "splits": 1,
+    "pix_tp": 269116,
+    "pix_fp": 5049,
+    "pix_fn": 336582
+   },
+   "metric/line-iou": 0.0,
+   "metric/detection-rate": 0.0,
+   "metric/recognition-accuracy": 0.0,
+   "metric/line-f-measure": 0.0,
+   "metric/pixel-iou": 0.4406341742161648,
+   "cbad": {
+    "P": 0.907,
+    "R": 0.98,
+    "F": 0.9421
+   },
+   "metric/cbad-baseline-p": 0.907,
+   "metric/cbad-baseline-r": 0.98,
+   "metric/cbad-baseline-f": 0.9421
+  },
+  "book_03_page_049": {
+   "n_gt": 22,
+   "n_pred": 23,
+   "pred_missing": false,
+   "pred_baselines_derived": 23,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.939,
+    "R": 0.93,
+    "F": 0.9345
+   },
+   "metric/cbad-baseline-p": 0.939,
+   "metric/cbad-baseline-r": 0.93,
+   "metric/cbad-baseline-f": 0.9345
+  },
+  "book_03_page_050": {
+   "n_gt": 24,
+   "n_pred": 27,
+   "pred_missing": false,
+   "pred_baselines_derived": 27,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.6719,
+    "R": 0.7186,
+    "F": 0.6945
+   },
+   "metric/cbad-baseline-p": 0.6719,
+   "metric/cbad-baseline-r": 0.7186,
+   "metric/cbad-baseline-f": 0.6945
+  },
+  "book_03_page_051": {
+   "n_gt": 23,
+   "n_pred": 26,
+   "pred_missing": false,
+   "pred_baselines_derived": 26,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.871,
+    "R": 0.9633,
+    "F": 0.9148
+   },
+   "metric/cbad-baseline-p": 0.871,
+   "metric/cbad-baseline-r": 0.9633,
+   "metric/cbad-baseline-f": 0.9148
+  },
+  "book_03_page_052": {
+   "n_gt": 22,
+   "n_pred": 23,
+   "pred_missing": false,
+   "pred_baselines_derived": 23,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.9,
+    "R": 0.9266,
+    "F": 0.9131
+   },
+   "metric/cbad-baseline-p": 0.9,
+   "metric/cbad-baseline-r": 0.9266,
+   "metric/cbad-baseline-f": 0.9131
+  },
+  "book_03_page_053": {
+   "n_gt": 23,
+   "n_pred": 25,
+   "pred_missing": false,
+   "pred_baselines_derived": 25,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.8531,
+    "R": 0.8996,
+    "F": 0.8758
+   },
+   "metric/cbad-baseline-p": 0.8531,
+   "metric/cbad-baseline-r": 0.8996,
+   "metric/cbad-baseline-f": 0.8758
+  },
+  "book_03_page_054": {
+   "n_gt": 22,
+   "n_pred": 24,
+   "pred_missing": false,
+   "pred_baselines_derived": 24,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.8673,
+    "R": 0.9268,
+    "F": 0.8961
+   },
+   "metric/cbad-baseline-p": 0.8673,
+   "metric/cbad-baseline-r": 0.9268,
+   "metric/cbad-baseline-f": 0.8961
+  },
+  "book_03_page_055": {
+   "n_gt": 22,
+   "n_pred": 30,
+   "pred_missing": false,
+   "pred_baselines_derived": 30,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.69,
+    "R": 0.9164,
+    "F": 0.7873
+   },
+   "metric/cbad-baseline-p": 0.69,
+   "metric/cbad-baseline-r": 0.9164,
+   "metric/cbad-baseline-f": 0.7873
+  },
+  "book_03_page_056": {
+   "n_gt": 22,
+   "n_pred": 26,
+   "pred_missing": false,
+   "pred_baselines_derived": 26,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.8296,
+    "R": 0.9307,
+    "F": 0.8773
+   },
+   "metric/cbad-baseline-p": 0.8296,
+   "metric/cbad-baseline-r": 0.9307,
+   "metric/cbad-baseline-f": 0.8773
+  },
+  "book_03_page_057": {
+   "n_gt": 23,
+   "n_pred": 23,
+   "pred_missing": false,
+   "pred_baselines_derived": 23,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.9049,
+    "R": 0.887,
+    "F": 0.8959
+   },
+   "metric/cbad-baseline-p": 0.9049,
+   "metric/cbad-baseline-r": 0.887,
+   "metric/cbad-baseline-f": 0.8959
+  },
+  "book_03_page_058": {
+   "n_gt": 22,
+   "n_pred": 25,
+   "pred_missing": false,
+   "pred_baselines_derived": 25,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.8789,
+    "R": 0.9852,
+    "F": 0.929
+   },
+   "metric/cbad-baseline-p": 0.8789,
+   "metric/cbad-baseline-r": 0.9852,
+   "metric/cbad-baseline-f": 0.929
+  },
+  "book_03_page_059": {
+   "n_gt": 21,
+   "n_pred": 21,
+   "pred_missing": false,
+   "pred_baselines_derived": 21,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.9902,
+    "R": 0.9803,
+    "F": 0.9853
+   },
+   "metric/cbad-baseline-p": 0.9902,
+   "metric/cbad-baseline-r": 0.9803,
+   "metric/cbad-baseline-f": 0.9853
+  },
+  "book_03_page_060": {
+   "n_gt": 21,
+   "n_pred": 27,
+   "pred_missing": false,
+   "pred_baselines_derived": 27,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.7656,
+    "R": 0.9682,
+    "F": 0.855
+   },
+   "metric/cbad-baseline-p": 0.7656,
+   "metric/cbad-baseline-r": 0.9682,
+   "metric/cbad-baseline-f": 0.855
+  },
+  "book_03_page_061": {
+   "n_gt": 24,
+   "n_pred": 20,
+   "pred_missing": false,
+   "pred_baselines_derived": 20,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.9751,
+    "R": 0.7973,
+    "F": 0.8773
+   },
+   "metric/cbad-baseline-p": 0.9751,
+   "metric/cbad-baseline-r": 0.7973,
+   "metric/cbad-baseline-f": 0.8773
+  },
+  "book_03_page_062": {
+   "n_gt": 21,
+   "n_pred": 24,
+   "pred_missing": false,
+   "pred_baselines_derived": 24,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": false,
+   "poly": {
+    "n_gt": 21,
+    "n_pred": 24,
+    "liu_tp": 0,
+    "liu_fp": 24,
+    "liu_fn": 21,
+    "fm_matches": 0,
+    "merges": 0,
+    "merged_gt_lines": 0,
+    "splits": 1,
+    "pix_tp": 252828,
+    "pix_fp": 5978,
+    "pix_fn": 350807
+   },
+   "metric/line-iou": 0.0,
+   "metric/detection-rate": 0.0,
+   "metric/recognition-accuracy": 0.0,
+   "metric/line-f-measure": 0.0,
+   "metric/pixel-iou": 0.41473525006848605,
+   "cbad": {
+    "P": 0.8628,
+    "R": 0.9668,
+    "F": 0.9119
+   },
+   "metric/cbad-baseline-p": 0.8628,
+   "metric/cbad-baseline-r": 0.9668,
+   "metric/cbad-baseline-f": 0.9119
+  },
+  "book_03_page_063": {
+   "n_gt": 23,
+   "n_pred": 27,
+   "pred_missing": false,
+   "pred_baselines_derived": 27,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.7694,
+    "R": 0.8821,
+    "F": 0.8219
+   },
+   "metric/cbad-baseline-p": 0.7694,
+   "metric/cbad-baseline-r": 0.8821,
+   "metric/cbad-baseline-f": 0.8219
+  },
+  "book_03_page_064": {
+   "n_gt": 23,
+   "n_pred": 31,
+   "pred_missing": false,
+   "pred_baselines_derived": 31,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.717,
+    "R": 0.9545,
+    "F": 0.8189
+   },
+   "metric/cbad-baseline-p": 0.717,
+   "metric/cbad-baseline-r": 0.9545,
+   "metric/cbad-baseline-f": 0.8189
+  },
+  "book_03_page_071": {
+   "n_gt": 22,
+   "n_pred": 24,
+   "pred_missing": false,
+   "pred_baselines_derived": 24,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.8997,
+    "R": 0.9584,
+    "F": 0.9281
+   },
+   "metric/cbad-baseline-p": 0.8997,
+   "metric/cbad-baseline-r": 0.9584,
+   "metric/cbad-baseline-f": 0.9281
+  },
+  "book_03_page_072": {
+   "n_gt": 22,
+   "n_pred": 27,
+   "pred_missing": false,
+   "pred_baselines_derived": 27,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.7227,
+    "R": 0.8669,
+    "F": 0.7882
+   },
+   "metric/cbad-baseline-p": 0.7227,
+   "metric/cbad-baseline-r": 0.8669,
+   "metric/cbad-baseline-f": 0.7882
+  },
+  "book_03_page_073": {
+   "n_gt": 24,
+   "n_pred": 29,
+   "pred_missing": false,
+   "pred_baselines_derived": 29,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.8157,
+    "R": 0.938,
+    "F": 0.8726
+   },
+   "metric/cbad-baseline-p": 0.8157,
+   "metric/cbad-baseline-r": 0.938,
+   "metric/cbad-baseline-f": 0.8726
+  },
+  "book_03_page_074": {
+   "n_gt": 21,
+   "n_pred": 30,
+   "pred_missing": false,
+   "pred_baselines_derived": 30,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.6875,
+    "R": 0.9738,
+    "F": 0.806
+   },
+   "metric/cbad-baseline-p": 0.6875,
+   "metric/cbad-baseline-r": 0.9738,
+   "metric/cbad-baseline-f": 0.806
+  },
+  "book_03_page_075": {
+   "n_gt": 26,
+   "n_pred": 28,
+   "pred_missing": false,
+   "pred_baselines_derived": 28,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.8786,
+    "R": 0.9028,
+    "F": 0.8905
+   },
+   "metric/cbad-baseline-p": 0.8786,
+   "metric/cbad-baseline-r": 0.9028,
+   "metric/cbad-baseline-f": 0.8905
+  },
+  "book_03_page_076": {
+   "n_gt": 23,
+   "n_pred": 38,
+   "pred_missing": false,
+   "pred_baselines_derived": 38,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.5281,
+    "R": 0.8462,
+    "F": 0.6503
+   },
+   "metric/cbad-baseline-p": 0.5281,
+   "metric/cbad-baseline-r": 0.8462,
+   "metric/cbad-baseline-f": 0.6503
+  },
+  "book_03_page_077": {
+   "n_gt": 23,
+   "n_pred": 31,
+   "pred_missing": false,
+   "pred_baselines_derived": 31,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.7199,
+    "R": 0.9264,
+    "F": 0.8102
+   },
+   "metric/cbad-baseline-p": 0.7199,
+   "metric/cbad-baseline-r": 0.9264,
+   "metric/cbad-baseline-f": 0.8102
+  },
+  "book_03_page_078": {
+   "n_gt": 22,
+   "n_pred": 25,
+   "pred_missing": false,
+   "pred_baselines_derived": 25,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.8155,
+    "R": 0.943,
+    "F": 0.8746
+   },
+   "metric/cbad-baseline-p": 0.8155,
+   "metric/cbad-baseline-r": 0.943,
+   "metric/cbad-baseline-f": 0.8746
+  },
+  "book_03_page_081": {
+   "n_gt": 25,
+   "n_pred": 27,
+   "pred_missing": false,
+   "pred_baselines_derived": 27,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.8229,
+    "R": 0.8963,
+    "F": 0.858
+   },
+   "metric/cbad-baseline-p": 0.8229,
+   "metric/cbad-baseline-r": 0.8963,
+   "metric/cbad-baseline-f": 0.858
+  },
+  "book_03_page_082": {
+   "n_gt": 21,
+   "n_pred": 28,
+   "pred_missing": false,
+   "pred_baselines_derived": 28,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.7255,
+    "R": 0.9555,
+    "F": 0.8248
+   },
+   "metric/cbad-baseline-p": 0.7255,
+   "metric/cbad-baseline-r": 0.9555,
+   "metric/cbad-baseline-f": 0.8248
+  },
+  "book_03_page_083": {
+   "n_gt": 23,
+   "n_pred": 31,
+   "pred_missing": false,
+   "pred_baselines_derived": 31,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.6534,
+    "R": 0.896,
+    "F": 0.7557
+   },
+   "metric/cbad-baseline-p": 0.6534,
+   "metric/cbad-baseline-r": 0.896,
+   "metric/cbad-baseline-f": 0.7557
+  },
+  "book_03_page_084": {
+   "n_gt": 23,
+   "n_pred": 27,
+   "pred_missing": false,
+   "pred_baselines_derived": 27,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.8192,
+    "R": 0.9307,
+    "F": 0.8714
+   },
+   "metric/cbad-baseline-p": 0.8192,
+   "metric/cbad-baseline-r": 0.9307,
+   "metric/cbad-baseline-f": 0.8714
+  },
+  "book_03_page_085": {
+   "n_gt": 21,
+   "n_pred": 25,
+   "pred_missing": false,
+   "pred_baselines_derived": 25,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.811,
+    "R": 0.9519,
+    "F": 0.8758
+   },
+   "metric/cbad-baseline-p": 0.811,
+   "metric/cbad-baseline-r": 0.9519,
+   "metric/cbad-baseline-f": 0.8758
+  },
+  "book_03_page_086": {
+   "n_gt": 21,
+   "n_pred": 25,
+   "pred_missing": false,
+   "pred_baselines_derived": 25,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.8153,
+    "R": 0.9467,
+    "F": 0.8761
+   },
+   "metric/cbad-baseline-p": 0.8153,
+   "metric/cbad-baseline-r": 0.9467,
+   "metric/cbad-baseline-f": 0.8761
+  },
+  "book_03_page_087": {
+   "n_gt": 22,
+   "n_pred": 25,
+   "pred_missing": false,
+   "pred_baselines_derived": 25,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.8386,
+    "R": 0.8948,
+    "F": 0.8658
+   },
+   "metric/cbad-baseline-p": 0.8386,
+   "metric/cbad-baseline-r": 0.8948,
+   "metric/cbad-baseline-f": 0.8658
+  },
+  "book_03_page_088": {
+   "n_gt": 24,
+   "n_pred": 27,
+   "pred_missing": false,
+   "pred_baselines_derived": 27,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.8155,
+    "R": 0.9069,
+    "F": 0.8588
+   },
+   "metric/cbad-baseline-p": 0.8155,
+   "metric/cbad-baseline-r": 0.9069,
+   "metric/cbad-baseline-f": 0.8588
+  },
+  "book_03_page_089": {
+   "n_gt": 22,
+   "n_pred": 23,
+   "pred_missing": false,
+   "pred_baselines_derived": 23,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.8927,
+    "R": 0.9009,
+    "F": 0.8968
+   },
+   "metric/cbad-baseline-p": 0.8927,
+   "metric/cbad-baseline-r": 0.9009,
+   "metric/cbad-baseline-f": 0.8968
+  },
+  "book_03_page_090": {
+   "n_gt": 23,
+   "n_pred": 24,
+   "pred_missing": false,
+   "pred_baselines_derived": 24,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.8803,
+    "R": 0.9008,
+    "F": 0.8904
+   },
+   "metric/cbad-baseline-p": 0.8803,
+   "metric/cbad-baseline-r": 0.9008,
+   "metric/cbad-baseline-f": 0.8904
+  },
+  "book_03_page_091": {
+   "n_gt": 23,
+   "n_pred": 23,
+   "pred_missing": false,
+   "pred_baselines_derived": 23,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.9686,
+    "R": 0.9345,
+    "F": 0.9513
+   },
+   "metric/cbad-baseline-p": 0.9686,
+   "metric/cbad-baseline-r": 0.9345,
+   "metric/cbad-baseline-f": 0.9513
+  },
+  "book_03_page_092": {
+   "n_gt": 22,
+   "n_pred": 24,
+   "pred_missing": false,
+   "pred_baselines_derived": 24,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.861,
+    "R": 0.9212,
+    "F": 0.8901
+   },
+   "metric/cbad-baseline-p": 0.861,
+   "metric/cbad-baseline-r": 0.9212,
+   "metric/cbad-baseline-f": 0.8901
+  },
+  "book_03_page_093": {
+   "n_gt": 24,
+   "n_pred": 25,
+   "pred_missing": false,
+   "pred_baselines_derived": 25,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.8887,
+    "R": 0.8902,
+    "F": 0.8894
+   },
+   "metric/cbad-baseline-p": 0.8887,
+   "metric/cbad-baseline-r": 0.8902,
+   "metric/cbad-baseline-f": 0.8894
+  },
+  "book_03_page_094": {
+   "n_gt": 21,
+   "n_pred": 24,
+   "pred_missing": false,
+   "pred_baselines_derived": 24,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": false,
+   "poly": {
+    "n_gt": 21,
+    "n_pred": 24,
+    "liu_tp": 0,
+    "liu_fp": 24,
+    "liu_fn": 21,
+    "fm_matches": 0,
+    "merges": 0,
+    "merged_gt_lines": 0,
+    "splits": 0,
+    "pix_tp": 260447,
+    "pix_fp": 2127,
+    "pix_fn": 340963
+   },
+   "metric/line-iou": 0.0,
+   "metric/detection-rate": 0.0,
+   "metric/recognition-accuracy": 0.0,
+   "metric/line-f-measure": 0.0,
+   "metric/pixel-iou": 0.43153443782237044,
+   "cbad": {
+    "P": 0.8565,
+    "R": 0.9645,
+    "F": 0.9073
+   },
+   "metric/cbad-baseline-p": 0.8565,
+   "metric/cbad-baseline-r": 0.9645,
+   "metric/cbad-baseline-f": 0.9073
+  },
+  "book_03_page_095": {
+   "n_gt": 22,
+   "n_pred": 27,
+   "pred_missing": false,
+   "pred_baselines_derived": 27,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.7575,
+    "R": 0.9129,
+    "F": 0.828
+   },
+   "metric/cbad-baseline-p": 0.7575,
+   "metric/cbad-baseline-r": 0.9129,
+   "metric/cbad-baseline-f": 0.828
+  },
+  "book_03_page_096": {
+   "n_gt": 23,
+   "n_pred": 22,
+   "pred_missing": false,
+   "pred_baselines_derived": 22,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.9818,
+    "R": 0.9082,
+    "F": 0.9435
+   },
+   "metric/cbad-baseline-p": 0.9818,
+   "metric/cbad-baseline-r": 0.9082,
+   "metric/cbad-baseline-f": 0.9435
+  },
+  "book_03_page_097": {
+   "n_gt": 23,
+   "n_pred": 29,
+   "pred_missing": false,
+   "pred_baselines_derived": 29,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.7655,
+    "R": 0.9153,
+    "F": 0.8337
+   },
+   "metric/cbad-baseline-p": 0.7655,
+   "metric/cbad-baseline-r": 0.9153,
+   "metric/cbad-baseline-f": 0.8337
+  },
+  "book_03_page_098": {
+   "n_gt": 21,
+   "n_pred": 24,
+   "pred_missing": false,
+   "pred_baselines_derived": 24,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.8434,
+    "R": 0.9348,
+    "F": 0.8868
+   },
+   "metric/cbad-baseline-p": 0.8434,
+   "metric/cbad-baseline-r": 0.9348,
+   "metric/cbad-baseline-f": 0.8868
+  },
+  "book_03_page_099": {
+   "n_gt": 22,
+   "n_pred": 24,
+   "pred_missing": false,
+   "pred_baselines_derived": 24,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.844,
+    "R": 0.8871,
+    "F": 0.865
+   },
+   "metric/cbad-baseline-p": 0.844,
+   "metric/cbad-baseline-r": 0.8871,
+   "metric/cbad-baseline-f": 0.865
+  },
+  "book_03_page_100": {
+   "n_gt": 25,
+   "n_pred": 23,
+   "pred_missing": false,
+   "pred_baselines_derived": 23,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.8295,
+    "R": 0.7983,
+    "F": 0.8136
+   },
+   "metric/cbad-baseline-p": 0.8295,
+   "metric/cbad-baseline-r": 0.7983,
+   "metric/cbad-baseline-f": 0.8136
+  },
+  "book_03_page_101": {
+   "n_gt": 21,
+   "n_pred": 25,
+   "pred_missing": false,
+   "pred_baselines_derived": 25,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.8071,
+    "R": 0.9198,
+    "F": 0.8598
+   },
+   "metric/cbad-baseline-p": 0.8071,
+   "metric/cbad-baseline-r": 0.9198,
+   "metric/cbad-baseline-f": 0.8598
+  },
+  "book_03_page_102": {
+   "n_gt": 23,
+   "n_pred": 20,
+   "pred_missing": false,
+   "pred_baselines_derived": 20,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.8629,
+    "R": 0.7631,
+    "F": 0.81
+   },
+   "metric/cbad-baseline-p": 0.8629,
+   "metric/cbad-baseline-r": 0.7631,
+   "metric/cbad-baseline-f": 0.81
+  },
+  "book_03_page_103": {
+   "n_gt": 21,
+   "n_pred": 24,
+   "pred_missing": false,
+   "pred_baselines_derived": 24,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.8427,
+    "R": 0.9192,
+    "F": 0.8793
+   },
+   "metric/cbad-baseline-p": 0.8427,
+   "metric/cbad-baseline-r": 0.9192,
+   "metric/cbad-baseline-f": 0.8793
+  },
+  "book_03_page_104": {
+   "n_gt": 23,
+   "n_pred": 21,
+   "pred_missing": false,
+   "pred_baselines_derived": 21,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.8317,
+    "R": 0.7735,
+    "F": 0.8015
+   },
+   "metric/cbad-baseline-p": 0.8317,
+   "metric/cbad-baseline-r": 0.7735,
+   "metric/cbad-baseline-f": 0.8015
+  },
+  "book_03_page_105": {
+   "n_gt": 22,
+   "n_pred": 37,
+   "pred_missing": false,
+   "pred_baselines_derived": 37,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.5624,
+    "R": 0.9128,
+    "F": 0.696
+   },
+   "metric/cbad-baseline-p": 0.5624,
+   "metric/cbad-baseline-r": 0.9128,
+   "metric/cbad-baseline-f": 0.696
+  },
+  "book_03_page_106": {
+   "n_gt": 21,
+   "n_pred": 23,
+   "pred_missing": false,
+   "pred_baselines_derived": 23,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": false,
+   "poly": {
+    "n_gt": 21,
+    "n_pred": 23,
+    "liu_tp": 0,
+    "liu_fp": 23,
+    "liu_fn": 21,
+    "fm_matches": 0,
+    "merges": 0,
+    "merged_gt_lines": 0,
+    "splits": 1,
+    "pix_tp": 299794,
+    "pix_fp": 1423,
+    "pix_fn": 315703
+   },
+   "metric/line-iou": 0.0,
+   "metric/detection-rate": 0.0,
+   "metric/recognition-accuracy": 0.0,
+   "metric/line-f-measure": 0.0,
+   "metric/pixel-iou": 0.48595279776956496,
+   "cbad": {
+    "P": 0.8961,
+    "R": 0.9653,
+    "F": 0.9294
+   },
+   "metric/cbad-baseline-p": 0.8961,
+   "metric/cbad-baseline-r": 0.9653,
+   "metric/cbad-baseline-f": 0.9294
+  },
+  "book_03_page_107": {
+   "n_gt": 21,
+   "n_pred": 25,
+   "pred_missing": false,
+   "pred_baselines_derived": 25,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.8109,
+    "R": 0.9414,
+    "F": 0.8713
+   },
+   "metric/cbad-baseline-p": 0.8109,
+   "metric/cbad-baseline-r": 0.9414,
+   "metric/cbad-baseline-f": 0.8713
+  },
+  "book_03_page_108": {
+   "n_gt": 21,
+   "n_pred": 23,
+   "pred_missing": false,
+   "pred_baselines_derived": 23,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": false,
+   "poly": {
+    "n_gt": 21,
+    "n_pred": 23,
+    "liu_tp": 0,
+    "liu_fp": 23,
+    "liu_fn": 21,
+    "fm_matches": 0,
+    "merges": 0,
+    "merged_gt_lines": 0,
+    "splits": 0,
+    "pix_tp": 297885,
+    "pix_fp": 1962,
+    "pix_fn": 319788
+   },
+   "metric/line-iou": 0.0,
+   "metric/detection-rate": 0.0,
+   "metric/recognition-accuracy": 0.0,
+   "metric/line-f-measure": 0.0,
+   "metric/pixel-iou": 0.4807426952964245,
+   "cbad": {
+    "P": 0.8926,
+    "R": 0.9654,
+    "F": 0.9276
+   },
+   "metric/cbad-baseline-p": 0.8926,
+   "metric/cbad-baseline-r": 0.9654,
+   "metric/cbad-baseline-f": 0.9276
+  },
+  "book_03_page_109": {
+   "n_gt": 23,
+   "n_pred": 26,
+   "pred_missing": false,
+   "pred_baselines_derived": 26,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.7914,
+    "R": 0.8803,
+    "F": 0.8335
+   },
+   "metric/cbad-baseline-p": 0.7914,
+   "metric/cbad-baseline-r": 0.8803,
+   "metric/cbad-baseline-f": 0.8335
+  },
+  "book_03_page_110": {
+   "n_gt": 23,
+   "n_pred": 22,
+   "pred_missing": false,
+   "pred_baselines_derived": 22,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.9401,
+    "R": 0.8906,
+    "F": 0.9147
+   },
+   "metric/cbad-baseline-p": 0.9401,
+   "metric/cbad-baseline-r": 0.8906,
+   "metric/cbad-baseline-f": 0.9147
+  },
+  "book_03_page_111": {
+   "n_gt": 23,
+   "n_pred": 26,
+   "pred_missing": false,
+   "pred_baselines_derived": 26,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.8609,
+    "R": 0.9413,
+    "F": 0.8993
+   },
+   "metric/cbad-baseline-p": 0.8609,
+   "metric/cbad-baseline-r": 0.9413,
+   "metric/cbad-baseline-f": 0.8993
+  },
+  "book_03_page_112": {
+   "n_gt": 21,
+   "n_pred": 23,
+   "pred_missing": false,
+   "pred_baselines_derived": 23,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": false,
+   "poly": {
+    "n_gt": 21,
+    "n_pred": 23,
+    "liu_tp": 0,
+    "liu_fp": 23,
+    "liu_fn": 21,
+    "fm_matches": 0,
+    "merges": 0,
+    "merged_gt_lines": 0,
+    "splits": 1,
+    "pix_tp": 244490,
+    "pix_fp": 1781,
+    "pix_fn": 361284
+   },
+   "metric/line-iou": 0.0,
+   "metric/detection-rate": 0.0,
+   "metric/recognition-accuracy": 0.0,
+   "metric/line-f-measure": 0.0,
+   "metric/pixel-iou": 0.40241624215091637,
+   "cbad": {
+    "P": 0.8822,
+    "R": 0.9454,
+    "F": 0.9127
+   },
+   "metric/cbad-baseline-p": 0.8822,
+   "metric/cbad-baseline-r": 0.9454,
+   "metric/cbad-baseline-f": 0.9127
+  },
+  "book_03_page_113": {
+   "n_gt": 22,
+   "n_pred": 35,
+   "pred_missing": false,
+   "pred_baselines_derived": 35,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.5934,
+    "R": 0.8978,
+    "F": 0.7145
+   },
+   "metric/cbad-baseline-p": 0.5934,
+   "metric/cbad-baseline-r": 0.8978,
+   "metric/cbad-baseline-f": 0.7145
+  },
+  "book_03_page_114": {
+   "n_gt": 21,
+   "n_pred": 23,
+   "pred_missing": false,
+   "pred_baselines_derived": 23,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.8766,
+    "R": 0.9293,
+    "F": 0.9022
+   },
+   "metric/cbad-baseline-p": 0.8766,
+   "metric/cbad-baseline-r": 0.9293,
+   "metric/cbad-baseline-f": 0.9022
+  },
+  "book_03_page_115": {
+   "n_gt": 25,
+   "n_pred": 29,
+   "pred_missing": false,
+   "pred_baselines_derived": 29,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.7541,
+    "R": 0.824,
+    "F": 0.7875
+   },
+   "metric/cbad-baseline-p": 0.7541,
+   "metric/cbad-baseline-r": 0.824,
+   "metric/cbad-baseline-f": 0.7875
+  },
+  "book_03_page_116": {
+   "n_gt": 21,
+   "n_pred": 24,
+   "pred_missing": false,
+   "pred_baselines_derived": 24,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": false,
+   "poly": {
+    "n_gt": 21,
+    "n_pred": 24,
+    "liu_tp": 1,
+    "liu_fp": 23,
+    "liu_fn": 20,
+    "fm_matches": 1,
+    "merges": 0,
+    "merged_gt_lines": 0,
+    "splits": 0,
+    "pix_tp": 311626,
+    "pix_fp": 6651,
+    "pix_fn": 310450
+   },
+   "metric/line-iou": 0.022727272727272728,
+   "metric/detection-rate": 0.047619047619047616,
+   "metric/recognition-accuracy": 0.041666666666666664,
+   "metric/line-f-measure": 0.044444444444444446,
+   "metric/pixel-iou": 0.49564596398754945,
+   "cbad": {
+    "P": 0.8464,
+    "R": 0.9577,
+    "F": 0.8986
+   },
+   "metric/cbad-baseline-p": 0.8464,
+   "metric/cbad-baseline-r": 0.9577,
+   "metric/cbad-baseline-f": 0.8986
+  },
+  "book_03_page_117": {
+   "n_gt": 23,
+   "n_pred": 31,
+   "pred_missing": false,
+   "pred_baselines_derived": 31,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.7295,
+    "R": 0.9251,
+    "F": 0.8158
+   },
+   "metric/cbad-baseline-p": 0.7295,
+   "metric/cbad-baseline-r": 0.9251,
+   "metric/cbad-baseline-f": 0.8158
+  },
+  "book_03_page_118": {
+   "n_gt": 22,
+   "n_pred": 27,
+   "pred_missing": false,
+   "pred_baselines_derived": 27,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.6097,
+    "R": 0.7654,
+    "F": 0.6787
+   },
+   "metric/cbad-baseline-p": 0.6097,
+   "metric/cbad-baseline-r": 0.7654,
+   "metric/cbad-baseline-f": 0.6787
+  },
+  "book_03_page_119": {
+   "n_gt": 22,
+   "n_pred": 23,
+   "pred_missing": false,
+   "pred_baselines_derived": 23,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.93,
+    "R": 0.9296,
+    "F": 0.9298
+   },
+   "metric/cbad-baseline-p": 0.93,
+   "metric/cbad-baseline-r": 0.9296,
+   "metric/cbad-baseline-f": 0.9298
+  },
+  "book_03_page_120": {
+   "n_gt": 21,
+   "n_pred": 22,
+   "pred_missing": false,
+   "pred_baselines_derived": 22,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": false,
+   "poly": {
+    "n_gt": 21,
+    "n_pred": 22,
+    "liu_tp": 0,
+    "liu_fp": 22,
+    "liu_fn": 21,
+    "fm_matches": 0,
+    "merges": 0,
+    "merged_gt_lines": 0,
+    "splits": 0,
+    "pix_tp": 311231,
+    "pix_fp": 8156,
+    "pix_fn": 301273
+   },
+   "metric/line-iou": 0.0,
+   "metric/detection-rate": 0.0,
+   "metric/recognition-accuracy": 0.0,
+   "metric/line-f-measure": 0.0,
+   "metric/pixel-iou": 0.501451680469178,
+   "cbad": {
+    "P": 0.9232,
+    "R": 0.9593,
+    "F": 0.9409
+   },
+   "metric/cbad-baseline-p": 0.9232,
+   "metric/cbad-baseline-r": 0.9593,
+   "metric/cbad-baseline-f": 0.9409
+  },
+  "book_03_page_121": {
+   "n_gt": 23,
+   "n_pred": 25,
+   "pred_missing": false,
+   "pred_baselines_derived": 25,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.8365,
+    "R": 0.8528,
+    "F": 0.8446
+   },
+   "metric/cbad-baseline-p": 0.8365,
+   "metric/cbad-baseline-r": 0.8528,
+   "metric/cbad-baseline-f": 0.8446
+  },
+  "book_03_page_122": {
+   "n_gt": 24,
+   "n_pred": 25,
+   "pred_missing": false,
+   "pred_baselines_derived": 25,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.7223,
+    "R": 0.7277,
+    "F": 0.725
+   },
+   "metric/cbad-baseline-p": 0.7223,
+   "metric/cbad-baseline-r": 0.7277,
+   "metric/cbad-baseline-f": 0.725
+  },
+  "book_03_page_123": {
+   "n_gt": 24,
+   "n_pred": 26,
+   "pred_missing": false,
+   "pred_baselines_derived": 26,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.8165,
+    "R": 0.8615,
+    "F": 0.8384
+   },
+   "metric/cbad-baseline-p": 0.8165,
+   "metric/cbad-baseline-r": 0.8615,
+   "metric/cbad-baseline-f": 0.8384
+  },
+  "book_03_page_124": {
+   "n_gt": 23,
+   "n_pred": 25,
+   "pred_missing": false,
+   "pred_baselines_derived": 25,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.8056,
+    "R": 0.8779,
+    "F": 0.8402
+   },
+   "metric/cbad-baseline-p": 0.8056,
+   "metric/cbad-baseline-r": 0.8779,
+   "metric/cbad-baseline-f": 0.8402
+  },
+  "book_03_page_125": {
+   "n_gt": 23,
+   "n_pred": 40,
+   "pred_missing": false,
+   "pred_baselines_derived": 40,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.5364,
+    "R": 0.9012,
+    "F": 0.6725
+   },
+   "metric/cbad-baseline-p": 0.5364,
+   "metric/cbad-baseline-r": 0.9012,
+   "metric/cbad-baseline-f": 0.6725
+  },
+  "book_03_page_126": {
+   "n_gt": 21,
+   "n_pred": 25,
+   "pred_missing": false,
+   "pred_baselines_derived": 25,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": false,
+   "poly": {
+    "n_gt": 21,
+    "n_pred": 25,
+    "liu_tp": 1,
+    "liu_fp": 24,
+    "liu_fn": 20,
+    "fm_matches": 1,
+    "merges": 0,
+    "merged_gt_lines": 0,
+    "splits": 0,
+    "pix_tp": 323186,
+    "pix_fp": 17897,
+    "pix_fn": 280214
+   },
+   "metric/line-iou": 0.022222222222222223,
+   "metric/detection-rate": 0.047619047619047616,
+   "metric/recognition-accuracy": 0.04,
+   "metric/line-f-measure": 0.043478260869565216,
+   "metric/pixel-iou": 0.5201795598562362,
+   "cbad": {
+    "P": 0.8176,
+    "R": 0.9775,
+    "F": 0.8904
+   },
+   "metric/cbad-baseline-p": 0.8176,
+   "metric/cbad-baseline-r": 0.9775,
+   "metric/cbad-baseline-f": 0.8904
+  },
+  "book_03_page_127": {
+   "n_gt": 22,
+   "n_pred": 24,
+   "pred_missing": false,
+   "pred_baselines_derived": 24,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.9039,
+    "R": 0.9474,
+    "F": 0.9252
+   },
+   "metric/cbad-baseline-p": 0.9039,
+   "metric/cbad-baseline-r": 0.9474,
+   "metric/cbad-baseline-f": 0.9252
+  },
+  "book_03_page_128": {
+   "n_gt": 23,
+   "n_pred": 23,
+   "pred_missing": false,
+   "pred_baselines_derived": 23,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.9516,
+    "R": 0.952,
+    "F": 0.9518
+   },
+   "metric/cbad-baseline-p": 0.9516,
+   "metric/cbad-baseline-r": 0.952,
+   "metric/cbad-baseline-f": 0.9518
+  },
+  "book_03_page_129": {
+   "n_gt": 24,
+   "n_pred": 26,
+   "pred_missing": false,
+   "pred_baselines_derived": 26,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.8817,
+    "R": 0.9264,
+    "F": 0.9035
+   },
+   "metric/cbad-baseline-p": 0.8817,
+   "metric/cbad-baseline-r": 0.9264,
+   "metric/cbad-baseline-f": 0.9035
+  },
+  "book_03_page_130": {
+   "n_gt": 21,
+   "n_pred": 24,
+   "pred_missing": false,
+   "pred_baselines_derived": 24,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": false,
+   "poly": {
+    "n_gt": 21,
+    "n_pred": 24,
+    "liu_tp": 0,
+    "liu_fp": 24,
+    "liu_fn": 21,
+    "fm_matches": 0,
+    "merges": 0,
+    "merged_gt_lines": 0,
+    "splits": 2,
+    "pix_tp": 236405,
+    "pix_fp": 948,
+    "pix_fn": 393088
+   },
+   "metric/line-iou": 0.0,
+   "metric/detection-rate": 0.0,
+   "metric/recognition-accuracy": 0.0,
+   "metric/line-f-measure": 0.0,
+   "metric/pixel-iou": 0.37498354326574573,
+   "cbad": {
+    "P": 0.8609,
+    "R": 0.9615,
+    "F": 0.9084
+   },
+   "metric/cbad-baseline-p": 0.8609,
+   "metric/cbad-baseline-r": 0.9615,
+   "metric/cbad-baseline-f": 0.9084
+  },
+  "book_03_page_131": {
+   "n_gt": 22,
+   "n_pred": 30,
+   "pred_missing": false,
+   "pred_baselines_derived": 30,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.7269,
+    "R": 0.9477,
+    "F": 0.8227
+   },
+   "metric/cbad-baseline-p": 0.7269,
+   "metric/cbad-baseline-r": 0.9477,
+   "metric/cbad-baseline-f": 0.8227
+  },
+  "book_03_page_132": {
+   "n_gt": 23,
+   "n_pred": 21,
+   "pred_missing": false,
+   "pred_baselines_derived": 21,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.8583,
+    "R": 0.7996,
+    "F": 0.8279
+   },
+   "metric/cbad-baseline-p": 0.8583,
+   "metric/cbad-baseline-r": 0.7996,
+   "metric/cbad-baseline-f": 0.8279
+  },
+  "book_03_page_133": {
+   "n_gt": 22,
+   "n_pred": 27,
+   "pred_missing": false,
+   "pred_baselines_derived": 27,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.8001,
+    "R": 0.9588,
+    "F": 0.8723
+   },
+   "metric/cbad-baseline-p": 0.8001,
+   "metric/cbad-baseline-r": 0.9588,
+   "metric/cbad-baseline-f": 0.8723
+  },
+  "book_03_page_134": {
+   "n_gt": 24,
+   "n_pred": 28,
+   "pred_missing": false,
+   "pred_baselines_derived": 28,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.6908,
+    "R": 0.8007,
+    "F": 0.7417
+   },
+   "metric/cbad-baseline-p": 0.6908,
+   "metric/cbad-baseline-r": 0.8007,
+   "metric/cbad-baseline-f": 0.7417
+  },
+  "book_03_page_135": {
+   "n_gt": 23,
+   "n_pred": 25,
+   "pred_missing": false,
+   "pred_baselines_derived": 25,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.8619,
+    "R": 0.91,
+    "F": 0.8853
+   },
+   "metric/cbad-baseline-p": 0.8619,
+   "metric/cbad-baseline-r": 0.91,
+   "metric/cbad-baseline-f": 0.8853
+  },
+  "book_03_page_136": {
+   "n_gt": 21,
+   "n_pred": 25,
+   "pred_missing": false,
+   "pred_baselines_derived": 25,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.7949,
+    "R": 0.9608,
+    "F": 0.87
+   },
+   "metric/cbad-baseline-p": 0.7949,
+   "metric/cbad-baseline-r": 0.9608,
+   "metric/cbad-baseline-f": 0.87
+  },
+  "book_03_page_137": {
+   "n_gt": 23,
+   "n_pred": 26,
+   "pred_missing": false,
+   "pred_baselines_derived": 26,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.8699,
+    "R": 0.9554,
+    "F": 0.9106
+   },
+   "metric/cbad-baseline-p": 0.8699,
+   "metric/cbad-baseline-r": 0.9554,
+   "metric/cbad-baseline-f": 0.9106
+  },
+  "book_03_page_138": {
+   "n_gt": 21,
+   "n_pred": 25,
+   "pred_missing": false,
+   "pred_baselines_derived": 25,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": false,
+   "poly": {
+    "n_gt": 21,
+    "n_pred": 25,
+    "liu_tp": 2,
+    "liu_fp": 23,
+    "liu_fn": 19,
+    "fm_matches": 0,
+    "merges": 1,
+    "merged_gt_lines": 2,
+    "splits": 0,
+    "pix_tp": 411519,
+    "pix_fp": 28714,
+    "pix_fn": 202790
+   },
+   "metric/line-iou": 0.045454545454545456,
+   "metric/detection-rate": 0.0,
+   "metric/recognition-accuracy": 0.0,
+   "metric/line-f-measure": 0.0,
+   "metric/pixel-iou": 0.6399755529739993,
+   "cbad": {
+    "P": 0.7821,
+    "R": 0.934,
+    "F": 0.8513
+   },
+   "metric/cbad-baseline-p": 0.7821,
+   "metric/cbad-baseline-r": 0.934,
+   "metric/cbad-baseline-f": 0.8513
+  },
+  "book_03_page_139": {
+   "n_gt": 21,
+   "n_pred": 24,
+   "pred_missing": false,
+   "pred_baselines_derived": 24,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.8439,
+    "R": 0.9466,
+    "F": 0.8923
+   },
+   "metric/cbad-baseline-p": 0.8439,
+   "metric/cbad-baseline-r": 0.9466,
+   "metric/cbad-baseline-f": 0.8923
+  },
+  "book_03_page_140": {
+   "n_gt": 22,
+   "n_pred": 30,
+   "pred_missing": false,
+   "pred_baselines_derived": 30,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.6276,
+    "R": 0.8612,
+    "F": 0.7261
+   },
+   "metric/cbad-baseline-p": 0.6276,
+   "metric/cbad-baseline-r": 0.8612,
+   "metric/cbad-baseline-f": 0.7261
+  },
+  "book_03_page_141": {
+   "n_gt": 22,
+   "n_pred": 16,
+   "pred_missing": false,
+   "pred_baselines_derived": 16,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.8516,
+    "R": 0.6116,
+    "F": 0.712
+   },
+   "metric/cbad-baseline-p": 0.8516,
+   "metric/cbad-baseline-r": 0.6116,
+   "metric/cbad-baseline-f": 0.712
+  },
+  "book_03_page_142": {
+   "n_gt": 24,
+   "n_pred": 25,
+   "pred_missing": false,
+   "pred_baselines_derived": 25,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.7513,
+    "R": 0.7942,
+    "F": 0.7721
+   },
+   "metric/cbad-baseline-p": 0.7513,
+   "metric/cbad-baseline-r": 0.7942,
+   "metric/cbad-baseline-f": 0.7721
+  },
+  "book_03_page_143": {
+   "n_gt": 21,
+   "n_pred": 26,
+   "pred_missing": false,
+   "pred_baselines_derived": 26,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": false,
+   "poly": {
+    "n_gt": 21,
+    "n_pred": 26,
+    "liu_tp": 0,
+    "liu_fp": 26,
+    "liu_fn": 21,
+    "fm_matches": 0,
+    "merges": 1,
+    "merged_gt_lines": 2,
+    "splits": 1,
+    "pix_tp": 323679,
+    "pix_fp": 3968,
+    "pix_fn": 293287
+   },
+   "metric/line-iou": 0.0,
+   "metric/detection-rate": 0.0,
+   "metric/recognition-accuracy": 0.0,
+   "metric/line-f-measure": 0.0,
+   "metric/pixel-iou": 0.5212776237087999,
+   "cbad": {
+    "P": 0.7533,
+    "R": 0.9212,
+    "F": 0.8288
+   },
+   "metric/cbad-baseline-p": 0.7533,
+   "metric/cbad-baseline-r": 0.9212,
+   "metric/cbad-baseline-f": 0.8288
+  },
+  "book_03_page_144": {
+   "n_gt": 24,
+   "n_pred": 21,
+   "pred_missing": false,
+   "pred_baselines_derived": 21,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.8556,
+    "R": 0.7681,
+    "F": 0.8095
+   },
+   "metric/cbad-baseline-p": 0.8556,
+   "metric/cbad-baseline-r": 0.7681,
+   "metric/cbad-baseline-f": 0.8095
+  },
+  "book_03_page_145": {
+   "n_gt": 22,
+   "n_pred": 23,
+   "pred_missing": false,
+   "pred_baselines_derived": 23,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.8914,
+    "R": 0.9183,
+    "F": 0.9046
+   },
+   "metric/cbad-baseline-p": 0.8914,
+   "metric/cbad-baseline-r": 0.9183,
+   "metric/cbad-baseline-f": 0.9046
+  },
+  "book_03_page_146": {
+   "n_gt": 21,
+   "n_pred": 24,
+   "pred_missing": false,
+   "pred_baselines_derived": 24,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": false,
+   "poly": {
+    "n_gt": 21,
+    "n_pred": 24,
+    "liu_tp": 1,
+    "liu_fp": 23,
+    "liu_fn": 20,
+    "fm_matches": 0,
+    "merges": 0,
+    "merged_gt_lines": 0,
+    "splits": 1,
+    "pix_tp": 341020,
+    "pix_fp": 9309,
+    "pix_fn": 281307
+   },
+   "metric/line-iou": 0.022727272727272728,
+   "metric/detection-rate": 0.0,
+   "metric/recognition-accuracy": 0.0,
+   "metric/line-f-measure": 0.0,
+   "metric/pixel-iou": 0.539899562406196,
+   "cbad": {
+    "P": 0.8096,
+    "R": 0.9163,
+    "F": 0.8597
+   },
+   "metric/cbad-baseline-p": 0.8096,
+   "metric/cbad-baseline-r": 0.9163,
+   "metric/cbad-baseline-f": 0.8597
+  },
+  "book_03_page_147": {
+   "n_gt": 22,
+   "n_pred": 24,
+   "pred_missing": false,
+   "pred_baselines_derived": 24,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.8973,
+    "R": 0.9584,
+    "F": 0.9268
+   },
+   "metric/cbad-baseline-p": 0.8973,
+   "metric/cbad-baseline-r": 0.9584,
+   "metric/cbad-baseline-f": 0.9268
+  },
+  "book_03_page_148": {
+   "n_gt": 21,
+   "n_pred": 24,
+   "pred_missing": false,
+   "pred_baselines_derived": 24,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.7543,
+    "R": 0.8752,
+    "F": 0.8103
+   },
+   "metric/cbad-baseline-p": 0.7543,
+   "metric/cbad-baseline-r": 0.8752,
+   "metric/cbad-baseline-f": 0.8103
+  },
+  "book_03_page_149": {
+   "n_gt": 21,
+   "n_pred": 23,
+   "pred_missing": false,
+   "pred_baselines_derived": 23,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": false,
+   "poly": {
+    "n_gt": 21,
+    "n_pred": 23,
+    "liu_tp": 0,
+    "liu_fp": 23,
+    "liu_fn": 21,
+    "fm_matches": 0,
+    "merges": 0,
+    "merged_gt_lines": 0,
+    "splits": 1,
+    "pix_tp": 280635,
+    "pix_fp": 979,
+    "pix_fn": 339123
+   },
+   "metric/line-iou": 0.0,
+   "metric/detection-rate": 0.0,
+   "metric/recognition-accuracy": 0.0,
+   "metric/line-f-measure": 0.0,
+   "metric/pixel-iou": 0.45209968150762725,
+   "cbad": {
+    "P": 0.8883,
+    "R": 0.9574,
+    "F": 0.9215
+   },
+   "metric/cbad-baseline-p": 0.8883,
+   "metric/cbad-baseline-r": 0.9574,
+   "metric/cbad-baseline-f": 0.9215
+  },
+  "book_03_page_150": {
+   "n_gt": 21,
+   "n_pred": 22,
+   "pred_missing": false,
+   "pred_baselines_derived": 22,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.942,
+    "R": 0.9666,
+    "F": 0.9541
+   },
+   "metric/cbad-baseline-p": 0.942,
+   "metric/cbad-baseline-r": 0.9666,
+   "metric/cbad-baseline-f": 0.9541
+  },
+  "book_03_page_151": {
+   "n_gt": 23,
+   "n_pred": 36,
+   "pred_missing": false,
+   "pred_baselines_derived": 36,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.5717,
+    "R": 0.8205,
+    "F": 0.6739
+   },
+   "metric/cbad-baseline-p": 0.5717,
+   "metric/cbad-baseline-r": 0.8205,
+   "metric/cbad-baseline-f": 0.6739
+  },
+  "book_03_page_152": {
+   "n_gt": 21,
+   "n_pred": 22,
+   "pred_missing": false,
+   "pred_baselines_derived": 22,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.911,
+    "R": 0.9739,
+    "F": 0.9414
+   },
+   "metric/cbad-baseline-p": 0.911,
+   "metric/cbad-baseline-r": 0.9739,
+   "metric/cbad-baseline-f": 0.9414
+  },
+  "book_03_page_153": {
+   "n_gt": 23,
+   "n_pred": 33,
+   "pred_missing": false,
+   "pred_baselines_derived": 33,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.5678,
+    "R": 0.7841,
+    "F": 0.6587
+   },
+   "metric/cbad-baseline-p": 0.5678,
+   "metric/cbad-baseline-r": 0.7841,
+   "metric/cbad-baseline-f": 0.6587
+  },
+  "book_03_page_154": {
+   "n_gt": 24,
+   "n_pred": 30,
+   "pred_missing": false,
+   "pred_baselines_derived": 30,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.6775,
+    "R": 0.821,
+    "F": 0.7424
+   },
+   "metric/cbad-baseline-p": 0.6775,
+   "metric/cbad-baseline-r": 0.821,
+   "metric/cbad-baseline-f": 0.7424
+  },
+  "book_03_page_155": {
+   "n_gt": 21,
+   "n_pred": 23,
+   "pred_missing": false,
+   "pred_baselines_derived": 23,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.8351,
+    "R": 0.9039,
+    "F": 0.8682
+   },
+   "metric/cbad-baseline-p": 0.8351,
+   "metric/cbad-baseline-r": 0.9039,
+   "metric/cbad-baseline-f": 0.8682
+  },
+  "book_03_page_156": {
+   "n_gt": 24,
+   "n_pred": 33,
+   "pred_missing": false,
+   "pred_baselines_derived": 33,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.6109,
+    "R": 0.86,
+    "F": 0.7143
+   },
+   "metric/cbad-baseline-p": 0.6109,
+   "metric/cbad-baseline-r": 0.86,
+   "metric/cbad-baseline-f": 0.7143
+  },
+  "book_03_page_157": {
+   "n_gt": 21,
+   "n_pred": 24,
+   "pred_missing": false,
+   "pred_baselines_derived": 24,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": false,
+   "poly": {
+    "n_gt": 21,
+    "n_pred": 24,
+    "liu_tp": 0,
+    "liu_fp": 24,
+    "liu_fn": 21,
+    "fm_matches": 0,
+    "merges": 0,
+    "merged_gt_lines": 0,
+    "splits": 2,
+    "pix_tp": 302743,
+    "pix_fp": 956,
+    "pix_fn": 302831
+   },
+   "metric/line-iou": 0.0,
+   "metric/detection-rate": 0.0,
+   "metric/recognition-accuracy": 0.0,
+   "metric/line-f-measure": 0.0,
+   "metric/pixel-iou": 0.4991393665605988,
+   "cbad": {
+    "P": 0.8451,
+    "R": 0.9484,
+    "F": 0.8938
+   },
+   "metric/cbad-baseline-p": 0.8451,
+   "metric/cbad-baseline-r": 0.9484,
+   "metric/cbad-baseline-f": 0.8938
+  },
+  "book_03_page_158": {
+   "n_gt": 23,
+   "n_pred": 27,
+   "pred_missing": false,
+   "pred_baselines_derived": 27,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.7974,
+    "R": 0.9178,
+    "F": 0.8534
+   },
+   "metric/cbad-baseline-p": 0.7974,
+   "metric/cbad-baseline-r": 0.9178,
+   "metric/cbad-baseline-f": 0.8534
+  },
+  "book_03_page_159": {
+   "n_gt": 22,
+   "n_pred": 22,
+   "pred_missing": false,
+   "pred_baselines_derived": 22,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.8983,
+    "R": 0.8821,
+    "F": 0.8901
+   },
+   "metric/cbad-baseline-p": 0.8983,
+   "metric/cbad-baseline-r": 0.8821,
+   "metric/cbad-baseline-f": 0.8901
+  },
+  "book_03_page_160": {
+   "n_gt": 22,
+   "n_pred": 21,
+   "pred_missing": false,
+   "pred_baselines_derived": 21,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.8635,
+    "R": 0.8669,
+    "F": 0.8652
+   },
+   "metric/cbad-baseline-p": 0.8635,
+   "metric/cbad-baseline-r": 0.8669,
+   "metric/cbad-baseline-f": 0.8652
+  },
+  "book_03_page_161": {
+   "n_gt": 21,
+   "n_pred": 24,
+   "pred_missing": false,
+   "pred_baselines_derived": 24,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": false,
+   "poly": {
+    "n_gt": 21,
+    "n_pred": 24,
+    "liu_tp": 0,
+    "liu_fp": 24,
+    "liu_fn": 21,
+    "fm_matches": 0,
+    "merges": 1,
+    "merged_gt_lines": 3,
+    "splits": 4,
+    "pix_tp": 290536,
+    "pix_fp": 2532,
+    "pix_fn": 329693
+   },
+   "metric/line-iou": 0.0,
+   "metric/detection-rate": 0.0,
+   "metric/recognition-accuracy": 0.0,
+   "metric/line-f-measure": 0.0,
+   "metric/pixel-iou": 0.46652889310666534,
+   "cbad": {
+    "P": 0.7635,
+    "R": 0.845,
+    "F": 0.8022
+   },
+   "metric/cbad-baseline-p": 0.7635,
+   "metric/cbad-baseline-r": 0.845,
+   "metric/cbad-baseline-f": 0.8022
+  },
+  "book_03_page_162": {
+   "n_gt": 21,
+   "n_pred": 22,
+   "pred_missing": false,
+   "pred_baselines_derived": 22,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": false,
+   "poly": {
+    "n_gt": 21,
+    "n_pred": 22,
+    "liu_tp": 6,
+    "liu_fp": 16,
+    "liu_fn": 15,
+    "fm_matches": 3,
+    "merges": 0,
+    "merged_gt_lines": 0,
+    "splits": 1,
+    "pix_tp": 471354,
+    "pix_fp": 32184,
+    "pix_fn": 148885
+   },
+   "metric/line-iou": 0.16216216216216217,
+   "metric/detection-rate": 0.14285714285714285,
+   "metric/recognition-accuracy": 0.13636363636363635,
+   "metric/line-f-measure": 0.1395348837209302,
+   "metric/pixel-iou": 0.7224668658217138,
+   "cbad": {
+    "P": 0.8717,
+    "R": 0.9183,
+    "F": 0.8944
+   },
+   "metric/cbad-baseline-p": 0.8717,
+   "metric/cbad-baseline-r": 0.9183,
+   "metric/cbad-baseline-f": 0.8944
+  },
+  "book_03_page_163": {
+   "n_gt": 21,
+   "n_pred": 25,
+   "pred_missing": false,
+   "pred_baselines_derived": 25,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": false,
+   "poly": {
+    "n_gt": 21,
+    "n_pred": 25,
+    "liu_tp": 0,
+    "liu_fp": 25,
+    "liu_fn": 21,
+    "fm_matches": 0,
+    "merges": 0,
+    "merged_gt_lines": 0,
+    "splits": 3,
+    "pix_tp": 199516,
+    "pix_fp": 597,
+    "pix_fn": 412641
+   },
+   "metric/line-iou": 0.0,
+   "metric/detection-rate": 0.0,
+   "metric/recognition-accuracy": 0.0,
+   "metric/line-f-measure": 0.0,
+   "metric/pixel-iou": 0.32560538160501606,
+   "cbad": {
+    "P": 0.8245,
+    "R": 0.9645,
+    "F": 0.889
+   },
+   "metric/cbad-baseline-p": 0.8245,
+   "metric/cbad-baseline-r": 0.9645,
+   "metric/cbad-baseline-f": 0.889
+  },
+  "book_03_page_164": {
+   "n_gt": 23,
+   "n_pred": 28,
+   "pred_missing": false,
+   "pred_baselines_derived": 28,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.6877,
+    "R": 0.8415,
+    "F": 0.7569
+   },
+   "metric/cbad-baseline-p": 0.6877,
+   "metric/cbad-baseline-r": 0.8415,
+   "metric/cbad-baseline-f": 0.7569
+  },
+  "book_03_page_165": {
+   "n_gt": 23,
+   "n_pred": 29,
+   "pred_missing": false,
+   "pred_baselines_derived": 29,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.7352,
+    "R": 0.8885,
+    "F": 0.8046
+   },
+   "metric/cbad-baseline-p": 0.7352,
+   "metric/cbad-baseline-r": 0.8885,
+   "metric/cbad-baseline-f": 0.8046
+  },
+  "book_03_page_166": {
+   "n_gt": 22,
+   "n_pred": 22,
+   "pred_missing": false,
+   "pred_baselines_derived": 22,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.8743,
+    "R": 0.8812,
+    "F": 0.8777
+   },
+   "metric/cbad-baseline-p": 0.8743,
+   "metric/cbad-baseline-r": 0.8812,
+   "metric/cbad-baseline-f": 0.8777
+  },
+  "book_03_page_167": {
+   "n_gt": 23,
+   "n_pred": 24,
+   "pred_missing": false,
+   "pred_baselines_derived": 24,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.9258,
+    "R": 0.9264,
+    "F": 0.9261
+   },
+   "metric/cbad-baseline-p": 0.9258,
+   "metric/cbad-baseline-r": 0.9264,
+   "metric/cbad-baseline-f": 0.9261
+  },
+  "book_03_page_168": {
+   "n_gt": 22,
+   "n_pred": 26,
+   "pred_missing": false,
+   "pred_baselines_derived": 26,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.7311,
+    "R": 0.8643,
+    "F": 0.7921
+   },
+   "metric/cbad-baseline-p": 0.7311,
+   "metric/cbad-baseline-r": 0.8643,
+   "metric/cbad-baseline-f": 0.7921
+  },
+  "book_03_page_169": {
+   "n_gt": 21,
+   "n_pred": 25,
+   "pred_missing": false,
+   "pred_baselines_derived": 25,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": false,
+   "poly": {
+    "n_gt": 21,
+    "n_pred": 25,
+    "liu_tp": 0,
+    "liu_fp": 25,
+    "liu_fn": 21,
+    "fm_matches": 0,
+    "merges": 0,
+    "merged_gt_lines": 0,
+    "splits": 4,
+    "pix_tp": 134838,
+    "pix_fp": 273,
+    "pix_fn": 484120
+   },
+   "metric/line-iou": 0.0,
+   "metric/detection-rate": 0.0,
+   "metric/recognition-accuracy": 0.0,
+   "metric/line-f-measure": 0.0,
+   "metric/pixel-iou": 0.21775072630407716,
+   "cbad": {
+    "P": 0.8007,
+    "R": 0.9114,
+    "F": 0.8524
+   },
+   "metric/cbad-baseline-p": 0.8007,
+   "metric/cbad-baseline-r": 0.9114,
+   "metric/cbad-baseline-f": 0.8524
+  },
+  "book_03_page_170": {
+   "n_gt": 21,
+   "n_pred": 22,
+   "pred_missing": false,
+   "pred_baselines_derived": 22,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.878,
+    "R": 0.9262,
+    "F": 0.9015
+   },
+   "metric/cbad-baseline-p": 0.878,
+   "metric/cbad-baseline-r": 0.9262,
+   "metric/cbad-baseline-f": 0.9015
+  },
+  "book_03_page_171": {
+   "n_gt": 23,
+   "n_pred": 23,
+   "pred_missing": false,
+   "pred_baselines_derived": 23,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.8766,
+    "R": 0.8548,
+    "F": 0.8656
+   },
+   "metric/cbad-baseline-p": 0.8766,
+   "metric/cbad-baseline-r": 0.8548,
+   "metric/cbad-baseline-f": 0.8656
+  },
+  "book_03_page_172": {
+   "n_gt": 22,
+   "n_pred": 24,
+   "pred_missing": false,
+   "pred_baselines_derived": 24,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.8888,
+    "R": 0.9677,
+    "F": 0.9265
+   },
+   "metric/cbad-baseline-p": 0.8888,
+   "metric/cbad-baseline-r": 0.9677,
+   "metric/cbad-baseline-f": 0.9265
+  },
+  "book_03_page_173": {
+   "n_gt": 22,
+   "n_pred": 33,
+   "pred_missing": false,
+   "pred_baselines_derived": 33,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.6374,
+    "R": 0.9012,
+    "F": 0.7467
+   },
+   "metric/cbad-baseline-p": 0.6374,
+   "metric/cbad-baseline-r": 0.9012,
+   "metric/cbad-baseline-f": 0.7467
+  },
+  "book_03_page_174": {
+   "n_gt": 22,
+   "n_pred": 30,
+   "pred_missing": false,
+   "pred_baselines_derived": 30,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.6317,
+    "R": 0.8671,
+    "F": 0.7309
+   },
+   "metric/cbad-baseline-p": 0.6317,
+   "metric/cbad-baseline-r": 0.8671,
+   "metric/cbad-baseline-f": 0.7309
+  },
+  "book_03_page_175": {
+   "n_gt": 23,
+   "n_pred": 28,
+   "pred_missing": false,
+   "pred_baselines_derived": 28,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.7182,
+    "R": 0.8788,
+    "F": 0.7904
+   },
+   "metric/cbad-baseline-p": 0.7182,
+   "metric/cbad-baseline-r": 0.8788,
+   "metric/cbad-baseline-f": 0.7904
+  },
+  "book_03_page_176": {
+   "n_gt": 21,
+   "n_pred": 21,
+   "pred_missing": false,
+   "pred_baselines_derived": 21,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.9467,
+    "R": 0.9604,
+    "F": 0.9535
+   },
+   "metric/cbad-baseline-p": 0.9467,
+   "metric/cbad-baseline-r": 0.9604,
+   "metric/cbad-baseline-f": 0.9535
+  },
+  "book_03_page_177": {
+   "n_gt": 22,
+   "n_pred": 24,
+   "pred_missing": false,
+   "pred_baselines_derived": 24,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.8296,
+    "R": 0.8941,
+    "F": 0.8606
+   },
+   "metric/cbad-baseline-p": 0.8296,
+   "metric/cbad-baseline-r": 0.8941,
+   "metric/cbad-baseline-f": 0.8606
+  },
+  "book_03_page_178": {
+   "n_gt": 22,
+   "n_pred": 23,
+   "pred_missing": false,
+   "pred_baselines_derived": 23,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.856,
+    "R": 0.9093,
+    "F": 0.8818
+   },
+   "metric/cbad-baseline-p": 0.856,
+   "metric/cbad-baseline-r": 0.9093,
+   "metric/cbad-baseline-f": 0.8818
+  },
+  "book_03_page_179": {
+   "n_gt": 23,
+   "n_pred": 32,
+   "pred_missing": false,
+   "pred_baselines_derived": 32,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.6621,
+    "R": 0.9009,
+    "F": 0.7633
+   },
+   "metric/cbad-baseline-p": 0.6621,
+   "metric/cbad-baseline-r": 0.9009,
+   "metric/cbad-baseline-f": 0.7633
+  },
+  "book_03_page_180": {
+   "n_gt": 22,
+   "n_pred": 25,
+   "pred_missing": false,
+   "pred_baselines_derived": 25,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.7716,
+    "R": 0.8865,
+    "F": 0.8251
+   },
+   "metric/cbad-baseline-p": 0.7716,
+   "metric/cbad-baseline-r": 0.8865,
+   "metric/cbad-baseline-f": 0.8251
+  },
+  "book_05_page_003": {
+   "n_gt": 1,
+   "n_pred": 6,
+   "pred_missing": false,
+   "pred_baselines_derived": 6,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": false,
+   "poly": {
+    "n_gt": 1,
+    "n_pred": 6,
+    "liu_tp": 0,
+    "liu_fp": 6,
+    "liu_fn": 1,
+    "fm_matches": 0,
+    "merges": 0,
+    "merged_gt_lines": 0,
+    "splits": 0,
+    "pix_tp": 0,
+    "pix_fp": 14525,
+    "pix_fn": 216
+   },
+   "metric/line-iou": 0.0,
+   "metric/detection-rate": 0.0,
+   "metric/recognition-accuracy": 0.0,
+   "metric/line-f-measure": 0.0,
+   "metric/pixel-iou": 0.0,
+   "cbad": {
+    "P": 0.0,
+    "R": 0.0,
+    "F": 0.0
+   },
+   "metric/cbad-baseline-p": 0.0,
+   "metric/cbad-baseline-r": 0.0,
+   "metric/cbad-baseline-f": 0.0
+  },
+  "book_05_page_004": {
+   "n_gt": 22,
+   "n_pred": 25,
+   "pred_missing": false,
+   "pred_baselines_derived": 25,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.7157,
+    "R": 0.8264,
+    "F": 0.7671
+   },
+   "metric/cbad-baseline-p": 0.7157,
+   "metric/cbad-baseline-r": 0.8264,
+   "metric/cbad-baseline-f": 0.7671
+  },
+  "book_05_page_005": {
+   "n_gt": 22,
+   "n_pred": 26,
+   "pred_missing": false,
+   "pred_baselines_derived": 26,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.5848,
+    "R": 0.7259,
+    "F": 0.6478
+   },
+   "metric/cbad-baseline-p": 0.5848,
+   "metric/cbad-baseline-r": 0.7259,
+   "metric/cbad-baseline-f": 0.6478
+  },
+  "book_05_page_006": {
+   "n_gt": 23,
+   "n_pred": 21,
+   "pred_missing": false,
+   "pred_baselines_derived": 21,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.7683,
+    "R": 0.7054,
+    "F": 0.7355
+   },
+   "metric/cbad-baseline-p": 0.7683,
+   "metric/cbad-baseline-r": 0.7054,
+   "metric/cbad-baseline-f": 0.7355
+  },
+  "book_05_page_007": {
+   "n_gt": 23,
+   "n_pred": 30,
+   "pred_missing": false,
+   "pred_baselines_derived": 30,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.6223,
+    "R": 0.8547,
+    "F": 0.7202
+   },
+   "metric/cbad-baseline-p": 0.6223,
+   "metric/cbad-baseline-r": 0.8547,
+   "metric/cbad-baseline-f": 0.7202
+  },
+  "book_05_page_008": {
+   "n_gt": 23,
+   "n_pred": 21,
+   "pred_missing": false,
+   "pred_baselines_derived": 21,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.9416,
+    "R": 0.8949,
+    "F": 0.9177
+   },
+   "metric/cbad-baseline-p": 0.9416,
+   "metric/cbad-baseline-r": 0.8949,
+   "metric/cbad-baseline-f": 0.9177
+  },
+  "book_05_page_009": {
+   "n_gt": 22,
+   "n_pred": 25,
+   "pred_missing": false,
+   "pred_baselines_derived": 25,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.7065,
+    "R": 0.8448,
+    "F": 0.7695
+   },
+   "metric/cbad-baseline-p": 0.7065,
+   "metric/cbad-baseline-r": 0.8448,
+   "metric/cbad-baseline-f": 0.7695
+  },
+  "book_05_page_010": {
+   "n_gt": 25,
+   "n_pred": 20,
+   "pred_missing": false,
+   "pred_baselines_derived": 20,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.952,
+    "R": 0.7871,
+    "F": 0.8617
+   },
+   "metric/cbad-baseline-p": 0.952,
+   "metric/cbad-baseline-r": 0.7871,
+   "metric/cbad-baseline-f": 0.8617
+  },
+  "book_05_page_011": {
+   "n_gt": 22,
+   "n_pred": 23,
+   "pred_missing": false,
+   "pred_baselines_derived": 23,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.8184,
+    "R": 0.8982,
+    "F": 0.8564
+   },
+   "metric/cbad-baseline-p": 0.8184,
+   "metric/cbad-baseline-r": 0.8982,
+   "metric/cbad-baseline-f": 0.8564
+  },
+  "book_05_page_012": {
+   "n_gt": 22,
+   "n_pred": 23,
+   "pred_missing": false,
+   "pred_baselines_derived": 23,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.7923,
+    "R": 0.8491,
+    "F": 0.8197
+   },
+   "metric/cbad-baseline-p": 0.7923,
+   "metric/cbad-baseline-r": 0.8491,
+   "metric/cbad-baseline-f": 0.8197
+  },
+  "book_05_page_013": {
+   "n_gt": 22,
+   "n_pred": 23,
+   "pred_missing": false,
+   "pred_baselines_derived": 23,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.824,
+    "R": 0.903,
+    "F": 0.8617
+   },
+   "metric/cbad-baseline-p": 0.824,
+   "metric/cbad-baseline-r": 0.903,
+   "metric/cbad-baseline-f": 0.8617
+  },
+  "book_05_page_014": {
+   "n_gt": 22,
+   "n_pred": 21,
+   "pred_missing": false,
+   "pred_baselines_derived": 21,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.8314,
+    "R": 0.8083,
+    "F": 0.8197
+   },
+   "metric/cbad-baseline-p": 0.8314,
+   "metric/cbad-baseline-r": 0.8083,
+   "metric/cbad-baseline-f": 0.8197
+  },
+  "book_05_page_015": {
+   "n_gt": 21,
+   "n_pred": 24,
+   "pred_missing": false,
+   "pred_baselines_derived": 24,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.787,
+    "R": 0.9258,
+    "F": 0.8508
+   },
+   "metric/cbad-baseline-p": 0.787,
+   "metric/cbad-baseline-r": 0.9258,
+   "metric/cbad-baseline-f": 0.8508
+  },
+  "book_05_page_016": {
+   "n_gt": 23,
+   "n_pred": 22,
+   "pred_missing": false,
+   "pred_baselines_derived": 22,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.8286,
+    "R": 0.8073,
+    "F": 0.8178
+   },
+   "metric/cbad-baseline-p": 0.8286,
+   "metric/cbad-baseline-r": 0.8073,
+   "metric/cbad-baseline-f": 0.8178
+  },
+  "book_05_page_017": {
+   "n_gt": 23,
+   "n_pred": 21,
+   "pred_missing": false,
+   "pred_baselines_derived": 21,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.8421,
+    "R": 0.8164,
+    "F": 0.829
+   },
+   "metric/cbad-baseline-p": 0.8421,
+   "metric/cbad-baseline-r": 0.8164,
+   "metric/cbad-baseline-f": 0.829
+  },
+  "book_05_page_018": {
+   "n_gt": 22,
+   "n_pred": 23,
+   "pred_missing": false,
+   "pred_baselines_derived": 23,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.7918,
+    "R": 0.8547,
+    "F": 0.822
+   },
+   "metric/cbad-baseline-p": 0.7918,
+   "metric/cbad-baseline-r": 0.8547,
+   "metric/cbad-baseline-f": 0.822
+  },
+  "book_05_page_019": {
+   "n_gt": 22,
+   "n_pred": 34,
+   "pred_missing": false,
+   "pred_baselines_derived": 34,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.5519,
+    "R": 0.9323,
+    "F": 0.6933
+   },
+   "metric/cbad-baseline-p": 0.5519,
+   "metric/cbad-baseline-r": 0.9323,
+   "metric/cbad-baseline-f": 0.6933
+  },
+  "book_05_page_020": {
+   "n_gt": 21,
+   "n_pred": 22,
+   "pred_missing": false,
+   "pred_baselines_derived": 22,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": false,
+   "poly": {
+    "n_gt": 21,
+    "n_pred": 22,
+    "liu_tp": 21,
+    "liu_fp": 1,
+    "liu_fn": 0,
+    "fm_matches": 21,
+    "merges": 0,
+    "merged_gt_lines": 0,
+    "splits": 0,
+    "pix_tp": 511941,
+    "pix_fp": 44864,
+    "pix_fn": 51187
+   },
+   "metric/line-iou": 0.9545454545454546,
+   "metric/detection-rate": 1.0,
+   "metric/recognition-accuracy": 0.9545454545454546,
+   "metric/line-f-measure": 0.9767441860465117,
+   "metric/pixel-iou": 0.8420193028855643,
+   "cbad": {
+    "P": 0.8992,
+    "R": 0.9511,
+    "F": 0.9244
+   },
+   "metric/cbad-baseline-p": 0.8992,
+   "metric/cbad-baseline-r": 0.9511,
+   "metric/cbad-baseline-f": 0.9244
+  },
+  "book_05_page_021": {
+   "n_gt": 23,
+   "n_pred": 21,
+   "pred_missing": false,
+   "pred_baselines_derived": 21,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.9229,
+    "R": 0.8575,
+    "F": 0.889
+   },
+   "metric/cbad-baseline-p": 0.9229,
+   "metric/cbad-baseline-r": 0.8575,
+   "metric/cbad-baseline-f": 0.889
+  },
+  "book_05_page_022": {
+   "n_gt": 22,
+   "n_pred": 21,
+   "pred_missing": false,
+   "pred_baselines_derived": 21,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.8889,
+    "R": 0.8554,
+    "F": 0.8719
+   },
+   "metric/cbad-baseline-p": 0.8889,
+   "metric/cbad-baseline-r": 0.8554,
+   "metric/cbad-baseline-f": 0.8719
+  },
+  "book_05_page_023": {
+   "n_gt": 24,
+   "n_pred": 25,
+   "pred_missing": false,
+   "pred_baselines_derived": 25,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.4925,
+    "R": 0.4806,
+    "F": 0.4865
+   },
+   "metric/cbad-baseline-p": 0.4925,
+   "metric/cbad-baseline-r": 0.4806,
+   "metric/cbad-baseline-f": 0.4865
+  },
+  "book_05_page_024": {
+   "n_gt": 23,
+   "n_pred": 21,
+   "pred_missing": false,
+   "pred_baselines_derived": 21,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.7309,
+    "R": 0.674,
+    "F": 0.7013
+   },
+   "metric/cbad-baseline-p": 0.7309,
+   "metric/cbad-baseline-r": 0.674,
+   "metric/cbad-baseline-f": 0.7013
+  },
+  "book_05_page_025": {
+   "n_gt": 26,
+   "n_pred": 39,
+   "pred_missing": false,
+   "pred_baselines_derived": 39,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.3815,
+    "R": 0.5602,
+    "F": 0.4539
+   },
+   "metric/cbad-baseline-p": 0.3815,
+   "metric/cbad-baseline-r": 0.5602,
+   "metric/cbad-baseline-f": 0.4539
+  },
+  "book_05_page_026": {
+   "n_gt": 24,
+   "n_pred": 21,
+   "pred_missing": false,
+   "pred_baselines_derived": 21,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.9111,
+    "R": 0.8298,
+    "F": 0.8685
+   },
+   "metric/cbad-baseline-p": 0.9111,
+   "metric/cbad-baseline-r": 0.8298,
+   "metric/cbad-baseline-f": 0.8685
+  },
+  "book_05_page_027": {
+   "n_gt": 21,
+   "n_pred": 16,
+   "pred_missing": false,
+   "pred_baselines_derived": 16,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": false,
+   "poly": {
+    "n_gt": 21,
+    "n_pred": 16,
+    "liu_tp": 9,
+    "liu_fp": 7,
+    "liu_fn": 12,
+    "fm_matches": 3,
+    "merges": 5,
+    "merged_gt_lines": 12,
+    "splits": 0,
+    "pix_tp": 510165,
+    "pix_fp": 71318,
+    "pix_fn": 61373
+   },
+   "metric/line-iou": 0.32142857142857145,
+   "metric/detection-rate": 0.14285714285714285,
+   "metric/recognition-accuracy": 0.1875,
+   "metric/line-f-measure": 0.16216216216216214,
+   "metric/pixel-iou": 0.7935914108291748,
+   "cbad": {
+    "P": 0.7182,
+    "R": 0.5834,
+    "F": 0.6438
+   },
+   "metric/cbad-baseline-p": 0.7182,
+   "metric/cbad-baseline-r": 0.5834,
+   "metric/cbad-baseline-f": 0.6438
+  },
+  "book_05_page_028": {
+   "n_gt": 21,
+   "n_pred": 21,
+   "pred_missing": false,
+   "pred_baselines_derived": 21,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.9202,
+    "R": 0.9344,
+    "F": 0.9273
+   },
+   "metric/cbad-baseline-p": 0.9202,
+   "metric/cbad-baseline-r": 0.9344,
+   "metric/cbad-baseline-f": 0.9273
+  },
+  "book_05_page_029": {
+   "n_gt": 22,
+   "n_pred": 18,
+   "pred_missing": false,
+   "pred_baselines_derived": 18,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.8496,
+    "R": 0.7225,
+    "F": 0.7809
+   },
+   "metric/cbad-baseline-p": 0.8496,
+   "metric/cbad-baseline-r": 0.7225,
+   "metric/cbad-baseline-f": 0.7809
+  },
+  "book_05_page_030": {
+   "n_gt": 23,
+   "n_pred": 21,
+   "pred_missing": false,
+   "pred_baselines_derived": 21,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.8832,
+    "R": 0.8201,
+    "F": 0.8504
+   },
+   "metric/cbad-baseline-p": 0.8832,
+   "metric/cbad-baseline-r": 0.8201,
+   "metric/cbad-baseline-f": 0.8504
+  },
+  "book_05_page_031": {
+   "n_gt": 23,
+   "n_pred": 19,
+   "pred_missing": false,
+   "pred_baselines_derived": 19,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.777,
+    "R": 0.754,
+    "F": 0.7653
+   },
+   "metric/cbad-baseline-p": 0.777,
+   "metric/cbad-baseline-r": 0.754,
+   "metric/cbad-baseline-f": 0.7653
+  },
+  "book_05_page_032": {
+   "n_gt": 21,
+   "n_pred": 21,
+   "pred_missing": false,
+   "pred_baselines_derived": 21,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.9264,
+    "R": 0.9345,
+    "F": 0.9304
+   },
+   "metric/cbad-baseline-p": 0.9264,
+   "metric/cbad-baseline-r": 0.9345,
+   "metric/cbad-baseline-f": 0.9304
+  },
+  "book_05_page_033": {
+   "n_gt": 23,
+   "n_pred": 27,
+   "pred_missing": false,
+   "pred_baselines_derived": 27,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.753,
+    "R": 0.9017,
+    "F": 0.8206
+   },
+   "metric/cbad-baseline-p": 0.753,
+   "metric/cbad-baseline-r": 0.9017,
+   "metric/cbad-baseline-f": 0.8206
+  },
+  "book_05_page_034": {
+   "n_gt": 22,
+   "n_pred": 21,
+   "pred_missing": false,
+   "pred_baselines_derived": 21,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.9123,
+    "R": 0.8847,
+    "F": 0.8983
+   },
+   "metric/cbad-baseline-p": 0.9123,
+   "metric/cbad-baseline-r": 0.8847,
+   "metric/cbad-baseline-f": 0.8983
+  },
+  "book_05_page_035": {
+   "n_gt": 21,
+   "n_pred": 26,
+   "pred_missing": false,
+   "pred_baselines_derived": 26,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": false,
+   "poly": {
+    "n_gt": 21,
+    "n_pred": 26,
+    "liu_tp": 21,
+    "liu_fp": 5,
+    "liu_fn": 0,
+    "fm_matches": 20,
+    "merges": 0,
+    "merged_gt_lines": 0,
+    "splits": 0,
+    "pix_tp": 526523,
+    "pix_fp": 46500,
+    "pix_fn": 63800
+   },
+   "metric/line-iou": 0.8076923076923077,
+   "metric/detection-rate": 0.9523809523809523,
+   "metric/recognition-accuracy": 0.7692307692307693,
+   "metric/line-f-measure": 0.8510638297872339,
+   "metric/pixel-iou": 0.8267964567862656,
+   "cbad": {
+    "P": 0.7368,
+    "R": 0.9452,
+    "F": 0.8281
+   },
+   "metric/cbad-baseline-p": 0.7368,
+   "metric/cbad-baseline-r": 0.9452,
+   "metric/cbad-baseline-f": 0.8281
+  },
+  "book_05_page_036": {
+   "n_gt": 21,
+   "n_pred": 20,
+   "pred_missing": false,
+   "pred_baselines_derived": 20,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.9216,
+    "R": 0.8914,
+    "F": 0.9062
+   },
+   "metric/cbad-baseline-p": 0.9216,
+   "metric/cbad-baseline-r": 0.8914,
+   "metric/cbad-baseline-f": 0.9062
+  },
+  "book_05_page_037": {
+   "n_gt": 22,
+   "n_pred": 22,
+   "pred_missing": false,
+   "pred_baselines_derived": 22,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.7152,
+    "R": 0.7478,
+    "F": 0.7311
+   },
+   "metric/cbad-baseline-p": 0.7152,
+   "metric/cbad-baseline-r": 0.7478,
+   "metric/cbad-baseline-f": 0.7311
+  },
+  "book_05_page_038": {
+   "n_gt": 22,
+   "n_pred": 21,
+   "pred_missing": false,
+   "pred_baselines_derived": 21,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.9145,
+    "R": 0.8846,
+    "F": 0.8993
+   },
+   "metric/cbad-baseline-p": 0.9145,
+   "metric/cbad-baseline-r": 0.8846,
+   "metric/cbad-baseline-f": 0.8993
+  },
+  "book_05_page_039": {
+   "n_gt": 22,
+   "n_pred": 23,
+   "pred_missing": false,
+   "pred_baselines_derived": 23,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.7103,
+    "R": 0.7794,
+    "F": 0.7433
+   },
+   "metric/cbad-baseline-p": 0.7103,
+   "metric/cbad-baseline-r": 0.7794,
+   "metric/cbad-baseline-f": 0.7433
+  },
+  "book_05_page_040": {
+   "n_gt": 24,
+   "n_pred": 21,
+   "pred_missing": false,
+   "pred_baselines_derived": 21,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.8051,
+    "R": 0.7085,
+    "F": 0.7537
+   },
+   "metric/cbad-baseline-p": 0.8051,
+   "metric/cbad-baseline-r": 0.7085,
+   "metric/cbad-baseline-f": 0.7537
+  },
+  "book_05_page_041": {
+   "n_gt": 22,
+   "n_pred": 21,
+   "pred_missing": false,
+   "pred_baselines_derived": 21,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.8628,
+    "R": 0.8521,
+    "F": 0.8574
+   },
+   "metric/cbad-baseline-p": 0.8628,
+   "metric/cbad-baseline-r": 0.8521,
+   "metric/cbad-baseline-f": 0.8574
+  },
+  "book_05_page_042": {
+   "n_gt": 21,
+   "n_pred": 21,
+   "pred_missing": false,
+   "pred_baselines_derived": 21,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.9315,
+    "R": 0.9409,
+    "F": 0.9361
+   },
+   "metric/cbad-baseline-p": 0.9315,
+   "metric/cbad-baseline-r": 0.9409,
+   "metric/cbad-baseline-f": 0.9361
+  },
+  "book_05_page_043": {
+   "n_gt": 22,
+   "n_pred": 10,
+   "pred_missing": false,
+   "pred_baselines_derived": 10,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.6498,
+    "R": 0.2939,
+    "F": 0.4048
+   },
+   "metric/cbad-baseline-p": 0.6498,
+   "metric/cbad-baseline-r": 0.2939,
+   "metric/cbad-baseline-f": 0.4048
+  },
+  "book_05_page_044": {
+   "n_gt": 23,
+   "n_pred": 21,
+   "pred_missing": false,
+   "pred_baselines_derived": 21,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.9247,
+    "R": 0.8551,
+    "F": 0.8885
+   },
+   "metric/cbad-baseline-p": 0.9247,
+   "metric/cbad-baseline-r": 0.8551,
+   "metric/cbad-baseline-f": 0.8885
+  },
+  "book_05_page_045": {
+   "n_gt": 21,
+   "n_pred": 10,
+   "pred_missing": false,
+   "pred_baselines_derived": 10,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": false,
+   "poly": {
+    "n_gt": 21,
+    "n_pred": 10,
+    "liu_tp": 0,
+    "liu_fp": 10,
+    "liu_fn": 21,
+    "fm_matches": 0,
+    "merges": 3,
+    "merged_gt_lines": 21,
+    "splits": 0,
+    "pix_tp": 522196,
+    "pix_fp": 69185,
+    "pix_fn": 67902
+   },
+   "metric/line-iou": 0.0,
+   "metric/detection-rate": 0.0,
+   "metric/recognition-accuracy": 0.0,
+   "metric/line-f-measure": 0.0,
+   "metric/pixel-iou": 0.7920665328849674,
+   "cbad": {
+    "P": 0.208,
+    "R": 0.1216,
+    "F": 0.1535
+   },
+   "metric/cbad-baseline-p": 0.208,
+   "metric/cbad-baseline-r": 0.1216,
+   "metric/cbad-baseline-f": 0.1535
+  },
+  "book_05_page_046": {
+   "n_gt": 21,
+   "n_pred": 21,
+   "pred_missing": false,
+   "pred_baselines_derived": 21,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.9677,
+    "R": 0.9736,
+    "F": 0.9706
+   },
+   "metric/cbad-baseline-p": 0.9677,
+   "metric/cbad-baseline-r": 0.9736,
+   "metric/cbad-baseline-f": 0.9706
+  },
+  "book_05_page_049": {
+   "n_gt": 22,
+   "n_pred": 19,
+   "pred_missing": false,
+   "pred_baselines_derived": 19,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.5046,
+    "R": 0.4974,
+    "F": 0.501
+   },
+   "metric/cbad-baseline-p": 0.5046,
+   "metric/cbad-baseline-r": 0.4974,
+   "metric/cbad-baseline-f": 0.501
+  },
+  "book_05_page_050": {
+   "n_gt": 22,
+   "n_pred": 21,
+   "pred_missing": false,
+   "pred_baselines_derived": 21,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.8435,
+    "R": 0.8157,
+    "F": 0.8294
+   },
+   "metric/cbad-baseline-p": 0.8435,
+   "metric/cbad-baseline-r": 0.8157,
+   "metric/cbad-baseline-f": 0.8294
+  },
+  "book_05_page_051": {
+   "n_gt": 22,
+   "n_pred": 8,
+   "pred_missing": false,
+   "pred_baselines_derived": 8,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.3169,
+    "R": 0.1212,
+    "F": 0.1753
+   },
+   "metric/cbad-baseline-p": 0.3169,
+   "metric/cbad-baseline-r": 0.1212,
+   "metric/cbad-baseline-f": 0.1753
+  },
+  "book_05_page_052": {
+   "n_gt": 21,
+   "n_pred": 22,
+   "pred_missing": false,
+   "pred_baselines_derived": 22,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.782,
+    "R": 0.8406,
+    "F": 0.8102
+   },
+   "metric/cbad-baseline-p": 0.782,
+   "metric/cbad-baseline-r": 0.8406,
+   "metric/cbad-baseline-f": 0.8102
+  },
+  "book_05_page_053": {
+   "n_gt": 23,
+   "n_pred": 24,
+   "pred_missing": false,
+   "pred_baselines_derived": 24,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.4987,
+    "R": 0.5275,
+    "F": 0.5127
+   },
+   "metric/cbad-baseline-p": 0.4987,
+   "metric/cbad-baseline-r": 0.5275,
+   "metric/cbad-baseline-f": 0.5127
+  },
+  "book_05_page_054": {
+   "n_gt": 22,
+   "n_pred": 21,
+   "pred_missing": false,
+   "pred_baselines_derived": 21,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.8149,
+    "R": 0.7983,
+    "F": 0.8065
+   },
+   "metric/cbad-baseline-p": 0.8149,
+   "metric/cbad-baseline-r": 0.7983,
+   "metric/cbad-baseline-f": 0.8065
+  },
+  "book_05_page_055": {
+   "n_gt": 21,
+   "n_pred": 21,
+   "pred_missing": false,
+   "pred_baselines_derived": 21,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": false,
+   "poly": {
+    "n_gt": 21,
+    "n_pred": 21,
+    "liu_tp": 18,
+    "liu_fp": 3,
+    "liu_fn": 3,
+    "fm_matches": 17,
+    "merges": 1,
+    "merged_gt_lines": 2,
+    "splits": 0,
+    "pix_tp": 521623,
+    "pix_fp": 60070,
+    "pix_fn": 59125
+   },
+   "metric/line-iou": 0.75,
+   "metric/detection-rate": 0.8095238095238095,
+   "metric/recognition-accuracy": 0.8095238095238095,
+   "metric/line-f-measure": 0.8095238095238095,
+   "metric/pixel-iou": 0.813995549438374,
+   "cbad": {
+    "P": 0.8755,
+    "R": 0.905,
+    "F": 0.89
+   },
+   "metric/cbad-baseline-p": 0.8755,
+   "metric/cbad-baseline-r": 0.905,
+   "metric/cbad-baseline-f": 0.89
+  },
+  "book_05_page_056": {
+   "n_gt": 21,
+   "n_pred": 20,
+   "pred_missing": false,
+   "pred_baselines_derived": 20,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": false,
+   "poly": {
+    "n_gt": 21,
+    "n_pred": 20,
+    "liu_tp": 18,
+    "liu_fp": 2,
+    "liu_fn": 3,
+    "fm_matches": 15,
+    "merges": 0,
+    "merged_gt_lines": 0,
+    "splits": 0,
+    "pix_tp": 493150,
+    "pix_fp": 74490,
+    "pix_fn": 64728
+   },
+   "metric/line-iou": 0.782608695652174,
+   "metric/detection-rate": 0.7142857142857143,
+   "metric/recognition-accuracy": 0.75,
+   "metric/line-f-measure": 0.7317073170731706,
+   "metric/pixel-iou": 0.7798465450497178,
+   "cbad": {
+    "P": 0.9021,
+    "R": 0.8707,
+    "F": 0.8861
+   },
+   "metric/cbad-baseline-p": 0.9021,
+   "metric/cbad-baseline-r": 0.8707,
+   "metric/cbad-baseline-f": 0.8861
+  },
+  "book_05_page_057": {
+   "n_gt": 23,
+   "n_pred": 29,
+   "pred_missing": false,
+   "pred_baselines_derived": 29,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.6765,
+    "R": 0.8706,
+    "F": 0.7614
+   },
+   "metric/cbad-baseline-p": 0.6765,
+   "metric/cbad-baseline-r": 0.8706,
+   "metric/cbad-baseline-f": 0.7614
+  },
+  "book_05_page_058": {
+   "n_gt": 21,
+   "n_pred": 21,
+   "pred_missing": false,
+   "pred_baselines_derived": 21,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.8893,
+    "R": 0.8997,
+    "F": 0.8944
+   },
+   "metric/cbad-baseline-p": 0.8893,
+   "metric/cbad-baseline-r": 0.8997,
+   "metric/cbad-baseline-f": 0.8944
+  },
+  "book_05_page_059": {
+   "n_gt": 24,
+   "n_pred": 25,
+   "pred_missing": false,
+   "pred_baselines_derived": 25,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.8023,
+    "R": 0.8671,
+    "F": 0.8335
+   },
+   "metric/cbad-baseline-p": 0.8023,
+   "metric/cbad-baseline-r": 0.8671,
+   "metric/cbad-baseline-f": 0.8335
+  },
+  "book_05_page_060": {
+   "n_gt": 21,
+   "n_pred": 23,
+   "pred_missing": false,
+   "pred_baselines_derived": 23,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.8113,
+    "R": 0.9153,
+    "F": 0.8602
+   },
+   "metric/cbad-baseline-p": 0.8113,
+   "metric/cbad-baseline-r": 0.9153,
+   "metric/cbad-baseline-f": 0.8602
+  },
+  "book_05_page_061": {
+   "n_gt": 23,
+   "n_pred": 27,
+   "pred_missing": false,
+   "pred_baselines_derived": 27,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.7218,
+    "R": 0.8748,
+    "F": 0.791
+   },
+   "metric/cbad-baseline-p": 0.7218,
+   "metric/cbad-baseline-r": 0.8748,
+   "metric/cbad-baseline-f": 0.791
+  },
+  "book_05_page_062": {
+   "n_gt": 22,
+   "n_pred": 21,
+   "pred_missing": false,
+   "pred_baselines_derived": 21,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.8906,
+    "R": 0.8653,
+    "F": 0.8777
+   },
+   "metric/cbad-baseline-p": 0.8906,
+   "metric/cbad-baseline-r": 0.8653,
+   "metric/cbad-baseline-f": 0.8777
+  },
+  "book_05_page_063": {
+   "n_gt": 24,
+   "n_pred": 24,
+   "pred_missing": false,
+   "pred_baselines_derived": 24,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.7807,
+    "R": 0.8289,
+    "F": 0.8041
+   },
+   "metric/cbad-baseline-p": 0.7807,
+   "metric/cbad-baseline-r": 0.8289,
+   "metric/cbad-baseline-f": 0.8041
+  },
+  "book_05_page_064": {
+   "n_gt": 22,
+   "n_pred": 20,
+   "pred_missing": false,
+   "pred_baselines_derived": 20,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.7881,
+    "R": 0.7403,
+    "F": 0.7634
+   },
+   "metric/cbad-baseline-p": 0.7881,
+   "metric/cbad-baseline-r": 0.7403,
+   "metric/cbad-baseline-f": 0.7634
+  },
+  "book_05_page_065": {
+   "n_gt": 24,
+   "n_pred": 30,
+   "pred_missing": false,
+   "pred_baselines_derived": 30,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.7037,
+    "R": 0.8683,
+    "F": 0.7774
+   },
+   "metric/cbad-baseline-p": 0.7037,
+   "metric/cbad-baseline-r": 0.8683,
+   "metric/cbad-baseline-f": 0.7774
+  },
+  "book_05_page_066": {
+   "n_gt": 21,
+   "n_pred": 22,
+   "pred_missing": false,
+   "pred_baselines_derived": 22,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": false,
+   "poly": {
+    "n_gt": 21,
+    "n_pred": 22,
+    "liu_tp": 20,
+    "liu_fp": 2,
+    "liu_fn": 1,
+    "fm_matches": 16,
+    "merges": 0,
+    "merged_gt_lines": 0,
+    "splits": 0,
+    "pix_tp": 515436,
+    "pix_fp": 55832,
+    "pix_fn": 62859
+   },
+   "metric/line-iou": 0.8695652173913043,
+   "metric/detection-rate": 0.7619047619047619,
+   "metric/recognition-accuracy": 0.7272727272727273,
+   "metric/line-f-measure": 0.7441860465116279,
+   "metric/pixel-iou": 0.8128277143222099,
+   "cbad": {
+    "P": 0.8375,
+    "R": 0.8876,
+    "F": 0.8618
+   },
+   "metric/cbad-baseline-p": 0.8375,
+   "metric/cbad-baseline-r": 0.8876,
+   "metric/cbad-baseline-f": 0.8618
+  },
+  "book_05_page_067": {
+   "n_gt": 22,
+   "n_pred": 25,
+   "pred_missing": false,
+   "pred_baselines_derived": 25,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.7479,
+    "R": 0.8756,
+    "F": 0.8067
+   },
+   "metric/cbad-baseline-p": 0.7479,
+   "metric/cbad-baseline-r": 0.8756,
+   "metric/cbad-baseline-f": 0.8067
+  },
+  "book_05_page_068": {
+   "n_gt": 22,
+   "n_pred": 21,
+   "pred_missing": false,
+   "pred_baselines_derived": 21,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.8602,
+    "R": 0.8352,
+    "F": 0.8475
+   },
+   "metric/cbad-baseline-p": 0.8602,
+   "metric/cbad-baseline-r": 0.8352,
+   "metric/cbad-baseline-f": 0.8475
+  },
+  "book_05_page_069": {
+   "n_gt": 22,
+   "n_pred": 24,
+   "pred_missing": false,
+   "pred_baselines_derived": 24,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.762,
+    "R": 0.8648,
+    "F": 0.8102
+   },
+   "metric/cbad-baseline-p": 0.762,
+   "metric/cbad-baseline-r": 0.8648,
+   "metric/cbad-baseline-f": 0.8102
+  },
+  "book_05_page_070": {
+   "n_gt": 21,
+   "n_pred": 20,
+   "pred_missing": false,
+   "pred_baselines_derived": 20,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.8155,
+    "R": 0.7933,
+    "F": 0.8043
+   },
+   "metric/cbad-baseline-p": 0.8155,
+   "metric/cbad-baseline-r": 0.7933,
+   "metric/cbad-baseline-f": 0.8043
+  },
+  "book_05_page_071": {
+   "n_gt": 22,
+   "n_pred": 25,
+   "pred_missing": false,
+   "pred_baselines_derived": 25,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.7736,
+    "R": 0.9099,
+    "F": 0.8362
+   },
+   "metric/cbad-baseline-p": 0.7736,
+   "metric/cbad-baseline-r": 0.9099,
+   "metric/cbad-baseline-f": 0.8362
+  },
+  "book_05_page_072": {
+   "n_gt": 21,
+   "n_pred": 22,
+   "pred_missing": false,
+   "pred_baselines_derived": 22,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": false,
+   "poly": {
+    "n_gt": 21,
+    "n_pred": 22,
+    "liu_tp": 21,
+    "liu_fp": 1,
+    "liu_fn": 0,
+    "fm_matches": 18,
+    "merges": 0,
+    "merged_gt_lines": 0,
+    "splits": 0,
+    "pix_tp": 515171,
+    "pix_fp": 52269,
+    "pix_fn": 57834
+   },
+   "metric/line-iou": 0.9545454545454546,
+   "metric/detection-rate": 0.8571428571428571,
+   "metric/recognition-accuracy": 0.8181818181818182,
+   "metric/line-f-measure": 0.8372093023255814,
+   "metric/pixel-iou": 0.8239123968052405,
+   "cbad": {
+    "P": 0.8691,
+    "R": 0.9194,
+    "F": 0.8936
+   },
+   "metric/cbad-baseline-p": 0.8691,
+   "metric/cbad-baseline-r": 0.9194,
+   "metric/cbad-baseline-f": 0.8936
+  },
+  "book_05_page_073": {
+   "n_gt": 22,
+   "n_pred": 23,
+   "pred_missing": false,
+   "pred_baselines_derived": 23,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.5084,
+    "R": 0.5376,
+    "F": 0.5226
+   },
+   "metric/cbad-baseline-p": 0.5084,
+   "metric/cbad-baseline-r": 0.5376,
+   "metric/cbad-baseline-f": 0.5226
+  },
+  "book_05_page_074": {
+   "n_gt": 21,
+   "n_pred": 21,
+   "pred_missing": false,
+   "pred_baselines_derived": 21,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.896,
+    "R": 0.905,
+    "F": 0.9005
+   },
+   "metric/cbad-baseline-p": 0.896,
+   "metric/cbad-baseline-r": 0.905,
+   "metric/cbad-baseline-f": 0.9005
+  },
+  "book_05_page_075": {
+   "n_gt": 22,
+   "n_pred": 22,
+   "pred_missing": false,
+   "pred_baselines_derived": 22,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.8714,
+    "R": 0.8915,
+    "F": 0.8814
+   },
+   "metric/cbad-baseline-p": 0.8714,
+   "metric/cbad-baseline-r": 0.8915,
+   "metric/cbad-baseline-f": 0.8814
+  },
+  "book_05_page_076": {
+   "n_gt": 21,
+   "n_pred": 21,
+   "pred_missing": false,
+   "pred_baselines_derived": 21,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.9538,
+    "R": 0.9628,
+    "F": 0.9583
+   },
+   "metric/cbad-baseline-p": 0.9538,
+   "metric/cbad-baseline-r": 0.9628,
+   "metric/cbad-baseline-f": 0.9583
+  },
+  "book_05_page_077": {
+   "n_gt": 21,
+   "n_pred": 26,
+   "pred_missing": false,
+   "pred_baselines_derived": 26,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": false,
+   "poly": {
+    "n_gt": 21,
+    "n_pred": 26,
+    "liu_tp": 20,
+    "liu_fp": 6,
+    "liu_fn": 1,
+    "fm_matches": 18,
+    "merges": 0,
+    "merged_gt_lines": 0,
+    "splits": 0,
+    "pix_tp": 509891,
+    "pix_fp": 45674,
+    "pix_fn": 78408
+   },
+   "metric/line-iou": 0.7407407407407407,
+   "metric/detection-rate": 0.8571428571428571,
+   "metric/recognition-accuracy": 0.6923076923076923,
+   "metric/line-f-measure": 0.7659574468085107,
+   "metric/pixel-iou": 0.8042787311131546,
+   "cbad": {
+    "P": 0.7232,
+    "R": 0.9347,
+    "F": 0.8154
+   },
+   "metric/cbad-baseline-p": 0.7232,
+   "metric/cbad-baseline-r": 0.9347,
+   "metric/cbad-baseline-f": 0.8154
+  },
+  "book_05_page_078": {
+   "n_gt": 23,
+   "n_pred": 21,
+   "pred_missing": false,
+   "pred_baselines_derived": 21,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.8991,
+    "R": 0.8225,
+    "F": 0.8591
+   },
+   "metric/cbad-baseline-p": 0.8991,
+   "metric/cbad-baseline-r": 0.8225,
+   "metric/cbad-baseline-f": 0.8591
+  },
+  "book_05_page_079": {
+   "n_gt": 22,
+   "n_pred": 25,
+   "pred_missing": false,
+   "pred_baselines_derived": 25,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.7606,
+    "R": 0.8888,
+    "F": 0.8197
+   },
+   "metric/cbad-baseline-p": 0.7606,
+   "metric/cbad-baseline-r": 0.8888,
+   "metric/cbad-baseline-f": 0.8197
+  },
+  "book_05_page_080": {
+   "n_gt": 22,
+   "n_pred": 24,
+   "pred_missing": false,
+   "pred_baselines_derived": 24,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.809,
+    "R": 0.887,
+    "F": 0.8462
+   },
+   "metric/cbad-baseline-p": 0.809,
+   "metric/cbad-baseline-r": 0.887,
+   "metric/cbad-baseline-f": 0.8462
+  },
+  "book_05_page_081": {
+   "n_gt": 23,
+   "n_pred": 23,
+   "pred_missing": false,
+   "pred_baselines_derived": 23,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.8215,
+    "R": 0.8303,
+    "F": 0.8259
+   },
+   "metric/cbad-baseline-p": 0.8215,
+   "metric/cbad-baseline-r": 0.8303,
+   "metric/cbad-baseline-f": 0.8259
+  },
+  "book_05_page_082": {
+   "n_gt": 21,
+   "n_pred": 21,
+   "pred_missing": false,
+   "pred_baselines_derived": 21,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": false,
+   "poly": {
+    "n_gt": 21,
+    "n_pred": 21,
+    "liu_tp": 20,
+    "liu_fp": 1,
+    "liu_fn": 1,
+    "fm_matches": 20,
+    "merges": 0,
+    "merged_gt_lines": 0,
+    "splits": 0,
+    "pix_tp": 520700,
+    "pix_fp": 45369,
+    "pix_fn": 51087
+   },
+   "metric/line-iou": 0.9090909090909091,
+   "metric/detection-rate": 0.9523809523809523,
+   "metric/recognition-accuracy": 0.9523809523809523,
+   "metric/line-f-measure": 0.9523809523809523,
+   "metric/pixel-iou": 0.8437088839774709,
+   "cbad": {
+    "P": 0.9261,
+    "R": 0.9287,
+    "F": 0.9274
+   },
+   "metric/cbad-baseline-p": 0.9261,
+   "metric/cbad-baseline-r": 0.9287,
+   "metric/cbad-baseline-f": 0.9274
+  },
+  "book_05_page_083": {
+   "n_gt": 22,
+   "n_pred": 22,
+   "pred_missing": false,
+   "pred_baselines_derived": 22,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.8726,
+    "R": 0.9019,
+    "F": 0.887
+   },
+   "metric/cbad-baseline-p": 0.8726,
+   "metric/cbad-baseline-r": 0.9019,
+   "metric/cbad-baseline-f": 0.887
+  },
+  "book_05_page_084": {
+   "n_gt": 21,
+   "n_pred": 22,
+   "pred_missing": false,
+   "pred_baselines_derived": 22,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.9109,
+    "R": 0.9633,
+    "F": 0.9364
+   },
+   "metric/cbad-baseline-p": 0.9109,
+   "metric/cbad-baseline-r": 0.9633,
+   "metric/cbad-baseline-f": 0.9364
+  },
+  "book_05_page_085": {
+   "n_gt": 22,
+   "n_pred": 22,
+   "pred_missing": false,
+   "pred_baselines_derived": 22,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.6554,
+    "R": 0.6774,
+    "F": 0.6662
+   },
+   "metric/cbad-baseline-p": 0.6554,
+   "metric/cbad-baseline-r": 0.6774,
+   "metric/cbad-baseline-f": 0.6662
+  },
+  "book_05_page_086": {
+   "n_gt": 23,
+   "n_pred": 21,
+   "pred_missing": false,
+   "pred_baselines_derived": 21,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.9091,
+    "R": 0.8673,
+    "F": 0.8877
+   },
+   "metric/cbad-baseline-p": 0.9091,
+   "metric/cbad-baseline-r": 0.8673,
+   "metric/cbad-baseline-f": 0.8877
+  },
+  "book_05_page_087": {
+   "n_gt": 21,
+   "n_pred": 22,
+   "pred_missing": false,
+   "pred_baselines_derived": 22,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.8131,
+    "R": 0.8887,
+    "F": 0.8492
+   },
+   "metric/cbad-baseline-p": 0.8131,
+   "metric/cbad-baseline-r": 0.8887,
+   "metric/cbad-baseline-f": 0.8492
+  },
+  "book_05_page_088": {
+   "n_gt": 21,
+   "n_pred": 20,
+   "pred_missing": false,
+   "pred_baselines_derived": 20,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.9635,
+    "R": 0.9189,
+    "F": 0.9406
+   },
+   "metric/cbad-baseline-p": 0.9635,
+   "metric/cbad-baseline-r": 0.9189,
+   "metric/cbad-baseline-f": 0.9406
+  },
+  "book_05_page_089": {
+   "n_gt": 22,
+   "n_pred": 19,
+   "pred_missing": false,
+   "pred_baselines_derived": 19,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.8358,
+    "R": 0.7508,
+    "F": 0.791
+   },
+   "metric/cbad-baseline-p": 0.8358,
+   "metric/cbad-baseline-r": 0.7508,
+   "metric/cbad-baseline-f": 0.791
+  },
+  "book_05_page_090": {
+   "n_gt": 21,
+   "n_pred": 20,
+   "pred_missing": false,
+   "pred_baselines_derived": 20,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": false,
+   "poly": {
+    "n_gt": 21,
+    "n_pred": 20,
+    "liu_tp": 19,
+    "liu_fp": 1,
+    "liu_fn": 2,
+    "fm_matches": 19,
+    "merges": 1,
+    "merged_gt_lines": 2,
+    "splits": 0,
+    "pix_tp": 524609,
+    "pix_fp": 33386,
+    "pix_fn": 63115
+   },
+   "metric/line-iou": 0.8636363636363636,
+   "metric/detection-rate": 0.9047619047619048,
+   "metric/recognition-accuracy": 0.95,
+   "metric/line-f-measure": 0.9268292682926829,
+   "metric/pixel-iou": 0.8446313857448761,
+   "cbad": {
+    "P": 0.9422,
+    "R": 0.9003,
+    "F": 0.9208
+   },
+   "metric/cbad-baseline-p": 0.9422,
+   "metric/cbad-baseline-r": 0.9003,
+   "metric/cbad-baseline-f": 0.9208
+  },
+  "book_05_page_091": {
+   "n_gt": 21,
+   "n_pred": 15,
+   "pred_missing": false,
+   "pred_baselines_derived": 15,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": false,
+   "poly": {
+    "n_gt": 21,
+    "n_pred": 15,
+    "liu_tp": 0,
+    "liu_fp": 15,
+    "liu_fn": 21,
+    "fm_matches": 0,
+    "merges": 2,
+    "merged_gt_lines": 12,
+    "splits": 0,
+    "pix_tp": 319684,
+    "pix_fp": 8453,
+    "pix_fn": 264457
+   },
+   "metric/line-iou": 0.0,
+   "metric/detection-rate": 0.0,
+   "metric/recognition-accuracy": 0.0,
+   "metric/line-f-measure": 0.0,
+   "metric/pixel-iou": 0.5394654687695116,
+   "cbad": {
+    "P": 0.6362,
+    "R": 0.4583,
+    "F": 0.5328
+   },
+   "metric/cbad-baseline-p": 0.6362,
+   "metric/cbad-baseline-r": 0.4583,
+   "metric/cbad-baseline-f": 0.5328
+  },
+  "book_05_page_092": {
+   "n_gt": 21,
+   "n_pred": 21,
+   "pred_missing": false,
+   "pred_baselines_derived": 21,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": false,
+   "poly": {
+    "n_gt": 21,
+    "n_pred": 21,
+    "liu_tp": 21,
+    "liu_fp": 0,
+    "liu_fn": 0,
+    "fm_matches": 21,
+    "merges": 0,
+    "merged_gt_lines": 0,
+    "splits": 0,
+    "pix_tp": 522895,
+    "pix_fp": 44878,
+    "pix_fn": 49469
+   },
+   "metric/line-iou": 1.0,
+   "metric/detection-rate": 1.0,
+   "metric/recognition-accuracy": 1.0,
+   "metric/line-f-measure": 1.0,
+   "metric/pixel-iou": 0.8471474721422068,
+   "cbad": {
+    "P": 0.9407,
+    "R": 0.9523,
+    "F": 0.9465
+   },
+   "metric/cbad-baseline-p": 0.9407,
+   "metric/cbad-baseline-r": 0.9523,
+   "metric/cbad-baseline-f": 0.9465
+  },
+  "book_05_page_093": {
+   "n_gt": 23,
+   "n_pred": 21,
+   "pred_missing": false,
+   "pred_baselines_derived": 21,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.761,
+    "R": 0.6937,
+    "F": 0.7258
+   },
+   "metric/cbad-baseline-p": 0.761,
+   "metric/cbad-baseline-r": 0.6937,
+   "metric/cbad-baseline-f": 0.7258
+  },
+  "book_05_page_094": {
+   "n_gt": 21,
+   "n_pred": 21,
+   "pred_missing": false,
+   "pred_baselines_derived": 21,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": false,
+   "poly": {
+    "n_gt": 21,
+    "n_pred": 21,
+    "liu_tp": 21,
+    "liu_fp": 0,
+    "liu_fn": 0,
+    "fm_matches": 20,
+    "merges": 0,
+    "merged_gt_lines": 0,
+    "splits": 0,
+    "pix_tp": 517373,
+    "pix_fp": 41679,
+    "pix_fn": 55156
+   },
+   "metric/line-iou": 1.0,
+   "metric/detection-rate": 0.9523809523809523,
+   "metric/recognition-accuracy": 0.9523809523809523,
+   "metric/line-f-measure": 0.9523809523809523,
+   "metric/pixel-iou": 0.842341682296551,
+   "cbad": {
+    "P": 0.9413,
+    "R": 0.9449,
+    "F": 0.9431
+   },
+   "metric/cbad-baseline-p": 0.9413,
+   "metric/cbad-baseline-r": 0.9449,
+   "metric/cbad-baseline-f": 0.9431
+  },
+  "book_05_page_095": {
+   "n_gt": 22,
+   "n_pred": 20,
+   "pred_missing": false,
+   "pred_baselines_derived": 20,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.5276,
+    "R": 0.4771,
+    "F": 0.5011
+   },
+   "metric/cbad-baseline-p": 0.5276,
+   "metric/cbad-baseline-r": 0.4771,
+   "metric/cbad-baseline-f": 0.5011
+  },
+  "book_05_page_096": {
+   "n_gt": 22,
+   "n_pred": 21,
+   "pred_missing": false,
+   "pred_baselines_derived": 21,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.9201,
+    "R": 0.8792,
+    "F": 0.8992
+   },
+   "metric/cbad-baseline-p": 0.9201,
+   "metric/cbad-baseline-r": 0.8792,
+   "metric/cbad-baseline-f": 0.8992
+  },
+  "book_05_page_097": {
+   "n_gt": 23,
+   "n_pred": 27,
+   "pred_missing": false,
+   "pred_baselines_derived": 27,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.5931,
+    "R": 0.7454,
+    "F": 0.6606
+   },
+   "metric/cbad-baseline-p": 0.5931,
+   "metric/cbad-baseline-r": 0.7454,
+   "metric/cbad-baseline-f": 0.6606
+  },
+  "book_05_page_098": {
+   "n_gt": 21,
+   "n_pred": 21,
+   "pred_missing": false,
+   "pred_baselines_derived": 21,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": false,
+   "poly": {
+    "n_gt": 21,
+    "n_pred": 21,
+    "liu_tp": 21,
+    "liu_fp": 0,
+    "liu_fn": 0,
+    "fm_matches": 20,
+    "merges": 0,
+    "merged_gt_lines": 0,
+    "splits": 0,
+    "pix_tp": 515621,
+    "pix_fp": 54916,
+    "pix_fn": 55902
+   },
+   "metric/line-iou": 1.0,
+   "metric/detection-rate": 0.9523809523809523,
+   "metric/recognition-accuracy": 0.9523809523809523,
+   "metric/line-f-measure": 0.9523809523809523,
+   "metric/pixel-iou": 0.8230984980181629,
+   "cbad": {
+    "P": 0.9159,
+    "R": 0.9484,
+    "F": 0.9319
+   },
+   "metric/cbad-baseline-p": 0.9159,
+   "metric/cbad-baseline-r": 0.9484,
+   "metric/cbad-baseline-f": 0.9319
+  },
+  "book_05_page_099": {
+   "n_gt": 25,
+   "n_pred": 30,
+   "pred_missing": false,
+   "pred_baselines_derived": 30,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.6188,
+    "R": 0.7968,
+    "F": 0.6966
+   },
+   "metric/cbad-baseline-p": 0.6188,
+   "metric/cbad-baseline-r": 0.7968,
+   "metric/cbad-baseline-f": 0.6966
+  },
+  "book_05_page_100": {
+   "n_gt": 22,
+   "n_pred": 21,
+   "pred_missing": false,
+   "pred_baselines_derived": 21,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.9016,
+    "R": 0.883,
+    "F": 0.8922
+   },
+   "metric/cbad-baseline-p": 0.9016,
+   "metric/cbad-baseline-r": 0.883,
+   "metric/cbad-baseline-f": 0.8922
+  },
+  "book_09_page_009": {
+   "n_gt": 24,
+   "n_pred": 28,
+   "pred_missing": false,
+   "pred_baselines_derived": 28,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.5688,
+    "R": 0.6199,
+    "F": 0.5932
+   },
+   "metric/cbad-baseline-p": 0.5688,
+   "metric/cbad-baseline-r": 0.6199,
+   "metric/cbad-baseline-f": 0.5932
+  },
+  "book_09_page_010": {
+   "n_gt": 24,
+   "n_pred": 22,
+   "pred_missing": false,
+   "pred_baselines_derived": 22,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.7516,
+    "R": 0.7077,
+    "F": 0.729
+   },
+   "metric/cbad-baseline-p": 0.7516,
+   "metric/cbad-baseline-r": 0.7077,
+   "metric/cbad-baseline-f": 0.729
+  },
+  "book_09_page_011": {
+   "n_gt": 24,
+   "n_pred": 20,
+   "pred_missing": false,
+   "pred_baselines_derived": 20,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.7594,
+    "R": 0.6356,
+    "F": 0.692
+   },
+   "metric/cbad-baseline-p": 0.7594,
+   "metric/cbad-baseline-r": 0.6356,
+   "metric/cbad-baseline-f": 0.692
+  },
+  "book_09_page_012": {
+   "n_gt": 25,
+   "n_pred": 13,
+   "pred_missing": false,
+   "pred_baselines_derived": 13,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.6076,
+    "R": 0.3312,
+    "F": 0.4287
+   },
+   "metric/cbad-baseline-p": 0.6076,
+   "metric/cbad-baseline-r": 0.3312,
+   "metric/cbad-baseline-f": 0.4287
+  },
+  "book_09_page_013": {
+   "n_gt": 24,
+   "n_pred": 29,
+   "pred_missing": false,
+   "pred_baselines_derived": 29,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.6797,
+    "R": 0.8336,
+    "F": 0.7489
+   },
+   "metric/cbad-baseline-p": 0.6797,
+   "metric/cbad-baseline-r": 0.8336,
+   "metric/cbad-baseline-f": 0.7489
+  },
+  "book_09_page_014": {
+   "n_gt": 23,
+   "n_pred": 13,
+   "pred_missing": false,
+   "pred_baselines_derived": 13,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.6969,
+    "R": 0.4029,
+    "F": 0.5107
+   },
+   "metric/cbad-baseline-p": 0.6969,
+   "metric/cbad-baseline-r": 0.4029,
+   "metric/cbad-baseline-f": 0.5107
+  },
+  "book_09_page_015": {
+   "n_gt": 23,
+   "n_pred": 24,
+   "pred_missing": false,
+   "pred_baselines_derived": 24,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.7698,
+    "R": 0.7984,
+    "F": 0.7838
+   },
+   "metric/cbad-baseline-p": 0.7698,
+   "metric/cbad-baseline-r": 0.7984,
+   "metric/cbad-baseline-f": 0.7838
+  },
+  "book_09_page_016": {
+   "n_gt": 23,
+   "n_pred": 21,
+   "pred_missing": false,
+   "pred_baselines_derived": 21,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.7392,
+    "R": 0.6935,
+    "F": 0.7156
+   },
+   "metric/cbad-baseline-p": 0.7392,
+   "metric/cbad-baseline-r": 0.6935,
+   "metric/cbad-baseline-f": 0.7156
+  },
+  "book_09_page_017": {
+   "n_gt": 23,
+   "n_pred": 27,
+   "pred_missing": false,
+   "pred_baselines_derived": 27,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.6658,
+    "R": 0.7828,
+    "F": 0.7196
+   },
+   "metric/cbad-baseline-p": 0.6658,
+   "metric/cbad-baseline-r": 0.7828,
+   "metric/cbad-baseline-f": 0.7196
+  },
+  "book_09_page_018": {
+   "n_gt": 23,
+   "n_pred": 13,
+   "pred_missing": false,
+   "pred_baselines_derived": 13,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.7369,
+    "R": 0.4288,
+    "F": 0.5421
+   },
+   "metric/cbad-baseline-p": 0.7369,
+   "metric/cbad-baseline-r": 0.4288,
+   "metric/cbad-baseline-f": 0.5421
+  },
+  "book_09_page_019": {
+   "n_gt": 23,
+   "n_pred": 25,
+   "pred_missing": false,
+   "pred_baselines_derived": 25,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.6891,
+    "R": 0.7531,
+    "F": 0.7197
+   },
+   "metric/cbad-baseline-p": 0.6891,
+   "metric/cbad-baseline-r": 0.7531,
+   "metric/cbad-baseline-f": 0.7197
+  },
+  "book_09_page_020": {
+   "n_gt": 23,
+   "n_pred": 26,
+   "pred_missing": false,
+   "pred_baselines_derived": 26,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.7137,
+    "R": 0.8241,
+    "F": 0.765
+   },
+   "metric/cbad-baseline-p": 0.7137,
+   "metric/cbad-baseline-r": 0.8241,
+   "metric/cbad-baseline-f": 0.765
+  },
+  "book_09_page_021": {
+   "n_gt": 23,
+   "n_pred": 26,
+   "pred_missing": false,
+   "pred_baselines_derived": 26,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": false,
+   "poly": {
+    "n_gt": 23,
+    "n_pred": 26,
+    "liu_tp": 0,
+    "liu_fp": 26,
+    "liu_fn": 23,
+    "fm_matches": 0,
+    "merges": 0,
+    "merged_gt_lines": 0,
+    "splits": 2,
+    "pix_tp": 624383,
+    "pix_fp": 7332,
+    "pix_fn": 540091
+   },
+   "metric/line-iou": 0.0,
+   "metric/detection-rate": 0.0,
+   "metric/recognition-accuracy": 0.0,
+   "metric/line-f-measure": 0.0,
+   "metric/pixel-iou": 0.5328382001798933,
+   "cbad": {
+    "P": 0.7731,
+    "R": 0.8699,
+    "F": 0.8186
+   },
+   "metric/cbad-baseline-p": 0.7731,
+   "metric/cbad-baseline-r": 0.8699,
+   "metric/cbad-baseline-f": 0.8186
+  },
+  "book_09_page_022": {
+   "n_gt": 23,
+   "n_pred": 13,
+   "pred_missing": false,
+   "pred_baselines_derived": 13,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": false,
+   "poly": {
+    "n_gt": 23,
+    "n_pred": 13,
+    "liu_tp": 3,
+    "liu_fp": 10,
+    "liu_fn": 20,
+    "fm_matches": 2,
+    "merges": 3,
+    "merged_gt_lines": 17,
+    "splits": 0,
+    "pix_tp": 844239,
+    "pix_fp": 40698,
+    "pix_fn": 140093
+   },
+   "metric/line-iou": 0.09090909090909091,
+   "metric/detection-rate": 0.08695652173913043,
+   "metric/recognition-accuracy": 0.15384615384615385,
+   "metric/line-f-measure": 0.1111111111111111,
+   "metric/pixel-iou": 0.8236236988185711,
+   "cbad": {
+    "P": 0.613,
+    "R": 0.3545,
+    "F": 0.4492
+   },
+   "metric/cbad-baseline-p": 0.613,
+   "metric/cbad-baseline-r": 0.3545,
+   "metric/cbad-baseline-f": 0.4492
+  },
+  "book_09_page_023": {
+   "n_gt": 23,
+   "n_pred": 33,
+   "pred_missing": false,
+   "pred_baselines_derived": 33,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.6263,
+    "R": 0.8682,
+    "F": 0.7276
+   },
+   "metric/cbad-baseline-p": 0.6263,
+   "metric/cbad-baseline-r": 0.8682,
+   "metric/cbad-baseline-f": 0.7276
+  },
+  "book_09_page_024": {
+   "n_gt": 22,
+   "n_pred": 25,
+   "pred_missing": false,
+   "pred_baselines_derived": 25,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": false,
+   "poly": {
+    "n_gt": 22,
+    "n_pred": 25,
+    "liu_tp": 11,
+    "liu_fp": 14,
+    "liu_fn": 11,
+    "fm_matches": 2,
+    "merges": 1,
+    "merged_gt_lines": 2,
+    "splits": 0,
+    "pix_tp": 803571,
+    "pix_fp": 86945,
+    "pix_fn": 132769
+   },
+   "metric/line-iou": 0.3055555555555556,
+   "metric/detection-rate": 0.09090909090909091,
+   "metric/recognition-accuracy": 0.08,
+   "metric/line-f-measure": 0.0851063829787234,
+   "metric/pixel-iou": 0.7852856242395814,
+   "cbad": {
+    "P": 0.7301,
+    "R": 0.8467,
+    "F": 0.7841
+   },
+   "metric/cbad-baseline-p": 0.7301,
+   "metric/cbad-baseline-r": 0.8467,
+   "metric/cbad-baseline-f": 0.7841
+  },
+  "book_09_page_025": {
+   "n_gt": 23,
+   "n_pred": 28,
+   "pred_missing": false,
+   "pred_baselines_derived": 28,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.6494,
+    "R": 0.7568,
+    "F": 0.699
+   },
+   "metric/cbad-baseline-p": 0.6494,
+   "metric/cbad-baseline-r": 0.7568,
+   "metric/cbad-baseline-f": 0.699
+  },
+  "book_09_page_026": {
+   "n_gt": 22,
+   "n_pred": 14,
+   "pred_missing": false,
+   "pred_baselines_derived": 14,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.6772,
+    "R": 0.4439,
+    "F": 0.5363
+   },
+   "metric/cbad-baseline-p": 0.6772,
+   "metric/cbad-baseline-r": 0.4439,
+   "metric/cbad-baseline-f": 0.5363
+  },
+  "book_09_page_027": {
+   "n_gt": 23,
+   "n_pred": 18,
+   "pred_missing": false,
+   "pred_baselines_derived": 18,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": false,
+   "poly": {
+    "n_gt": 23,
+    "n_pred": 18,
+    "liu_tp": 0,
+    "liu_fp": 18,
+    "liu_fn": 23,
+    "fm_matches": 0,
+    "merges": 4,
+    "merged_gt_lines": 12,
+    "splits": 0,
+    "pix_tp": 760235,
+    "pix_fp": 16366,
+    "pix_fn": 386331
+   },
+   "metric/line-iou": 0.0,
+   "metric/detection-rate": 0.0,
+   "metric/recognition-accuracy": 0.0,
+   "metric/line-f-measure": 0.0,
+   "metric/pixel-iou": 0.6537226596224027,
+   "cbad": {
+    "P": 0.7827,
+    "R": 0.6095,
+    "F": 0.6854
+   },
+   "metric/cbad-baseline-p": 0.7827,
+   "metric/cbad-baseline-r": 0.6095,
+   "metric/cbad-baseline-f": 0.6854
+  },
+  "book_09_page_028": {
+   "n_gt": 23,
+   "n_pred": 15,
+   "pred_missing": false,
+   "pred_baselines_derived": 15,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.6283,
+    "R": 0.3913,
+    "F": 0.4822
+   },
+   "metric/cbad-baseline-p": 0.6283,
+   "metric/cbad-baseline-r": 0.3913,
+   "metric/cbad-baseline-f": 0.4822
+  },
+  "book_09_page_029": {
+   "n_gt": 23,
+   "n_pred": 20,
+   "pred_missing": false,
+   "pred_baselines_derived": 20,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.6241,
+    "R": 0.5398,
+    "F": 0.5789
+   },
+   "metric/cbad-baseline-p": 0.6241,
+   "metric/cbad-baseline-r": 0.5398,
+   "metric/cbad-baseline-f": 0.5789
+  },
+  "book_09_page_030": {
+   "n_gt": 23,
+   "n_pred": 21,
+   "pred_missing": false,
+   "pred_baselines_derived": 21,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": false,
+   "poly": {
+    "n_gt": 23,
+    "n_pred": 21,
+    "liu_tp": 9,
+    "liu_fp": 12,
+    "liu_fn": 14,
+    "fm_matches": 3,
+    "merges": 2,
+    "merged_gt_lines": 4,
+    "splits": 0,
+    "pix_tp": 844601,
+    "pix_fp": 55316,
+    "pix_fn": 135911
+   },
+   "metric/line-iou": 0.2571428571428571,
+   "metric/detection-rate": 0.13043478260869565,
+   "metric/recognition-accuracy": 0.14285714285714285,
+   "metric/line-f-measure": 0.13636363636363635,
+   "metric/pixel-iou": 0.8153873036836231,
+   "cbad": {
+    "P": 0.8464,
+    "R": 0.7932,
+    "F": 0.8189
+   },
+   "metric/cbad-baseline-p": 0.8464,
+   "metric/cbad-baseline-r": 0.7932,
+   "metric/cbad-baseline-f": 0.8189
+  },
+  "book_09_page_031": {
+   "n_gt": 23,
+   "n_pred": 20,
+   "pred_missing": false,
+   "pred_baselines_derived": 20,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": false,
+   "poly": {
+    "n_gt": 23,
+    "n_pred": 20,
+    "liu_tp": 0,
+    "liu_fp": 20,
+    "liu_fn": 23,
+    "fm_matches": 0,
+    "merges": 2,
+    "merged_gt_lines": 9,
+    "splits": 0,
+    "pix_tp": 747982,
+    "pix_fp": 11706,
+    "pix_fn": 404140
+   },
+   "metric/line-iou": 0.0,
+   "metric/detection-rate": 0.0,
+   "metric/recognition-accuracy": 0.0,
+   "metric/line-f-measure": 0.0,
+   "metric/pixel-iou": 0.6426911880449688,
+   "cbad": {
+    "P": 0.7263,
+    "R": 0.6409,
+    "F": 0.6809
+   },
+   "metric/cbad-baseline-p": 0.7263,
+   "metric/cbad-baseline-r": 0.6409,
+   "metric/cbad-baseline-f": 0.6809
+  },
+  "book_09_page_032": {
+   "n_gt": 23,
+   "n_pred": 23,
+   "pred_missing": false,
+   "pred_baselines_derived": 23,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.7222,
+    "R": 0.7334,
+    "F": 0.7278
+   },
+   "metric/cbad-baseline-p": 0.7222,
+   "metric/cbad-baseline-r": 0.7334,
+   "metric/cbad-baseline-f": 0.7278
+  },
+  "book_09_page_033": {
+   "n_gt": 24,
+   "n_pred": 32,
+   "pred_missing": false,
+   "pred_baselines_derived": 32,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.7186,
+    "R": 0.9272,
+    "F": 0.8097
+   },
+   "metric/cbad-baseline-p": 0.7186,
+   "metric/cbad-baseline-r": 0.9272,
+   "metric/cbad-baseline-f": 0.8097
+  },
+  "book_09_page_034": {
+   "n_gt": 21,
+   "n_pred": 9,
+   "pred_missing": false,
+   "pred_baselines_derived": 9,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": false,
+   "poly": {
+    "n_gt": 21,
+    "n_pred": 9,
+    "liu_tp": 1,
+    "liu_fp": 8,
+    "liu_fn": 20,
+    "fm_matches": 0,
+    "merges": 5,
+    "merged_gt_lines": 17,
+    "splits": 0,
+    "pix_tp": 762605,
+    "pix_fp": 140125,
+    "pix_fn": 121820
+   },
+   "metric/line-iou": 0.034482758620689655,
+   "metric/detection-rate": 0.0,
+   "metric/recognition-accuracy": 0.0,
+   "metric/line-f-measure": 0.0,
+   "metric/pixel-iou": 0.7443316578009858,
+   "cbad": {
+    "P": 0.5759,
+    "R": 0.2902,
+    "F": 0.3859
+   },
+   "metric/cbad-baseline-p": 0.5759,
+   "metric/cbad-baseline-r": 0.2902,
+   "metric/cbad-baseline-f": 0.3859
+  },
+  "book_09_page_035": {
+   "n_gt": 23,
+   "n_pred": 20,
+   "pred_missing": false,
+   "pred_baselines_derived": 20,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.7816,
+    "R": 0.6869,
+    "F": 0.7312
+   },
+   "metric/cbad-baseline-p": 0.7816,
+   "metric/cbad-baseline-r": 0.6869,
+   "metric/cbad-baseline-f": 0.7312
+  },
+  "book_09_page_036": {
+   "n_gt": 23,
+   "n_pred": 20,
+   "pred_missing": false,
+   "pred_baselines_derived": 20,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.8405,
+    "R": 0.7422,
+    "F": 0.7883
+   },
+   "metric/cbad-baseline-p": 0.8405,
+   "metric/cbad-baseline-r": 0.7422,
+   "metric/cbad-baseline-f": 0.7883
+  },
+  "book_09_page_038": {
+   "n_gt": 23,
+   "n_pred": 17,
+   "pred_missing": false,
+   "pred_baselines_derived": 17,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.6864,
+    "R": 0.524,
+    "F": 0.5944
+   },
+   "metric/cbad-baseline-p": 0.6864,
+   "metric/cbad-baseline-r": 0.524,
+   "metric/cbad-baseline-f": 0.5944
+  },
+  "book_09_page_039": {
+   "n_gt": 23,
+   "n_pred": 25,
+   "pred_missing": false,
+   "pred_baselines_derived": 25,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.8712,
+    "R": 0.9413,
+    "F": 0.9049
+   },
+   "metric/cbad-baseline-p": 0.8712,
+   "metric/cbad-baseline-r": 0.9413,
+   "metric/cbad-baseline-f": 0.9049
+  },
+  "book_09_page_040": {
+   "n_gt": 23,
+   "n_pred": 17,
+   "pred_missing": false,
+   "pred_baselines_derived": 17,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.6269,
+    "R": 0.4684,
+    "F": 0.5362
+   },
+   "metric/cbad-baseline-p": 0.6269,
+   "metric/cbad-baseline-r": 0.4684,
+   "metric/cbad-baseline-f": 0.5362
+  },
+  "book_09_page_042": {
+   "n_gt": 23,
+   "n_pred": 21,
+   "pred_missing": false,
+   "pred_baselines_derived": 21,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.7846,
+    "R": 0.7252,
+    "F": 0.7537
+   },
+   "metric/cbad-baseline-p": 0.7846,
+   "metric/cbad-baseline-r": 0.7252,
+   "metric/cbad-baseline-f": 0.7537
+  },
+  "book_09_page_043": {
+   "n_gt": 23,
+   "n_pred": 23,
+   "pred_missing": false,
+   "pred_baselines_derived": 23,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.7959,
+    "R": 0.7901,
+    "F": 0.793
+   },
+   "metric/cbad-baseline-p": 0.7959,
+   "metric/cbad-baseline-r": 0.7901,
+   "metric/cbad-baseline-f": 0.793
+  },
+  "book_09_page_044": {
+   "n_gt": 23,
+   "n_pred": 20,
+   "pred_missing": false,
+   "pred_baselines_derived": 20,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.7786,
+    "R": 0.7065,
+    "F": 0.7408
+   },
+   "metric/cbad-baseline-p": 0.7786,
+   "metric/cbad-baseline-r": 0.7065,
+   "metric/cbad-baseline-f": 0.7408
+  },
+  "book_09_page_045": {
+   "n_gt": 24,
+   "n_pred": 21,
+   "pred_missing": false,
+   "pred_baselines_derived": 21,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.942,
+    "R": 0.8114,
+    "F": 0.8718
+   },
+   "metric/cbad-baseline-p": 0.942,
+   "metric/cbad-baseline-r": 0.8114,
+   "metric/cbad-baseline-f": 0.8718
+  },
+  "book_09_page_050": {
+   "n_gt": 23,
+   "n_pred": 10,
+   "pred_missing": false,
+   "pred_baselines_derived": 10,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.7433,
+    "R": 0.3153,
+    "F": 0.4428
+   },
+   "metric/cbad-baseline-p": 0.7433,
+   "metric/cbad-baseline-r": 0.3153,
+   "metric/cbad-baseline-f": 0.4428
+  },
+  "book_09_page_051": {
+   "n_gt": 24,
+   "n_pred": 31,
+   "pred_missing": false,
+   "pred_baselines_derived": 31,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.726,
+    "R": 0.9513,
+    "F": 0.8235
+   },
+   "metric/cbad-baseline-p": 0.726,
+   "metric/cbad-baseline-r": 0.9513,
+   "metric/cbad-baseline-f": 0.8235
+  },
+  "book_09_page_052": {
+   "n_gt": 25,
+   "n_pred": 22,
+   "pred_missing": false,
+   "pred_baselines_derived": 22,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.4643,
+    "R": 0.4249,
+    "F": 0.4438
+   },
+   "metric/cbad-baseline-p": 0.4643,
+   "metric/cbad-baseline-r": 0.4249,
+   "metric/cbad-baseline-f": 0.4438
+  },
+  "book_09_page_053": {
+   "n_gt": 23,
+   "n_pred": 29,
+   "pred_missing": false,
+   "pred_baselines_derived": 29,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.696,
+    "R": 0.8667,
+    "F": 0.772
+   },
+   "metric/cbad-baseline-p": 0.696,
+   "metric/cbad-baseline-r": 0.8667,
+   "metric/cbad-baseline-f": 0.772
+  },
+  "book_09_page_054": {
+   "n_gt": 23,
+   "n_pred": 16,
+   "pred_missing": false,
+   "pred_baselines_derived": 16,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.6966,
+    "R": 0.5004,
+    "F": 0.5824
+   },
+   "metric/cbad-baseline-p": 0.6966,
+   "metric/cbad-baseline-r": 0.5004,
+   "metric/cbad-baseline-f": 0.5824
+  },
+  "book_09_page_055": {
+   "n_gt": 23,
+   "n_pred": 22,
+   "pred_missing": false,
+   "pred_baselines_derived": 22,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.7673,
+    "R": 0.7024,
+    "F": 0.7334
+   },
+   "metric/cbad-baseline-p": 0.7673,
+   "metric/cbad-baseline-r": 0.7024,
+   "metric/cbad-baseline-f": 0.7334
+  },
+  "book_09_page_056": {
+   "n_gt": 23,
+   "n_pred": 20,
+   "pred_missing": false,
+   "pred_baselines_derived": 20,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.693,
+    "R": 0.6264,
+    "F": 0.6581
+   },
+   "metric/cbad-baseline-p": 0.693,
+   "metric/cbad-baseline-r": 0.6264,
+   "metric/cbad-baseline-f": 0.6581
+  },
+  "book_09_page_057": {
+   "n_gt": 23,
+   "n_pred": 26,
+   "pred_missing": false,
+   "pred_baselines_derived": 26,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.7167,
+    "R": 0.793,
+    "F": 0.7529
+   },
+   "metric/cbad-baseline-p": 0.7167,
+   "metric/cbad-baseline-r": 0.793,
+   "metric/cbad-baseline-f": 0.7529
+  },
+  "book_09_page_058": {
+   "n_gt": 23,
+   "n_pred": 22,
+   "pred_missing": false,
+   "pred_baselines_derived": 22,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.8311,
+    "R": 0.8077,
+    "F": 0.8193
+   },
+   "metric/cbad-baseline-p": 0.8311,
+   "metric/cbad-baseline-r": 0.8077,
+   "metric/cbad-baseline-f": 0.8193
+  },
+  "book_09_page_060": {
+   "n_gt": 23,
+   "n_pred": 20,
+   "pred_missing": false,
+   "pred_baselines_derived": 20,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.7736,
+    "R": 0.6968,
+    "F": 0.7332
+   },
+   "metric/cbad-baseline-p": 0.7736,
+   "metric/cbad-baseline-r": 0.6968,
+   "metric/cbad-baseline-f": 0.7332
+  },
+  "book_09_page_105": {
+   "n_gt": 22,
+   "n_pred": 33,
+   "pred_missing": false,
+   "pred_baselines_derived": 33,
+   "gt_baselines_derived": 0,
+   "gt_polygons_derived": true,
+   "cbad": {
+    "P": 0.6145,
+    "R": 0.8397,
+    "F": 0.7096
+   },
+   "metric/cbad-baseline-p": 0.6145,
+   "metric/cbad-baseline-r": 0.8397,
+   "metric/cbad-baseline-f": 0.7096
+  }
+ },
+ "experiment": "E-B3-06",
+ "method": "docufcn",
+ "setting": "zeroshot",
+ "timing": {
+  "inference_wall_seconds": 47,
+  "pages": 314,
+  "adapter": {
+   "pages": 314,
+   "lines": 7511,
+   "classes": [
+    "background",
+    "text_line"
+   ],
+   "input_size": 768,
+   "method": "docufcn",
+   "ids": 314,
+   "seconds": 45.9,
+   "seconds_per_new_page": 0.146,
+   "torch_peak_mem_mib": 388
+  }
+ },
+ "peak_gpu_memory_used_mib_all_processes": 1999.0
+}

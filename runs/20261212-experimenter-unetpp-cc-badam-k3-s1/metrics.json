@@ -1,0 +1,1711 @@
+{
+ "experiment": "E-B3-07",
+ "status": "complete",
+ "method": "unetpp-cc",
+ "dataset": "badam",
+ "k": 3,
+ "seed": "s1",
+ "smoke": false,
+ "score_source": "experiments/shared/arabic_lines/score.py (output kept verbatim under 'score')",
+ "score": {
+  "label": "",
+  "pages_key": "test",
+  "limit": 0,
+  "page_ids": 80,
+  "gt_dir": "/home/ihebri/data/layout-kb/arabic-lines/badam/gt",
+  "pred_dir": "/home/ihebri/data/layout-kb/arabic-lines/_work/e-b3-07/unetpp-cc-badam-k3-s1/pred_for_score",
+  "split_file": "/home/ihebri/data/layout-kb/arabic-lines/_work/e-b3-07/unetpp-cc-badam-k3-s1/splits_run.json",
+  "dataset": null,
+  "gt_polygons": null,
+  "gt_baselines": null,
+  "unit": "fraction",
+  "definitions": {
+   "cbad": "Transkribus BaseLineEvaluationScheme v0.1.3, dynamic tolerance, P and R averaged over pages, F from averaged P and R (E-B3-02 README 'Evaluation'); bucket rows re-average the tool's per-page P, R",
+   "line_iou": "cards/metrics/line-iou.md (FEST, arXiv 2509.12965v1 Sec. 4): match if pixel precision and recall > 0.75, one-to-one greedy by IoU; TP/(TP+FP+FN); line = filled GT/pred polygon",
+   "dr_ra_fm": "cards/metrics/line-f-measure.md (FEST Eqs. 2-3): MatchScore = IoU of pixel sets >= 0.75; DR = M/N1, RA = M/N2, FM = 2 DR RA / (DR + RA)",
+   "pixel_iu": "union of filled line polygons; TP/(TP+FP+FN) over pixels (cards/metrics/line-iou.md companion PIU)",
+   "merge": "pred line with |pred \u2229 gt| >= 0.5 |gt| for >= 2 GT lines; merged_gt_lines = GT lines involved",
+   "split": "GT line with |pred \u2229 gt| >= 0.5 |pred| for >= 2 pred lines",
+   "aggregation": "polygon metrics pooled over pages (primary; '@page_mean' = mean of per-page values); FEST does not state its aggregation (cards)"
+  },
+  "flags": {
+   "pages": 80,
+   "pred_missing_pages": 0,
+   "pred_lines": 1999,
+   "pred_baselines_derived": 0,
+   "pred_polygons_derived": 0,
+   "gt_lines": 2712,
+   "gt_baselines_derived": 0,
+   "gt_pages_polygons_derived": 80,
+   "pred_baselines_derived_share": 0.0,
+   "cbad_uses_derived_pred_baselines": false,
+   "cbad_uses_derived_gt_baselines": false,
+   "polygon_metrics_skipped_pages_gt_polygons_derived": 80,
+   "baseline_rule": "polygon_lower_quarter_v1",
+   "polygon_rule": "baseline_band_v1"
+  },
+  "cbad_evaluator": {
+   "status": "ok",
+   "tool_totals_all_pages": {
+    "P": 0.454,
+    "R": 0.4852,
+    "F": 0.4691
+   },
+   "pages_with_value": 80,
+   "work_dir": "/home/ihebri/data/layout-kb/arabic-lines/_work/e-b3-07/unetpp-cc-badam-k3-s1/score.json.cbad",
+   "command": "/usr/bin/java -Xmx8g -Djava.awt.headless=true -jar /home/ihebri/data/layout-kb/_envs/kraken/tools/TranskribusBaseLineEvaluationScheme_v0.1.3/TranskribusBaseLineEvaluationScheme-0.1.3-jar-with-dependencies.jar truth.lst reco.lst -no_s"
+  },
+  "aggregate": {
+   "overall": {
+    "pages": 80,
+    "metric/cbad-baseline-p": 0.45394500000000004,
+    "metric/cbad-baseline-r": 0.48522250000000006,
+    "metric/cbad-baseline-f": 0.4690629259690098,
+    "cbad_pages": 80,
+    "polygon_pages": 0,
+    "metric/line-iou": null,
+    "metric/detection-rate": null,
+    "metric/recognition-accuracy": null,
+    "metric/line-f-measure": null,
+    "metric/pixel-iou": null
+   },
+   "blla_trained_false": {
+    "pages": 80,
+    "metric/cbad-baseline-p": 0.45394500000000004,
+    "metric/cbad-baseline-r": 0.48522250000000006,
+    "metric/cbad-baseline-f": 0.4690629259690098,
+    "cbad_pages": 80,
+    "polygon_pages": 0,
+    "metric/line-iou": null,
+    "metric/detection-rate": null,
+    "metric/recognition-accuracy": null,
+    "metric/line-f-measure": null,
+    "metric/pixel-iou": null
+   }
+  },
+  "by_bucket": {
+   "line_density": {},
+   "touching_rate": {},
+   "curvature": {},
+   "orientation_spread": {},
+   "marginal_share": {}
+  },
+  "thresholds": {
+   "line_density": [
+    6.0,
+    12.0
+   ],
+   "touching_rate": [
+    0.1,
+    0.3
+   ],
+   "curvature": [
+    0.005,
+    0.02
+   ],
+   "orientation_spread": [
+    3.0,
+    10.0
+   ],
+   "marginal_share": [
+    0.05,
+    0.2
+   ]
+  },
+  "per_page": {
+   "beinecke__arabic_mss_298__1241165": {
+    "n_gt": 126,
+    "n_pred": 36,
+    "pred_missing": false,
+    "pred_baselines_derived": 0,
+    "gt_baselines_derived": 0,
+    "gt_polygons_derived": true,
+    "cbad": {
+     "P": 0.4059,
+     "R": 0.16,
+     "F": 0.2295
+    },
+    "metric/cbad-baseline-p": 0.4059,
+    "metric/cbad-baseline-r": 0.16,
+    "metric/cbad-baseline-f": 0.2295
+   },
+   "beinecke__arabic_mss_349__16564232": {
+    "n_gt": 26,
+    "n_pred": 27,
+    "pred_missing": false,
+    "pred_baselines_derived": 0,
+    "gt_baselines_derived": 0,
+    "gt_polygons_derived": true,
+    "cbad": {
+     "P": 0.5979,
+     "R": 0.63,
+     "F": 0.6135
+    },
+    "metric/cbad-baseline-p": 0.5979,
+    "metric/cbad-baseline-r": 0.63,
+    "metric/cbad-baseline-f": 0.6135
+   },
+   "beinecke__arabic_mss_349__16564258": {
+    "n_gt": 25,
+    "n_pred": 51,
+    "pred_missing": false,
+    "pred_baselines_derived": 0,
+    "gt_baselines_derived": 0,
+    "gt_polygons_derived": true,
+    "cbad": {
+     "P": 0.2519,
+     "R": 0.4161,
+     "F": 0.3139
+    },
+    "metric/cbad-baseline-p": 0.2519,
+    "metric/cbad-baseline-r": 0.4161,
+    "metric/cbad-baseline-f": 0.3139
+   },
+   "beinecke__arabic_mss_suppl_166__1200389_1R": {
+    "n_gt": 18,
+    "n_pred": 22,
+    "pred_missing": false,
+    "pred_baselines_derived": 0,
+    "gt_baselines_derived": 0,
+    "gt_polygons_derived": true,
+    "cbad": {
+     "P": 0.5505,
+     "R": 0.8372,
+     "F": 0.6642
+    },
+    "metric/cbad-baseline-p": 0.5505,
+    "metric/cbad-baseline-r": 0.8372,
+    "metric/cbad-baseline-f": 0.6642
+   },
+   "beinecke__arabic_mss_suppl_533__1241132": {
+    "n_gt": 249,
+    "n_pred": 47,
+    "pred_missing": false,
+    "pred_baselines_derived": 0,
+    "gt_baselines_derived": 0,
+    "gt_polygons_derived": true,
+    "cbad": {
+     "P": 0.2335,
+     "R": 0.095,
+     "F": 0.135
+    },
+    "metric/cbad-baseline-p": 0.2335,
+    "metric/cbad-baseline-r": 0.095,
+    "metric/cbad-baseline-f": 0.135
+   },
+   "beinecke__arabic_mss_suppl_533__1241134": {
+    "n_gt": 130,
+    "n_pred": 46,
+    "pred_missing": false,
+    "pred_baselines_derived": 0,
+    "gt_baselines_derived": 0,
+    "gt_polygons_derived": true,
+    "cbad": {
+     "P": 0.1656,
+     "R": 0.1284,
+     "F": 0.1447
+    },
+    "metric/cbad-baseline-p": 0.1656,
+    "metric/cbad-baseline-r": 0.1284,
+    "metric/cbad-baseline-f": 0.1447
+   },
+   "beinecke__arabic_mss_suppl_533__1241140": {
+    "n_gt": 109,
+    "n_pred": 43,
+    "pred_missing": false,
+    "pred_baselines_derived": 0,
+    "gt_baselines_derived": 0,
+    "gt_polygons_derived": true,
+    "cbad": {
+     "P": 0.258,
+     "R": 0.1936,
+     "F": 0.2212
+    },
+    "metric/cbad-baseline-p": 0.258,
+    "metric/cbad-baseline-r": 0.1936,
+    "metric/cbad-baseline-f": 0.2212
+   },
+   "qdl__81055_vdc_100000000046.0x000087__img-1008": {
+    "n_gt": 21,
+    "n_pred": 11,
+    "pred_missing": false,
+    "pred_baselines_derived": 0,
+    "gt_baselines_derived": 0,
+    "gt_polygons_derived": true,
+    "cbad": {
+     "P": 0.8367,
+     "R": 0.4574,
+     "F": 0.5914
+    },
+    "metric/cbad-baseline-p": 0.8367,
+    "metric/cbad-baseline-r": 0.4574,
+    "metric/cbad-baseline-f": 0.5914
+   },
+   "qdl__81055_vdc_100000000046.0x000087__img-1098": {
+    "n_gt": 21,
+    "n_pred": 15,
+    "pred_missing": false,
+    "pred_baselines_derived": 0,
+    "gt_baselines_derived": 0,
+    "gt_polygons_derived": true,
+    "cbad": {
+     "P": 0.8375,
+     "R": 0.623,
+     "F": 0.7145
+    },
+    "metric/cbad-baseline-p": 0.8375,
+    "metric/cbad-baseline-r": 0.623,
+    "metric/cbad-baseline-f": 0.7145
+   },
+   "qdl__81055_vdc_100000000046.0x000087__img-1179": {
+    "n_gt": 17,
+    "n_pred": 10,
+    "pred_missing": false,
+    "pred_baselines_derived": 0,
+    "gt_baselines_derived": 0,
+    "gt_polygons_derived": true,
+    "cbad": {
+     "P": 0.5549,
+     "R": 0.3409,
+     "F": 0.4224
+    },
+    "metric/cbad-baseline-p": 0.5549,
+    "metric/cbad-baseline-r": 0.3409,
+    "metric/cbad-baseline-f": 0.4224
+   },
+   "qdl__81055_vdc_100000000046.0x000087__img-1557": {
+    "n_gt": 22,
+    "n_pred": 14,
+    "pred_missing": false,
+    "pred_baselines_derived": 0,
+    "gt_baselines_derived": 0,
+    "gt_polygons_derived": true,
+    "cbad": {
+     "P": 0.7884,
+     "R": 0.5022,
+     "F": 0.6135
+    },
+    "metric/cbad-baseline-p": 0.7884,
+    "metric/cbad-baseline-r": 0.5022,
+    "metric/cbad-baseline-f": 0.6135
+   },
+   "qdl__81055_vdc_100000000046.0x000087__img-1656": {
+    "n_gt": 17,
+    "n_pred": 15,
+    "pred_missing": false,
+    "pred_baselines_derived": 0,
+    "gt_baselines_derived": 0,
+    "gt_polygons_derived": true,
+    "cbad": {
+     "P": 0.5751,
+     "R": 0.5102,
+     "F": 0.5407
+    },
+    "metric/cbad-baseline-p": 0.5751,
+    "metric/cbad-baseline-r": 0.5102,
+    "metric/cbad-baseline-f": 0.5407
+   },
+   "qdl__81055_vdc_100000000046.0x000087__img-2169": {
+    "n_gt": 16,
+    "n_pred": 15,
+    "pred_missing": false,
+    "pred_baselines_derived": 0,
+    "gt_baselines_derived": 0,
+    "gt_polygons_derived": true,
+    "cbad": {
+     "P": 0.3268,
+     "R": 0.2408,
+     "F": 0.2773
+    },
+    "metric/cbad-baseline-p": 0.3268,
+    "metric/cbad-baseline-r": 0.2408,
+    "metric/cbad-baseline-f": 0.2773
+   },
+   "qdl__81055_vdc_100000000046.0x000087__img-2322": {
+    "n_gt": 16,
+    "n_pred": 12,
+    "pred_missing": false,
+    "pred_baselines_derived": 0,
+    "gt_baselines_derived": 0,
+    "gt_polygons_derived": true,
+    "cbad": {
+     "P": 0.4279,
+     "R": 0.3442,
+     "F": 0.3815
+    },
+    "metric/cbad-baseline-p": 0.4279,
+    "metric/cbad-baseline-r": 0.3442,
+    "metric/cbad-baseline-f": 0.3815
+   },
+   "qdl__81055_vdc_100000000046.0x000087__img-477": {
+    "n_gt": 12,
+    "n_pred": 9,
+    "pred_missing": false,
+    "pred_baselines_derived": 0,
+    "gt_baselines_derived": 0,
+    "gt_polygons_derived": true,
+    "cbad": {
+     "P": 0.4036,
+     "R": 0.314,
+     "F": 0.3532
+    },
+    "metric/cbad-baseline-p": 0.4036,
+    "metric/cbad-baseline-r": 0.314,
+    "metric/cbad-baseline-f": 0.3532
+   },
+   "qdl__81055_vdc_100000000094.0x000095__img-1395": {
+    "n_gt": 13,
+    "n_pred": 8,
+    "pred_missing": false,
+    "pred_baselines_derived": 0,
+    "gt_baselines_derived": 0,
+    "gt_polygons_derived": true,
+    "cbad": {
+     "P": 0.262,
+     "R": 0.7252,
+     "F": 0.3849
+    },
+    "metric/cbad-baseline-p": 0.262,
+    "metric/cbad-baseline-r": 0.7252,
+    "metric/cbad-baseline-f": 0.3849
+   },
+   "qdl__81055_vdc_100000000094.0x000095__img-486": {
+    "n_gt": 41,
+    "n_pred": 6,
+    "pred_missing": false,
+    "pred_baselines_derived": 0,
+    "gt_baselines_derived": 0,
+    "gt_polygons_derived": true,
+    "cbad": {
+     "P": 0.1883,
+     "R": 0.0514,
+     "F": 0.0808
+    },
+    "metric/cbad-baseline-p": 0.1883,
+    "metric/cbad-baseline-r": 0.0514,
+    "metric/cbad-baseline-f": 0.0808
+   },
+   "qdl__81055_vdc_100000003591.0x000001__img-996": {
+    "n_gt": 25,
+    "n_pred": 6,
+    "pred_missing": false,
+    "pred_baselines_derived": 0,
+    "gt_baselines_derived": 0,
+    "gt_polygons_derived": true,
+    "cbad": {
+     "P": 0.4154,
+     "R": 0.1186,
+     "F": 0.1845
+    },
+    "metric/cbad-baseline-p": 0.4154,
+    "metric/cbad-baseline-r": 0.1186,
+    "metric/cbad-baseline-f": 0.1845
+   },
+   "qdl__81055_vdc_100022579782.0x000001__img-1017": {
+    "n_gt": 19,
+    "n_pred": 16,
+    "pred_missing": false,
+    "pred_baselines_derived": 0,
+    "gt_baselines_derived": 0,
+    "gt_polygons_derived": true,
+    "cbad": {
+     "P": 0.5517,
+     "R": 0.5095,
+     "F": 0.5297
+    },
+    "metric/cbad-baseline-p": 0.5517,
+    "metric/cbad-baseline-r": 0.5095,
+    "metric/cbad-baseline-f": 0.5297
+   },
+   "qdl__81055_vdc_100022579782.0x000001__img-495": {
+    "n_gt": 16,
+    "n_pred": 17,
+    "pred_missing": false,
+    "pred_baselines_derived": 0,
+    "gt_baselines_derived": 0,
+    "gt_polygons_derived": true,
+    "cbad": {
+     "P": 0.3672,
+     "R": 0.4047,
+     "F": 0.3851
+    },
+    "metric/cbad-baseline-p": 0.3672,
+    "metric/cbad-baseline-r": 0.4047,
+    "metric/cbad-baseline-f": 0.3851
+   },
+   "qdl__81055_vdc_100023586788__img-135": {
+    "n_gt": 26,
+    "n_pred": 15,
+    "pred_missing": false,
+    "pred_baselines_derived": 0,
+    "gt_baselines_derived": 0,
+    "gt_polygons_derived": true,
+    "cbad": {
+     "P": 0.4917,
+     "R": 0.38,
+     "F": 0.4287
+    },
+    "metric/cbad-baseline-p": 0.4917,
+    "metric/cbad-baseline-r": 0.38,
+    "metric/cbad-baseline-f": 0.4287
+   },
+   "qdl__81055_vdc_100023586788__img-414": {
+    "n_gt": 24,
+    "n_pred": 12,
+    "pred_missing": false,
+    "pred_baselines_derived": 0,
+    "gt_baselines_derived": 0,
+    "gt_polygons_derived": true,
+    "cbad": {
+     "P": 0.6455,
+     "R": 0.3597,
+     "F": 0.4619
+    },
+    "metric/cbad-baseline-p": 0.6455,
+    "metric/cbad-baseline-r": 0.3597,
+    "metric/cbad-baseline-f": 0.4619
+   },
+   "qdl__81055_vdc_100023586788__img-540": {
+    "n_gt": 19,
+    "n_pred": 20,
+    "pred_missing": false,
+    "pred_baselines_derived": 0,
+    "gt_baselines_derived": 0,
+    "gt_polygons_derived": true,
+    "cbad": {
+     "P": 0.5625,
+     "R": 0.8468,
+     "F": 0.676
+    },
+    "metric/cbad-baseline-p": 0.5625,
+    "metric/cbad-baseline-r": 0.8468,
+    "metric/cbad-baseline-f": 0.676
+   },
+   "qdl__81055_vdc_100023586788__img-693": {
+    "n_gt": 19,
+    "n_pred": 18,
+    "pred_missing": false,
+    "pred_baselines_derived": 0,
+    "gt_baselines_derived": 0,
+    "gt_polygons_derived": true,
+    "cbad": {
+     "P": 0.1311,
+     "R": 0.1913,
+     "F": 0.1556
+    },
+    "metric/cbad-baseline-p": 0.1311,
+    "metric/cbad-baseline-r": 0.1913,
+    "metric/cbad-baseline-f": 0.1556
+   },
+   "qdl__81055_vdc_100023601232__img-2115": {
+    "n_gt": 37,
+    "n_pred": 15,
+    "pred_missing": false,
+    "pred_baselines_derived": 0,
+    "gt_baselines_derived": 0,
+    "gt_polygons_derived": true,
+    "cbad": {
+     "P": 0.6888,
+     "R": 0.3267,
+     "F": 0.4432
+    },
+    "metric/cbad-baseline-p": 0.6888,
+    "metric/cbad-baseline-r": 0.3267,
+    "metric/cbad-baseline-f": 0.4432
+   },
+   "qdl__81055_vdc_100023601232__img-3177": {
+    "n_gt": 46,
+    "n_pred": 12,
+    "pred_missing": false,
+    "pred_baselines_derived": 0,
+    "gt_baselines_derived": 0,
+    "gt_polygons_derived": true,
+    "cbad": {
+     "P": 0.3004,
+     "R": 0.1254,
+     "F": 0.1769
+    },
+    "metric/cbad-baseline-p": 0.3004,
+    "metric/cbad-baseline-r": 0.1254,
+    "metric/cbad-baseline-f": 0.1769
+   },
+   "qdl__81055_vdc_100023620256.0x000001__img-1872": {
+    "n_gt": 23,
+    "n_pred": 25,
+    "pred_missing": false,
+    "pred_baselines_derived": 0,
+    "gt_baselines_derived": 0,
+    "gt_polygons_derived": true,
+    "cbad": {
+     "P": 0.6084,
+     "R": 0.6671,
+     "F": 0.6364
+    },
+    "metric/cbad-baseline-p": 0.6084,
+    "metric/cbad-baseline-r": 0.6671,
+    "metric/cbad-baseline-f": 0.6364
+   },
+   "qdl__81055_vdc_100030345542.0x000001__img-153": {
+    "n_gt": 20,
+    "n_pred": 17,
+    "pred_missing": false,
+    "pred_baselines_derived": 0,
+    "gt_baselines_derived": 0,
+    "gt_polygons_derived": true,
+    "cbad": {
+     "P": 0.5252,
+     "R": 0.4646,
+     "F": 0.493
+    },
+    "metric/cbad-baseline-p": 0.5252,
+    "metric/cbad-baseline-r": 0.4646,
+    "metric/cbad-baseline-f": 0.493
+   },
+   "qdl__81055_vdc_100030345542.0x000001__img-1872": {
+    "n_gt": 11,
+    "n_pred": 7,
+    "pred_missing": false,
+    "pred_baselines_derived": 0,
+    "gt_baselines_derived": 0,
+    "gt_polygons_derived": true,
+    "cbad": {
+     "P": 0.8231,
+     "R": 0.6227,
+     "F": 0.709
+    },
+    "metric/cbad-baseline-p": 0.8231,
+    "metric/cbad-baseline-r": 0.6227,
+    "metric/cbad-baseline-f": 0.709
+   },
+   "qdl__81055_vdc_100030345542.0x000001__img-315": {
+    "n_gt": 26,
+    "n_pred": 11,
+    "pred_missing": false,
+    "pred_baselines_derived": 0,
+    "gt_baselines_derived": 0,
+    "gt_polygons_derived": true,
+    "cbad": {
+     "P": 0.5176,
+     "R": 0.3036,
+     "F": 0.3827
+    },
+    "metric/cbad-baseline-p": 0.5176,
+    "metric/cbad-baseline-r": 0.3036,
+    "metric/cbad-baseline-f": 0.3827
+   },
+   "qdl__81055_vdc_100032582181__img-1170": {
+    "n_gt": 30,
+    "n_pred": 9,
+    "pred_missing": false,
+    "pred_baselines_derived": 0,
+    "gt_baselines_derived": 0,
+    "gt_polygons_derived": true,
+    "cbad": {
+     "P": 0.3178,
+     "R": 0.1511,
+     "F": 0.2048
+    },
+    "metric/cbad-baseline-p": 0.3178,
+    "metric/cbad-baseline-r": 0.1511,
+    "metric/cbad-baseline-f": 0.2048
+   },
+   "qdl__81055_vdc_100032582181__img-738": {
+    "n_gt": 23,
+    "n_pred": 22,
+    "pred_missing": false,
+    "pred_baselines_derived": 0,
+    "gt_baselines_derived": 0,
+    "gt_polygons_derived": true,
+    "cbad": {
+     "P": 0.817,
+     "R": 0.8256,
+     "F": 0.8213
+    },
+    "metric/cbad-baseline-p": 0.817,
+    "metric/cbad-baseline-r": 0.8256,
+    "metric/cbad-baseline-f": 0.8213
+   },
+   "qdl__81055_vdc_100036339944.0x000001__img-804": {
+    "n_gt": 77,
+    "n_pred": 28,
+    "pred_missing": false,
+    "pred_baselines_derived": 0,
+    "gt_baselines_derived": 0,
+    "gt_polygons_derived": true,
+    "cbad": {
+     "P": 0.42,
+     "R": 0.4128,
+     "F": 0.4164
+    },
+    "metric/cbad-baseline-p": 0.42,
+    "metric/cbad-baseline-r": 0.4128,
+    "metric/cbad-baseline-f": 0.4164
+   },
+   "qdl__81055_vdc_100037367742__img-1656": {
+    "n_gt": 58,
+    "n_pred": 31,
+    "pred_missing": false,
+    "pred_baselines_derived": 0,
+    "gt_baselines_derived": 0,
+    "gt_polygons_derived": true,
+    "cbad": {
+     "P": 0.6608,
+     "R": 0.4848,
+     "F": 0.5593
+    },
+    "metric/cbad-baseline-p": 0.6608,
+    "metric/cbad-baseline-r": 0.4848,
+    "metric/cbad-baseline-f": 0.5593
+   },
+   "qdl__81055_vdc_100046777069.0x000001__img-1026": {
+    "n_gt": 26,
+    "n_pred": 32,
+    "pred_missing": false,
+    "pred_baselines_derived": 0,
+    "gt_baselines_derived": 0,
+    "gt_polygons_derived": true,
+    "cbad": {
+     "P": 0.4438,
+     "R": 0.633,
+     "F": 0.5218
+    },
+    "metric/cbad-baseline-p": 0.4438,
+    "metric/cbad-baseline-r": 0.633,
+    "metric/cbad-baseline-f": 0.5218
+   },
+   "qdl__81055_vdc_100046777069.0x000001__img-1359": {
+    "n_gt": 28,
+    "n_pred": 34,
+    "pred_missing": false,
+    "pred_baselines_derived": 0,
+    "gt_baselines_derived": 0,
+    "gt_polygons_derived": true,
+    "cbad": {
+     "P": 0.3493,
+     "R": 0.491,
+     "F": 0.4082
+    },
+    "metric/cbad-baseline-p": 0.3493,
+    "metric/cbad-baseline-r": 0.491,
+    "metric/cbad-baseline-f": 0.4082
+   },
+   "qdl__81055_vdc_100046777069.0x000001__img-2907": {
+    "n_gt": 34,
+    "n_pred": 48,
+    "pred_missing": false,
+    "pred_baselines_derived": 0,
+    "gt_baselines_derived": 0,
+    "gt_polygons_derived": true,
+    "cbad": {
+     "P": 0.3714,
+     "R": 0.5334,
+     "F": 0.4379
+    },
+    "metric/cbad-baseline-p": 0.3714,
+    "metric/cbad-baseline-r": 0.5334,
+    "metric/cbad-baseline-f": 0.4379
+   },
+   "qdl__81055_vdc_100055934394.0x000001__img-180": {
+    "n_gt": 18,
+    "n_pred": 19,
+    "pred_missing": false,
+    "pred_baselines_derived": 0,
+    "gt_baselines_derived": 0,
+    "gt_polygons_derived": true,
+    "cbad": {
+     "P": 0.2521,
+     "R": 0.3536,
+     "F": 0.2944
+    },
+    "metric/cbad-baseline-p": 0.2521,
+    "metric/cbad-baseline-r": 0.3536,
+    "metric/cbad-baseline-f": 0.2944
+   },
+   "qdl__81055_vdc_100055934394.0x000001__img-2952": {
+    "n_gt": 17,
+    "n_pred": 18,
+    "pred_missing": false,
+    "pred_baselines_derived": 0,
+    "gt_baselines_derived": 0,
+    "gt_polygons_derived": true,
+    "cbad": {
+     "P": 0.0934,
+     "R": 0.1224,
+     "F": 0.1059
+    },
+    "metric/cbad-baseline-p": 0.0934,
+    "metric/cbad-baseline-r": 0.1224,
+    "metric/cbad-baseline-f": 0.1059
+   },
+   "qdl__81055_vdc_100055934394.0x000001__img-3429": {
+    "n_gt": 22,
+    "n_pred": 23,
+    "pred_missing": false,
+    "pred_baselines_derived": 0,
+    "gt_baselines_derived": 0,
+    "gt_polygons_derived": true,
+    "cbad": {
+     "P": 0.1623,
+     "R": 0.1162,
+     "F": 0.1354
+    },
+    "metric/cbad-baseline-p": 0.1623,
+    "metric/cbad-baseline-r": 0.1162,
+    "metric/cbad-baseline-f": 0.1354
+   },
+   "qdl__81055_vdc_100055934394.0x000001__img-4572": {
+    "n_gt": 66,
+    "n_pred": 32,
+    "pred_missing": false,
+    "pred_baselines_derived": 0,
+    "gt_baselines_derived": 0,
+    "gt_polygons_derived": true,
+    "cbad": {
+     "P": 0.4045,
+     "R": 0.5289,
+     "F": 0.4584
+    },
+    "metric/cbad-baseline-p": 0.4045,
+    "metric/cbad-baseline-r": 0.5289,
+    "metric/cbad-baseline-f": 0.4584
+   },
+   "upenn__medren_cajs_rarms132_wk1_0006": {
+    "n_gt": 11,
+    "n_pred": 32,
+    "pred_missing": false,
+    "pred_baselines_derived": 0,
+    "gt_baselines_derived": 0,
+    "gt_polygons_derived": true,
+    "cbad": {
+     "P": 0.3029,
+     "R": 0.7567,
+     "F": 0.4326
+    },
+    "metric/cbad-baseline-p": 0.3029,
+    "metric/cbad-baseline-r": 0.7567,
+    "metric/cbad-baseline-f": 0.4326
+   },
+   "upenn__medren_cajs_rarms132_wk1_0112": {
+    "n_gt": 7,
+    "n_pred": 42,
+    "pred_missing": false,
+    "pred_baselines_derived": 0,
+    "gt_baselines_derived": 0,
+    "gt_polygons_derived": true,
+    "cbad": {
+     "P": 0.1301,
+     "R": 0.8297,
+     "F": 0.2249
+    },
+    "metric/cbad-baseline-p": 0.1301,
+    "metric/cbad-baseline-r": 0.8297,
+    "metric/cbad-baseline-f": 0.2249
+   },
+   "upenn__medren_ljs293_wk1_0002": {
+    "n_gt": 21,
+    "n_pred": 24,
+    "pred_missing": false,
+    "pred_baselines_derived": 0,
+    "gt_baselines_derived": 0,
+    "gt_polygons_derived": true,
+    "cbad": {
+     "P": 0.5847,
+     "R": 0.734,
+     "F": 0.6509
+    },
+    "metric/cbad-baseline-p": 0.5847,
+    "metric/cbad-baseline-r": 0.734,
+    "metric/cbad-baseline-f": 0.6509
+   },
+   "upenn__medren_ljs293_wk1_0035": {
+    "n_gt": 17,
+    "n_pred": 23,
+    "pred_missing": false,
+    "pred_baselines_derived": 0,
+    "gt_baselines_derived": 0,
+    "gt_polygons_derived": true,
+    "cbad": {
+     "P": 0.646,
+     "R": 0.8869,
+     "F": 0.7475
+    },
+    "metric/cbad-baseline-p": 0.646,
+    "metric/cbad-baseline-r": 0.8869,
+    "metric/cbad-baseline-f": 0.7475
+   },
+   "upenn__medren_ljs293_wk1_0057": {
+    "n_gt": 24,
+    "n_pred": 28,
+    "pred_missing": false,
+    "pred_baselines_derived": 0,
+    "gt_baselines_derived": 0,
+    "gt_polygons_derived": true,
+    "cbad": {
+     "P": 0.5116,
+     "R": 0.61,
+     "F": 0.5565
+    },
+    "metric/cbad-baseline-p": 0.5116,
+    "metric/cbad-baseline-r": 0.61,
+    "metric/cbad-baseline-f": 0.5565
+   },
+   "upenn__medren_ljs293_wk1_0110": {
+    "n_gt": 31,
+    "n_pred": 30,
+    "pred_missing": false,
+    "pred_baselines_derived": 0,
+    "gt_baselines_derived": 0,
+    "gt_polygons_derived": true,
+    "cbad": {
+     "P": 0.5163,
+     "R": 0.6383,
+     "F": 0.5709
+    },
+    "metric/cbad-baseline-p": 0.5163,
+    "metric/cbad-baseline-r": 0.6383,
+    "metric/cbad-baseline-f": 0.5709
+   },
+   "upenn__medren_ljs293_wk1_0124": {
+    "n_gt": 23,
+    "n_pred": 27,
+    "pred_missing": false,
+    "pred_baselines_derived": 0,
+    "gt_baselines_derived": 0,
+    "gt_polygons_derived": true,
+    "cbad": {
+     "P": 0.6047,
+     "R": 0.8206,
+     "F": 0.6963
+    },
+    "metric/cbad-baseline-p": 0.6047,
+    "metric/cbad-baseline-r": 0.8206,
+    "metric/cbad-baseline-f": 0.6963
+   },
+   "upenn__medren_ljs294_wk1_0002": {
+    "n_gt": 22,
+    "n_pred": 32,
+    "pred_missing": false,
+    "pred_baselines_derived": 0,
+    "gt_baselines_derived": 0,
+    "gt_polygons_derived": true,
+    "cbad": {
+     "P": 0.5743,
+     "R": 0.8384,
+     "F": 0.6816
+    },
+    "metric/cbad-baseline-p": 0.5743,
+    "metric/cbad-baseline-r": 0.8384,
+    "metric/cbad-baseline-f": 0.6816
+   },
+   "upenn__medren_ljs294_wk1_0048": {
+    "n_gt": 88,
+    "n_pred": 66,
+    "pred_missing": false,
+    "pred_baselines_derived": 0,
+    "gt_baselines_derived": 0,
+    "gt_polygons_derived": true,
+    "cbad": {
+     "P": 0.3806,
+     "R": 0.6833,
+     "F": 0.4889
+    },
+    "metric/cbad-baseline-p": 0.3806,
+    "metric/cbad-baseline-r": 0.6833,
+    "metric/cbad-baseline-f": 0.4889
+   },
+   "upenn__medren_ljs410_wk1_0015": {
+    "n_gt": 94,
+    "n_pred": 62,
+    "pred_missing": false,
+    "pred_baselines_derived": 0,
+    "gt_baselines_derived": 0,
+    "gt_polygons_derived": true,
+    "cbad": {
+     "P": 0.4736,
+     "R": 0.3148,
+     "F": 0.3782
+    },
+    "metric/cbad-baseline-p": 0.4736,
+    "metric/cbad-baseline-r": 0.3148,
+    "metric/cbad-baseline-f": 0.3782
+   },
+   "upenn__medren_ljs44_wk1_body0003": {
+    "n_gt": 21,
+    "n_pred": 73,
+    "pred_missing": false,
+    "pred_baselines_derived": 0,
+    "gt_baselines_derived": 0,
+    "gt_polygons_derived": true,
+    "cbad": {
+     "P": 0.0202,
+     "R": 0.1499,
+     "F": 0.0357
+    },
+    "metric/cbad-baseline-p": 0.0202,
+    "metric/cbad-baseline-r": 0.1499,
+    "metric/cbad-baseline-f": 0.0357
+   },
+   "upenn__medren_ljs44_wk1_body0009": {
+    "n_gt": 20,
+    "n_pred": 22,
+    "pred_missing": false,
+    "pred_baselines_derived": 0,
+    "gt_baselines_derived": 0,
+    "gt_polygons_derived": true,
+    "cbad": {
+     "P": 0.0023,
+     "R": 0.0761,
+     "F": 0.0045
+    },
+    "metric/cbad-baseline-p": 0.0023,
+    "metric/cbad-baseline-r": 0.0761,
+    "metric/cbad-baseline-f": 0.0045
+   },
+   "upenn__medren_ljs44_wk1_body0010": {
+    "n_gt": 20,
+    "n_pred": 36,
+    "pred_missing": false,
+    "pred_baselines_derived": 0,
+    "gt_baselines_derived": 0,
+    "gt_polygons_derived": true,
+    "cbad": {
+     "P": 0.0178,
+     "R": 0.111,
+     "F": 0.0307
+    },
+    "metric/cbad-baseline-p": 0.0178,
+    "metric/cbad-baseline-r": 0.111,
+    "metric/cbad-baseline-f": 0.0307
+   },
+   "upenn__medren_ljs455_wk1_0012": {
+    "n_gt": 28,
+    "n_pred": 24,
+    "pred_missing": false,
+    "pred_baselines_derived": 0,
+    "gt_baselines_derived": 0,
+    "gt_polygons_derived": true,
+    "cbad": {
+     "P": 0.6824,
+     "R": 0.5269,
+     "F": 0.5947
+    },
+    "metric/cbad-baseline-p": 0.6824,
+    "metric/cbad-baseline-r": 0.5269,
+    "metric/cbad-baseline-f": 0.5947
+   },
+   "upenn__medren_ljs455_wk1_0036": {
+    "n_gt": 31,
+    "n_pred": 14,
+    "pred_missing": false,
+    "pred_baselines_derived": 0,
+    "gt_baselines_derived": 0,
+    "gt_polygons_derived": true,
+    "cbad": {
+     "P": 0.3953,
+     "R": 0.229,
+     "F": 0.29
+    },
+    "metric/cbad-baseline-p": 0.3953,
+    "metric/cbad-baseline-r": 0.229,
+    "metric/cbad-baseline-f": 0.29
+   },
+   "walters__w578__W578_000011_300": {
+    "n_gt": 11,
+    "n_pred": 31,
+    "pred_missing": false,
+    "pred_baselines_derived": 0,
+    "gt_baselines_derived": 0,
+    "gt_polygons_derived": true,
+    "cbad": {
+     "P": 0.2998,
+     "R": 0.6878,
+     "F": 0.4176
+    },
+    "metric/cbad-baseline-p": 0.2998,
+    "metric/cbad-baseline-r": 0.6878,
+    "metric/cbad-baseline-f": 0.4176
+   },
+   "walters__w578__W578_000014_300": {
+    "n_gt": 13,
+    "n_pred": 41,
+    "pred_missing": false,
+    "pred_baselines_derived": 0,
+    "gt_baselines_derived": 0,
+    "gt_polygons_derived": true,
+    "cbad": {
+     "P": 0.2472,
+     "R": 0.8555,
+     "F": 0.3836
+    },
+    "metric/cbad-baseline-p": 0.2472,
+    "metric/cbad-baseline-r": 0.8555,
+    "metric/cbad-baseline-f": 0.3836
+   },
+   "walters__w579__W579_000015_300": {
+    "n_gt": 8,
+    "n_pred": 27,
+    "pred_missing": false,
+    "pred_baselines_derived": 0,
+    "gt_baselines_derived": 0,
+    "gt_polygons_derived": true,
+    "cbad": {
+     "P": 0.25,
+     "R": 0.8649,
+     "F": 0.3879
+    },
+    "metric/cbad-baseline-p": 0.25,
+    "metric/cbad-baseline-r": 0.8649,
+    "metric/cbad-baseline-f": 0.3879
+   },
+   "walters__w580__W580_000032_300": {
+    "n_gt": 13,
+    "n_pred": 14,
+    "pred_missing": false,
+    "pred_baselines_derived": 0,
+    "gt_baselines_derived": 0,
+    "gt_polygons_derived": true,
+    "cbad": {
+     "P": 0.3825,
+     "R": 0.4313,
+     "F": 0.4054
+    },
+    "metric/cbad-baseline-p": 0.3825,
+    "metric/cbad-baseline-r": 0.4313,
+    "metric/cbad-baseline-f": 0.4054
+   },
+   "walters__w580__W580_000041_300": {
+    "n_gt": 13,
+    "n_pred": 21,
+    "pred_missing": false,
+    "pred_baselines_derived": 0,
+    "gt_baselines_derived": 0,
+    "gt_polygons_derived": true,
+    "cbad": {
+     "P": 0.4811,
+     "R": 0.5176,
+     "F": 0.4987
+    },
+    "metric/cbad-baseline-p": 0.4811,
+    "metric/cbad-baseline-r": 0.5176,
+    "metric/cbad-baseline-f": 0.4987
+   },
+   "walters__w580__W580_000070_300": {
+    "n_gt": 14,
+    "n_pred": 23,
+    "pred_missing": false,
+    "pred_baselines_derived": 0,
+    "gt_baselines_derived": 0,
+    "gt_polygons_derived": true,
+    "cbad": {
+     "P": 0.477,
+     "R": 0.6663,
+     "F": 0.556
+    },
+    "metric/cbad-baseline-p": 0.477,
+    "metric/cbad-baseline-r": 0.6663,
+    "metric/cbad-baseline-f": 0.556
+   },
+   "walters__w580__W580_000145_300": {
+    "n_gt": 13,
+    "n_pred": 25,
+    "pred_missing": false,
+    "pred_baselines_derived": 0,
+    "gt_baselines_derived": 0,
+    "gt_polygons_derived": true,
+    "cbad": {
+     "P": 0.3931,
+     "R": 0.5307,
+     "F": 0.4517
+    },
+    "metric/cbad-baseline-p": 0.3931,
+    "metric/cbad-baseline-r": 0.5307,
+    "metric/cbad-baseline-f": 0.4517
+   },
+   "walters__w580__W580_000160_300": {
+    "n_gt": 13,
+    "n_pred": 21,
+    "pred_missing": false,
+    "pred_baselines_derived": 0,
+    "gt_baselines_derived": 0,
+    "gt_polygons_derived": true,
+    "cbad": {
+     "P": 0.4014,
+     "R": 0.5995,
+     "F": 0.4809
+    },
+    "metric/cbad-baseline-p": 0.4014,
+    "metric/cbad-baseline-r": 0.5995,
+    "metric/cbad-baseline-f": 0.4809
+   },
+   "walters__w585__W585_000116_300": {
+    "n_gt": 23,
+    "n_pred": 20,
+    "pred_missing": false,
+    "pred_baselines_derived": 0,
+    "gt_baselines_derived": 0,
+    "gt_polygons_derived": true,
+    "cbad": {
+     "P": 0.6918,
+     "R": 0.6111,
+     "F": 0.649
+    },
+    "metric/cbad-baseline-p": 0.6918,
+    "metric/cbad-baseline-r": 0.6111,
+    "metric/cbad-baseline-f": 0.649
+   },
+   "walters__w585__W585_000122_300": {
+    "n_gt": 30,
+    "n_pred": 21,
+    "pred_missing": false,
+    "pred_baselines_derived": 0,
+    "gt_baselines_derived": 0,
+    "gt_polygons_derived": true,
+    "cbad": {
+     "P": 0.6822,
+     "R": 0.5123,
+     "F": 0.5851
+    },
+    "metric/cbad-baseline-p": 0.6822,
+    "metric/cbad-baseline-r": 0.5123,
+    "metric/cbad-baseline-f": 0.5851
+   },
+   "walters__w590__W590_000006_300": {
+    "n_gt": 101,
+    "n_pred": 43,
+    "pred_missing": false,
+    "pred_baselines_derived": 0,
+    "gt_baselines_derived": 0,
+    "gt_polygons_derived": true,
+    "cbad": {
+     "P": 0.3329,
+     "R": 0.2801,
+     "F": 0.3042
+    },
+    "metric/cbad-baseline-p": 0.3329,
+    "metric/cbad-baseline-r": 0.2801,
+    "metric/cbad-baseline-f": 0.3042
+   },
+   "walters__w590__W590_000091_300": {
+    "n_gt": 66,
+    "n_pred": 14,
+    "pred_missing": false,
+    "pred_baselines_derived": 0,
+    "gt_baselines_derived": 0,
+    "gt_polygons_derived": true,
+    "cbad": {
+     "P": 0.4598,
+     "R": 0.1679,
+     "F": 0.246
+    },
+    "metric/cbad-baseline-p": 0.4598,
+    "metric/cbad-baseline-r": 0.1679,
+    "metric/cbad-baseline-f": 0.246
+   },
+   "walters__w591__W591_000059_300": {
+    "n_gt": 23,
+    "n_pred": 19,
+    "pred_missing": false,
+    "pred_baselines_derived": 0,
+    "gt_baselines_derived": 0,
+    "gt_polygons_derived": true,
+    "cbad": {
+     "P": 0.7146,
+     "R": 0.6254,
+     "F": 0.667
+    },
+    "metric/cbad-baseline-p": 0.7146,
+    "metric/cbad-baseline-r": 0.6254,
+    "metric/cbad-baseline-f": 0.667
+   },
+   "walters__w591__W591_000105_300": {
+    "n_gt": 18,
+    "n_pred": 19,
+    "pred_missing": false,
+    "pred_baselines_derived": 0,
+    "gt_baselines_derived": 0,
+    "gt_polygons_derived": true,
+    "cbad": {
+     "P": 0.8363,
+     "R": 0.883,
+     "F": 0.859
+    },
+    "metric/cbad-baseline-p": 0.8363,
+    "metric/cbad-baseline-r": 0.883,
+    "metric/cbad-baseline-f": 0.859
+   },
+   "walters__w602__W602_000135_300": {
+    "n_gt": 50,
+    "n_pred": 26,
+    "pred_missing": false,
+    "pred_baselines_derived": 0,
+    "gt_baselines_derived": 0,
+    "gt_polygons_derived": true,
+    "cbad": {
+     "P": 0.5604,
+     "R": 0.7334,
+     "F": 0.6353
+    },
+    "metric/cbad-baseline-p": 0.5604,
+    "metric/cbad-baseline-r": 0.7334,
+    "metric/cbad-baseline-f": 0.6353
+   },
+   "walters__w619__W619_000023_300": {
+    "n_gt": 48,
+    "n_pred": 41,
+    "pred_missing": false,
+    "pred_baselines_derived": 0,
+    "gt_baselines_derived": 0,
+    "gt_polygons_derived": true,
+    "cbad": {
+     "P": 0.5051,
+     "R": 0.5557,
+     "F": 0.5292
+    },
+    "metric/cbad-baseline-p": 0.5051,
+    "metric/cbad-baseline-r": 0.5557,
+    "metric/cbad-baseline-f": 0.5292
+   },
+   "walters__w619__W619_000036_300": {
+    "n_gt": 48,
+    "n_pred": 26,
+    "pred_missing": false,
+    "pred_baselines_derived": 0,
+    "gt_baselines_derived": 0,
+    "gt_polygons_derived": true,
+    "cbad": {
+     "P": 0.6245,
+     "R": 0.4031,
+     "F": 0.4899
+    },
+    "metric/cbad-baseline-p": 0.6245,
+    "metric/cbad-baseline-r": 0.4031,
+    "metric/cbad-baseline-f": 0.4899
+   },
+   "walters__w619__W619_000055_300": {
+    "n_gt": 52,
+    "n_pred": 31,
+    "pred_missing": false,
+    "pred_baselines_derived": 0,
+    "gt_baselines_derived": 0,
+    "gt_polygons_derived": true,
+    "cbad": {
+     "P": 0.5017,
+     "R": 0.4052,
+     "F": 0.4483
+    },
+    "metric/cbad-baseline-p": 0.5017,
+    "metric/cbad-baseline-r": 0.4052,
+    "metric/cbad-baseline-f": 0.4483
+   },
+   "walters__w621__W621_000125_300": {
+    "n_gt": 29,
+    "n_pred": 18,
+    "pred_missing": false,
+    "pred_baselines_derived": 0,
+    "gt_baselines_derived": 0,
+    "gt_polygons_derived": true,
+    "cbad": {
+     "P": 0.8247,
+     "R": 0.5128,
+     "F": 0.6324
+    },
+    "metric/cbad-baseline-p": 0.8247,
+    "metric/cbad-baseline-r": 0.5128,
+    "metric/cbad-baseline-f": 0.6324
+   },
+   "walters__w644__W644_000037_300": {
+    "n_gt": 13,
+    "n_pred": 23,
+    "pred_missing": false,
+    "pred_baselines_derived": 0,
+    "gt_baselines_derived": 0,
+    "gt_polygons_derived": true,
+    "cbad": {
+     "P": 0.4763,
+     "R": 0.8241,
+     "F": 0.6037
+    },
+    "metric/cbad-baseline-p": 0.4763,
+    "metric/cbad-baseline-r": 0.8241,
+    "metric/cbad-baseline-f": 0.6037
+   },
+   "walters__w644__W644_000048_300": {
+    "n_gt": 16,
+    "n_pred": 29,
+    "pred_missing": false,
+    "pred_baselines_derived": 0,
+    "gt_baselines_derived": 0,
+    "gt_polygons_derived": true,
+    "cbad": {
+     "P": 0.4141,
+     "R": 0.7735,
+     "F": 0.5394
+    },
+    "metric/cbad-baseline-p": 0.4141,
+    "metric/cbad-baseline-r": 0.7735,
+    "metric/cbad-baseline-f": 0.5394
+   },
+   "walters__w644__W644_000160_300": {
+    "n_gt": 18,
+    "n_pred": 27,
+    "pred_missing": false,
+    "pred_baselines_derived": 0,
+    "gt_baselines_derived": 0,
+    "gt_polygons_derived": true,
+    "cbad": {
+     "P": 0.4376,
+     "R": 0.6583,
+     "F": 0.5258
+    },
+    "metric/cbad-baseline-p": 0.4376,
+    "metric/cbad-baseline-r": 0.6583,
+    "metric/cbad-baseline-f": 0.5258
+   },
+   "walters__w750__W750_000004_300": {
+    "n_gt": 27,
+    "n_pred": 18,
+    "pred_missing": false,
+    "pred_baselines_derived": 0,
+    "gt_baselines_derived": 0,
+    "gt_polygons_derived": true,
+    "cbad": {
+     "P": 0.6824,
+     "R": 0.4541,
+     "F": 0.5454
+    },
+    "metric/cbad-baseline-p": 0.6824,
+    "metric/cbad-baseline-r": 0.4541,
+    "metric/cbad-baseline-f": 0.5454
+   },
+   "walters__w750__W750_000007_300": {
+    "n_gt": 5,
+    "n_pred": 12,
+    "pred_missing": false,
+    "pred_baselines_derived": 0,
+    "gt_baselines_derived": 0,
+    "gt_polygons_derived": true,
+    "cbad": {
+     "P": 0.2108,
+     "R": 0.5155,
+     "F": 0.2993
+    },
+    "metric/cbad-baseline-p": 0.2108,
+    "metric/cbad-baseline-r": 0.5155,
+    "metric/cbad-baseline-f": 0.2993
+   }
+  }
+ },
+ "train": {
+  "arch": "unetpp",
+  "train_ids": [
+   "qdl__81055_vdc_100023601232__img-3375",
+   "walters__w590__W590_000081_300",
+   "walters__w621__W621_000158_300"
+  ],
+  "val_pages": 5,
+  "result": {
+   "stage1": {
+    "best_val_iou": 0.649358300470806,
+    "best_epoch": 1,
+    "epochs_run": 11,
+    "history": [
+     {
+      "epoch": 0,
+      "val_iou": 0.1847080809850213,
+      "train_loss": 0.22424842044711113
+     },
+     {
+      "epoch": 1,
+      "val_iou": 0.649358300470806,
+      "train_loss": 0.11562872678041458
+     },
+     {
+      "epoch": 2,
+      "val_iou": 0.6084713845902344,
+      "train_loss": 0.07863369025290012
+     },
+     {
+      "epoch": 3,
+      "val_iou": 0.6484298582001831,
+      "train_loss": 0.06285160593688488
+     },
+     {
+      "epoch": 4,
+      "val_iou": 0.633397857163597,
+      "train_loss": 0.04594291374087334
+     },
+     {
+      "epoch": 5,
+      "val_iou": 0.6238000633945926,
+      "train_loss": 0.0430601891130209
+     },
+     {
+      "epoch": 6,
+      "val_iou": 0.6234012592120004,
+      "train_loss": 0.040510134771466255
+     },
+     {
+      "epoch": 7,
+      "val_iou": 0.6208554663372452,
+      "train_loss": 0.03438268043100834
+     },
+     {
+      "epoch": 8,
+      "val_iou": 0.6401161366468827,
+      "train_loss": 0.031360842287540436
+     },
+     {
+      "epoch": 9,
+      "val_iou": 0.6209436025044046,
+      "train_loss": 0.02941049262881279
+     },
+     {
+      "epoch": 10,
+      "val_iou": 0.6075450954881569,
+      "train_loss": 0.03621102124452591
+     },
+     {
+      "epoch": 11,
+      "val_iou": 0.5850374689712975
+     }
+    ],
+    "seconds": 195.38624930381775,
+    "cc_seconds": 0.0,
+    "steps_per_epoch": 32
+   },
+   "stage2": {
+    "best_val_iou": 0.649358300470806,
+    "best_epoch": 0,
+    "epochs_run": 30,
+    "history": [
+     {
+      "epoch": 0,
+      "val_iou": 0.649358300470806,
+      "train_loss": 0.23534263879992068
+     },
+     {
+      "epoch": 1,
+      "val_iou": 0.6365965010106642,
+      "train_loss": 0.15041944314725697
+     },
+     {
+      "epoch": 2,
+      "val_iou": 0.6187808641432905,
+      "train_loss": 0.09481363813392818
+     },
+     {
+      "epoch": 3,
+      "val_iou": 0.6095256254900563,
+      "train_loss": 0.08107519464101642
+     },
+     {
+      "epoch": 4,
+      "val_iou": 0.6055074574939117,
+      "train_loss": 0.06331366265658289
+     },
+     {
+      "epoch": 5,
+      "val_iou": 0.5733725459988045,
+      "train_loss": 0.06370516354218125
+     },
+     {
+      "epoch": 6,
+      "val_iou": 0.558756739301568,
+      "train_loss": 0.05421230918727815
+     },
+     {
+      "epoch": 7,
+      "val_iou": 0.5484009708734343,
+      "train_loss": 0.04387086827773601
+     },
+     {
+      "epoch": 8,
+      "val_iou": 0.6113855937636932,
+      "train_loss": 0.040664308704435825
+     },
+     {
+      "epoch": 9,
+      "val_iou": 0.6075994887786501,
+      "train_loss": 0.042406191932968795
+     },
+     {
+      "epoch": 10,
+      "val_iou": 0.561088904469017,
+      "train_loss": 0.06796915561426431
+     },
+     {
+      "epoch": 11,
+      "val_iou": 0.5807211402752169,
+      "train_loss": 0.0565463243983686
+     },
+     {
+      "epoch": 12,
+      "val_iou": 0.5827824308601739,
+      "train_loss": 0.04457998811267316
+     },
+     {
+      "epoch": 13,
+      "val_iou": 0.6170377713997414,
+      "train_loss": 0.03698603279190138
+     },
+     {
+      "epoch": 14,
+      "val_iou": 0.6074455972684745,
+      "train_loss": 0.035349220503121614
+     },
+     {
+      "epoch": 15,
+      "val_iou": 0.5983590970037647,
+      "train_loss": 0.03415132698137313
+     },
+     {
+      "epoch": 16,
+      "val_iou": 0.5734840532357637,
+      "train_loss": 0.02846680791117251
+     },
+     {
+      "epoch": 17,
+      "val_iou": 0.6073289378572577,
+      "train_loss": 0.03279113187454641
+     },
+     {
+      "epoch": 18,
+      "val_iou": 0.5932468288894641,
+      "train_loss": 0.03415971592767164
+     },
+     {
+      "epoch": 19,
+      "val_iou": 0.5806017912374466,
+      "train_loss": 0.03279351844685152
+     },
+     {
+      "epoch": 20,
+      "val_iou": 0.6000353919903932,
+      "train_loss": 0.030987435253337026
+     },
+     {
+      "epoch": 21,
+      "val_iou": 0.6270650667203774,
+      "train_loss": 0.030618873657658696
+     },
+     {
+      "epoch": 22,
+      "val_iou": 0.6199946255913857,
+      "train_loss": 0.03098791145021096
+     },
+     {
+      "epoch": 23,
+      "val_iou": 0.5749166059979197,
+      "train_loss": 0.027717642777133733
+     },
+     {
+      "epoch": 24,
+      "val_iou": 0.5957172168620326,
+      "train_loss": 0.025675562967080623
+     },
+     {
+      "epoch": 25,
+      "val_iou": 0.5861101229564165,
+      "train_loss": 0.023278730222955346
+     },
+     {
+      "epoch": 26,
+      "val_iou": 0.6246671717314065,
+      "train_loss": 0.02349601115565747
+     },
+     {
+      "epoch": 27,
+      "val_iou": 0.6381893043392216,
+      "train_loss": 0.024802416970487684
+     },
+     {
+      "epoch": 28,
+      "val_iou": 0.6112965917801698,
+      "train_loss": 0.024879421573132277
+     },
+     {
+      "epoch": 29,
+      "val_iou": 0.6431108041006762,
+      "train_loss": 0.023691515962127596
+     },
+     {
+      "epoch": 30,
+      "val_iou": 0.6353459866161347
+     }
+    ],
+    "seconds": 481.90510416030884,
+    "cc_seconds": 114.40233945846558,
+    "steps_per_epoch": 32
+   }
+  },
+  "train_seconds": 486.6329245567322,
+  "peak_torch_memory_mib": 8456.7421875,
+  "fallback_lines_train": 0,
+  "target_fg_fraction_train": 0.3103522062301636,
+  "args": {
+   "arch": "unetpp",
+   "images_dir": "/home/ihebri/data/layout-kb/arabic-lines/badam/images",
+   "gt_dir": "/home/ihebri/data/layout-kb/arabic-lines/badam/gt",
+   "train_ids": "/home/ihebri/data/layout-kb/arabic-lines/_work/e-b3-07/unetpp-cc-badam-k3-s1/train.txt",
+   "val_ids": "/home/ihebri/data/layout-kb/arabic-lines/_work/e-b3-07/unetpp-cc-badam-k3-s1/val.txt",
+   "test_ids": "/home/ihebri/data/layout-kb/arabic-lines/_work/e-b3-07/unetpp-cc-badam-k3-s1/test.txt",
+   "work_dir": "/home/ihebri/data/layout-kb/arabic-lines/_work/e-b3-07/unetpp-cc-badam-k3-s1/model",
+   "prob_dir": "/home/ihebri/data/layout-kb/arabic-lines/_work/e-b3-07/unetpp-cc-badam-k3-s1/prob",
+   "encoder_weights": "/home/ihebri/data/layout-kb/_weights/smp-resnet34-imagenet/model.safetensors",
+   "max_side": 2048,
+   "edge_px": 1,
+   "seed": 1,
+   "batch": 8,
+   "lr": 0.0003,
+   "unet_steps": 3000,
+   "unet_val_every": 250,
+   "epochs1": 100,
+   "patience1": 10,
+   "epochs2": 100,
+   "patience2": 30,
+   "epoch_patches": 256,
+   "cc_weight": 10.0,
+   "cc_alpha": 1.0,
+   "cc_beta": 0.0,
+   "cc_workers": 4,
+   "val_stride": 224,
+   "test_stride": 112
+  }
+ },
+ "predict": {
+  "pages_predicted_now": 80,
+  "predict_seconds_now": 295.61778950691223
+ },
+ "postprocess": {
+  "pages": 80,
+  "missing": [],
+  "lines": 1999,
+  "components": 23417,
+  "merged": 731,
+  "dropped_short": 2520,
+  "params": {
+   "frac": 0.7526881720430106
+  }
+ },
+ "calibration": {
+  "frac": 0.7526881720430106,
+  "source": "median over training lines",
+  "lines_total": 145,
+  "lines_used": 145,
+  "per_line_quartiles": [
+   0.7464788732394366,
+   0.7526881720430106,
+   0.7586206896551724
+  ]
+ },
+ "timing": {
+  "train_seconds": 487,
+  "predict_seconds_this_session": 296,
+  "wall_seconds_this_session": 1248,
+  "test_pages": 80,
+  "val_pages": 5,
+  "train_pages": 3
+ },
+ "peak_gpu_memory_used_mib": 13989,
+ "run_id": "20261212-experimenter-unetpp-cc-badam-k3-s1"
+}

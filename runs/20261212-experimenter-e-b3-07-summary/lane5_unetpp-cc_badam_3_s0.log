@@ -1,0 +1,39 @@
+[unetpp-cc-badam-k3-s0 22:48:12] run 20261212-experimenter-unetpp-cc-badam-k3-s0  CUDA_VISIBLE_DEVICES=5  work /home/ihebri/data/layout-kb/arabic-lines/_work/e-b3-07/unetpp-cc-badam-k3-s0
+[unetpp-cc-badam-k3-s0 22:48:13] train pages (3): beinecke__arabic_mss_300__1241152 beinecke__arabic_mss_suppl_166__1200387_1R qdl__81055_vdc_100055934394.0x000001__img-1323 ; val 5; test 80
+{"frac": 0.75, "source": "median over training lines", "lines_total": 192, "lines_used": 192, "per_line_quartiles": [0.75, 0.75, 0.75]}
+[pixel_train 22:49:33] encoder initialised from /home/ihebri/data/layout-kb/_weights/smp-resnet34-imagenet/model.safetensors
+[pixel_train 22:49:54] unetpp: 3 training pages ['beinecke__arabic_mss_300__1241152', 'beinecke__arabic_mss_suppl_166__1200387_1R', 'qdl__81055_vdc_100055934394.0x000001__img-1323'], 5 validation pages, device cuda
+[pixel_train 22:49:56] stage1: reusing finished stage (0.7104)
+[pixel_train 22:49:57] stage2: reusing finished stage (0.7104)
+Traceback (most recent call last):
+  File "/home/ihebri/data/layout-kb/_envs/e-b7-04-unet/lib/python3.10/site-packages/torch/serialization.py", line 1003, in save
+    _save(
+  File "/home/ihebri/data/layout-kb/_envs/e-b7-04-unet/lib/python3.10/site-packages/torch/serialization.py", line 1259, in _save
+    zip_file.write_record("data.pkl", data_value, len(data_value))
+RuntimeError: basic_ios::clear: iostream error
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/ihebri/Projects/post-icdar/layout-kb/experiments/E-B3-07/pixel_train.py", line 416, in <module>
+    main()
+  File "/home/ihebri/Projects/post-icdar/layout-kb/experiments/E-B3-07/pixel_train.py", line 381, in main
+    res = train_unetpp(model, train, val, a, dev, out, rng, pool if a.cc_workers > 1 else None)
+  File "/home/ihebri/Projects/post-icdar/layout-kb/experiments/E-B3-07/pixel_train.py", line 324, in train_unetpp
+    torch.save(model.state_dict(), out / "final.pt")
+  File "/home/ihebri/data/layout-kb/_envs/e-b7-04-unet/lib/python3.10/site-packages/torch/serialization.py", line 1002, in save
+    with _open_zipfile_writer(f) as opened_zipfile:
+  File "/home/ihebri/data/layout-kb/_envs/e-b7-04-unet/lib/python3.10/site-packages/torch/serialization.py", line 834, in __exit__
+    self.file_like.write_end_of_file()
+RuntimeError: [enforce fail at inline_container.cc:672] . unexpected pos 64 vs 0
+[unetpp-cc-badam-k3-s0 22:50:09] FAILED: pixel_train.py
+Traceback (most recent call last):
+  File "/home/ihebri/Projects/post-icdar/layout-kb/experiments/E-B3-07/eb307.py", line 300, in <module>
+    sys.exit(main())
+  File "/home/ihebri/Projects/post-icdar/layout-kb/experiments/E-B3-07/eb307.py", line 294, in main
+    return {"datasets": cmd_datasets, "ids": cmd_ids, "split-file": cmd_split_file, "jobs": cmd_jobs,
+  File "/home/ihebri/Projects/post-icdar/layout-kb/experiments/E-B3-07/eb307.py", line 260, in cmd_truncate_log
+    dst.write_bytes(data)
+  File "/usr/lib/python3.10/pathlib.py", line 1143, in write_bytes
+    with self.open(mode='wb') as f:
+OSError: [Errno 122] Disk quota exceeded

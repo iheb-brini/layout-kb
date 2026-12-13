@@ -1,0 +1,655 @@
+{
+ "experiment": "E-B3-07",
+ "status": "complete",
+ "method": "unet",
+ "dataset": "vml-ahte",
+ "k": 3,
+ "seed": "s2",
+ "smoke": false,
+ "score_source": "experiments/shared/arabic_lines/score.py (output kept verbatim under 'score')",
+ "score": {
+  "label": "",
+  "pages_key": "test",
+  "limit": 0,
+  "page_ids": 10,
+  "gt_dir": "/home/ihebri/data/layout-kb/arabic-lines/vml-ahte/gt",
+  "pred_dir": "/home/ihebri/data/layout-kb/arabic-lines/_work/e-b3-07/unet-vml-ahte-k3-s2/pred_for_score",
+  "split_file": "/home/ihebri/data/layout-kb/arabic-lines/_work/e-b3-07/unet-vml-ahte-k3-s2/splits_run.json",
+  "dataset": null,
+  "gt_polygons": null,
+  "gt_baselines": null,
+  "unit": "fraction",
+  "definitions": {
+   "cbad": "Transkribus BaseLineEvaluationScheme v0.1.3, dynamic tolerance, P and R averaged over pages, F from averaged P and R (E-B3-02 README 'Evaluation'); bucket rows re-average the tool's per-page P, R",
+   "line_iou": "cards/metrics/line-iou.md (FEST, arXiv 2509.12965v1 Sec. 4): match if pixel precision and recall > 0.75, one-to-one greedy by IoU; TP/(TP+FP+FN); line = filled GT/pred polygon",
+   "dr_ra_fm": "cards/metrics/line-f-measure.md (FEST Eqs. 2-3): MatchScore = IoU of pixel sets >= 0.75; DR = M/N1, RA = M/N2, FM = 2 DR RA / (DR + RA)",
+   "pixel_iu": "union of filled line polygons; TP/(TP+FP+FN) over pixels (cards/metrics/line-iou.md companion PIU)",
+   "merge": "pred line with |pred \u2229 gt| >= 0.5 |gt| for >= 2 GT lines; merged_gt_lines = GT lines involved",
+   "split": "GT line with |pred \u2229 gt| >= 0.5 |pred| for >= 2 pred lines",
+   "aggregation": "polygon metrics pooled over pages (primary; '@page_mean' = mean of per-page values); FEST does not state its aggregation (cards)"
+  },
+  "flags": {
+   "pages": 10,
+   "pred_missing_pages": 0,
+   "pred_lines": 94,
+   "pred_baselines_derived": 0,
+   "pred_polygons_derived": 0,
+   "gt_lines": 271,
+   "gt_baselines_derived": 271,
+   "gt_pages_polygons_derived": 0,
+   "pred_baselines_derived_share": 0.0,
+   "cbad_uses_derived_pred_baselines": false,
+   "cbad_uses_derived_gt_baselines": true,
+   "polygon_metrics_skipped_pages_gt_polygons_derived": 0,
+   "baseline_rule": "polygon_lower_quarter_v1",
+   "polygon_rule": "baseline_band_v1"
+  },
+  "cbad_evaluator": {
+   "status": "ok",
+   "tool_totals_all_pages": {
+    "P": 0.708,
+    "R": 0.2498,
+    "F": 0.3693
+   },
+   "pages_with_value": 10,
+   "work_dir": "/home/ihebri/data/layout-kb/arabic-lines/_work/e-b3-07/unet-vml-ahte-k3-s2/score.json.cbad",
+   "command": "/usr/bin/java -Xmx8g -Djava.awt.headless=true -jar /home/ihebri/data/layout-kb/_envs/kraken/tools/TranskribusBaseLineEvaluationScheme_v0.1.3/TranskribusBaseLineEvaluationScheme-0.1.3-jar-with-dependencies.jar truth.lst reco.lst -no_s"
+  },
+  "aggregate": {
+   "overall": {
+    "pages": 10,
+    "metric/cbad-baseline-p": 0.7080500000000001,
+    "metric/cbad-baseline-r": 0.24977,
+    "metric/cbad-baseline-f": 0.3692753304378693,
+    "cbad_pages": 10,
+    "polygon_pages": 10,
+    "metric/line-iou": 0.09281437125748503,
+    "metric/line-iou@page_mean": 0.09200296027501911,
+    "metric/detection-rate": 0.11439114391143912,
+    "metric/detection-rate@page_mean": 0.11468253968253968,
+    "metric/recognition-accuracy": 0.32978723404255317,
+    "metric/recognition-accuracy@page_mean": 0.3026015651015651,
+    "metric/line-f-measure": 0.16986301369863013,
+    "metric/line-f-measure@page_mean": 0.1632481541692068,
+    "metric/pixel-iou": 0.7130051551042969,
+    "metric/pixel-iou@page_mean": 0.7136136467482763,
+    "counts": {
+     "n_gt": 271,
+     "n_pred": 94,
+     "liu_tp": 31,
+     "liu_fp": 63,
+     "liu_fn": 240,
+     "fm_matches": 31,
+     "merges": 54,
+     "merged_gt_lines": 236,
+     "splits": 0,
+     "pix_tp": 31449046,
+     "pix_fp": 12163440,
+     "pix_fn": 495254
+    },
+    "merges_per_100_gt_lines": 19.92619926199262,
+    "splits_per_100_gt_lines": 0.0
+   },
+   "blla_trained_false": {
+    "pages": 10,
+    "metric/cbad-baseline-p": 0.7080500000000001,
+    "metric/cbad-baseline-r": 0.24977,
+    "metric/cbad-baseline-f": 0.3692753304378693,
+    "cbad_pages": 10,
+    "polygon_pages": 10,
+    "metric/line-iou": 0.09281437125748503,
+    "metric/line-iou@page_mean": 0.09200296027501911,
+    "metric/detection-rate": 0.11439114391143912,
+    "metric/detection-rate@page_mean": 0.11468253968253968,
+    "metric/recognition-accuracy": 0.32978723404255317,
+    "metric/recognition-accuracy@page_mean": 0.3026015651015651,
+    "metric/line-f-measure": 0.16986301369863013,
+    "metric/line-f-measure@page_mean": 0.1632481541692068,
+    "metric/pixel-iou": 0.7130051551042969,
+    "metric/pixel-iou@page_mean": 0.7136136467482763,
+    "counts": {
+     "n_gt": 271,
+     "n_pred": 94,
+     "liu_tp": 31,
+     "liu_fp": 63,
+     "liu_fn": 240,
+     "fm_matches": 31,
+     "merges": 54,
+     "merged_gt_lines": 236,
+     "splits": 0,
+     "pix_tp": 31449046,
+     "pix_fp": 12163440,
+     "pix_fn": 495254
+    },
+    "merges_per_100_gt_lines": 19.92619926199262,
+    "splits_per_100_gt_lines": 0.0
+   }
+  },
+  "by_bucket": {
+   "line_density": {},
+   "touching_rate": {},
+   "curvature": {},
+   "orientation_spread": {},
+   "marginal_share": {}
+  },
+  "thresholds": {
+   "line_density": [
+    6.0,
+    12.0
+   ],
+   "touching_rate": [
+    0.1,
+    0.3
+   ],
+   "curvature": [
+    0.005,
+    0.02
+   ],
+   "orientation_spread": [
+    3.0,
+    10.0
+   ],
+   "marginal_share": [
+    0.05,
+    0.2
+   ]
+  },
+  "per_page": {
+   "book1_page11": {
+    "n_gt": 27,
+    "n_pred": 15,
+    "pred_missing": false,
+    "pred_baselines_derived": 0,
+    "gt_baselines_derived": 27,
+    "gt_polygons_derived": false,
+    "poly": {
+     "n_gt": 27,
+     "n_pred": 15,
+     "liu_tp": 6,
+     "liu_fp": 9,
+     "liu_fn": 21,
+     "fm_matches": 6,
+     "merges": 8,
+     "merged_gt_lines": 21,
+     "splits": 0,
+     "pix_tp": 3063628,
+     "pix_fp": 915494,
+     "pix_fn": 94253
+    },
+    "metric/line-iou": 0.16666666666666666,
+    "metric/detection-rate": 0.2222222222222222,
+    "metric/recognition-accuracy": 0.4,
+    "metric/line-f-measure": 0.2857142857142857,
+    "metric/pixel-iou": 0.7521104735017031,
+    "cbad": {
+     "P": 0.743,
+     "R": 0.4147,
+     "F": 0.5323
+    },
+    "metric/cbad-baseline-p": 0.743,
+    "metric/cbad-baseline-r": 0.4147,
+    "metric/cbad-baseline-f": 0.5323
+   },
+   "moc_test_10": {
+    "n_gt": 27,
+    "n_pred": 9,
+    "pred_missing": false,
+    "pred_baselines_derived": 0,
+    "gt_baselines_derived": 27,
+    "gt_polygons_derived": false,
+    "poly": {
+     "n_gt": 27,
+     "n_pred": 9,
+     "liu_tp": 3,
+     "liu_fp": 6,
+     "liu_fn": 24,
+     "fm_matches": 3,
+     "merges": 6,
+     "merged_gt_lines": 24,
+     "splits": 0,
+     "pix_tp": 3172548,
+     "pix_fp": 1186201,
+     "pix_fn": 66406
+    },
+    "metric/line-iou": 0.09090909090909091,
+    "metric/detection-rate": 0.1111111111111111,
+    "metric/recognition-accuracy": 0.3333333333333333,
+    "metric/line-f-measure": 0.16666666666666666,
+    "metric/pixel-iou": 0.7169348870265562,
+    "cbad": {
+     "P": 0.622,
+     "R": 0.2178,
+     "F": 0.3226
+    },
+    "metric/cbad-baseline-p": 0.622,
+    "metric/cbad-baseline-r": 0.2178,
+    "metric/cbad-baseline-f": 0.3226
+   },
+   "moc_test_5": {
+    "n_gt": 28,
+    "n_pred": 7,
+    "pred_missing": false,
+    "pred_baselines_derived": 0,
+    "gt_baselines_derived": 28,
+    "gt_polygons_derived": false,
+    "poly": {
+     "n_gt": 28,
+     "n_pred": 7,
+     "liu_tp": 1,
+     "liu_fp": 6,
+     "liu_fn": 27,
+     "fm_matches": 1,
+     "merges": 4,
+     "merged_gt_lines": 27,
+     "splits": 0,
+     "pix_tp": 3206361,
+     "pix_fp": 1243475,
+     "pix_fn": 40817
+    },
+    "metric/line-iou": 0.029411764705882353,
+    "metric/detection-rate": 0.03571428571428571,
+    "metric/recognition-accuracy": 0.14285714285714285,
+    "metric/line-f-measure": 0.05714285714285715,
+    "metric/pixel-iou": 0.714007740077,
+    "cbad": {
+     "P": 0.6983,
+     "R": 0.1614,
+     "F": 0.2622
+    },
+    "metric/cbad-baseline-p": 0.6983,
+    "metric/cbad-baseline-r": 0.1614,
+    "metric/cbad-baseline-f": 0.2622
+   },
+   "moc_test_6": {
+    "n_gt": 27,
+    "n_pred": 5,
+    "pred_missing": false,
+    "pred_baselines_derived": 0,
+    "gt_baselines_derived": 27,
+    "gt_polygons_derived": false,
+    "poly": {
+     "n_gt": 27,
+     "n_pred": 5,
+     "liu_tp": 0,
+     "liu_fp": 5,
+     "liu_fn": 27,
+     "fm_matches": 0,
+     "merges": 4,
+     "merged_gt_lines": 27,
+     "splits": 0,
+     "pix_tp": 3395993,
+     "pix_fp": 1209403,
+     "pix_fn": 33586
+    },
+    "metric/line-iou": 0.0,
+    "metric/detection-rate": 0.0,
+    "metric/recognition-accuracy": 0.0,
+    "metric/line-f-measure": 0.0,
+    "metric/pixel-iou": 0.732055653589516,
+    "cbad": {
+     "P": 0.4695,
+     "R": 0.0727,
+     "F": 0.1259
+    },
+    "metric/cbad-baseline-p": 0.4695,
+    "metric/cbad-baseline-r": 0.0727,
+    "metric/cbad-baseline-f": 0.1259
+   },
+   "moc_train_1": {
+    "n_gt": 27,
+    "n_pred": 5,
+    "pred_missing": false,
+    "pred_baselines_derived": 0,
+    "gt_baselines_derived": 27,
+    "gt_polygons_derived": false,
+    "poly": {
+     "n_gt": 27,
+     "n_pred": 5,
+     "liu_tp": 2,
+     "liu_fp": 3,
+     "liu_fn": 25,
+     "fm_matches": 2,
+     "merges": 3,
+     "merged_gt_lines": 25,
+     "splits": 0,
+     "pix_tp": 3134868,
+     "pix_fp": 1500160,
+     "pix_fn": 18387
+    },
+    "metric/line-iou": 0.06666666666666667,
+    "metric/detection-rate": 0.07407407407407407,
+    "metric/recognition-accuracy": 0.4,
+    "metric/line-f-measure": 0.125,
+    "metric/pixel-iou": 0.6736704119447761,
+    "cbad": {
+     "P": 0.7289,
+     "R": 0.1408,
+     "F": 0.236
+    },
+    "metric/cbad-baseline-p": 0.7289,
+    "metric/cbad-baseline-r": 0.1408,
+    "metric/cbad-baseline-f": 0.236
+   },
+   "moc_train_15": {
+    "n_gt": 27,
+    "n_pred": 13,
+    "pred_missing": false,
+    "pred_baselines_derived": 0,
+    "gt_baselines_derived": 27,
+    "gt_polygons_derived": false,
+    "poly": {
+     "n_gt": 27,
+     "n_pred": 13,
+     "liu_tp": 7,
+     "liu_fp": 6,
+     "liu_fn": 20,
+     "fm_matches": 7,
+     "merges": 6,
+     "merged_gt_lines": 20,
+     "splits": 0,
+     "pix_tp": 3059302,
+     "pix_fp": 1107054,
+     "pix_fn": 44581
+    },
+    "metric/line-iou": 0.21212121212121213,
+    "metric/detection-rate": 0.25925925925925924,
+    "metric/recognition-accuracy": 0.5384615384615384,
+    "metric/line-f-measure": 0.35000000000000003,
+    "metric/pixel-iou": 0.7265133627028854,
+    "cbad": {
+     "P": 0.8203,
+     "R": 0.397,
+     "F": 0.5351
+    },
+    "metric/cbad-baseline-p": 0.8203,
+    "metric/cbad-baseline-r": 0.397,
+    "metric/cbad-baseline-f": 0.5351
+   },
+   "moc_train_16": {
+    "n_gt": 27,
+    "n_pred": 8,
+    "pred_missing": false,
+    "pred_baselines_derived": 0,
+    "gt_baselines_derived": 27,
+    "gt_polygons_derived": false,
+    "poly": {
+     "n_gt": 27,
+     "n_pred": 8,
+     "liu_tp": 3,
+     "liu_fp": 5,
+     "liu_fn": 24,
+     "fm_matches": 3,
+     "merges": 5,
+     "merged_gt_lines": 24,
+     "splits": 0,
+     "pix_tp": 3092996,
+     "pix_fp": 1324461,
+     "pix_fn": 28614
+    },
+    "metric/line-iou": 0.09375,
+    "metric/detection-rate": 0.1111111111111111,
+    "metric/recognition-accuracy": 0.375,
+    "metric/line-f-measure": 0.17142857142857143,
+    "metric/pixel-iou": 0.695669502353876,
+    "cbad": {
+     "P": 0.8183,
+     "R": 0.2547,
+     "F": 0.3885
+    },
+    "metric/cbad-baseline-p": 0.8183,
+    "metric/cbad-baseline-r": 0.2547,
+    "metric/cbad-baseline-f": 0.3885
+   },
+   "moc_train_17": {
+    "n_gt": 27,
+    "n_pred": 11,
+    "pred_missing": false,
+    "pred_baselines_derived": 0,
+    "gt_baselines_derived": 27,
+    "gt_polygons_derived": false,
+    "poly": {
+     "n_gt": 27,
+     "n_pred": 11,
+     "liu_tp": 3,
+     "liu_fp": 8,
+     "liu_fn": 24,
+     "fm_matches": 3,
+     "merges": 7,
+     "merged_gt_lines": 23,
+     "splits": 0,
+     "pix_tp": 3131430,
+     "pix_fp": 1054415,
+     "pix_fn": 76574
+    },
+    "metric/line-iou": 0.08571428571428572,
+    "metric/detection-rate": 0.1111111111111111,
+    "metric/recognition-accuracy": 0.2727272727272727,
+    "metric/line-f-measure": 0.15789473684210525,
+    "metric/pixel-iou": 0.7346602950108847,
+    "cbad": {
+     "P": 0.733,
+     "R": 0.3091,
+     "F": 0.4348
+    },
+    "metric/cbad-baseline-p": 0.733,
+    "metric/cbad-baseline-r": 0.3091,
+    "metric/cbad-baseline-f": 0.4348
+   },
+   "moc_train_20": {
+    "n_gt": 27,
+    "n_pred": 11,
+    "pred_missing": false,
+    "pred_baselines_derived": 0,
+    "gt_baselines_derived": 27,
+    "gt_polygons_derived": false,
+    "poly": {
+     "n_gt": 27,
+     "n_pred": 11,
+     "liu_tp": 4,
+     "liu_fp": 7,
+     "liu_fn": 23,
+     "fm_matches": 4,
+     "merges": 6,
+     "merged_gt_lines": 22,
+     "splits": 0,
+     "pix_tp": 3183192,
+     "pix_fp": 1194966,
+     "pix_fn": 62483
+    },
+    "metric/line-iou": 0.11764705882352941,
+    "metric/detection-rate": 0.14814814814814814,
+    "metric/recognition-accuracy": 0.36363636363636365,
+    "metric/line-f-measure": 0.21052631578947367,
+    "metric/pixel-iou": 0.7168316466023712,
+    "cbad": {
+     "P": 0.6911,
+     "R": 0.2695,
+     "F": 0.3878
+    },
+    "metric/cbad-baseline-p": 0.6911,
+    "metric/cbad-baseline-r": 0.2695,
+    "metric/cbad-baseline-f": 0.3878
+   },
+   "moc_train_3": {
+    "n_gt": 27,
+    "n_pred": 10,
+    "pred_missing": false,
+    "pred_baselines_derived": 0,
+    "gt_baselines_derived": 27,
+    "gt_polygons_derived": false,
+    "poly": {
+     "n_gt": 27,
+     "n_pred": 10,
+     "liu_tp": 2,
+     "liu_fp": 8,
+     "liu_fn": 25,
+     "fm_matches": 2,
+     "merges": 5,
+     "merged_gt_lines": 23,
+     "splits": 0,
+     "pix_tp": 3008728,
+     "pix_fp": 1427811,
+     "pix_fn": 29553
+    },
+    "metric/line-iou": 0.05714285714285714,
+    "metric/detection-rate": 0.07407407407407407,
+    "metric/recognition-accuracy": 0.2,
+    "metric/line-f-measure": 0.10810810810810811,
+    "metric/pixel-iou": 0.6736824946731953,
+    "cbad": {
+     "P": 0.7561,
+     "R": 0.26,
+     "F": 0.3869
+    },
+    "metric/cbad-baseline-p": 0.7561,
+    "metric/cbad-baseline-r": 0.26,
+    "metric/cbad-baseline-f": 0.3869
+   }
+  }
+ },
+ "train": {
+  "arch": "unet",
+  "train_ids": [
+   "moc_test_8",
+   "moc_train_10",
+   "moc_train_6"
+  ],
+  "val_pages": 2,
+  "result": {
+   "best_val_iou": 0.8643632938481141,
+   "best_step": 750,
+   "history": [
+    {
+     "step": 250,
+     "loss": 0.09184,
+     "val_iou": 0.8591932310956116
+    },
+    {
+     "step": 500,
+     "loss": 0.05369,
+     "val_iou": 0.8617221915524059
+    },
+    {
+     "step": 750,
+     "loss": 0.04515,
+     "val_iou": 0.8643632938481141
+    },
+    {
+     "step": 1000,
+     "loss": 0.03564,
+     "val_iou": 0.8606835177143675
+    },
+    {
+     "step": 1250,
+     "loss": 0.02902,
+     "val_iou": 0.8640780133083904
+    },
+    {
+     "step": 1500,
+     "loss": 0.02994,
+     "val_iou": 0.8636381585256472
+    },
+    {
+     "step": 1750,
+     "loss": 0.02239,
+     "val_iou": 0.8618979061069009
+    },
+    {
+     "step": 2000,
+     "loss": 0.02416,
+     "val_iou": 0.8631063913098183
+    },
+    {
+     "step": 2250,
+     "loss": 0.02233,
+     "val_iou": 0.8624891293190865
+    },
+    {
+     "step": 2500,
+     "loss": 0.02385,
+     "val_iou": 0.8620923966720131
+    },
+    {
+     "step": 2750,
+     "loss": 0.01891,
+     "val_iou": 0.8625013399229333
+    },
+    {
+     "step": 3000,
+     "loss": 0.02097,
+     "val_iou": 0.8622561286141862
+    }
+   ],
+   "steps": 3000
+  },
+  "train_seconds": 966.517171382904,
+  "peak_torch_memory_mib": 4212.31103515625,
+  "fallback_lines_train": 0,
+  "target_fg_fraction_train": 0.25906988978385925,
+  "args": {
+   "arch": "unet",
+   "images_dir": "/home/ihebri/data/layout-kb/arabic-lines/vml-ahte/images",
+   "gt_dir": "/home/ihebri/data/layout-kb/arabic-lines/vml-ahte/gt",
+   "train_ids": "/home/ihebri/data/layout-kb/arabic-lines/_work/e-b3-07/unet-vml-ahte-k3-s2/train.txt",
+   "val_ids": "/home/ihebri/data/layout-kb/arabic-lines/_work/e-b3-07/unet-vml-ahte-k3-s2/val.txt",
+   "test_ids": "/home/ihebri/data/layout-kb/arabic-lines/_work/e-b3-07/unet-vml-ahte-k3-s2/test.txt",
+   "work_dir": "/home/ihebri/data/layout-kb/arabic-lines/_work/e-b3-07/unet-vml-ahte-k3-s2/model",
+   "prob_dir": "/home/ihebri/data/layout-kb/arabic-lines/_work/e-b3-07/unet-vml-ahte-k3-s2/prob",
+   "encoder_weights": "/home/ihebri/data/layout-kb/_weights/smp-resnet34-imagenet/model.safetensors",
+   "max_side": 2048,
+   "edge_px": 1,
+   "seed": 2,
+   "batch": 8,
+   "lr": 0.0003,
+   "unet_steps": 3000,
+   "unet_val_every": 250,
+   "epochs1": 100,
+   "patience1": 10,
+   "epochs2": 100,
+   "patience2": 30,
+   "epoch_patches": 256,
+   "cc_weight": 10.0,
+   "cc_alpha": 1.0,
+   "cc_beta": 0.0,
+   "cc_workers": 4,
+   "val_stride": 224,
+   "test_stride": 112
+  }
+ },
+ "predict": {
+  "pages_predicted_now": 10,
+  "predict_seconds_now": 21.07178831100464
+ },
+ "postprocess": {
+  "pages": 10,
+  "missing": [],
+  "lines": 94,
+  "components": 139,
+  "merged": 1,
+  "dropped_short": 1,
+  "params": {
+   "frac": 0.7398373983739838
+  }
+ },
+ "calibration": {
+  "frac": 0.7398373983739838,
+  "source": "median over training lines",
+  "lines_total": 77,
+  "lines_used": 77,
+  "per_line_quartiles": [
+   0.7353395061728395,
+   0.7398373983739838,
+   0.7446808510638298
+  ]
+ },
+ "timing": {
+  "train_seconds": 967,
+  "predict_seconds_this_session": 21,
+  "wall_seconds_this_session": 1081,
+  "test_pages": 10,
+  "val_pages": 2,
+  "train_pages": 3
+ },
+ "peak_gpu_memory_used_mib": 5105,
+ "run_id": "20261212-experimenter-unet-vml-ahte-k3-s2"
+}

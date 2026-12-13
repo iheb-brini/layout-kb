@@ -1,0 +1,23 @@
+experiment: E-B3-07
+tier: T2
+machine: DGX
+method: unet
+method_description: "U-Net ResNet-34 (E-B7-04 recipe), one line-mask channel"
+dataset: vml-ahte
+dataset_licence: "MIT (GitHub licence field; LICENSE 'Copyright (c) 2021 Berat Kurar Barakat')"
+k: 1
+seed: s2
+smoke: 0
+fewshot_pages: "moc_test_8"
+val_pages: 2
+val_limit: 5
+test_pages: 10
+test_limit: 0
+data_dir: "/home/ihebri/data/layout-kb/arabic-lines/vml-ahte"
+splits_sha256: "2f44d3fba3a392293b7f88f91342a37e241329c763455c3c623a4ea92a87e1b8"
+scorer: "/home/ihebri/Projects/post-icdar/layout-kb/experiments/shared/arabic_lines/score.py"
+kraken: {steps: 1000, quit: fixed, epoch_pages: 20, min_steps: 300, lag: 10, workers: 4, experiment_file: ketos_experiment.yml}
+unet: {steps: 3000, val_every: 250, crop: 768, batch: 8, lr: 3.0e-4, weight_decay: 1.0e-4, loss: "BCE + Dice"}
+unetpp: {epochs1: 100, patience1: 10, epochs2: 100, patience2: 30, epoch_patches: 256, patch: 448, batch: 8, lr: 3.0e-4, weight_decay: 0.01, cc_weight: 10, cc_alpha: 1, cc_beta: 0, val_stride: 224, test_stride: 112}
+pixel_common: {max_side: 2048, edge_px: 1, encoder: resnet34, encoder_weights: "/home/ihebri/data/layout-kb/_weights/smp-resnet34-imagenet/model.safetensors", selection: "pooled foreground IoU on val pages"}
+postprocess: {defaults: "postprocess.py DEFAULTS", calibration: calib.json, extra_args: ""}

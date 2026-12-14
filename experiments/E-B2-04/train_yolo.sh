@@ -104,6 +104,10 @@ else
   # training wall time from the failed run's metrics.json; the trainer's results.csv proves all epochs finished
   WALL=$("$PY" -c 'import json,sys; print(json.load(open(sys.argv[1]))["train_wall_seconds"])' "$RUN_DIR/metrics.json")
   RC=0; T1=$(date +%s)
+  # GPU count of the training, not of this scoring call (config.yaml gpus.n)
+  N_GPUS=$(awk '/^gpus:/{g=1;next} g&&/^[^ ]/{g=0} g&&/^ *n:/{print $2; exit}' "$RUN_DIR/config.yaml")
+  [ -n "$N_GPUS" ] || die "gpus.n not found in $RUN_DIR/config.yaml"
+  BATCH=$((PER_GPU * N_GPUS))
   info "score-only for $RUN_ID (training wall $WALL s)"
 fi
 

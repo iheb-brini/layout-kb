@@ -45,9 +45,15 @@ if [ -n "${RESUME_DIR:-}" ]; then
   [ -d "$RUN_DIR" ] || die "move the run folder back to $RUN_DIR first"
   [ -f "$CK/rtdetrv2_r50vd_doclaynet.yml" ] || die "missing $CK/rtdetrv2_r50vd_doclaynet.yml"
   CMD_TXT="$RUN_DIR/command.txt"
-  # best_stat restarts on resume (det_solver.py), so the first resumed epoch always rewrites best.pth: keep the old one
-  [ -f "$CK/best.pth" ] && [ ! -f "$CK/best-pre-resume.pth" ] && cp "$CK/best.pth" "$CK/best-pre-resume.pth"
+  # best_stat restarts on resume (det_solver.py), so the first resumed epoch always rewrites best.pth. Keep the overall
+  # best so far in best-pre-resume.pth: best.pth holds the best epoch of the latest segment (started at the last
+  # line of resumes.txt, 0 if none), so it is the overall best when the log's best epoch is in that segment.
   RESUME_FROM_EPOCH=$(grep -c . "$CK/log.txt")
+  PREV_START=$(tail -n 1 "$CK/resumes.txt" 2>/dev/null || echo 0)
+  BEST_SO_FAR=$("$ENV_DETR/bin/python" -c 'import json,sys; r=[json.loads(l) for l in open(sys.argv[1]) if l.strip()]; print(max(r,key=lambda x:x["test_coco_eval_bbox"][0])["epoch"])' "$CK/log.txt")
+  if [ -f "$CK/best.pth" ] && [ "$BEST_SO_FAR" -ge "${PREV_START:-0}" ]; then cp "$CK/best.pth" "$CK/best-pre-resume.pth"; fi
+  echo "$RESUME_FROM_EPOCH" >> "$CK/resumes.txt"
+  info "resume at epoch $RESUME_FROM_EPOCH; best so far epoch $BEST_SO_FAR (backup best-pre-resume.pth)"
   echo "# resumed $(date -Is) at epoch $RESUME_FROM_EPOCH from $CK/last.pth" >> "$CMD_TXT"
 else
   RUN_ID="$(make_run_id "$METHOD" train)"

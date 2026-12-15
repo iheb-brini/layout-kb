@@ -6,7 +6,7 @@
 # `scripts/drive_catalog.py reorganize --apply`; kept so old notes can be traced).
 #
 # Drive layout (folder id in scripts/drive_catalog.py):
-#   datasets/<dataset>/   models/   experiments/<E-ID>/   _infra/   _ledgers/   _catalog/ (generated)   _review/
+#   datasets/<dataset>/   models/   experiments/<E-ID>/   _infra/   _ledgers/   _catalog/ (generated)
 #
 # Adding something new: upload it to the right folder, add or extend an entry here, then
 #   python scripts/drive_catalog.py inventory && python scripts/drive_catalog.py build && python scripts/drive_catalog.py publish
@@ -77,9 +77,6 @@ moves:
   compress.log: _ledgers/compress-2026-12-01.log
   upload.log: _ledgers/upload-2026-12-01.log
   # waiting for the owner's decision
-  _preds.zip: _review/_preds-2026-11-29.zip
-  muharaf.tar.zst: _review/muharaf-empty.tar.zst
-  _checkpoints.tar.zst: _review/_checkpoints-empty.tar.zst
 
 entries:
 # ------------------------------------------------------------------------------------------------ datasets
@@ -563,19 +560,3 @@ entries:
           _ledgers/compress-2026-12-01.log, _ledgers/upload-2026-12-01.log]
   format: plain files
   restore_to: ~/layout-kb-ledgers
-
-# ------------------------------------------------------------------------------------------------ waiting for your decision
-- id: review-preds-zip
-  kind: review
-  status: superseded
-  title: "_preds.zip from 2026-11-29, an older copy of the predictions folder"
-  files: [_review/_preds-2026-11-29.zip]
-  notes: "Every file in it is also in exp-shared-predictions (2026-12-01), which has 16 more E-B4-03 files. Safe to delete."
-
-- id: review-empty-archives
-  kind: review
-  status: empty
-  title: "Two empty archives (muharaf, _checkpoints) from the 2026-12-01 batch"
-  files: [_review/muharaf-empty.tar.zst, _review/_checkpoints-empty.tar.zst]
-  format: tar.zst (empty)
-  notes: "113 and 124 bytes; the folders were empty when packed. Safe to delete."

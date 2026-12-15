@@ -9,7 +9,7 @@ The Drive folder (rclone remote `gdrive:` with --drive-root-folder-id, see DRIVE
     _infra/                  source snapshots, environment locks, smoke/aborted runs, old top-level logs
     _ledgers/                upload/compress ledgers and checksum files
     _catalog/                CATALOG.md, catalog.csv and per-archive file listings (contents/*.txt.gz)
-    _review/                 duplicates and empty archives waiting for the owner's keep/delete decision
+    _review/                 (when needed) duplicates or empty archives waiting for the owner's keep/delete decision
 
 The hand-written source of truth is resources/drive_catalog.yaml (one entry per thing you may want back: a dataset,
 a model, an experiment's outputs). This script joins it with the live Drive listing and the archive listings.

@@ -1,0 +1,581 @@
+# layout-kb Google Drive catalogue: the source of truth for what is stored on Drive and how to get it back.
+#
+# Each entry is one thing you may want back (a dataset, a model, an experiment's outputs). `files` are Drive paths in
+# the organised layout below; `members` (optional) restricts a restore to part of an archive (tar member paths or
+# globs, zip member paths or globs). `moves` maps the old flat names to the organised paths (used once by
+# `scripts/drive_catalog.py reorganize --apply`; kept so old notes can be traced).
+#
+# Drive layout (folder id in scripts/drive_catalog.py):
+#   datasets/<dataset>/   models/   experiments/<E-ID>/   _infra/   _ledgers/   _catalog/ (generated)   _review/
+#
+# Adding something new: upload it to the right folder, add or extend an entry here, then
+#   python scripts/drive_catalog.py inventory && python scripts/drive_catalog.py build && python scripts/drive_catalog.py publish
+# `check` lists Drive files that no entry covers.
+
+moves:
+  # datasets
+  E-B2-04-doclaynet-raw.tar.zst.part-00: datasets/doclaynet/E-B2-04-doclaynet-raw.tar.zst.part-00
+  E-B2-04-doclaynet-raw.tar.zst.part-01: datasets/doclaynet/E-B2-04-doclaynet-raw.tar.zst.part-01
+  E-B2-04-doclaynet-raw.tar.zst.part-02: datasets/doclaynet/E-B2-04-doclaynet-raw.tar.zst.part-02
+  E-B2-04-doclaynet-raw.tar.zst.part-03: datasets/doclaynet/E-B2-04-doclaynet-raw.tar.zst.part-03
+  E-B2-04-doclaynet-raw.tar.zst.part-04: datasets/doclaynet/E-B2-04-doclaynet-raw.tar.zst.part-04
+  E-B2-04-doclaynet-raw.tar.zst.part-05: datasets/doclaynet/E-B2-04-doclaynet-raw.tar.zst.part-05
+  E-B2-04-doclaynet-raw.tar.zst.part-06: datasets/doclaynet/E-B2-04-doclaynet-raw.tar.zst.part-06
+  E-B2-04-doclaynet-raw.tar.zst.part-07: datasets/doclaynet/E-B2-04-doclaynet-raw.tar.zst.part-07
+  E-B2-04-doclaynet-raw.tar.zst.parts.md5: datasets/doclaynet/E-B2-04-doclaynet-raw.tar.zst.parts.md5
+  omnidocbench.tar.zst: datasets/omnidocbench/omnidocbench.tar.zst
+  cbad-2017.zip: datasets/cbad-2017/cbad-2017.zip
+  cbad-2019.tar.zst: datasets/cbad-2019/cbad-2019.tar.zst
+  badam.tar.zst: datasets/badam/badam.tar.zst
+  diva-hisdb.tar.zst: datasets/diva-hisdb/diva-hisdb.tar.zst
+  muharaf-pagexml.tar.zst: datasets/muharaf/muharaf-pagexml.tar.zst
+  arams-28k.tar.zst: datasets/arams-28k/arams-28k.tar.zst
+  ocrd-layout-gt-dta.tar.zst: datasets/ocrd-layout-gt-dta/ocrd-layout-gt-dta.tar.zst
+  textbite.tar.zst: datasets/textbite/textbite-test-v1.0.2.tar.zst
+  textbite/raw.zip: datasets/textbite/raw.zip
+  textbite/yolo.zip: datasets/textbite/yolo.zip
+  textbite/coco.zip: datasets/textbite/coco.zip
+  glosat.zip: datasets/glosat/glosat.zip
+  horae-lsv2.zip: datasets/horae-lsv2/horae-lsv2.zip
+  E-B3-06-arabic-lines-rasm-vml-moc.tar.zst: datasets/arabic-lines/arabic-lines-rasm-vml-moc.tar.zst
+  # models
+  _weights.tar.zst: models/released-weights-2026-12-01.tar.zst
+  # experiments
+  E-B2-02-yolo-doclaynet-outputs.tar.zst: experiments/E-B2-02/E-B2-02-yolo-doclaynet-outputs.tar.zst
+  E-B2-02-yolo-doclaynet-outputs.tar.zst.sha256: experiments/E-B2-02/E-B2-02-yolo-doclaynet-outputs.tar.zst.sha256
+  E-B2-04-doclayout-yolo-outputs.tar.zst: experiments/E-B2-04/E-B2-04-doclayout-yolo-outputs.tar.zst
+  E-B3-06-outputs.tar.zst: experiments/E-B3-06/E-B3-06-outputs.tar.zst
+  E-B3-06-outputs.tar.zst.sha256: experiments/E-B3-06/E-B3-06-outputs.tar.zst.sha256
+  E-B3-07-work-part1-45jobs.tar.zst: experiments/E-B3-07/E-B3-07-work-part1-45jobs.tar.zst
+  E-B3-07-outputs-part2.tar.zst: experiments/E-B3-07/E-B3-07-outputs-part2.tar.zst
+  E-B4-03-cbad-outputs.tar.zst: experiments/E-B4-03/E-B4-03-cbad-outputs.tar.zst
+  E-B4-03-cbad-outputs.tar.zst.sha256: experiments/E-B4-03/E-B4-03-cbad-outputs.tar.zst.sha256
+  E-B4-03-pvl-arams-smoke8.tar.zst: experiments/E-B4-03/E-B4-03-pvl-arams-smoke8.tar.zst
+  E-B4-03-pvl-arams-smoke8.sha256: experiments/E-B4-03/E-B4-03-pvl-arams-smoke8.sha256
+  E-B4-03-pvl-ocrd-outputs.tar.zst: experiments/E-B4-03/E-B4-03-pvl-ocrd-outputs.tar.zst
+  E-B4-03-pvl-ocrd-outputs.tar.zst.sha256: experiments/E-B4-03/E-B4-03-pvl-ocrd-outputs.tar.zst.sha256
+  _checkpoints/E-B5-03.zip: experiments/E-B5-03/E-B5-03-checkpoints.zip
+  E-B6-01-parsers-outputs.tar.zst: experiments/E-B6-01/E-B6-01-parsers-outputs.tar.zst
+  E-B6-01-parsers-outputs.tar.zst.sha256: experiments/E-B6-01/E-B6-01-parsers-outputs.tar.zst.sha256
+  _checkpoints/E-B7-03.zip: experiments/E-B7-03/E-B7-03-checkpoints.zip
+  diva-hisdb.zip: experiments/E-B7-04/E-B7-04-diva-hisdb-work-2026-11-29.zip
+  rerun-E-B7-03.tar.zst: experiments/E-B7-03/rerun-E-B7-03-logs.tar.zst
+  rerun2-E-B7-03.tar.zst: experiments/E-B7-03/rerun2-E-B7-03-logs.tar.zst
+  zs-detectors-E-B7-03.tar.zst: experiments/E-B7-03/zs-detectors-E-B7-03-logs.tar.zst
+  _preds.tar.zst: experiments/_shared/predictions-2026-12-01.tar.zst
+  # infrastructure
+  _src.tar.zst: _infra/src-2026-12-01.tar.zst
+  _smoke_runs.tar.zst: _infra/smoke-runs-2026-12-01.tar.zst
+  _aborted_runs.tar.zst: _infra/aborted-runs-2026-12-01.tar.zst
+  _toplevel-logs.tar.zst: _infra/toplevel-logs-2026-12-01.tar.zst
+  e-b2-04-constraints.txt: _infra/e-b2-04-constraints.txt
+  kraken.requirements.lock: _infra/kraken.requirements.lock
+  # ledgers
+  SHA256SUMS: _ledgers/SHA256SUMS-2026-12-01
+  STATUS.tsv: _ledgers/STATUS-2026-12-01.tsv
+  UPLOAD.tsv: _ledgers/UPLOAD-2026-12-01.tsv
+  compress.log: _ledgers/compress-2026-12-01.log
+  upload.log: _ledgers/upload-2026-12-01.log
+  # waiting for the owner's decision
+  _preds.zip: _review/_preds-2026-11-29.zip
+  muharaf.tar.zst: _review/muharaf-empty.tar.zst
+  _checkpoints.tar.zst: _review/_checkpoints-empty.tar.zst
+
+entries:
+# ------------------------------------------------------------------------------------------------ datasets
+- id: ds-doclaynet
+  kind: dataset
+  title: "DocLayNet core: COCO json + 80,863 PNG pages (doclaynet/raw)"
+  blocks: [B1, B2]
+  experiments: [E-B2-02, E-B2-04]
+  files: [datasets/doclaynet/E-B2-04-doclaynet-raw.tar.zst.part-00, datasets/doclaynet/E-B2-04-doclaynet-raw.tar.zst.part-01,
+          datasets/doclaynet/E-B2-04-doclaynet-raw.tar.zst.part-02, datasets/doclaynet/E-B2-04-doclaynet-raw.tar.zst.part-03,
+          datasets/doclaynet/E-B2-04-doclaynet-raw.tar.zst.part-04, datasets/doclaynet/E-B2-04-doclaynet-raw.tar.zst.part-05,
+          datasets/doclaynet/E-B2-04-doclaynet-raw.tar.zst.part-06, datasets/doclaynet/E-B2-04-doclaynet-raw.tar.zst.part-07,
+          datasets/doclaynet/E-B2-04-doclaynet-raw.tar.zst.parts.md5]
+  format: tar.zst split parts
+  stream_md5: d179c5feb68744a77ea9d9e9d172d06f
+  licence: "CDLA-Permissive-1.0"
+  source: https://github.com/DS4SD/DocLayNet
+  card: cards/datasets/canonical-doclaynet.md
+  notes: One zstd stream split in 8 parts of 4 GiB; `get` streams them in order and checks the whole-stream MD5.
+    Train/val/test 69,375/6,489/4,999 pages. Unpacks to doclaynet/raw (COCO + PNG) under DATA_ROOT; the YOLO conversion is rebuilt by experiments/E-B2-04/setup.sh.
+
+- id: ds-omnidocbench
+  kind: dataset
+  title: "OmniDocBench v1.5 (1,355 pages) with layout shards and parser predictions"
+  blocks: [B1, B4, B6]
+  experiments: [E-B6-01]
+  files: [datasets/omnidocbench/omnidocbench.tar.zst]
+  licence: "no licence file (see storage.csv)"
+  source: https://huggingface.co/datasets/opendatalab/OmniDocBench
+  notes: "omnidocbench/raw (1.26 GB, branch v1_5), omnidocbench/preds (E-B6-01 parser outputs at archive time), omnidocbench/shards."
+
+- id: ds-cbad-2017
+  kind: dataset
+  title: "cBAD 2017 baseline detection (READ-ICDAR2017 v4, with test ground truth)"
+  blocks: [B3]
+  experiments: [E-B3-02, E-B3-05]
+  files: [datasets/cbad-2017/cbad-2017.zip]
+  licence: "CC-BY-SA-4.0"
+  source: https://zenodo.org/records/1491441
+
+- id: ds-cbad-2019
+  kind: dataset
+  title: "cBAD 2019 baseline detection"
+  blocks: [B3]
+  experiments: [E-B3-02, E-B3-05, E-B4-03]
+  files: [datasets/cbad-2019/cbad-2019.tar.zst]
+  licence: "CC-BY-4.0"
+  source: https://zenodo.org/records/3568023
+
+- id: ds-badam
+  kind: dataset
+  title: "BADAM Arabic-script baseline dataset"
+  blocks: [B3]
+  experiments: [E-B3-05, E-B3-06, E-B3-07]
+  files: [datasets/badam/badam.tar.zst]
+  licence: "CC-BY-SA-4.0"
+  source: https://zenodo.org/records/3274428
+
+- id: ds-diva-hisdb
+  kind: dataset
+  title: "DIVA-HisDB medieval manuscripts (raw tars, unpacked pages, E-B3-05 work files)"
+  blocks: [B3, B7]
+  experiments: [E-B3-05, E-B7-04]
+  files: [datasets/diva-hisdb/diva-hisdb.tar.zst]
+  licence: "CC-BY-4.0"
+  source: https://zenodo.org/records/19127869
+
+- id: ds-muharaf
+  kind: dataset
+  title: "Muharaf Arabic manuscripts with PAGE XML (raw, split, E-B3-05 work files)"
+  blocks: [B3, B7]
+  experiments: [E-B3-05, E-B3-06, E-B3-07]
+  files: [datasets/muharaf/muharaf-pagexml.tar.zst]
+  licence: "CC-BY-NC-SA-4.0 (research use approved)"
+  source: https://zenodo.org/records/21453896
+
+- id: ds-arams-28k
+  kind: dataset
+  title: "AraMS-28k Arabic manuscript lines with reading order"
+  blocks: [B4, B7]
+  experiments: [E-B4-03, E-B3-06, E-B3-07]
+  files: [datasets/arams-28k/arams-28k.tar.zst]
+  licence: "CC-BY-NC-SA-4.0 (research use approved)"
+
+- id: ds-ocrd-dta
+  kind: dataset
+  title: "OCR-D-LAYOUT-GT-DTA, 4,413 historical German print pages with regions and reading order"
+  blocks: [B4]
+  experiments: [E-B4-03]
+  files: [datasets/ocrd-layout-gt-dta/ocrd-layout-gt-dta.tar.zst]
+  licence: "CC-BY-SA-4.0"
+  source: https://zenodo.org/records/19348674
+
+- id: ds-textbite-raw
+  kind: dataset
+  title: "TextBite v1.0.2, full raw download (images + annotations)"
+  blocks: [B4, B7]
+  experiments: [E-B7-03, E-B4-03]
+  files: [datasets/textbite/raw.zip]
+  licence: "CC-BY-4.0"
+  source: https://zenodo.org/records/15746283
+  card: cards/datasets/textbite.md
+
+- id: ds-textbite-test
+  kind: dataset
+  title: "TextBite v1.0.2 test split only (as used by E-B4-03) plus the COCO conversion zip"
+  blocks: [B4, B7]
+  experiments: [E-B4-03]
+  files: [datasets/textbite/textbite-test-v1.0.2.tar.zst]
+  licence: "CC-BY-4.0"
+  card: cards/datasets/textbite.md
+
+- id: ds-textbite-yolo
+  kind: dataset
+  title: "TextBite in YOLO format (E-B7-03 preparation, all splits and n10/n50 draws)"
+  blocks: [B7]
+  experiments: [E-B7-03]
+  files: [datasets/textbite/yolo.zip]
+  licence: "CC-BY-4.0"
+
+- id: ds-textbite-coco
+  kind: dataset
+  title: "TextBite in COCO format (train/dev/val/test, n10/n50 draws, DocLayNet label space)"
+  blocks: [B7]
+  experiments: [E-B7-03]
+  files: [datasets/textbite/coco.zip]
+  licence: "CC-BY-4.0"
+
+- id: ds-glosat
+  kind: dataset
+  title: "GloSAT historical tables (datasets.zip part of the Zenodo record)"
+  blocks: [B5]
+  experiments: [E-B5-03]
+  files: [datasets/glosat/glosat.zip]
+  licence: "BSD-3-Clause-Attribution"
+  source: https://zenodo.org/records/5363457
+
+- id: ds-horae-lsv2
+  kind: dataset
+  title: "HORAE-LSv2 books of hours (raw, COCO and YOLO conversions)"
+  blocks: [B7]
+  experiments: [E-B7-03]
+  files: [datasets/horae-lsv2/horae-lsv2.zip]
+  licence: "CC-BY-4.0"
+  source: https://zenodo.org/records/16919911
+
+- id: ds-arabic-lines
+  kind: dataset
+  title: "Arabic text-line pages, RASM and VML-MOC (raw + prepared, E-B3-06/07)"
+  blocks: [B3]
+  experiments: [E-B3-06, E-B3-07]
+  files: [datasets/arabic-lines/arabic-lines-rasm-vml-moc.tar.zst]
+  notes: "arabic-lines/_raw/{rasm,vml-moc} and the prepared arabic-lines/{rasm,vml-moc}. BADAM, Muharaf and AraMS are separate entries."
+
+# ------------------------------------------------------------------------------------------------ models (released)
+- id: m-doclayout-yolo-doclaynet
+  kind: model
+  title: "DocLayout-YOLO, released DocLayNet checkpoint (DocSynth-300K pre-train, imgsz 1120)"
+  experiments: [E-B2-02, E-B7-03]
+  files: [models/released-weights-2026-12-01.tar.zst]
+  members: [_weights/doclayout-yolo-doclaynet-docsynth/doclayout_yolo_doclaynet_imgsz1120_docsynth_pretrain.pt]
+  licence: "AGPL-3.0"
+  card: cards/methods/doclayout-yolo.md
+  result_rows: r-0191..r-0194
+  notes: "Scores 76.28 COCO mAP on DocLayNet test (E-B2-02). The same file is also under _weights/E-B2-04/."
+
+- id: m-doclayout-yolo-docsynth-pretrain
+  kind: model
+  title: "DocLayout-YOLO DocSynth-300K pre-train (imgsz 1600), start point for fine-tuning"
+  experiments: [E-B2-04]
+  files: [models/released-weights-2026-12-01.tar.zst]
+  members: [_weights/E-B2-04/doclayout_yolo_docsynth300k_imgsz1600.pt]
+  licence: "AGPL-3.0"
+  card: cards/methods/doclayout-yolo.md
+
+- id: m-paddleocr-vl
+  kind: model
+  title: "PaddleOCR-VL (VLM parser, 1.9 GB safetensors) with its PP-DocLayoutV2 layout stage"
+  experiments: [E-B4-03]
+  files: [models/released-weights-2026-12-01.tar.zst]
+  members: [_weights/PaddleOCR-VL/]
+  licence: "Apache-2.0"
+  card: cards/methods/paddleocr-vl.md
+
+- id: m-pp-doclayoutv2
+  kind: model
+  title: "PP-DocLayoutV2 layout detector (Paddle inference model)"
+  experiments: [E-B4-03]
+  files: [models/released-weights-2026-12-01.tar.zst]
+  members: [_weights/PP-DocLayoutV2/]
+  licence: "Apache-2.0"
+  card: cards/methods/pp-doclayoutv2.md
+
+- id: m-aryn-deformable-detr-doclaynet
+  kind: model
+  title: "Aryn Deformable DETR trained on DocLayNet"
+  experiments: [E-B2-02, E-B7-03]
+  files: [models/released-weights-2026-12-01.tar.zst]
+  members: [_weights/aryn-deformable-detr-doclaynet/]
+
+- id: m-docling-layout-heron
+  kind: model
+  title: "Docling layout model \"Heron\" (RT-DETR based)"
+  experiments: [E-B2-02, E-B7-03]
+  files: [models/released-weights-2026-12-01.tar.zst]
+  members: [_weights/docling-layout-heron/]
+  card: cards/methods/docling-heron.md
+
+- id: m-layoutreader
+  kind: model
+  title: "LayoutReader reading-order model (hantian/layoutreader)"
+  experiments: [E-B4-03]
+  files: [models/released-weights-2026-12-01.tar.zst]
+  members: [_weights/hantian-layoutreader/]
+
+- id: m-tatr
+  kind: model
+  title: "Table Transformer (TATR) checkpoints, detection + structure (v1.1 All/Fin/Pub, PubTables-1M r18)"
+  experiments: [E-B5-03]
+  files: [models/released-weights-2026-12-01.tar.zst]
+  members: [_weights/tatr/]
+  licence: "MIT"
+
+- id: m-smp-resnet34-imagenet
+  kind: model
+  title: "ResNet-34 ImageNet encoder for segmentation-models-pytorch U-Nets"
+  experiments: [E-B7-04, E-B3-07]
+  files: [models/released-weights-2026-12-01.tar.zst]
+  members: [_weights/smp-resnet34-imagenet/]
+
+- id: m-small-helpers
+  kind: model
+  title: "Small helper weights (yolov8n AMP-check file, torchvision ResNet-18)"
+  files: [models/released-weights-2026-12-01.tar.zst]
+  members: [_weights/E-B7-03/yolov8n.pt, _weights/torch/]
+  licence: "AGPL-3.0 / BSD-3-Clause"
+
+- id: m-released-all
+  kind: model
+  title: "All released weights as of 2026-12-01 (the whole _weights folder)"
+  files: [models/released-weights-2026-12-01.tar.zst]
+  notes: "Unpacks _weights/ under DATA_ROOT. RT-DETRv2 COCO weights (E-B2-04) were downloaded later and are not in it."
+
+# ------------------------------------------------------------------------------------------------ models (ours, fine-tuned)
+- id: m-ours-doclayout-yolo-doclaynet-15ep
+  kind: model
+  title: "Our DocLayout-YOLO fine-tuned 15 epochs on DocLayNet (best.pt)"
+  experiments: [E-B2-04]
+  files: [experiments/E-B2-04/E-B2-04-doclayout-yolo-outputs.tar.zst]
+  members: ["_checkpoints/E-B2-04/20261213-experimenter-doclayout-yolo-short-doclaynet-train/*/weights/best.pt"]
+  licence: "AGPL-3.0 (code); weights ours"
+  result_rows: r-0487..r-0490
+  notes: "DocLayNet test COCO mAP 74.49 (val 74.47). Run folder runs/20261213-experimenter-doclayout-yolo-short-doclaynet-train."
+
+- id: m-ours-tatr-glosat
+  kind: model
+  title: "Our TATR fine-tuned on GloSAT (detection and structure, 20 epochs)"
+  experiments: [E-B5-03]
+  files: [experiments/E-B5-03/E-B5-03-checkpoints.zip]
+  members: [E-B5-03/20261129-experimenter-tatr-det-ft-glosat/*, E-B5-03/20261129-experimenter-tatr-str-ft-v1.1-all-glosat/*]
+  notes: "model.pth holds the training state, model_20.pth the epoch-20 weights. Fetched by range reads, no full download."
+
+- id: m-ours-doclayout-yolo-horae-all
+  kind: model
+  title: "Our DocLayout-YOLO fine-tuned on all HORAE-LSv2 train pages (from the DocLayNet checkpoint)"
+  experiments: [E-B7-03]
+  files: [experiments/E-B7-03/E-B7-03-checkpoints.zip]
+  members: ["E-B7-03/20261128-experimenter-doclayout-yolo-ft-doclaynet-horae-lsv2-all-d0/train/*/weights/best.pt"]
+  notes: "Fetched by range reads (41 MB), no need to download the 13.7 GB zip."
+
+- id: m-ours-doclayout-yolo-horae-n50
+  kind: model
+  title: "Our DocLayout-YOLO fine-tuned on 50 HORAE-LSv2 pages (3 draws d0-d2)"
+  experiments: [E-B7-03]
+  files: [experiments/E-B7-03/E-B7-03-checkpoints.zip]
+  members: ["E-B7-03/20261128-experimenter-doclayout-yolo-ft-doclaynet-horae-lsv2-n50-d[0-9]/train/*/weights/best.pt"]
+
+- id: m-ours-doclayout-yolo-horae-n10
+  kind: model
+  title: "Our DocLayout-YOLO fine-tuned on 10 HORAE-LSv2 pages (3 draws d0-d2)"
+  experiments: [E-B7-03]
+  files: [experiments/E-B7-03/E-B7-03-checkpoints.zip]
+  members: ["E-B7-03/20261128-experimenter-doclayout-yolo-ft-doclaynet-horae-lsv2-n10-d[0-9]/train/*/weights/best.pt"]
+
+- id: m-ours-doclayout-yolo-textbite-all
+  kind: model
+  title: "Our DocLayout-YOLO fine-tuned on all TextBite train pages (from the DocLayNet checkpoint)"
+  experiments: [E-B7-03]
+  files: [experiments/E-B7-03/E-B7-03-checkpoints.zip]
+  members: ["E-B7-03/20261128-experimenter-doclayout-yolo-ft-doclaynet-textbite-all-d0/train/*/weights/best.pt"]
+  result_rows: r-0303..r-0304
+
+- id: m-ours-doclayout-yolo-textbite-n50
+  kind: model
+  title: "Our DocLayout-YOLO fine-tuned on 50 TextBite pages (3 draws d0-d2)"
+  experiments: [E-B7-03]
+  files: [experiments/E-B7-03/E-B7-03-checkpoints.zip]
+  members: ["E-B7-03/2026112*-experimenter-doclayout-yolo-ft-doclaynet-textbite-n50-d[0-9]/train/*/weights/best.pt"]
+
+- id: m-ours-doclayout-yolo-textbite-n10
+  kind: model
+  title: "Our DocLayout-YOLO fine-tuned on 10 TextBite pages (3 draws d0-d2)"
+  experiments: [E-B7-03]
+  files: [experiments/E-B7-03/E-B7-03-checkpoints.zip]
+  members: ["E-B7-03/20261129-experimenter-doclayout-yolo-ft-doclaynet-textbite-n10-d[0-9]/train/*/weights/best.pt"]
+
+- id: m-ours-e-b3-07-unet
+  kind: model
+  title: "Our U-Net (ResNet-34) text-line models, few-shot Arabic pages (k=1/3/5, 3 seeds, 4 datasets)"
+  experiments: [E-B3-07]
+  files: [experiments/E-B3-07/E-B3-07-work-part1-45jobs.tar.zst, experiments/E-B3-07/E-B3-07-outputs-part2.tar.zst]
+  members: ["arabic-lines/_work/e-b3-07/unet-*/model/final.pt", "unet-*/model/final.pt"]
+  result_rows: r-0442..r-0486
+  notes: "Folder names say dataset, k and seed (unet-<dataset>-k<k>-s<seed>). `get` reads both archives but unpacks only these files: part 1 jobs land in <dest>/<job>/, part 2 jobs in <dest>/arabic-lines/_work/e-b3-07/<job>/."
+
+- id: m-ours-e-b3-07-unetpp-cc
+  kind: model
+  title: "Our connectivity-aware U-Net++ text-line models, few-shot Arabic pages"
+  experiments: [E-B3-07]
+  files: [experiments/E-B3-07/E-B3-07-work-part1-45jobs.tar.zst, experiments/E-B3-07/E-B3-07-outputs-part2.tar.zst]
+  members: ["arabic-lines/_work/e-b3-07/unetpp-cc-*/model/final.pt", "unetpp-cc-*/model/final.pt"]
+  card: cards/methods/connectivity-aware-unetpp.md
+  result_rows: r-0442..r-0486
+
+- id: m-ours-e-b3-07-kraken-ft
+  kind: model
+  title: "Our fine-tuned kraken segmentation models, few-shot Arabic pages"
+  experiments: [E-B3-07]
+  files: [experiments/E-B3-07/E-B3-07-work-part1-45jobs.tar.zst, experiments/E-B3-07/E-B3-07-outputs-part2.tar.zst]
+  members: ["arabic-lines/_work/e-b3-07/kraken-ft-*best_*.safetensors", "kraken-ft-*best_*.safetensors"]
+  result_rows: r-0442..r-0486
+
+- id: m-ours-e-b7-04-unet
+  kind: model
+  title: "Our U-Net page-segmentation models on DIVA-HisDB (CB55, CSG18, CSG863; n3/n10/all pages)"
+  experiments: [E-B7-04]
+  files: [experiments/E-B7-04/E-B7-04-diva-hisdb-work-2026-11-29.zip]
+  members: ["diva-hisdb/work/runs/*e-b7-04-unet-*/unet/best.pt"]
+  notes: "Fetched by range reads from the 9 GB zip."
+
+- id: m-ours-e-b7-04-kraken
+  kind: model
+  title: "Our fine-tuned kraken models on DIVA-HisDB (CB55, CSG18, CSG863)"
+  experiments: [E-B7-04]
+  files: [experiments/E-B7-04/E-B7-04-diva-hisdb-work-2026-11-29.zip]
+  members: ["diva-hisdb/work/runs/*e-b7-04-kraken-*best_*.safetensors"]
+  notes: "Fetched by range reads from the 9 GB zip."
+
+# ------------------------------------------------------------------------------------------------ experiment outputs
+- id: exp-E-B2-02-yolo-doclaynet
+  kind: experiment
+  title: "E-B2-02 released DocLayout-YOLO on DocLayNet, predictions, smoke run and logs"
+  experiments: [E-B2-02]
+  files: [experiments/E-B2-02/E-B2-02-yolo-doclaynet-outputs.tar.zst, experiments/E-B2-02/E-B2-02-yolo-doclaynet-outputs.tar.zst.sha256]
+  members: []
+  format: tar.zst
+
+- id: exp-E-B2-04-doclayout-yolo
+  kind: experiment
+  title: "E-B2-04 DocLayout-YOLO fine-tune on DocLayNet, checkpoints, val/test predictions and scores, logs"
+  experiments: [E-B2-04]
+  files: [experiments/E-B2-04/E-B2-04-doclayout-yolo-outputs.tar.zst]
+  result_rows: r-0487..r-0490
+  notes: "Also holds the released-checkpoint evaluation (20261211 run). RT-DETRv2 outputs will be added when it finishes."
+
+- id: exp-E-B3-06-outputs
+  kind: experiment
+  title: "E-B3-06 zero-shot text-line detection on Arabic pages, predictions, smoke runs, logs"
+  experiments: [E-B3-06]
+  files: [experiments/E-B3-06/E-B3-06-outputs.tar.zst, experiments/E-B3-06/E-B3-06-outputs.tar.zst.sha256]
+  format: tar.zst
+
+- id: exp-E-B3-07-part1
+  kind: experiment
+  title: "E-B3-07 few-shot Arabic lines, work folders of the first 45 jobs (models, probabilities, predictions)"
+  experiments: [E-B3-07]
+  files: [experiments/E-B3-07/E-B3-07-work-part1-45jobs.tar.zst]
+  result_rows: r-0442..r-0486
+
+- id: exp-E-B3-07-part2
+  kind: experiment
+  title: "E-B3-07 few-shot Arabic lines, remaining work folders, E-B3-06 predictions, smoke runs, logs"
+  experiments: [E-B3-07, E-B3-06]
+  files: [experiments/E-B3-07/E-B3-07-outputs-part2.tar.zst]
+  result_rows: r-0442..r-0486
+
+- id: exp-E-B4-03-cbad
+  kind: experiment
+  title: "E-B4-03 reading order on cBAD 2019 (silver check), predictions, smoke runs, logs"
+  experiments: [E-B4-03]
+  files: [experiments/E-B4-03/E-B4-03-cbad-outputs.tar.zst, experiments/E-B4-03/E-B4-03-cbad-outputs.tar.zst.sha256]
+  format: tar.zst
+
+- id: exp-E-B4-03-pvl-ocrd
+  kind: experiment
+  title: "E-B4-03 PaddleOCR-VL reading order on OCR-D DTA, full predictions, sample, smoke run, logs"
+  experiments: [E-B4-03]
+  files: [experiments/E-B4-03/E-B4-03-pvl-ocrd-outputs.tar.zst, experiments/E-B4-03/E-B4-03-pvl-ocrd-outputs.tar.zst.sha256]
+  format: tar.zst
+
+- id: exp-E-B4-03-pvl-arams-smoke8
+  kind: experiment
+  title: "E-B4-03 PaddleOCR-VL on 8 AraMS pages (smoke run)"
+  experiments: [E-B4-03]
+  files: [experiments/E-B4-03/E-B4-03-pvl-arams-smoke8.tar.zst, experiments/E-B4-03/E-B4-03-pvl-arams-smoke8.sha256]
+  format: tar.zst
+
+- id: exp-E-B5-03-checkpoints
+  kind: experiment
+  title: "E-B5-03 TATR fine-tune run folders on GloSAT (checkpoints and training logs, incl. smoke runs)"
+  experiments: [E-B5-03]
+  files: [experiments/E-B5-03/E-B5-03-checkpoints.zip]
+
+- id: exp-E-B6-01-parsers
+  kind: experiment
+  title: "E-B6-01 VLM parsers (GLM-OCR, MinerU 2.5, dots.ocr) on OmniDocBench, predictions, smoke runs, logs"
+  experiments: [E-B6-01]
+  files: [experiments/E-B6-01/E-B6-01-parsers-outputs.tar.zst, experiments/E-B6-01/E-B6-01-parsers-outputs.tar.zst.sha256]
+  format: tar.zst
+
+- id: exp-E-B7-03-checkpoints
+  kind: experiment
+  title: "E-B7-03 fine-tune run folders (DocLayout-YOLO on HORAE-LSv2 and TextBite, with their training data copies)"
+  experiments: [E-B7-03]
+  files: [experiments/E-B7-03/E-B7-03-checkpoints.zip]
+  notes: "13.7 GB, most of it the per-run data copies. For the models alone use the m-ours-doclayout-yolo-* entries."
+
+- id: exp-E-B7-03-logs
+  kind: experiment
+  title: "E-B7-03 GPU queue logs (zero-shot detectors, reruns)"
+  experiments: [E-B7-03]
+  files: [experiments/E-B7-03/zs-detectors-E-B7-03-logs.tar.zst, experiments/E-B7-03/rerun-E-B7-03-logs.tar.zst, experiments/E-B7-03/rerun2-E-B7-03-logs.tar.zst]
+  format: tar.zst (3 archives)
+
+- id: exp-E-B7-04-work
+  kind: experiment
+  title: "E-B7-04 few-page adaptation on DIVA-HisDB: kraken and U-Net run folders, page images, plus the original DIVAHisDB.tar.gz"
+  experiments: [E-B7-04]
+  blocks: [B7]
+  files: [experiments/E-B7-04/E-B7-04-diva-hisdb-work-2026-11-29.zip]
+  notes: "Uploaded 2026-11-29 as diva-hisdb.zip. Holds work/runs (4.0 GB), the original download raw/DIVAHisDB.tar.gz (1.3 GB) and an extracted copy (3.2 GB). Not a duplicate of ds-diva-hisdb."
+
+- id: exp-shared-predictions
+  kind: experiment
+  title: "Predictions folder as of 2026-12-01 (E-B2-02, E-B5-03, E-B4-03)"
+  experiments: [E-B2-02, E-B5-03, E-B4-03]
+  files: [experiments/_shared/predictions-2026-12-01.tar.zst]
+
+# ------------------------------------------------------------------------------------------------ infrastructure
+- id: infra-src
+  kind: infra
+  title: "Cloned source repositories as of 2026-12-01 (DocLayout-YOLO, RT-DETR, OmniDocBench, table-transformer, GloSAT, LayoutReader)"
+  files: [_infra/src-2026-12-01.tar.zst]
+
+- id: infra-env-locks
+  kind: infra
+  title: "Environment pins (E-B2-04 constraints, kraken requirements lock)"
+  files: [_infra/e-b2-04-constraints.txt, _infra/kraken.requirements.lock]
+  format: plain files
+
+- id: infra-smoke-runs
+  kind: infra
+  title: "Smoke-test run folders as of 2026-12-01 (E-B3-05, E-B5-03, E-B7-04, ...)"
+  files: [_infra/smoke-runs-2026-12-01.tar.zst]
+
+- id: infra-aborted-runs
+  kind: infra
+  title: "Aborted run folders as of 2026-12-01 (mostly E-B6-01)"
+  files: [_infra/aborted-runs-2026-12-01.tar.zst]
+
+- id: infra-toplevel-logs
+  kind: infra
+  title: "Top-level setup/smoke/timing logs as of 2026-12-01"
+  files: [_infra/toplevel-logs-2026-12-01.tar.zst]
+
+# ------------------------------------------------------------------------------------------------ ledgers
+- id: ledgers-2026-12-01
+  kind: ledger
+  title: "First upload batch ledgers (2026-12-01): checksums, compress/upload logs, status"
+  files: [_ledgers/SHA256SUMS-2026-12-01, _ledgers/STATUS-2026-12-01.tsv, _ledgers/UPLOAD-2026-12-01.tsv,
+          _ledgers/compress-2026-12-01.log, _ledgers/upload-2026-12-01.log]
+  format: plain files
+  restore_to: ~/layout-kb-ledgers
+
+# ------------------------------------------------------------------------------------------------ waiting for your decision
+- id: review-preds-zip
+  kind: review
+  status: superseded
+  title: "_preds.zip from 2026-11-29, an older copy of the predictions folder"
+  files: [_review/_preds-2026-11-29.zip]
+  notes: "Every file in it is also in exp-shared-predictions (2026-12-01), which has 16 more E-B4-03 files. Safe to delete."
+
+- id: review-empty-archives
+  kind: review
+  status: empty
+  title: "Two empty archives (muharaf, _checkpoints) from the 2026-12-01 batch"
+  files: [_review/muharaf-empty.tar.zst, _review/_checkpoints-empty.tar.zst]
+  format: tar.zst (empty)
+  notes: "113 and 124 bytes; the folders were empty when packed. Safe to delete."

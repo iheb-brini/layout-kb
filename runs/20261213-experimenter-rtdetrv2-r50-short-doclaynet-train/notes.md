@@ -28,7 +28,7 @@ Training wall time 109958 s on 2 GPU(s) = 102.848 GPU-hours (8.5707 per epoch).
 | Docling heron, released (also RT-DETRv2-R50) | 68.90 | | r-0189 |
 
 ## Surprises / problems
-- Trained in four segments: epochs 0-3 on GPUs 3,4 (paused by the owner on 2026-12-14 at 10:05, partial epoch 4
+- Trained in three segments: epochs 0-3 on GPUs 3,4 (paused by the owner on 2026-12-14 at 10:05, partial epoch 4
   thrown away); epoch 4 on 4 GPUs (0-3); epochs 5-11 on GPUs 0,1. Each resume restored model, EMA and optimizer from
   last.pth at an epoch boundary. config.yaml shows only the first segment's GPUs.
 - GPU-hours are inflated and say little about the method. The host was CPU-starved throughout (another user on about

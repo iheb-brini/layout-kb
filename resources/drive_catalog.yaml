@@ -318,9 +318,28 @@ entries:
   kind: model
   title: "All released weights as of 2026-12-01 (the whole _weights folder)"
   files: [models/released-weights-2026-12-01.tar.zst]
-  notes: "Unpacks _weights/ under DATA_ROOT. RT-DETRv2 COCO weights (E-B2-04) were downloaded later and are not in it."
+  notes: "Unpacks _weights/ under DATA_ROOT. RT-DETRv2 COCO weights (E-B2-04) were downloaded later: see m-rtdetrv2-r50-coco."
+
+- id: m-rtdetrv2-r50-coco
+  kind: model
+  title: "RT-DETRv2-L (R50-vd), released COCO checkpoint (6x, EMA)"
+  experiments: [E-B2-04]
+  files: [experiments/E-B2-04/E-B2-04-rtdetrv2-outputs.tar.zst]
+  members: ["_weights/E-B2-04/rtdetrv2_r50vd_6x_coco_ema.pth"]
+  licence: "Not stated for the weights; code Apache-2.0"
+  notes: "Starting weights of our RT-DETRv2 fine-tune."
 
 # ------------------------------------------------------------------------------------------------ models (ours, fine-tuned)
+- id: m-ours-rtdetrv2-r50-doclaynet-12ep
+  kind: model
+  title: "Our RT-DETRv2-R50 fine-tuned 12 epochs on DocLayNet (best.pth + config)"
+  experiments: [E-B2-04, E-B8-01]
+  files: [experiments/E-B2-04/E-B2-04-rtdetrv2-outputs.tar.zst]
+  members: ["_checkpoints/E-B2-04/20261213-experimenter-rtdetrv2-r50-short-doclaynet-train/best.pth", "_checkpoints/E-B2-04/20261213-experimenter-rtdetrv2-r50-short-doclaynet-train/rtdetrv2_r50vd_doclaynet.yml"]
+  licence: "Apache-2.0 (code); weights ours"
+  result_rows: r-0491..r-0494
+  notes: "DocLayNet test COCO mAP 76.29 (val 75.60). Run folder runs/20261213-experimenter-rtdetrv2-r50-short-doclaynet-train."
+
 - id: m-ours-doclayout-yolo-doclaynet-15ep
   kind: model
   title: "Our DocLayout-YOLO fine-tuned 15 epochs on DocLayNet (best.pt)"
@@ -440,7 +459,15 @@ entries:
   experiments: [E-B2-04]
   files: [experiments/E-B2-04/E-B2-04-doclayout-yolo-outputs.tar.zst]
   result_rows: r-0487..r-0490
-  notes: "Also holds the released-checkpoint evaluation (20261211 run). RT-DETRv2 outputs will be added when it finishes."
+  notes: "Also holds the released-checkpoint evaluation (20261211 run). RT-DETRv2 is in exp-E-B2-04-rtdetrv2."
+
+- id: exp-E-B2-04-rtdetrv2
+  kind: experiment
+  title: "E-B2-04 RT-DETRv2 fine-tune on DocLayNet, checkpoints, val/test predictions and scores, logs"
+  experiments: [E-B2-04]
+  files: [experiments/E-B2-04/E-B2-04-rtdetrv2-outputs.tar.zst]
+  result_rows: r-0491..r-0494
+  notes: "Includes last.pth, so training can be continued past epoch 12, and the COCO start weights."
 
 - id: exp-E-B3-06-outputs
   kind: experiment

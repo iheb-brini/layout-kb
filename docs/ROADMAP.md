@@ -25,7 +25,7 @@ This file says what has to happen in each phase, what must be true before a phas
 | Orchestrator script | **Not built** |
 | Way to launch an agent on a lead | **Not decided** (see section 9) |
 | Card checker (format and source tags) | **Not built** |
-| Probe set (60 public pages) | **Not built** |
+| Probe set (60 public pages) | Done 2026-12-16: `probe/`, 10 pages in each of 6 categories, licences in `probe/manifest.csv` |
 | Cards, result rows, runs | None yet |
 
 ## 2. What the earlier library gives each block

@@ -54,6 +54,6 @@ for m in "${MODELS[@]}"; do
   { echo "experiment: E-B8-01"; echo "method: $m"; echo "tier: T2"; echo "machine: DGX"; echo "dataset: doclaynet test, ${N:-500} random pages, seed ${SEED:-801}"
     echo "weights: \"$w\""; echo "weights_sha256: $(sha256sum "$w" | cut -d' ' -f1)"
     echo "degradations: see experiments/E-B8-01/degrade.py"; echo "scorer: experiments/E-B2-02/eval_coco.py"; } > "$R/config.yaml"
-  { "$py" -V; nvidia-smi | head -4; echo "layout-kb commit $(git -C "$KB_ROOT" rev-parse HEAD)"; "$py" -m pip freeze; } > "$R/env.txt" 2>&1
+  { "$py" -V; nvidia-smi | sed -n 1,4p; echo "layout-kb commit $(git -C "$KB_ROOT" rev-parse HEAD)"; "$py" -m pip freeze; } > "$R/env.txt" 2>&1
 done
 echo "ALL DONE in $(( $(date +%s) - T0 )) s"

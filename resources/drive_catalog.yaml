@@ -76,7 +76,8 @@ moves:
   UPLOAD.tsv: _ledgers/UPLOAD-2026-12-01.tsv
   compress.log: _ledgers/compress-2026-12-01.log
   upload.log: _ledgers/upload-2026-12-01.log
-  # waiting for the owner's decision
+  # uploaded by the owner
+  "datasets/prima-Layout-Analysis-Dataset /archive.zip": datasets/prima/prima-layout-analysis-dataset.zip
 
 entries:
 # ------------------------------------------------------------------------------------------------ datasets
@@ -97,6 +98,17 @@ entries:
   card: cards/datasets/canonical-doclaynet.md
   notes: One zstd stream split in 8 parts of 4 GiB; `get` streams them in order and checks the whole-stream MD5.
     Train/val/test 69,375/6,489/4,999 pages. Unpacks to doclaynet/raw (COCO + PNG) under DATA_ROOT; the YOLO conversion is rebuilt by experiments/E-B2-04/setup.sh.
+
+- id: ds-prima-layout
+  kind: dataset
+  title: "PRImA Layout Analysis Dataset, 478 page images (TIFF) with PAGE XML ground truth"
+  blocks: [B0]
+  experiments: [E-B0-02]
+  files: [datasets/prima/prima-layout-analysis-dataset.zip]
+  format: zip
+  restore_to: ~/data/layout-kb/prima/raw
+  licence: "Personal research only, no redistribution; page images must not be reproduced, not even in papers, without the copyright holder's permission (Licence.txt)"
+  notes: "Downloaded by the owner, 2026-12-16."
 
 - id: ds-omnidocbench
   kind: dataset

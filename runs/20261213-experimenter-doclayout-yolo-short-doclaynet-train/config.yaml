@@ -1,0 +1,55 @@
+experiment: "E-B2-04"
+tier: "T2"
+machine: "DGX"
+run_id: "20261213-experimenter-doclayout-yolo-short-doclaynet-train"
+method: "DocLayout-YOLO (YOLOv10m-doclayout)"
+family: "YOLO"
+schedule: "short"
+code:
+  repo: "https://github.com/opendatalab/DocLayout-YOLO.git"
+  commit: "32a8ec276b3d79bf40561c4bc4b8e21ef32ac6fd"
+  licence: "AGPL-3.0"
+recipe:
+  source: "https://github.com/opendatalab/DocLayout-YOLO/blob/32a8ec276b3d79bf40561c4bc4b8e21ef32ac6fd/assets/script.sh#L17"
+  published_epochs: 500
+  published_batch: 64
+  published_gpus: 8
+data:
+  name: "DocLayNet"
+  yaml: "/home/ihebri/data/layout-kb/doclaynet/yolo/doclaynet_kb.yaml"
+  train: "train"
+  val: "val"
+  test: "test"
+train:
+  model: "m-doclayout"
+  epochs: 15
+  imgsz: 1120
+  batch: 24
+  batch_per_gpu: 8
+  nbs_note: "trainer accumulates to nbs=64 (trainer.py: accumulate=round(nbs/batch))"
+  optimizer: "SGD"
+  lr0: 0.02
+  momentum: 0.9
+  warmup_epochs: 3.0
+  mosaic: 1.0
+  patience: 100
+  save_period: 10
+  val_period: 1
+  workers: 4
+  amp: true
+  seed: 0
+  pretrain: "/home/ihebri/data/layout-kb/_weights/E-B2-04/doclayout_yolo_docsynth300k_imgsz1600.pt"
+  pretrain_sha256: "646d269f90b773d333beea7c7d8979e014fce53193ea50efee69f2ecd02d778f"
+  amp_check_file: "/home/ihebri/data/layout-kb/_weights/E-B2-04/yolov8n.pt"
+  amp_check_file_sha256: "31e20dde3def09e2cf938c7be6fe23d9150bbbe503982af13345706515f2ef95"
+  amp_check_note: "fork cannot unpickle ultralytics yolov8n.pt -> check_amp skipped, amp stays true; YOLO_AUTOINSTALL=false"
+gpus:
+  n: 3
+  cuda_visible_devices: "0,1,2"
+eval:
+  imgsz: 1120
+  conf: 0.001
+  max_det: 300
+  splits: ["val", "test"]
+  scorer: "experiments/E-B2-02/eval_coco.py"
+checkpoints: "/home/ihebri/data/layout-kb/_checkpoints/E-B2-04/20261213-experimenter-doclayout-yolo-short-doclaynet-train"

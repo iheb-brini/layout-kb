@@ -31,10 +31,21 @@ PER_GPU="${YOLO_BATCH_PER_GPU:-8}"           # paper/README: 8 GPUs, 8 images pe
 BATCH=$((PER_GPU * N_GPUS))                  # global batch; the trainer splits it across GPUs
 WORKERS="${YOLO_WORKERS:-4}"                 # train.py default
 METHOD="doclayout-yolo"; [ "$SCHED" = "budget" ] || METHOD="doclayout-yolo-$SCHED"
+# SCORE_ONLY_RUN=<run id>: skip training and only predict + score an existing run's best.pt (used when training
+# finished but the trainer's own final validation crashed, 2026-12-14: G2L_CRM.dilated_conv reads dcv.bn, which
+# model.fuse() deletes; doclayout_yolo/nn/modules/g2l_crm.py line 36). pred_<split>.json files already in the
+# checkpoint folder are reused, so val and test can be predicted on two GPUs beforehand.
+if [ -n "${SCORE_ONLY_RUN:-}" ]; then
+  RUN_ID="$SCORE_ONLY_RUN"; RUN_DIR="$KB_ROOT/runs/$RUN_ID"; CK="$CKPT_ROOT/$RUN_ID"
+  [ -d "$RUN_DIR" ] && [ -d "$CK" ] || die "no run $RUN_ID"
+  LOG="$CK/full_log.txt"; CMD_TXT="$RUN_DIR/command.txt"
+  echo "# score-only $(date -Is): SCORE_ONLY_RUN=$RUN_ID" >> "$CMD_TXT"
+else
 RUN_ID="$(make_run_id "$METHOD" train)"
 RUN_DIR="$KB_ROOT/runs/$RUN_ID"; CK="$CKPT_ROOT/$RUN_ID"
 mkdir -p "$RUN_DIR" "$CK"
 LOG="$CK/full_log.txt"; CMD_TXT="$RUN_DIR/command.txt"; : > "$CMD_TXT"
+fi
 export YOLO_CONFIG_DIR="$CK/yolo_config"     # keep Ultralytics settings out of $HOME (doclayout_yolo/utils/__init__.py)
 
 # AMP check file (fix found on the DGX, 2026-12-11). check_amp() (doclayout_yolo/utils/checks.py) calls
@@ -55,6 +66,7 @@ fi
 echo "$W_YOLOV8N_SHA  $W_YOLOV8N" | sha256sum -c --quiet - || die "sha256 mismatch for $W_YOLOV8N"
 ln -sfn "$W_YOLOV8N" "$SRC_YOLO/yolov8n.pt"
 export YOLO_AUTOINSTALL=false
+if [ -z "${SCORE_ONLY_RUN:-}" ]; then
 info "run $RUN_ID: $EPOCHS epochs, $N_GPUS GPU(s) [$CUDA_VISIBLE_DEVICES], batch $BATCH; checkpoints in $CK"
 
 "$PY" "$PACK_DIR/runinfo.py" config "$RUN_DIR/config.yaml" \
@@ -88,6 +100,16 @@ RC=${PIPESTATUS[0]}
 set -e
 T1=$(date +%s)
 WALL=$((T1 - T0))
+else
+  # training wall time from the failed run's metrics.json; the trainer's results.csv proves all epochs finished
+  WALL=$("$PY" -c 'import json,sys; print(json.load(open(sys.argv[1]))["train_wall_seconds"])' "$RUN_DIR/metrics.json")
+  RC=0; T1=$(date +%s)
+  # GPU count of the training, not of this scoring call (config.yaml gpus.n)
+  N_GPUS=$(awk '/^gpus:/{g=1;next} g&&/^[^ ]/{g=0} g&&/^ *n:/{print $2; exit}' "$RUN_DIR/config.yaml")
+  [ -n "$N_GPUS" ] || die "gpus.n not found in $RUN_DIR/config.yaml"
+  BATCH=$((PER_GPU * N_GPUS))
+  info "score-only for $RUN_ID (training wall $WALL s)"
+fi
 
 BEST=$(find "$CK" -path '*/weights/best.pt' | head -n 1 || true)
 RES_CSV=$(find "$CK" -name results.csv | head -n 1 || true)
@@ -105,8 +127,12 @@ SCORE_ARGS=()
 for s in val test; do
   P_CMD=( "$PY" "$PACK_DIR/predict_yolo.py" --weights "$BEST" --gt "$DLN_COCO/$s.json" --img-dir "$DLN_PNG"
     --out "$CK/pred_$s.json" --imgsz 1120 --device "$YOLO_DEVICE0" )
-  printf '%q ' "${P_CMD[@]}" >> "$CMD_TXT"; echo >> "$CMD_TXT"
-  "${P_CMD[@]}" 2>&1 | tee -a "$LOG"
+  if [ -n "${SCORE_ONLY_RUN:-}" ] && [ -s "$CK/pred_$s.json" ]; then
+    info "reusing $CK/pred_$s.json"
+  else
+    printf '%q ' "${P_CMD[@]}" >> "$CMD_TXT"; echo >> "$CMD_TXT"
+    "${P_CMD[@]}" 2>&1 | tee -a "$LOG"
+  fi
   score_preds "$PY" "$DLN_COCO/$s.json" "$CK/pred_$s.json" "$CK/score_$s.json" "$LOG"
   [ -f "$CK/score_$s.json" ] && cp "$CK/score_$s.json" "$RUN_DIR/score_$s.json"
   SCORE_ARGS+=( --score "$s=$CK/score_$s.json" )
@@ -149,4 +175,10 @@ Training wall time ${WALL} s on $N_GPUS GPU(s) = ${GPUH} GPU-hours (${GPUH_EP} p
 ## Surprises / problems
 -
 EOF
+if [ -n "${SCORE_ONLY_RUN:-}" ]; then cat >> "$RUN_DIR/notes.md" <<EOF
+- All $EPOCHS epochs trained, but the trainer's final validation crashed (AttributeError: 'Conv' object has no
+  attribute 'bn' in G2L_CRM.dilated_conv after model.fuse()). best.pt and last.pt were saved; scoring was then run
+  with SCORE_ONLY_RUN (predict_yolo.py does not hit the bug). eval_wall_seconds covers only the scoring call.
+EOF
+fi
 info "done: $RUN_DIR (checkpoints and predictions in $CK)"

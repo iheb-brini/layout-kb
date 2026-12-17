@@ -36,13 +36,36 @@ else EPOCHS=30; SCHED="budget"; fi
 STOP_EPOCH=$((EPOCHS - 1))   # official: stop strong augmentation / multiscale at epoch 71 of 72 (include/dataloader.yml)
 
 METHOD="rtdetrv2-r50"; [ "$SCHED" = "budget" ] || METHOD="rtdetrv2-r50-$SCHED"
-RUN_ID="$(make_run_id "$METHOD" train)"
-RUN_DIR="$KB_ROOT/runs/$RUN_ID"; CK="$CKPT_ROOT/$RUN_ID"
-mkdir -p "$RUN_DIR" "$CK"
-LOG="$CK/full_log.txt"; CMD_TXT="$RUN_DIR/command.txt"; : > "$CMD_TXT"
+# RESUME_DIR=<checkpoint folder of a stopped run>: continue it with -r last.pth (same run id, config and checkpoint
+# folder; the run folder must be back in runs/). PRIOR_TRAIN_GPU_HOURS adds the GPU-h spent before the stop.
+if [ -n "${RESUME_DIR:-}" ]; then
+  RESUME_DIR="${RESUME_DIR%/}"
+  [ -f "$RESUME_DIR/last.pth" ] || die "no last.pth in $RESUME_DIR"
+  RUN_ID="$(basename "$RESUME_DIR")"; CK="$RESUME_DIR"; RUN_DIR="$KB_ROOT/runs/$RUN_ID"
+  [ -d "$RUN_DIR" ] || die "move the run folder back to $RUN_DIR first"
+  [ -f "$CK/rtdetrv2_r50vd_doclaynet.yml" ] || die "missing $CK/rtdetrv2_r50vd_doclaynet.yml"
+  CMD_TXT="$RUN_DIR/command.txt"
+  # best_stat restarts on resume (det_solver.py), so the first resumed epoch always rewrites best.pth. Keep the overall
+  # best so far in best-pre-resume.pth: best.pth holds the best epoch of the latest segment (started at the last
+  # line of resumes.txt, 0 if none), so it is the overall best when the log's best epoch is in that segment.
+  RESUME_FROM_EPOCH=$(grep -c . "$CK/log.txt")
+  PREV_START=$(tail -n 1 "$CK/resumes.txt" 2>/dev/null || echo 0)
+  BEST_SO_FAR=$("$ENV_DETR/bin/python" -c 'import json,sys; r=[json.loads(l) for l in open(sys.argv[1]) if l.strip()]; print(max(r,key=lambda x:x["test_coco_eval_bbox"][0])["epoch"])' "$CK/log.txt")
+  if [ -f "$CK/best.pth" ] && [ "$BEST_SO_FAR" -ge "${PREV_START:-0}" ]; then cp "$CK/best.pth" "$CK/best-pre-resume.pth"; fi
+  echo "$RESUME_FROM_EPOCH" >> "$CK/resumes.txt"
+  info "resume at epoch $RESUME_FROM_EPOCH; best so far epoch $BEST_SO_FAR (backup best-pre-resume.pth)"
+  echo "# resumed $(date -Is) at epoch $RESUME_FROM_EPOCH from $CK/last.pth" >> "$CMD_TXT"
+else
+  RUN_ID="$(make_run_id "$METHOD" train)"
+  RUN_DIR="$KB_ROOT/runs/$RUN_ID"; CK="$CKPT_ROOT/$RUN_ID"
+  mkdir -p "$RUN_DIR" "$CK"
+  CMD_TXT="$RUN_DIR/command.txt"; : > "$CMD_TXT"
+fi
+LOG="$CK/full_log.txt"
 CFG="$CK/rtdetrv2_r50vd_doclaynet.yml"
 info "run $RUN_ID: $EPOCHS epochs, $N_GPUS GPU(s) [$CUDA_VISIBLE_DEVICES]; checkpoints in $CK"
 
+if [ -z "${RESUME_DIR:-}" ]; then   # a resumed run keeps its original config and run files
 # Overrides merged on top of the official config (src/core/yaml_utils.py load_config: __include__ first,
 # then this file's keys, merged recursively; lists are replaced).
 cat > "$CFG" <<EOF
@@ -103,21 +126,29 @@ EOF
 cp "$CFG" "$RUN_DIR/rtdetrv2_r50vd_doclaynet.yml"
 write_env_txt "$RUN_DIR/env.txt" "$PY" "$SRC_DETR"
 [ -f "$W_RTD_COCO.sha256" ] && cat "$W_RTD_COCO.sha256" >> "$RUN_DIR/env.txt"
+fi
 
 # ---------------------------------------------------------------- train
 PORT="${MASTER_PORT:-9909}"
 TRAIN_CMD=( "$ENV_DETR/bin/torchrun" --master_port="$PORT" --nproc_per_node="$N_GPUS" tools/train.py
-  -c "$CFG" -t "$W_RTD_COCO" --use-amp --seed=0 )
+  -c "$CFG" --use-amp --seed=0 )
+if [ -n "${RESUME_DIR:-}" ]; then TRAIN_CMD+=( -r "$CK/last.pth" ); TEE_A=-a; else TRAIN_CMD+=( -t "$W_RTD_COCO" ); TEE_A=; fi
 { echo "cd $RTD"; echo "export CUDA_VISIBLE_DEVICES=$CUDA_VISIBLE_DEVICES"; printf '%q ' "${TRAIN_CMD[@]}"; echo; } >> "$CMD_TXT"
 T0=$(date +%s)
 set +e
-( cd "$RTD" && "${TRAIN_CMD[@]}" ) 2>&1 | tee "$LOG"
+( cd "$RTD" && "${TRAIN_CMD[@]}" ) 2>&1 | tee $TEE_A "$LOG"
 RC=${PIPESTATUS[0]}
 set -e
 T1=$(date +%s)
 WALL=$((T1 - T0))
 
 BEST="$CK/best.pth"; [ -f "$BEST" ] || BEST="$CK/last.pth"
+if [ -n "${RESUME_DIR:-}" ] && [ -f "$CK/best-pre-resume.pth" ]; then
+  # use the pre-resume best.pth if an epoch before the stop still has the highest val AP in log.txt
+  BEST_EP=$("$PY" -c 'import json,sys; r=[json.loads(l) for l in open(sys.argv[1]) if l.strip()]; print(max(r,key=lambda x:x["test_coco_eval_bbox"][0])["epoch"])' "$CK/log.txt")
+  [ "$BEST_EP" -lt "$RESUME_FROM_EPOCH" ] && BEST="$CK/best-pre-resume.pth"
+  info "best val epoch $BEST_EP -> $BEST"
+fi
 [ -f "$CK/log.txt" ] && cp "$CK/log.txt" "$RUN_DIR/train_epochs.jsonl"   # per-epoch stats written by det_solver.py
 if [ "$RC" -ne 0 ] || [ ! -f "$BEST" ]; then
   trim_log "$LOG" "$RUN_DIR/log.txt"
@@ -140,13 +171,15 @@ for s in val test; do
 done
 T2=$(date +%s)
 
-GPUH=$(awk -v w="$WALL" -v n="$N_GPUS" 'BEGIN{printf "%.3f", w*n/3600}')
-GPUH_EP=$(awk -v w="$WALL" -v n="$N_GPUS" -v e="$EPOCHS" 'BEGIN{printf "%.4f", w*n/3600/e}')
+PRIOR="${PRIOR_TRAIN_GPU_HOURS:-0}"
+GPUH=$(awk -v w="$WALL" -v n="$N_GPUS" -v p="$PRIOR" 'BEGIN{printf "%.3f", w*n/3600 + p}')
+GPUH_EP=$(awk -v g="$GPUH" -v e="$EPOCHS" 'BEGIN{printf "%.4f", g/e}')
 "$PY" "$PACK_DIR/runinfo.py" metrics "$RUN_DIR/metrics.json" "${SCORE_ARGS[@]}" \
   --set status=done --set experiment="$EXPERIMENT_ID" --set method=rtdetrv2-r50 --set schedule="$SCHED" \
   --set epochs="$EPOCHS" --set n_gpus="$N_GPUS" --set train_wall_seconds="$WALL" \
   --set train_gpu_hours="$GPUH" --set train_gpu_hours_per_epoch="$GPUH_EP" \
-  --set eval_wall_seconds="$((T2 - T1))" --set checkpoint="$BEST"
+  --set eval_wall_seconds="$((T2 - T1))" --set checkpoint="$BEST" \
+  --set resumed_from_epoch="${RESUME_FROM_EPOCH:-none}" --set prior_train_gpu_hours="$PRIOR"
 trim_log "$LOG" "$RUN_DIR/log.txt"
 
 cat > "$RUN_DIR/notes.md" <<EOF

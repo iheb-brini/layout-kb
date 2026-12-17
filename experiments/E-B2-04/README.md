@@ -38,8 +38,9 @@
 > Concatenated stream: 31,573,574,696 bytes, md5 `d179c5feb68744a77ea9d9e9d172d06f`; per-part md5s in
 > `E-B2-04-doclaynet-raw.tar.zst.parts.md5` (also on Drive and in `$DATA_ROOT/_archives/`). Verified by streaming back:
 > 81,227 tar entries, identical names to the local tree. `$DATA_ROOT/doclaynet/yolo` was kept; its image symlinks dangle
-> until restore. Restore before running E-B2-04:
-> `for i in 00 01 02 03 04 05 06 07; do rclone --drive-root-folder-id 1m1zdWdA8FZT_UfmqJBpGPvaUM-2_50SO cat gdrive:E-B2-04-doclaynet-raw.tar.zst.part-$i; done | zstd -dc | tar -xf - -C $DATA_ROOT`
+> until restore. Restore before running E-B2-04: `python scripts/drive_catalog.py get ds-doclaynet` (streams the
+> parts in order and checks the stream md5). Since 2026-12-14 the parts live in Drive folder `datasets/doclaynet/`
+> (see `docs/DRIVE_CATALOG.md`).
 
 ## Question
 

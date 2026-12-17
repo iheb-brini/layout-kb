@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Layout-KB Drive catalogue</title>
+<meta name="claude:search" content="A searchable catalogue of the layout-kb Google Drive folder: datasets, model weights and experiment outputs stored as archives. Filter by kind or experiment, see what each archive holds and its size, open it in Drive or copy the one-line command that restores it. Works like an inventory or asset register.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16191c);--panel:light-dark(#d5dbe0,#22272c);--ink:light-dark(#0b0d0f,#eef1f3);--mute:light-dark(#4a535b,#a6b0b8);--line:light-dark(#b9c1c8,#353c43);--red:#e8251a;--chip:light-dark(#eef1f3,#1d2125)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;font-weight:700;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5vw,48px)}h2{font-size:24px;margin:32px 0 12px}
+a{color:inherit}code{overflow-wrap:anywhere;font-size:14px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{background:var(--panel);padding:28px 0 22px}
+.top{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:28px;align-items:end}
+@media(max-width:820px){.top{grid-template-columns:minmax(0,1fr)}}
+.big{font:700 clamp(40px,7vw,72px)/1 "Inter Tight",sans-serif}
+.sub{color:var(--mute);margin-top:6px}
+.bar{display:flex;height:34px;border-radius:4px;overflow:hidden;background:var(--bg)}
+.bar div{height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:8px;font-size:14px}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;background:var(--c)}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:2}
+input,select,button{font:inherit;font-size:16px;color:var(--ink)}
+input,select{min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg)}
+#q{flex:1 1 240px}
+.chip{min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:var(--chip);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.list{display:grid;gap:10px;padding:16px 0 40px}
+.item{border:1px solid var(--line);border-radius:8px;padding:14px 16px;background:var(--bg)}
+.item.review{border-color:var(--red)}
+.row1{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;justify-content:space-between}
+.title{font-weight:600;font-size:17px}
+.size{font:700 20px "Inter Tight",sans-serif;white-space:nowrap}
+.meta{display:flex;flex-wrap:wrap;gap:4px 14px;color:var(--mute);font-size:14px;margin-top:4px}
+.tag{display:inline-block;padding:1px 8px;border-radius:10px;font-size:13px;font-weight:600;color:#fff;background:var(--c)}
+.notes{margin:8px 0 0;font-size:15px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.acts button,.acts a{min-height:40px;padding:0 14px;border-radius:6px;border:1px solid var(--line);background:var(--chip);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;font-size:15px}
+.acts button.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+details{margin-top:10px}summary{cursor:pointer;font-size:15px;color:var(--mute);min-height:32px}
+.tops{display:grid;gap:4px;margin-top:6px;font-size:14px}
+.tops div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}
+.tops i{display:block;height:6px;background:var(--panel);border-radius:3px;margin-top:2px}
+.tops i b{display:block;height:100%;background:var(--mute);border-radius:3px}
+pre{overflow-x:auto;background:var(--chip);padding:10px;border-radius:6px;font-size:13px;margin:8px 0 0}
+.empty{color:var(--mute);padding:24px 0}
+footer{color:var(--mute);font-size:14px;padding:0 0 40px}
+@media (prefers-reduced-motion:no-preference){.item{transition:border-color .2s}}
+</style>
+</head>
+<body>
+<header><div class="wrap top">
+  <div>
+    <h1>Drive catalogue</h1>
+    <div class="sub" id="lead">Datasets, models and experiment outputs kept on Google Drive, and how to get each one back.</div>
+  </div>
+  <div>
+    <div class="big" id="total">…</div>
+    <div class="bar" id="bar" aria-label="Drive space by kind"></div>
+    <div class="legend" id="legend"></div>
+  </div>
+</div></header>
+<main class="wrap">
+  <div class="controls">
+    <input id="q" type="search" placeholder="Search names, experiments, licences, folders…" aria-label="Search">
+    <div id="kinds" style="display:flex;flex-wrap:wrap;gap:8px"></div>
+    <select id="exp" aria-label="Experiment"><option value="">All experiments</option></select>
+    <select id="sort" aria-label="Sort"><option value="kind">Sort: kind</option><option value="size">Sort: size</option><option value="name">Sort: name</option></select>
+  </div>
+  <div class="list" id="list"><div class="empty">Loading the catalogue…</div></div>
+  <footer id="foot"></footer>
+</main>
+<script>
+{
+const KIND={dataset:["Datasets","#0b5fa5"],model:["Models","#7b3fb8"],experiment:["Experiment outputs","#1d7d4f"],infra:["Infrastructure","#5f6b75"],ledger:["Ledgers","#8a8f94"],review:["Your decision","#e8251a"]};
+const order=Object.keys(KIND);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const gb=b=>{b=+b||0;return b>=1e9?(b/1e9).toFixed(1)+" GB":b>=1e6?(b/1e6).toFixed(1)+" MB":b>=1e3?(b/1e3).toFixed(0)+" KB":b+" B"};
+let data=[],kind="",remember={};
+try{remember=JSON.parse(localStorage.getItem("drivecat")||"{}")}catch(e){}
+const $=id=>document.getElementById(id);
+function save(){try{localStorage.setItem("drivecat",JSON.stringify({kind,exp:$("exp").value,sort:$("sort").value}))}catch(e){}}
+function render(){
+  const q=$("q").value.trim().toLowerCase(),ex=$("exp").value,so=$("sort").value;
+  let rs=data.filter(r=>(!kind||r.kind===kind)&&(!ex||(" "+r.experiments+" ").includes(" "+ex+" "))&&(!q||r._hay.includes(q)));
+  rs.sort(so==="size"?(a,b)=>b.size_bytes-a.size_bytes:so==="name"?(a,b)=>a.title.localeCompare(b.title):(a,b)=>order.indexOf(a.kind)-order.indexOf(b.kind)||b.size_bytes-a.size_bytes);
+  $("list").innerHTML=rs.length?rs.map(card).join(""):'<div class="empty">Nothing matches. Clear the search or pick another kind.</div>';
+  for(const k of $("kinds").children)k.setAttribute("aria-pressed",String(k.dataset.k===kind));
+  save();
+}
+function card(r){
+  const [kn,c]=KIND[r.kind]||[r.kind,"#555"];
+  const max=Math.max(1,...(r.top||[]).map(t=>t.bytes));
+  const tops=(r.top||[]).map(t=>`<div><span><code>${esc(t.path)}</code> · ${t.files} files<i><b style="width:${(100*t.bytes/max).toFixed(1)}%"></b></i></span><span>${gb(t.bytes)}</span></div>`).join("")+(r.more?`<div><span>… and ${r.more} more folders</span></div>`:"");
+  const unpacked=(r.n_files!==""&&r.n_files!=null?` · ${(+r.n_files).toLocaleString()} files, ${gb(r.unpacked_bytes)} unpacked`:"")+(r.download&&r.download!==r.size?` · restore downloads ${r.download}`:"");
+  return `<article class="item${r.kind==="review"?" review":""}">
+  <div class="row1"><div><span class="tag" style="--c:${c}">${esc(kn)}</span> <span class="title">${esc(r.title)}</span></div><div class="size">${esc(r.size)}</div></div>
+  <div class="meta"><code>${esc(r.id)}</code>${r.experiments?`<span>${esc(r.experiments)}</span>`:""}${r.licence?`<span>${esc(r.licence)}</span>`:""}<span>${esc(r.format)}${esc(unpacked)}</span>${r.status&&r.status!=="current"?`<span style="color:var(--red);font-weight:600">${esc(r.status)}</span>`:""}</div>
+  ${r.notes?`<p class="notes">${esc(r.notes)}</p>`:""}
+  <div class="acts"><button class="primary" data-copy="${esc(r.get)}">Copy restore command</button>${r.drive_url?`<a href="${esc(r.drive_url)}" target="_blank" rel="noopener">Open in Drive</a>`:""}${r.card?`<span style="align-self:center;font-size:14px;color:var(--mute)">card: <code>${esc(r.card)}</code></span>`:""}</div>
+  <details><summary>What is inside</summary>${tops?`<div class="tops">${tops}</div>`:'<p class="notes">No file listing yet.</p>'}
+  <pre>${esc(r.get)}${r.members?"\n# extracts only: "+esc(r.members):""}\n# Drive: ${esc(r.files)}</pre></details>
+</article>`;
+}
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-copy]");if(!b)return;
+  navigator.clipboard.writeText(b.dataset.copy).then(()=>{const t=b.textContent;b.textContent="Copied";setTimeout(()=>b.textContent=t,1400)}).catch(()=>{b.textContent="Select the command below"});
+  const k=e.target.closest("[data-k]");
+});
+$("kinds").addEventListener("click",e=>{const k=e.target.closest("[data-k]");if(!k)return;kind=k.dataset.k;render()});
+$("q").addEventListener("input",render);$("exp").addEventListener("change",render);$("sort").addEventListener("change",render);
+fetch("catalog.json").then(r=>r.json()).then(j=>{
+  data=j.entries.map(r=>({...r,size_bytes:+r.size_bytes||0,_hay:[r.id,r.title,r.kind,r.experiments,r.licence,r.notes,r.files,(r.top||[]).map(t=>t.path).join(" ")].join(" ").toLowerCase()}));
+  const byK={};for(const r of data)byK[r.kind]=(byK[r.kind]||0)+r.size_bytes;
+  const tot=Object.values(byK).reduce((a,b)=>a+b,0)||1;
+  $("total").textContent=gb(j.drive_bytes);
+  $("lead").innerHTML=`${data.length} catalogue entries over ${j.n_drive_files} Drive files. <a href="${esc(j.drive_folder)}" target="_blank" rel="noopener">Open the Drive folder</a>. Generated ${esc(j.generated||"")}.`;
+  $("bar").innerHTML=order.filter(k=>byK[k]).map(k=>`<div title="${esc(KIND[k][0])} ${gb(byK[k])}" style="width:${(100*byK[k]/tot).toFixed(2)}%;background:${KIND[k][1]}"></div>`).join("");
+  $("legend").innerHTML=order.filter(k=>byK[k]).map(k=>`<span style="--c:${KIND[k][1]}">${esc(KIND[k][0])} ${gb(byK[k])}</span>`).join("");
+  $("kinds").innerHTML=[["","All"],...order.filter(k=>byK[k]!==undefined).map(k=>[k,KIND[k][0]])].map(([k,n])=>`<button class="chip" data-k="${k}" aria-pressed="false">${esc(n)}</button>`).join("");
+  const exps=[...new Set(data.flatMap(r=>(r.experiments||"").split(" ").filter(Boolean)))].sort();
+  $("exp").innerHTML+=exps.map(x=>`<option>${esc(x)}</option>`).join("");
+  kind=remember.kind||"";if(remember.exp&&exps.includes(remember.exp))$("exp").value=remember.exp;if(remember.sort)$("sort").value=remember.sort;
+  $("foot").innerHTML=`Restore commands run from the layout-kb repository on a machine with the <code>gdrive</code> rclone remote. Source: <code>resources/drive_catalog.yaml</code>, built by <code>scripts/drive_catalog.py</code>.`;
+  render();
+}).catch(e=>{$("list").innerHTML=`<div class="empty">Could not load catalog.json (${esc(e.message)}).</div>`});
+}
+</script>
+</body>
+</html>

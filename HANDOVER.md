@@ -555,7 +555,7 @@ Setup (owner + orchestrator):
 - [ ] Start with **scout + curator only**; add the reference chaser in week 2; other agents from Phase 1
 
 First agent work:
-- [ ] Dataset agent (one-off, Phase 0): build `probe/` with 60 public pages: 10 scientific papers, 10 reports, 10 forms/invoices, 10 scanned old prints, 10 handwritten pages, 10 public-domain engineering drawings, each with source and licence in `manifest.csv`
+- [x] Dataset agent (one-off, Phase 0): build `probe/` with 60 public pages: 10 scientific papers, 10 reports, 10 forms/invoices, 10 scanned old prints, 10 handwritten pages, 10 public-domain engineering drawings, each with source and licence in `manifest.csv`
 - [ ] Scout: the B0 seed leads below
 - [ ] Curator: first `blocks/B0-foundations/index.md`
 

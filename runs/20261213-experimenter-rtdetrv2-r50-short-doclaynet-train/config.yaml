@@ -1,0 +1,48 @@
+experiment: "E-B2-04"
+tier: "T2"
+machine: "DGX"
+run_id: "20261213-experimenter-rtdetrv2-r50-short-doclaynet-train"
+method: "RT-DETRv2-L (R50-vd)"
+family: "DETR"
+schedule: "short"
+code:
+  repo: "https://github.com/lyuwenyu/RT-DETR.git"
+  commit: "df2a96c8c3a098567a1149bf0248da6efe6d495d"
+  licence: "Apache-2.0"
+recipe:
+  source: "https://github.com/lyuwenyu/RT-DETR/blob/df2a96c8c3a098567a1149bf0248da6efe6d495d/rtdetrv2_pytorch/configs/rtdetrv2/rtdetrv2_r50vd_6x_coco.yml"
+  kind: "COCO recipe; no published DocLayNet recipe"
+  published_epochs: 72
+data:
+  name: "DocLayNet"
+  train: "/home/ihebri/data/layout-kb/doclaynet/raw/COCO/train.json"
+  val: "/home/ihebri/data/layout-kb/doclaynet/raw/COCO/val.json"
+  test: "/home/ihebri/data/layout-kb/doclaynet/raw/COCO/test.json"
+train:
+  epochs: 12
+  aug_stop_epoch: 11
+  input_size: 640
+  total_batch_size: 16
+  optimizer: "AdamW"
+  lr: 0.0001
+  backbone_lr: 1e-05
+  weight_decay: 0.0001
+  warmup_iters: 2000
+  ema_decay: 0.9999
+  clip_max_norm: 0.1
+  amp: true
+  seed: 0
+  num_classes: 12
+  remap_mscoco_category: false
+  backbone_imagenet_download: false
+  init: "/home/ihebri/data/layout-kb/_weights/E-B2-04/rtdetrv2_r50vd_6x_coco_ema.pth"
+gpus:
+  n: 2
+  cuda_visible_devices: "3,4"
+eval:
+  input_size: 640
+  top_queries: 300
+  splits: ["val", "test"]
+  scorer: "experiments/E-B2-02/eval_coco.py"
+generated_config: "/home/ihebri/data/layout-kb/_checkpoints/E-B2-04/20261213-experimenter-rtdetrv2-r50-short-doclaynet-train/rtdetrv2_r50vd_doclaynet.yml"
+checkpoints: "/home/ihebri/data/layout-kb/_checkpoints/E-B2-04/20261213-experimenter-rtdetrv2-r50-short-doclaynet-train"

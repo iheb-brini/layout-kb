@@ -2,7 +2,7 @@
 
 **Question** (resources/experiments.csv): how often do sampled annotations disagree with the dataset's own guidelines?
 
-**Status 2026-12-17:** sample and viewer prepared by the dataset agent (CPU only). **The judging is manual and the owner's**; nothing in this folder judges a label.
+**Status 2026-12-17:** sample and viewer prepared by the dataset agent (CPU only). The judging was planned as manual and the owner's; on 2026-12-17 the owner asked to "run E-B1-03 too", so it was **machine-judged** by Claude agents (`machine_judge/`: rubric, per-page recorder, aggregation). Results: `runs/20261217-experimenter-b1-03-machine-judged` (r-0764 to r-0774), labelled machine-judged. The viewer below still works for an owner check of the same pages.
 
 ## What was prepared
 

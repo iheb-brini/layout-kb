@@ -1,0 +1,13 @@
+experiment: E-B1-03
+run: 20261217-experimenter-b1-03-machine-judged
+judge: machine (Claude agents, model claude-opus-5-5), NOT the owner
+trigger: 'owner 2026-12-17 ~23:15 to the progress-coordinator: "run E-B1-03 too" (relayed); the README had planned manual owner judging'
+sample: Drive experiments/E-B1-03/E-B1-03-sample.tar.zst (md5 320a6fad287a281500c097aebdf474d3), 200 pages x 5 datasets, seed 0
+judged_from: overlays/<dataset>/<rank>.jpg (numbered, class-labelled boxes), boxes.csv, clean images for crops
+rubric: experiments/E-B1-03/machine_judge/RUBRIC.md + the sample's HOWTO.txt (9 issue types)
+recorder: experiments/E-B1-03/machine_judge/record.py (validates box numbers, types, correct_class per page)
+aggregation: experiments/E-B1-03/machine_judge/aggregate.py (last verdict per page wins; parts a+b main, xa/xb agreement only)
+judges: 10 background agents, 2 per dataset (ranks 0-99 = part a, 100-199 = part b), each re-judging 10 pages of the other half blind
+hardware: CPU only (no GPU)
+started: 2026-12-17T23:25
+finished: 2026-12-17T23:37

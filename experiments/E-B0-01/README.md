@@ -8,7 +8,7 @@ Row `E-B0-01` in `resources/experiments.csv`. Five reference implementations, wr
 
 ```bash
 export KB_ROOT=... DATA_ROOT=...
-JOBS=8 bash run.sh          # python3 with numpy, scipy, opencv-python; about 25 minutes on the loaded DGX
+JOBS=8 bash run.sh          # python3 with numpy, scipy, opencv-python; about 15 minutes on the loaded DGX
 python test_methods.py      # known-answer checks alone, a few seconds
 ```
 
@@ -69,9 +69,22 @@ Regions are the groups of components joined by deleted ridges. IPOL instead remo
 
 Breuel 2002. Maximal empty rectangles among the component boxes, inside the box around all ink, found by branch and bound: the bound with the largest area is taken from a queue; if no obstacle lies inside it, it is a whitespace rectangle and becomes an obstacle itself; otherwise the obstacle nearest its centre splits it into four. Only rectangles that can separate layout parts are kept: gutters at least 1.2 h wide and 6 h high, gaps at least 1.5 h high and 8 h wide (our values; the paper gives the algorithm, not these limits; the gap height was raised from 1.0 h with XY-cut's). Search stops after 400 rectangles or 400,000 queue steps. Blocks are the components in each connected part of the search area outside the kept rectangles. Breuel's later steps (constrained line finding, reading order) are not part of this experiment.
 
-## Results
+## Results (2026-12-17)
 
-See the run folder `runs/20261217-experimenter-classical-segmentation-probe/` (`notes.md`, `table.md`, `examples/`).
+600 page-method runs, none failed, 14 minutes with 8 processes. Full notes: `runs/20261217-experimenter-classical-segmentation-probe/notes.md`; tables: `table.md`; six side-by-side sheets: `examples/`.
+
+| Method (`noframe`) | Regions per page, median (min to max) | Pages with one region | Seconds per page, median (max) |
+| --- | --- | ---: | --- |
+| XY-cut | 4 (1 to 114) | 24 (33 in `raw`) | 0.00 (0.0) |
+| RLSA | 67.5 (3 to 406) | 0 | 0.6 (2.1) |
+| Docstrum | 123 (18 to 1099), 460 lines | 0 | 0.25 (2.0) |
+| Voronoi | 42.5 (5 to 689) | 0 | 14.8 (41.8) |
+| Whitespace | 4 (1 to 26) | 14 (29 in `raw`) | 21.8 (86.8) |
+
+- On born-digital papers and reports, XY-cut, Voronoi and whitespace give paragraph-level blocks; RLSA and Docstrum mostly give lines.
+- The top-down methods (XY-cut, whitespace) collapse to one region on almost every handwritten page and old print: any component that spans a gap (frame, rule, page edge) stops them.
+- Voronoi swallows pages that have a frame or dark backdrop; Docstrum's spacing estimates fail on handwriting and Arabic script (skew read as vertical on 9 pages).
+- The `noframe` filter also removes table rulings and, on two pages, parts of pictures.
 
 ## Known limits
 

@@ -1,0 +1,56 @@
+experiment: "E-B8-03"
+machine: "DGX"
+run_id: "20261217-experimenter-doclayout-yolo-noise-p20-doclaynet9pct"
+method: "DocLayout-YOLO (YOLOv10m-doclayout)"
+code:
+  repo: "https://github.com/opendatalab/DocLayout-YOLO.git"
+  commit: "32a8ec276b3d79bf40561c4bc4b8e21ef32ac6fd"
+  licence: "AGPL-3.0"
+recipe:
+  source: "E-B2-04 short recipe (experiments/E-B2-04/train_yolo.sh, runs/20261213-experimenter-doclayout-yolo-short-doclaynet-train), data changed only"
+noise:
+  p: 0.2
+  seed: 0
+  types: ["jitter", "drop", "relabel"]
+  jitter_frac: 0.25
+  script: "experiments/E-B8-03/noise.py"
+  applied_to: "train"
+  counts: "noise_counts.json"
+data:
+  name: "DocLayNet"
+  train: "9% subset, seed 0, experiments/E-B8-03/subset_train_9pct_seed0.txt"
+  val: "1000 val pages, seed 0, experiments/E-B8-03/subset_val_1000_seed0.txt (checkpoint selection only)"
+  test: "full DocLayNet test, 4999 pages"
+  yaml: "/home/ihebri/data/layout-kb/_src/DocLayout-YOLO/doclayout_yolo/cfg/datasets/e-b8-03-p20.yaml"
+train:
+  model: "m-doclayout"
+  epochs: 15
+  imgsz: 1120
+  batch: 16
+  nbs_note: "trainer accumulates to nbs=64 (accumulate=round(64/batch))"
+  optimizer: "SGD"
+  lr0: 0.02
+  momentum: 0.9
+  warmup_epochs: 3.0
+  mosaic: 1.0
+  close_mosaic: 10
+  patience: 100
+  save_period: 10
+  val_period: 1
+  workers: 4
+  amp: true
+  seed: 0
+  pretrain: "/home/ihebri/data/layout-kb/_weights/E-B2-04/doclayout_yolo_docsynth300k_imgsz1600.pt"
+  pretrain_sha256: "646d269f90b773d333beea7c7d8979e014fce53193ea50efee69f2ecd02d778f"
+  amp_check_note: "ultralytics hidden via PYTHONPATH stub -> check_amp skipped, amp stays true (as E-B2-04)"
+gpus:
+  n: 1
+  physical: 4
+  note: "CUDA_VISIBLE_DEVICES unset; --device is the physical index"
+eval:
+  imgsz: 1120
+  conf: 0.001
+  max_det: 300
+  split: "test"
+  scorer: "experiments/E-B2-02/eval_coco.py"
+checkpoints: "/home/ihebri/data/layout-kb/_checkpoints/E-B8-03/20261217-experimenter-doclayout-yolo-noise-p20-doclaynet9pct"

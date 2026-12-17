@@ -1,0 +1,52 @@
+=== 2026-12-17T10:46:33+01:00 E-B4-01 20261217-experimenter-rule-reading-order-omnidocbench LIMIT=0
+................/home/ihebri/Projects/post-icdar/layout-kb/experiments/E-B4-03/ro_data.py:340: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/ihebri/data/layout-kb/_tmp/tmpp_qrcnve/annotations/book_1_unified.json' mode='r' encoding='utf-8'>
+  for r in json.load(open(f, encoding="utf-8")):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+....../home/ihebri/Projects/post-icdar/layout-kb/experiments/E-B4-03/pvl_match.py:41: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/ihebri/data/layout-kb/_tmp/tmp7kgk7eu6/raw/46f8bd1b2dd44bdc17bd87055fc4519399ad30cd/p1_res.json' mode='r' encoding='utf-8'>
+  raw = json.load(open(files[0], encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ihebri/Projects/post-icdar/layout-kb/experiments/E-B4-03/pvl_match.py:80: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/ihebri/data/layout-kb/_tmp/tmp7kgk7eu6/pages.jsonl' mode='r' encoding='utf-8'>
+  for line in open(a.pages, encoding="utf-8"):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+PaddleOCR-VL rows for 1 pages (0 without result JSON) -> /home/ihebri/data/layout-kb/_tmp/tmp7kgk7eu6/pvl.jsonl
+.........
+----------------------------------------------------------------------
+Ran 31 tests in 0.272s
+
+OK
+......
+----------------------------------------------------------------------
+Ran 6 tests in 0.001s
+
+OK
+{"blocks_dropped_furniture_or_mask": 4410, "blocks_dropped_furniture_with_order": 8, "blocks_total": 27376, "content_blocks": 22966, "content_pages_ge2_blocks": 1305, "content_pages_no_blocks": 1, "content_tied_blocks": 0, "official_pages_with_units": 1290, "official_units": 17376, "official_units_merged": 1111, "pages": 1355, "text_blocks": 18542, "text_pages_ge2_blocks": 1209, "text_pages_no_blocks": 65, "text_tied_blocks": 0, "categories_kept": {"text_block": 14202, "title": 4050, "figure": 1249, "equation_isolated": 1050, "figure_caption": 646, "table": 512, "table_caption": 358, "equation_caption": 281, "reference": 271, "figure_footnote": 170, "table_footnote": 142, "equation_explanation": 16, "code_txt": 16, "code_txt_caption": 3}, "categories_dropped": {"header": 1573, "page_number": 922, "abandon": 674, "footer": 615, "text_mask": 481, "page_footnote": 113, "table_mask": 26, "need_mask": 6}}
+rule-based orders written for 1355 pages x 3 methods -> /home/ihebri/data/layout-kb/_preds/E-B4-01/20261217-experimenter-rule-reading-order-omnidocbench/rules_content.jsonl
+omnidocbench-v1.5 columns                      pages=1305 tau=0.9098622845287477 ned=0.17010145867270796 exact=0.6275862068965518
+omnidocbench-v1.5 naive                        pages=1305 tau=0.7841297888275307 ned=0.3352299471585149 exact=0.45517241379310347
+omnidocbench-v1.5 xycut                        pages=1305 tau=0.9255981897807226 ned=0.12960456634465087 exact=0.6337164750957854
+rule-based orders written for 1355 pages x 3 methods -> /home/ihebri/data/layout-kb/_preds/E-B4-01/20261217-experimenter-rule-reading-order-omnidocbench/rules_text.jsonl
+omnidocbench-v1.5 columns                      pages=1209 tau=0.9283648002893122 ned=0.12287287109388445 exact=0.7535153019023987
+omnidocbench-v1.5 naive                        pages=1209 tau=0.7630434755151914 ned=0.3240665327524629 exact=0.522746071133168
+omnidocbench-v1.5 xycut                        pages=1209 tau=0.9110426066444761 ned=0.13239969246468783 exact=0.6823821339950372
+official columns    pages=1290 ro-edit=0.1108
+official naive      pages=1290 ro-edit=0.2836
+official xycut      pages=1290 ro-edit=0.1190
+toolkit cross-check: {'pages_checked': 3870, 'max_abs_diff': 0.0}
+# E-B4-01 — rule-based reading order on OmniDocBench v1.5 (GT blocks given)
+
+Macro means over pages. τ = Kendall tau (higher is better); NED = normalised edit distance (lower is better);
+exact = share of pages whose order is fully right. `content` and `text` use the E-B4-03 metric code;
+`official` is the OmniDocBench v1.5 toolkit's Read Order Edit computed on the GT blocks (oracle match).
+
+## Overall
+
+| Rule | content τ | content NED | content exact | text τ | text NED | text exact | official Read-Order Edit |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| naive | 0.784 | 0.335 | 0.455 | 0.763 | 0.324 | 0.523 | 0.284 |
+| xycut | 0.926 | 0.130 | 0.634 | 0.911 | 0.132 | 0.682 | 0.119 |
+| columns | 0.910 | 0.170 | 0.628 | 0.928 | 0.123 | 0.754 | 0.111 |
+
+Pages scored: content 1305 (≥ 2 blocks; 50 with fewer), text 1209 (146 with fewer), official 1290 (≥ 1 unit).
+Pooled (micro) τ, content view: naive 0.569, xycut 0.873, columns 0.707.
+11M	/home/ihebri/data/layout-kb/_preds/E-B4-01/20261217-experimenter-rule-reading-order-omnidocbench
+=== 2026-12-17T10:47:10+01:00 done: /home/ihebri/Projects/post-icdar/layout-kb/runs/20261217-experimenter-rule-reading-order-omnidocbench (work files in /home/ihebri/data/layout-kb/_preds/E-B4-01/20261217-experimenter-rule-reading-order-omnidocbench)

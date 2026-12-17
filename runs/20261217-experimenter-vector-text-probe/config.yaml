@@ -1,0 +1,15 @@
+experiment: E-B0-04
+tier: T0
+machine: DGX, CPU only
+pages: probe/ born-digital pages with a PDF (26: 10 paper, 10 report, 6 form), images rendered at 200 dpi by build_probe.py
+manifest_sha256: f9631874f15845ae49d0ace61a8d7e3c632c7db4680f3a1cdc4e912fa65f6ed3
+vector: {pymupdf: get_text words/dict (sort=False), find_tables() default, get_texttrace(); pdfplumber: extract_words(), extract_text_lines(), find_tables() default}
+coordinates: PDF points x (image width / page width) = 200/72 px, top-left origin, no rotation on any page
+image_methods: [xycut, rlsa, docstrum, voronoi, whitespace]   # E-B0-01 code and parameters, settings raw and noframe
+reference_for_scoring: PyMuPDF text blocks (lines for Docstrum lines); not ground truth
+word_box_pad_px: 2
+alignment_grow_px: 6
+textlike_components: height <= 3 h and width <= 15 h
+ignore_share: 0.5   # region ignored if this share of its ink lies outside every text block
+significant_overlap: 0.1
+iou_match: 0.5

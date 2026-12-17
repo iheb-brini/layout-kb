@@ -1,0 +1,74 @@
+[m6doc/docling-heron] 2026-12-17T11:07:23+01:00 start on GPU 2
+[m6doc/aryn-deformable-detr] 2026-12-17T11:07:23+01:00 start on GPU 3
+run: {'images': 2723, 'wall_s': 662.5, 'infer_s': 626.9, 's_per_image': 0.2302, 's_per_image_basis': 'infer', 'peak_mem_mb': 2987, 'idle_mem_mb': 425, 'peak_above_idle_mb': 2562, 'gpu': 2, 'note': 'wall time includes model load; memory is whole-GPU nvidia-smi sampled every 1 s'}
+[m6doc/yolo-doclaynet] 2026-12-17T11:18:27+01:00 start on GPU 2
+run: {'images': 2723, 'wall_s': 1008.6, 'infer_s': 994.5, 's_per_image': 0.3652, 's_per_image_basis': 'infer', 'peak_mem_mb': 25389, 'idle_mem_mb': 425, 'peak_above_idle_mb': 24964, 'gpu': 3, 'note': 'wall time includes model load; memory is whole-GPU nvidia-smi sampled every 1 s'}
+[m6doc/doclayout-yolo] 2026-12-17T11:24:12+01:00 start on GPU 3
+run: {'images': 2723, 'wall_s': 428.0, 'infer_s': 418.4, 's_per_image': 0.1537, 's_per_image_basis': 'infer', 'peak_mem_mb': 4035, 'idle_mem_mb': 425, 'peak_above_idle_mb': 3610, 'gpu': 2, 'note': 'wall time includes model load; memory is whole-GPU nvidia-smi sampled every 1 s'}
+[m6doc/ours-doclayout-yolo-15ep] 2026-12-17T11:25:37+01:00 start on GPU 2
+run: {'images': 2723, 'wall_s': 512.5, 'infer_s': 502.2, 's_per_image': 0.1844, 's_per_image_basis': 'infer', 'peak_mem_mb': 3239, 'idle_mem_mb': 425, 'peak_above_idle_mb': 2814, 'gpu': 3, 'note': 'wall time includes model load; memory is whole-GPU nvidia-smi sampled every 1 s'}
+[m6doc/ours-rtdetrv2-r50-12ep] 2026-12-17T11:32:45+01:00 start on GPU 3
+run: {'images': 2723, 'wall_s': 460.1, 'infer_s': 433.0, 's_per_image': 0.159, 's_per_image_basis': 'infer', 'peak_mem_mb': 1347, 'idle_mem_mb': 425, 'peak_above_idle_mb': 922, 'gpu': 2, 'note': 'wall time includes model load; memory is whole-GPU nvidia-smi sampled every 1 s'}
+run: {'images': 2723, 'wall_s': 117.3, 'infer_s': 85.0, 's_per_image': 0.0312, 's_per_image_basis': 'infer', 'peak_mem_mb': 7303, 'idle_mem_mb': 425, 'peak_above_idle_mb': 6878, 'gpu': 3, 'note': 'wall time includes model load; memory is whole-GPU nvidia-smi sampled every 1 s'}
+COCO mAP@[.5:.95] in percent (AP50 in brackets); one scorer (E-B2-02 eval_coco.py) for every cell.
+
+| method | doclaynet native | doclaynet agnostic | m6doc mapped-ignore | m6doc mapped-drop | m6doc agnostic | M6Doc s/page | peak GPU MB |
+|---|---|---|---|---|---|---|---|
+| doclayout-yolo | 76.3 (90.5) | 81.9 (95.1) | 23.7 (38.4) | 23.4 (37.7) | 42.2 (60.1) | 0.184 | 2814 |
+| yolo-doclaynet | 77.3 (88.4) | 85.0 (95.9) | 21.5 (33.4) | 21.1 (32.8) | 43.4 (60.6) | 0.154 | 3610 |
+| aryn-deformable-detr | 74.4 (90.8) | 81.1 (95.1) | 21.9 (36.2) | 21.5 (35.5) | 38.9 (56.8) | 0.365 | 24964 |
+| docling-heron | 68.9 (86.2) | 78.4 (94.5) | 32.0 (51.2) | 31.5 (50.2) | 46.6 (63.9) | 0.230 | 2562 |
+| ours-doclayout-yolo-15ep | 74.5 (90.0) | 80.7 (94.6) | 22.8 (36.2) | 22.4 (35.5) | 39.7 (56.7) | 0.159 | 922 |
+| ours-rtdetrv2-r50-12ep | 76.3 (91.1) | 82.2 (95.3) | 25.7 (41.1) | 25.2 (40.3) | 42.8 (59.8) | 0.031 | 6878 |
+
+Rank per view (1 = best mAP):
+
+| method | doclaynet native | doclaynet agnostic | m6doc mapped-ignore | m6doc mapped-drop | m6doc agnostic |
+|---|---|---|---|---|---|
+| doclayout-yolo | 3 | 3 | 3 | 3 | 4 |
+| yolo-doclaynet | 1 | 1 | 6 | 6 | 2 |
+| aryn-deformable-detr | 5 | 4 | 5 | 5 | 6 |
+| docling-heron | 6 | 6 | 1 | 1 | 1 |
+| ours-doclayout-yolo-15ep | 4 | 5 | 4 | 4 | 5 |
+| ours-rtdetrv2-r50-12ep | 2 | 2 | 2 | 2 | 3 |
+
+Kendall tau (tau-a) of each view's mAP ranking against DocLayNet native: doclaynet/native 1.0, doclaynet/agnostic 0.867, m6doc/mapped-ignore -0.2, m6doc/mapped-drop -0.2, m6doc/agnostic 0.333
+
+run_compare.sh: line 40: syntax error near unexpected token `('
+[d4la/doclayout-yolo] 2026-12-17T12:41:54+01:00 start on GPU 2
+run: {'images': 2224, 'wall_s': 505.8, 'infer_s': 493.0, 's_per_image': 0.2217, 's_per_image_basis': 'infer', 'peak_mem_mb': 3239, 'idle_mem_mb': 425, 'peak_above_idle_mb': 2814, 'gpu': 2, 'note': 'wall time includes model load; memory is whole-GPU nvidia-smi sampled every 1 s'}
+[d4la/yolo-doclaynet] 2026-12-17T12:50:21+01:00 start on GPU 2
+run: {'images': 2224, 'wall_s': 488.5, 'infer_s': 482.9, 's_per_image': 0.2171, 's_per_image_basis': 'infer', 'peak_mem_mb': 4031, 'idle_mem_mb': 425, 'peak_above_idle_mb': 3606, 'gpu': 2, 'note': 'wall time includes model load; memory is whole-GPU nvidia-smi sampled every 1 s'}
+[d4la/aryn-deformable-detr] 2026-12-17T12:58:30+01:00 start on GPU 2
+run: {'images': 2224, 'wall_s': 778.6, 'infer_s': 772.0, 's_per_image': 0.3471, 's_per_image_basis': 'infer', 'peak_mem_mb': 29379, 'idle_mem_mb': 425, 'peak_above_idle_mb': 28954, 'gpu': 2, 'note': 'wall time includes model load; memory is whole-GPU nvidia-smi sampled every 1 s'}
+[d4la/docling-heron] 2026-12-17T13:11:29+01:00 start on GPU 2
+run: {'images': 2224, 'wall_s': 495.5, 'infer_s': 481.4, 's_per_image': 0.2165, 's_per_image_basis': 'infer', 'peak_mem_mb': 2977, 'idle_mem_mb': 425, 'peak_above_idle_mb': 2552, 'gpu': 2, 'note': 'wall time includes model load; memory is whole-GPU nvidia-smi sampled every 1 s'}
+[d4la/ours-doclayout-yolo-15ep] 2026-12-17T13:19:45+01:00 start on GPU 2
+run: {'images': 2224, 'wall_s': 380.9, 'infer_s': 365.0, 's_per_image': 0.1641, 's_per_image_basis': 'infer', 'peak_mem_mb': 1351, 'idle_mem_mb': 425, 'peak_above_idle_mb': 926, 'gpu': 2, 'note': 'wall time includes model load; memory is whole-GPU nvidia-smi sampled every 1 s'}
+[d4la/ours-rtdetrv2-r50-12ep] 2026-12-17T13:26:07+01:00 start on GPU 2
+run: {'images': 2224, 'wall_s': 160.1, 'infer_s': 127.0, 's_per_image': 0.0571, 's_per_image_basis': 'infer', 'peak_mem_mb': 7293, 'idle_mem_mb': 425, 'peak_above_idle_mb': 6868, 'gpu': 2, 'note': 'wall time includes model load; memory is whole-GPU nvidia-smi sampled every 1 s'}
+exit=0
+COCO mAP@[.5:.95] in percent (AP50 in brackets); one scorer (E-B2-02 eval_coco.py) for every cell.
+
+| method | doclaynet native | doclaynet agnostic | m6doc mapped-ignore | m6doc mapped-drop | m6doc agnostic | d4la mapped-ignore | d4la mapped-drop | d4la agnostic | M6Doc s/page | peak GPU MB |
+|---|---|---|---|---|---|---|---|---|---|---|
+| doclayout-yolo | 76.3 (90.5) | 81.9 (95.1) | 23.7 (38.4) | 23.4 (37.7) | 42.2 (60.1) | 17.7 (24.9) | 15.9 (21.9) | 42.1 (58.1) | 0.184 | 2814 |
+| yolo-doclaynet | 77.3 (88.4) | 85.0 (95.9) | 21.5 (33.4) | 21.1 (32.8) | 43.4 (60.6) | 14.1 (19.1) | 13.0 (17.3) | 44.9 (62.6) | 0.154 | 3610 |
+| aryn-deformable-detr | 74.4 (90.8) | 81.1 (95.1) | 21.9 (36.2) | 21.5 (35.5) | 38.9 (56.8) | 16.3 (24.6) | 14.7 (22.0) | 37.9 (55.3) | 0.365 | 24964 |
+| docling-heron | 68.9 (86.2) | 78.4 (94.5) | 32.0 (51.2) | 31.5 (50.2) | 46.6 (63.9) | 35.4 (45.7) | 32.0 (40.8) | 47.9 (58.9) | 0.230 | 2562 |
+| ours-doclayout-yolo-15ep | 74.5 (90.0) | 80.7 (94.6) | 22.8 (36.2) | 22.4 (35.5) | 39.7 (56.7) | 13.2 (20.6) | 11.2 (17.2) | 35.0 (51.7) | 0.159 | 922 |
+| ours-rtdetrv2-r50-12ep | 76.3 (91.1) | 82.2 (95.3) | 25.7 (41.1) | 25.2 (40.3) | 42.8 (59.8) | 22.1 (32.3) | 20.0 (28.9) | 45.7 (63.4) | 0.031 | 6878 |
+
+Rank per view (1 = best mAP):
+
+| method | doclaynet native | doclaynet agnostic | m6doc mapped-ignore | m6doc mapped-drop | m6doc agnostic | d4la mapped-ignore | d4la mapped-drop | d4la agnostic |
+|---|---|---|---|---|---|---|---|---|
+| doclayout-yolo | 3 | 3 | 3 | 3 | 4 | 3 | 3 | 4 |
+| yolo-doclaynet | 1 | 1 | 6 | 6 | 2 | 5 | 5 | 3 |
+| aryn-deformable-detr | 5 | 4 | 5 | 5 | 6 | 4 | 4 | 5 |
+| docling-heron | 6 | 6 | 1 | 1 | 1 | 1 | 1 | 1 |
+| ours-doclayout-yolo-15ep | 4 | 5 | 4 | 4 | 5 | 6 | 6 | 6 |
+| ours-rtdetrv2-r50-12ep | 2 | 2 | 2 | 2 | 3 | 2 | 2 | 2 |
+
+Kendall tau (tau-a) of each view's mAP ranking against DocLayNet native: doclaynet/native 1.0, doclaynet/agnostic 0.867, m6doc/mapped-ignore -0.2, m6doc/mapped-drop -0.2, m6doc/agnostic 0.333, d4la/mapped-ignore -0.2, d4la/mapped-drop -0.2, d4la/agnostic 0.067
+

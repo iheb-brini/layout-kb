@@ -1,0 +1,41 @@
+E-B1-03 label-noise sample audit: how to judge the 1,000 sampled pages
+=======================================================================
+
+What is here
+  index.html            the viewer: open it in a browser (double-click; works from file://, no server, no network)
+  data/<dataset>.js     the sampled pages and their boxes (200 per dataset, seed 0)
+  images/<dataset>/     the page images (DocBank: drawn from its token file, no original image in scope)
+  overlays/<dataset>/   the same pages with numbered boxes, as JPEG, for use without the viewer
+  boxes.csv             every box in the sample: dataset, rank, page_id, box_no, ann_id, class, x, y, w, h
+  pages_template.csv    one row per sampled page: fill reviewed (y) and n_issues
+  issues_template.csv   one row per issue: dataset, rank, page_id, box_no, ann_id, class, issue_type, correct_class, note
+
+Using the viewer
+  Pick a dataset at the top. Left/right arrow keys (or the buttons) move between pages.
+  Click a box to select it; choose an issue type (keys 1-9) and, for wrong_class, the class it should have.
+  "Missing box" records an issue with no box (draw nothing; describe where in the note).
+  "Page reviewed" marks the page; a reviewed page with no issues counts as clean.
+  Everything is saved in the browser (localStorage) as you go. "Export CSV" downloads issues.csv and pages.csv
+  in the template formats; "Import CSV" restores an exported issues.csv (e.g. on another computer).
+  Box numbers (box_no) are the order of the boxes in the dataset's json for that page; ann_id is the dataset's own id.
+
+Issue types (judge against the dataset's own guideline, not against DocLayNet)
+  1 wrong_class      the box is right but the class is wrong (fill correct_class)
+  2 loose_box        the box clearly includes extra space or content (> ~10 % of its size)
+  3 cut_box          the box clearly cuts off part of the element
+  4 missing_box      an element that the guideline says to label has no box (no box_no)
+  5 spurious_box     a box on nothing, or on something the guideline says not to label
+  6 should_split     one box covers several elements that should be separate
+  7 should_merge     several boxes cover one element
+  8 duplicate        two boxes for the same element
+  9 other            anything else (describe in note)
+
+Guidelines to judge against
+  PubLayNet  Zhong et al., ICDAR 2019, arXiv 1908.07836, Table I (p. 2): text includes captions, footnotes, abstract,
+             author; title includes standalone section titles; nested lists are one object; page headers/footers
+             are not labelled.
+  DocBank    Li et al., COLING 2020, arXiv 2006.01038, and github.com/doc-analysis/DocBank (token-level labels;
+             boxes merged from tokens). The page is a drawing of the tokens, so judge class and extent, not pixels.
+  DocLayNet  Pfitzmann et al., KDD 2022, arXiv 2206.01062, and the DocLayNet labelling guideline.
+  M6Doc      Cheng et al., CVPR 2023, arXiv 2305.08719 (74 classes).
+  D4LA       Da et al., ICCV 2023, arXiv 2308.14978, Sec. 4 (27 classes).

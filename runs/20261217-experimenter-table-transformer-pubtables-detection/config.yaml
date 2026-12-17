@@ -1,0 +1,15 @@
+experiment: "E-B5-01"
+tier: "T2"
+machine: "DGX, GPU 3 (A100-SXM4-40GB)"
+dataset: "PubTables-1M (HF bsmock/pubtables-1m @35b1c097), test split"
+task: "detection"
+n_images: 57125
+subset: "all"
+smoke: 0
+tatr_code: "github.com/microsoft/table-transformer@16d124f616109746b7785f03085100f1f6247575"
+weights: "pubtables1m_detection_detr_r18.pth (huggingface.co/bsmock/tatr-pubtables1m-v1.0 @ecadece2)"
+config: "src/detection_config.json unchanged; batch_size 2 (data loader batch 4)"
+input: "MaxResize 800 (get_detection_transform val)"
+class_thresholds: "none for AP (all queries)"
+training: "none"
+torch: "2.4.1+cu121 (environment.yml pins 1.13.1)"

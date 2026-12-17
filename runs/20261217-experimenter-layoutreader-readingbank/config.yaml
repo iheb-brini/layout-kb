@@ -1,0 +1,20 @@
+experiment: E-B4-02
+machine: DGX
+gpu: "4 (CUDA_VISIBLE_DEVICES)"
+dataset: dataset/readingbank
+dataset_source: "HF zilongwang/ReadingBank @ dc9308f00d87136714dc0c96be8edf850dc53d7d, data/test-0000{0,1}-of-00002.parquet"
+split: test
+limit: 0
+input_order: "ReadingBank src (left-to-right, top-to-bottom), as in paper Table 2"
+models:
+  layoutreader:
+    weights: "zilongwang/layoutreader-base @ 61c825955d72bb2824c67d906dbda59efee6572c (model.safetensors sha256 75285cc4b69ffcd2b96a93257621291f292acfb8f79c4329457fc98b26e825aa)"
+    code: "microsoft/unilm @ 31c5b904ca1bf2afb4c234a6675c683a4e5fc7cd layoutreader/s2s_ft (modeling_decoding, s2s_loader, utils)"
+    tokenizer: "google-bert/bert-base-uncased @ 86b5e0934494bd15c9632b12f734a8a67f723594 vocab.txt, BertTokenizer(do_lower_case=True)"
+    decoding: "greedy (beam 1), fp16, max_seq_length 1024, max_tgt_length 511, max_src 511 pieces, batch 128 (pages sorted by length as in decode_seq2seq.py), each batch stops after its longest reference, apex FusedLayerNorm replaced by torch.nn.LayerNorm"
+  port-layout-only:
+    weights: "hantian/layoutreader @ 629be376d86fbab624ddc4020804a4e93b5515bc (model.safetensors sha256 9df7c046b212c1892a649cbf98f2a521bbb32741e8cbc06f10ffd4247b53c451)"
+    code: "FreeOCR-AI/layoutreader @ 3b46ee82cd02dcea94ee4064152e5f4de91e205e v3/helpers.py (sha256 21550570d303177fa48a8f812318e9a479d64b77873eabef362848c367db2053)"
+    inference: "word boxes in src order, fp32, batch 64, parse_logits post-processing, MAX_LEN 510"
+metrics: "Average Page-level BLEU (nltk 3.9.1 sentence_bleu, defaults) and ARD (paper Sec. 5.3), tokenisations ws and bert (rb_metrics.py)"
+predictions: "/home/ihebri/data/layout-kb/_work/E-B4-02/preds/20261217-experimenter-layoutreader-readingbank"

@@ -1,0 +1,28 @@
+experiment: E-B1-01
+run_id: 20261217-experimenter-b1-dataset-audit
+date: 2026-12-17
+machine: DGX, CPU and network only (no GPU)
+scope: "owner 2026-12-17, 'smaller parts only': PubLayNet validation; DocBank annotations without images; DocLayNet, M6Doc, D4LA json from Drive"
+datasets:
+  publaynet: {split: validation, source: "hf:creative-graphic-design/PubLayNet@4bfc1ae32abdad8953c0b81e5cdf236f1745de50 data/validation-*.parquet"}
+  docbank: {split: test, source: "hf:liminghao1630/DocBank@783cc7351436c27c64e4f2910c667d50d8e53070 MSCOCO_Format_Annotation.zip:500K_test.json"}
+  doclaynet: {split: test, source: "drive:datasets/doclaynet/E-B2-04-doclaynet-raw.tar.zst.part-00 doclaynet/raw/COCO/test.json", sha256: 37ccce8c7951dcfd9c7c832bbff5aee71cb59c032ed7021e125e6188e6ac4fe1}
+  m6doc: {split: test, source: "drive:datasets/M6Doc/M6Doc_test.zip M6Doc_test/instances_test2017.json"}
+  d4la: {split: test, source: "drive:datasets/D4LA/D4LA.zip D4LA/json/test.json"}
+thresholds:
+  degenerate_min_side_px: 1
+  out_of_page_tolerance_px: 1
+  duplicate: {same_class: true, iou_gt: 0.95}
+  diff_class_overlap: {touch_iomin_gt: 0.10, conflict_iou_gt: 0.5, contained_iomin_gt: 0.90}
+  area_bins_page_fraction: [0, 0.0001, 0.001, 0.01, 0.1, 0.5, inf]
+class_maps:
+  publaynet: experiments/E-B1-01/publaynet_to_doclaynet.json
+  docbank: experiments/E-B1-01/docbank_to_doclaynet.json
+  m6doc: experiments/E-B2-03/m6doc_to_doclaynet.json
+  d4la: experiments/E-B2-03/d4la_to_doclaynet.json
+leakage_document_key:
+  docbank: "arXiv id + TeX file name from '<n>.tar_<id>.gz_<name>_<page>_ori.jpg'"
+  doclaynet: images[].doc_name
+  d4la: file_name
+  m6doc: "not checked (train/val json only in the encrypted M6Doc.zip)"
+  publaynet: "not checked (train out of scope)"

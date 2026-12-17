@@ -1,0 +1,13 @@
+experiment: E-B2-01
+machine: DGX (A100 40GB), GPUs 2 3
+data: probe set, 60 pages (probe/pages, probe/manifest.csv); no ground truth
+methods:
+  doclayout-yolo: released DocLayNet checkpoint (juliozhao/DocLayout-YOLO-DocLayNet-Docsynth300K_pretrained @51b2c54a), imgsz 1120, conf 0.001, iou 0.7, max_det 300
+  yolo-doclaynet: hantian/yolo-doclaynet YOLO26-L @49b97586, imgsz 1024, conf 0.001, iou 0.7, max_det 300
+  aryn-deformable-detr: Aryn/deformable-detr-DocLayNet @d5503a90, shortest edge 800 / longest 1333, threshold 0, top 100
+  docling-heron: docling-project/docling-layout-heron @8f39ad3c, 640x640, threshold 0, max 300
+  ours-doclayout-yolo-15ep: E-B2-04 DocLayout-YOLO fine-tuned 15 epochs on DocLayNet (best.pt), imgsz 1120, conf 0.001, max_det 300
+  ours-rtdetrv2-r50-12ep: E-B2-04 RT-DETRv2-R50 fine-tuned 12 epochs on DocLayNet (best.pth), 640x640
+code: experiments/E-B2-03 (predict.sh, probe_report.py) calling experiments/E-B2-02/predict.py and experiments/E-B2-04/predict_{yolo,detr}.py
+counting_threshold: 0.3 (counts and drawings only; prediction files keep all boxes)
+timing: wall time per method over 60 pages including model load; whole-GPU memory sampled every 1 s, peak minus idle

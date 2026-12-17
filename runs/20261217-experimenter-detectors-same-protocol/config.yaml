@@ -1,0 +1,24 @@
+experiment: E-B2-03
+date: 2026-12-17
+machine: DGX A100 40GB; GPUs 2 and 3 (M6Doc), GPU 2 (D4LA)
+question: How do the methods rank when data, metric code, hardware and input size are identical?
+methods:  # released input sizes and thresholds (E-B2-02 README "Methods"; E-B2-04 run commands)
+  doclayout-yolo: released DocLayNet checkpoint @51b2c54a, imgsz 1120, conf 0.001, iou 0.7, max_det 300
+  yolo-doclaynet: hantian YOLO26-L @49b97586, imgsz 1024, conf 0.001, iou 0.7, max_det 300
+  aryn-deformable-detr: Aryn/deformable-detr-DocLayNet @d5503a90, shortest edge 800 / longest 1333, threshold 0, top 100, batch 8
+  docling-heron: docling-layout-heron @8f39ad3c, 640x640, threshold 0, max 300 (classes 11-16 dropped)
+  ours-doclayout-yolo-15ep: E-B2-04 fine-tune best.pt, imgsz 1120, conf 0.001, max_det 300
+  ours-rtdetrv2-r50-12ep: E-B2-04 fine-tune best.pth, 640x640, batch 32
+software: one shared venv for all six (torch 2.4.1+cu121, transformers 4.57.6, ultralytics 8.4.212, DocLayout-YOLO @32a8ec27); env.txt
+data:
+  doclaynet: DocLayNet v1.0 test (4,999 pages). EXISTING test predictions of E-B2-02 (20261128 / 20261201 runs) and E-B2-04 (20261213 runs), same settings and DGX, rescored here; no new inference
+  m6doc: M6Doc test (Drive datasets/M6Doc/M6Doc_test.zip), 2,723 of the 2,724 listed images (0202_0000_0016.jpg is missing from the release zip), 70,866 boxes in 74 classes
+  d4la: D4LA test (ModelScope iic/D4LA @2ed9e805, Drive datasets/D4LA/D4LA.zip), 2,224 pages, 29,524 boxes in 27 classes
+class_maps: m6doc_to_doclaynet.json, d4la_to_doclaynet.json (written before scoring; ours, not official); page numbers by position
+views:
+  native / mapped-ignore: 11 DocLayNet classes; unmapped source classes = ignore regions (iscrowd, one per class)
+  mapped-drop: unmapped source boxes removed
+  agnostic: every GT box (all source classes) and every prediction as one class, no extra NMS
+scorer: experiments/E-B2-02/eval_coco.py (pycocotools COCOeval bbox, default params, maxDets 100) for every cell
+timing: inference loop only (model load excluded), released batch sizes; whole-GPU memory above idle sampled every 1 s
+not_in_scope: none of the original three datasets is left out; D4LA added on 2026-12-17 (batch 2)

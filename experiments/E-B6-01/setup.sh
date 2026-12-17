@@ -97,6 +97,13 @@ echo "$LAYOUT_REPO@$LAYOUT_REV" > "$W_LAYOUT/.pinned_revision"
 
 fi  # SKIP_PADDLE
 
+# SKIP_ODB=1: stop here, without the toolkit and the OmniDocBench data (sections 3-4). The probe run
+# (run_probe.sh) needs only the parser venv and weights.
+if [ "${SKIP_ODB:-0}" = "1" ]; then
+  say "SKIP_ODB=1: no OmniDocBench toolkit or data. done."
+  exit 0
+fi
+
 # ---------------------------------------------------------------- 3. toolkit checkout + venv
 if [ ! -d "$ODB_DIR/.git" ]; then
   git clone "$ODB_REPO" "$ODB_DIR"

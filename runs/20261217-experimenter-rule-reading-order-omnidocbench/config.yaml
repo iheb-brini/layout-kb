@@ -1,0 +1,42 @@
+experiment: E-B4-01
+tier: T1
+machine: DGX (CPU only)
+approved: 2026-12-17
+task: order the GT layout blocks of OmniDocBench v1.5 with rules; detection and recognition errors excluded
+dataset:
+  name: OmniDocBench v1.5
+  source: HF opendatalab/OmniDocBench branch v1_5 rev 91fe284b (Drive datasets/omnidocbench/omnidocbench.tar.zst, md5 fff12b193b5f33924d1160a1ed79ac62)
+  file: /home/ihebri/data/layout-kb/omnidocbench/raw/v1_5/OmniDocBench.json
+  pages: 1355
+  licence: research-only, non-commercial terms; no page images in the repository
+limit_pages: 0
+methods:
+  code: experiments/E-B4-03/ro_rules.py (imported unchanged; SPAN_FACTOR 1.6, COL_OVERLAP 0.3)
+  rules: [naive, xycut, columns]   # no -rtl: OmniDocBench is English/Chinese, left-to-right
+  input: GT block boxes (axis-aligned hull of poly), shuffled per page (E-B4-03 seed); ids never used
+protocol:   # fixed before any score was computed
+  blocks:
+    take_part: order is an int AND ignore is false AND category not in furniture_or_mask
+    furniture_or_mask: [abandon, header, footer, page_number, page_footnote, text_mask, table_mask, need_mask]
+    no_order: dropped (not scored, not given to the rules); in v1.5 every such block is furniture or a mask
+    merge_list_children: not separate blocks (the parent block is the unit, as in the toolkit)
+    truncated_relations: ignored in views content/text (each piece is its own block with its own order); merged in view official
+  ties: blocks with equal order form an unordered group (no GT relation between them); none occur in v1.5
+  views:
+    content: every taking-part block (text, titles, figures, tables, captions, footnotes, equations, code)  # primary
+    text: only the toolkit reading-order categories [text_block, title, code_txt, code_txt_caption, reference]
+    official: same blocks and predictions as text, scored with the toolkit convention (see metrics.official)
+  rules_see: only the blocks of the view being scored
+metrics:
+  code: experiments/E-B4-03/ro_metrics.py + score.py (imported unchanged)
+  kendall-tau: (C-D)/(C+D) over GT pairs, mean over pages with >= 2 blocks
+  kendall-tau-distance: D/(C+D)
+  ro-edit-distance: Levenshtein(pred restricted to GT chain, GT chain) / chain length; mean over pages
+  exact-order-rate: share of pages with D = 0
+  official:
+    source: toolkit github.com/opendatalab/OmniDocBench @59b103c4 (v1_5) dataset/end2end_dataset.py get_page_elements + get_order_paired, metrics/cal_metric.py Edit_dist ALL_page_avg, metrics/show_result.py get_page_split
+    per_page: Levenshtein(sorted GT orders, GT orders in predicted order) / max(len) over truncation-merged text units
+    merged_unit_position: earliest predicted position of its members (our adaptation; the toolkit sees one parser paragraph)
+    match: oracle (every GT unit is matched); published parser numbers also contain matching errors
+    pages: every page with >= 1 unit (single-unit pages count with edit 0); groups = page_attribute data_source/layout/language
+  group_by: [data_source, layout, language]

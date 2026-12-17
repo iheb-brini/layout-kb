@@ -1,0 +1,11 @@
+# E-B3-04, run on the DGX 2026-12-17 (CPU only). The stages were run as below; run.sh with the default STAGES does all of them in one go.
+cd /home/ihebri/Projects/post-icdar/layout-kb
+export KB_ROOT=$PWD DATA_ROOT=/home/ihebri/data/layout-kb
+# fetch (stage "fetch" of run.sh, run by hand in the background):
+bash experiments/E-B3-04/fetch_eb307.sh $DATA_ROOT/_tmp/e-b3-04/eb307
+python3 experiments/E-B3-04/fetch_zip.py --listing $DATA_ROOT/_archives/contents/experiments__E-B7-04__E-B7-04-diva-hisdb-work-2026-11-29.zip.txt --drive-path experiments/E-B7-04/E-B7-04-diva-hisdb-work-2026-11-29.zip --dest $DATA_ROOT/_tmp/e-b3-04/eb704 diva-hisdb/index.json diva-hisdb/subsets/subsets.json
+python3 experiments/E-B3-04/fetch_zip.py --gap 30000000 --listing <same> --drive-path <same> --dest $DATA_ROOT/_tmp/e-b3-04/eb704 $(cat $DATA_ROOT/_tmp/e-b3-04/eb704_members.txt) 'diva-hisdb/work/runs/20261129-experimenter-e-b7-04-*-s[0-9]/pred_png/test/*.png' 'diva-hisdb/work/runs/20261129-experimenter-e-b7-04-kraken*-s[0-9]/pred_json/test/*.json'
+#   (run twice: the first pass stopped on "Disk quota exceeded" caused by another job; the second pass fetched the rest; all 570 members CRC-checked)
+#   4 E-B3-07 files hit the same quota error during the stream; they were re-streamed from part 1 (tar --occurrence=1) and size-checked
+STAGES=bcov WORKERS=6 bash experiments/E-B3-04/run.sh            # E-B3-07 + E-B3-06 baseline coverage (restarted after the quota errors)
+STAGES="regions lines bcov compare" WORKERS=8 bash experiments/E-B3-04/run.sh

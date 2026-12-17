@@ -1,0 +1,10 @@
+experiment: E-B8-02
+machine: DGX A100, GPU 1
+data: probe set, 60 pages, no ground truth; regions = each model's own kept boxes (score >= 0.3)
+cnn: DocLayout-YOLO released DocLayNet checkpoint (juliozhao/DocLayout-YOLO-DocLayNet-Docsynth300K_pretrained @51b2c54a), imgsz 1120, iou 0.7
+transformer: our RT-DETRv2-R50 12 epochs on DocLayNet (E-B2-04 best.pth), 640x640
+maps:
+  eigencam: first right singular vector of the uncentred C x HW activation matrix at the detection-head input (YOLO P3-P5; RT-DETRv2 hybrid-encoder outputs), sign so that the map sums positive, ReLU, per-level max-normalised, averaged over levels, mapped back to page pixels
+  decoder_attention: RT-DETRv2 last decoder layer cross-attention sampling locations x softmax weights (all heads, levels, points), splatted and Gaussian-blurred (sigma 1% of the page diagonal), score-weighted sum over kept queries (query kept if its max class sigmoid >= 0.3)
+measures: mass_in_boxes, area_in_boxes, lift = mass/area, pointing game, own_box_mass (decoder attention)
+method_fixed: 2026-12-17 in experiments/E-B8-02/README.md before the run

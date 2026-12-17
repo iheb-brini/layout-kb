@@ -1,0 +1,25 @@
+experiment: E-B3-04
+kind: rescoring            # no training, no GPU
+approved: 2026-12-17
+date: 2026-12-17
+host: DGX (CPU only, at most 8 processes)
+question: do pixel-level and object-level metrics rank the same methods in the same order?
+sources:
+  E-B7-04:
+    drive: experiments/E-B7-04/E-B7-04-diva-hisdb-work-2026-11-29.zip   # catalogue id exp-E-B7-04-work, md5 e7d7255a10ebe6ce7c3b1a80ab7d78d4
+    fetched: by range reads (fetch_zip.py), CRC per member; test pixel GT + line GT of 30 pages, pred_png/test of 30 region runs, pred_json/test of 18 kraken runs
+    runs: runs/20261129-experimenter-e-b7-04-*   (results r-0327..r-0392)
+    split: test (private test, 10 pages per manuscript)
+  E-B3-07:
+    drive: [experiments/E-B3-07/E-B3-07-work-part1-45jobs.tar.zst, experiments/E-B3-07/E-B3-07-outputs-part2.tar.zst]  # stream md5 10b40b7e..., b35e61f8... checked
+    fetched: streamed once through zstd|tar, only pred_xml, GT XML, splits kept (~190 MB on disk)
+    runs: runs/2026121?-experimenter-{kraken-ft,unet,unetpp-cc}-{badam,muharaf,arams,vml-ahte}-k{1,3,5}-s{0,1,2}  (108 runs)
+  E-B3-06 zero-shot (same test pages): runs/20261211-experimenter-{docufcn,kraken,paddle,paddle-quad,surya}-<ds>-zeroshot; oracle excluded
+dropped: nothing from E-B7-04 test or E-B3-07; DIVA public_test pages not used
+metrics:
+  regions: {pixel: [pix_official_mean_iu (reused, DIVA tool), pix_fg_iou (port, pooled, 3 fg classes)], object: [obj_region_f1@0.5, obj_region_f1@0.75], region: 8-connected class component >= 400 px, matching: one-to-one greedy by IoU}
+  lines: {pixel: [pix_poly_iou (shared score.py), pix_bl_cov_f_all (baseline_cov.py, tol 0.25 x line spacing, min 3 px)], object: [obj_cbad_f_all, obj_cbad_f_poly (cBAD v0.1.3), obj_liu (FEST line IoU), obj_fm]}
+  diva_lines_variant: region   # pred lines with baseline midpoint inside the GT text region (E-B7-04 region_filtered)
+ranking: {stats: [kendall tau-b, spearman rho], item_sets: [configs, runs, configs+zero-shot], swaps: discordant pairs, ties skipped}
+code: experiments/E-B3-04/ (run.sh, fetch_zip.py, fetch_eb307.sh, diva_regions.py, diva_lines.py, baseline_cov.py, compare.py)
+workers: 8 (6 for bcov while fetching)

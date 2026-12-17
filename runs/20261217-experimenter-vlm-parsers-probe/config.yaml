@@ -1,0 +1,15 @@
+experiment: E-B6-01
+part: probe run (no ground truth, nothing scored)
+tier: T2
+machine: "DGX, one A100-SXM4 40 GB per parser: GPU 1 for paddleocrvl, mineru, glmocr; GPU 5 for dots (GPU 1 was taken by another user before the dots run)"
+pages: probe/ (60 pages, manifest sha256 f9631874f15845ae49d0ace61a8d7e3c632c7db4680f3a1cdc4e912fa65f6ed3)
+page_subset: "all"
+batch_size: 1
+parsers:
+  paddleocrvl: {what: "PaddleOCR 3.7.0 PaddleOCRVL pipeline v1, full pipeline (PP-DocLayoutV2 layout + reading order, then PaddleOCR-VL-0.9B on each block), native backend; boxes = layout_det_res, order = parsing_res_list block_order", weights: [PaddlePaddle/PaddleOCR-VL@dae2996584399c9fb7eabfeecf8acd2c7cae95b7, PaddlePaddle/PP-DocLayoutV2@b73668227b14316a38f8b345d6b474e4f1f0b84d], use_doc_orientation_classify: false, use_doc_unwarping: false, thresholds: pipeline defaults}
+  mineru: {what: "MinerU2.5 Stage I only (batch_layout_detect, prompt 'Layout Detection:'), mineru-vl-utils 2.0.10, transformers back end; order = output sequence", weights: opendatalab/MinerU2.5-2509-1.2B@1aa090b41282e64fadd79c10572221f91ec21924}
+  glmocr: {what: "GLM-OCR 0.1.5 layout stage only (PP-DocLayoutV3 + GLM-OCR config and apply_layout_postprocess), VLM not run; header/footer labels kept; order = model order head", weights: PaddlePaddle/PP-DocLayoutV3_safetensors@e4f489dc536556fc1be02b973ba06756e0d4a2ac}
+  dots: {what: "dots.ocr prompt_layout_only_en, HF transformers 4.51.3, greedy, attn flash_attention_2, max_new_tokens 8192; regex salvage of truncated JSON; order = output sequence", weights: dots-studio/dots.ocr@c0111ce6bc07803dbc267932ffef0ae3a51dc951}
+labels: raw parser labels, no class mapping
+seconds: wall time per page, excluding model load (the first page also includes CUDA warm-up)
+peak_vram: per page, highest GPU memory of the parser process (nvidia-smi --query-compute-apps, sampled about every 0.1 s)

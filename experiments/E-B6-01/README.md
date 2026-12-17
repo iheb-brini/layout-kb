@@ -235,3 +235,76 @@ Differences between parsers that affect the score (all in each run's `config.yam
 
 Outputs: `runs/<date>-experimenter-{mineru2-5,dots-ocr,glm-ocr}-omnidocbench/` (same files as part 1, minus the
 end-to-end ones); raw page JSON in `$DATA_ROOT/omnidocbench/preds/<run-id>/raw/`.
+
+## Part 3: the four parsers on the 60 probe pages (no ground truth), added 2026-12-17
+
+Runs PaddleOCR-VL, MinerU2.5, GLM-OCR and dots.ocr on the 60 pages of `probe/` (6 categories x 10: paper, report,
+form, print, handwriting, drawing). Nothing is scored, because the probe has no ground truth. Each page records the boxes,
+the raw labels, the reading-order rank, the seconds and the peak VRAM. Batch size is 1 for every parser.
+
+```bash
+SKIP_ODB=1 bash setup.sh                                   # PaddleOCR-VL venv + weights, no OmniDocBench
+SKIP_ODB=1 PARSERS="mineru glmocr" bash setup_parsers.sh   # or PARSERS=dots
+GPU_ID=1 PARSERS=paddleocrvl PAGES="paper-02-astro-figure-table handwriting-03-quran-folio print-07-al-ahram" \
+  WORK=$DATA_ROOT/_work/E-B6-01-probe-smoke bash run_probe.sh                      # smoke test
+GPU_ID=1 PARSERS=paddleocrvl RUN_DIR=$KB_ROOT/runs/<date>-experimenter-vlm-parsers-probe bash run_probe.sh
+```
+
+- `probe_infer.py` runs one parser. It reuses the classes in `parsers_infer.py` and the PaddleOCR-VL settings of
+  `paddleocrvl_infer.py`. It writes one JSON per page and can resume.
+- `probe_report.py` writes `per-page.csv`, `metrics.json`, `table.md` and `examples/` (2x2 sheets).
+- `run_probe.sh` stops before each parser unless the GPU is idle (at most 1024 MiB used, 0 % utilisation, 3 samples).
+- With little disk, each environment was installed, run and deleted in turn. `env.txt` therefore has one section per
+  call. The environment versions are those of the part 1 and part 2 runs, pinned with pip constraint files taken from
+  their `env.txt`.
+- What each parser runs:
+  - PaddleOCR-VL: the **full** pipeline. PP-DocLayoutV2 finds the layout and its order, then PaddleOCR-VL-0.9B reads
+    each block. Its time therefore includes text recognition.
+  - The other three: the layout stage only, as in part 2.
+
+Result: `runs/20261217-experimenter-vlm-parsers-probe/` (`table.md`). All four parsers finished all 60 pages with no
+failure. Times exclude model load. Peak VRAM is for the whole process.
+
+| Parser | s / page (median, max) | Total | Peak VRAM | Boxes / page (median, max) | Pages with an order |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| PaddleOCR-VL (full pipeline) | 39.0, 369 | 71 min | 15.2 GB | 11.5, 186 | 44 / 60 |
+| MinerU2.5 (Stage I) | 7.7, 131 | 11 min | 3.2 GB | 12, 273 | 60 / 60 |
+| GLM-OCR (layout stage) | 0.13, 1.1 | 10 s | 1.5 GB | 8.5, 155 | 60 / 60 |
+| dots.ocr (layout only) | 13.5, 190 | 24 min | 11.5 GB | 14, 210 | 60 / 60 |
+
+What the boxes show. These come from counts and from looking at the sheets; nothing here is scored.
+
+- **Forms and handwritten pages become one big table.** This counts boxes that are not an image and cover at least
+  half the page:
+  - PaddleOCR-VL: 13 pages. All are tables except 2 text boxes (Lincoln letter, food notebook). They include 4 IRS/GSA
+    forms, the Kingston invoice and the Qur'an folio.
+  - GLM-OCR: 9 pages.
+  - MinerU2.5: 7 pages.
+  - dots.ocr: 4 pages. It splits forms into fields instead: 25.5 boxes per form page against 4-9.5 for the others.
+- **PaddleOCR-VL gives no order on 16 pages.** `block_order` is set only for text-like blocks. Pages that hold only
+  tables, charts or images have no order; GLM-OCR and the two VLMs order every page.
+- **Right-to-left reading.** On the Al-Ahram page (Arabic, 3 columns), only dots.ocr starts at the right-hand column
+  (first box at x = 0.89 of the width; Spearman rho(order, x) = -0.44). PaddleOCR-VL (0.82), MinerU2.5 (0.39) and
+  GLM-OCR (0.30) start at the left column. On the Qur'an folio, all three that give an order read the lines top to
+  bottom.
+- **Time.**
+  - PaddleOCR-VL's time follows the amount of text, since it reads every block: 124 s median on old prints, up to
+    369 s for a 186-block newspaper page, but under 1 s on drawings with one image box.
+  - dots.ocr's time grows with the number of boxes it writes (6629 new tokens on the Santa Fe newspaper page). No page
+    reached the 8192-token cap, and every answer parsed as JSON.
+  - GLM-OCR is a detector only, about 0.13 s per page.
+- **Empty pages.** PaddleOCR-VL found no box on `drawing-08-steam-engine`. The other three found 2 each.
+- **Label sets differ.** The labels are raw; no class mapping is applied. GLM-OCR and PaddleOCR-VL share most PP-DocLayout
+  labels, but PaddleOCR-VL also outputs 204 `inline_formula` boxes. MinerU2.5 uses its own set (`image_caption`,
+  `page_number` and others), and dots.ocr uses the 11 DocLayNet classes.
+
+GPU use:
+- PaddleOCR-VL, MinerU2.5 and GLM-OCR ran on GPU 1.
+- dots.ocr ran on GPU 5 (same A100-SXM4 40 GB), because another user's job took GPU 1.
+- In total, about 2 GPU-hours including smoke tests and model loads.
+
+Outputs:
+- Per-page JSON, overlays, PaddleOCR-VL raw JSON and Markdown, and logs are on Drive in
+  `experiments/E-B6-01/E-B6-01-probe-outputs.tar.zst`
+  (100 MB, md5 `e490e414c87f4147b0240921eb44c3e6`,
+  https://drive.google.com/file/d/1j-8oaXIJpYm17ZoRkjLV4kwb2e37i5LJ/view).

@@ -282,6 +282,97 @@ entries:
   files: [datasets/arabic-lines/arabic-lines-rasm-vml-moc.tar.zst]
   notes: "arabic-lines/_raw/{rasm,vml-moc} and the prepared arabic-lines/{rasm,vml-moc}. BADAM, Muharaf and AraMS are separate entries."
 
+- id: ds-agapet
+  kind: dataset
+  title: "Agapet Christian Arabic HTR training data: SA-418, Sin423, BnF Arabe 76 (Transkribus PAGE, 592 pages), as published"
+  blocks: [B3]
+  experiments: [E-B3-06]
+  files: ["datasets/Agapet/SA-418 (13th cent).zip", "datasets/Agapet/Sin423 (17th cent).zip", "datasets/Agapet/BnF Arabe 76 pp 68-78.zip"]
+  licence: "CC-BY-4.0"
+  source: https://zenodo.org/records/15473122
+  notes: "Uploaded by the owner 2026-12-17; md5 of all three zips = Zenodo checksums. get_data.sh expects them as arabic-lines/_raw/agapet/zips/{SA-418,Sin423,BnF_Arabe_76}.zip."
+
+- id: ds-transcriboquest-2025
+  kind: dataset
+  title: "TranscriboQuest 2025 Arabic segmentation data: ten ALTO zips (45 folios), metadata CSV, documentation"
+  blocks: [B3]
+  experiments: [E-B3-06]
+  files: ["datasets/TranscriboQuest2025/berlin_glaser129_alto.zip", "datasets/TranscriboQuest2025/berlin_msoroct2546_alto.zip", "datasets/TranscriboQuest2025/bnf_arabe1031_alto.zip", "datasets/TranscriboQuest2025/bnf_arabe1666_alto.zip", "datasets/TranscriboQuest2025/bnf_arabe3318_alto.zip", "datasets/TranscriboQuest2025/bnf_arabe3431_alto.zip", "datasets/TranscriboQuest2025/gotha_msorienta109_alto.zip", "datasets/TranscriboQuest2025/gotha_msorienta2169_alto.zip", "datasets/TranscriboQuest2025/gotha_msorient_a26_alto.zip", "datasets/TranscriboQuest2025/Istanbul_alto.zip", "datasets/TranscriboQuest2025/TranscriboQuest_2025_Arabic_metadata.csv", "datasets/TranscriboQuest2025/Transcriboquest-Arabic-documentation.pdf"]
+  licence: "CC-BY-SA-4.0"
+  source: https://zenodo.org/records/17107061
+  notes: "Uploaded by the owner 2026-12-17; md5 of the ten zips and the CSV = Zenodo checksums. get_data.sh expects them in arabic-lines/_raw/tq2025/zips/."
+
+- id: ds-openiti-makhzan
+  kind: dataset
+  title: "OpenITI MAKHZAN v2026.1.2: Arabic, Persian, Ottoman Turkish manuscript pages with ALTO (1,497 page parts), metadata TSV, release notes"
+  blocks: [B3]
+  experiments: [E-B3-06]
+  files: [datasets/OpenITI-MAKHZAN/OpenITI-Makhzan_Data_2026-1-2.zip, datasets/OpenITI-MAKHZAN/OpenITI-Makhzan_Metadata_2026-1-2.tsv, datasets/OpenITI-MAKHZAN/OpenITI-Makhzan_ReleaseNotes_2026-1-2.pdf]
+  licence: "CC-BY-NC-SA-4.0 (research use approved)"
+  source: https://zenodo.org/records/19861912
+  notes: "Uploaded by the owner 2026-12-17; data zip and TSV md5 = Zenodo checksums. get_data.sh (ACCEPT_MAKHZAN=1) expects them in arabic-lines/_raw/makhzan/."
+
+- id: ds-readingbank-test
+  kind: dataset
+  title: "ReadingBank test split (50,009 pages, words + boxes + gold reading order, Parquet; no page images)"
+  blocks: [B4]
+  experiments: [E-B4-02]
+  files: [datasets/ReadingBank/readingbank-test.tar.zst]
+  licence: "Apache-2.0; README: research use only, do not re-distribute (keep private)"
+  notes: "HF zilongwang/ReadingBank revision dc9308f00d87136714dc0c96be8edf850dc53d7d; both parquet sha256 = HF LFS pins. Unpacks to readingbank/raw under DATA_ROOT. Train/dev not included."
+
+- id: ds-d4la
+  kind: dataset
+  title: "D4LA: 11,092 RVL-CDIP pages (train 8,868 / test 2,224), 27 layout classes, COCO json + PNG + VGT grid pickles"
+  blocks: [B1, B2]
+  experiments: [E-B2-03]
+  files: [datasets/D4LA/D4LA.zip]
+  format: zip
+  restore_to: ~/data/layout-kb/d4la/raw
+  licence: "Apache-2.0 (ModelScope iic/D4LA); page images from RVL-CDIP"
+  notes: "On Drive before 2026-12-17 (uploader unknown); sha256 f777dd440a46c737ea270f3aae2114dadf23423b6098e8e245f3cc0d78dd3d01 = ModelScope pin (revision 2ed9e805). Test 29,524 boxes, train 117,322 (= VGT paper Table 4). The zip also holds .ipynb_checkpoints copies; skip them."
+
+- id: ds-pubtables-1m-test
+  kind: dataset
+  title: "PubTables-1M test split, original archives: detection (57,125 pages) and structure (93,834 table crops), images + PASCAL VOC xml + filelists"
+  blocks: [B5]
+  experiments: [E-B5-01, E-B5-02]
+  files: [datasets/PubTables-1M/PubTables-1M-Detection_Images_Test.tar.gz, datasets/PubTables-1M/PubTables-1M-Detection_Annotations_Test.tar.gz, datasets/PubTables-1M/PubTables-1M-Structure_Images_Test.tar.gz, datasets/PubTables-1M/PubTables-1M-Structure_Annotations_Test.tar.gz, datasets/PubTables-1M/PubTables-1M-Structure_Filelists.tar.gz, datasets/PubTables-1M/PubTables-1M-Detection_Filelists.tar.gz, datasets/PubTables-1M/extract_structure_dataset.sh]
+  format: plain files
+  licence: "CDLA-Permissive-2.0"
+  notes: "Unchanged HF bsmock/pubtables-1m archives (revision 35b1c097), sha256 = HF pins. Unpack as in extract_structure_dataset.sh into pubtables-1m/raw/PubTables-1M-{Detection,Structure}/{images,test}; filelists into those folders. Table words: ds-pubtables-1m-test-words."
+
+- id: ds-pubtables-1m-test-words
+  kind: dataset
+  title: "PubTables-1M table words, test split only (93,834 *_words.json, cut from Structure_Table_Words)"
+  blocks: [B5]
+  experiments: [E-B5-01, E-B5-02]
+  files: [datasets/PubTables-1M/pubtables-1m-structure-test-words.tar.zst]
+  licence: "CDLA-Permissive-2.0"
+  notes: "Unpacks to pubtables-1m/raw/PubTables-1M-Structure/words under DATA_ROOT. Source archive sha256 dbab74fa5fe5354cca229533efe7e374b58dfb3b352c07efcd84bb69169232f9 = HF pin; members from Structure test_filelist.txt (93,834 of 947,642). Page words not stored."
+
+- id: ds-publaynet-val
+  kind: dataset
+  title: "PubLayNet validation split (11,245 PMC pages, 120,761 boxes, 5 classes), HF parquet with page JPEGs"
+  blocks: [B1, B2]
+  experiments: [E-B1-01, E-B1-03]
+  files: [datasets/PubLayNet/validation-00000-of-00008.parquet, datasets/PubLayNet/validation-00001-of-00008.parquet, datasets/PubLayNet/validation-00002-of-00008.parquet, datasets/PubLayNet/validation-00003-of-00008.parquet, datasets/PubLayNet/validation-00004-of-00008.parquet, datasets/PubLayNet/validation-00005-of-00008.parquet, datasets/PubLayNet/validation-00006-of-00008.parquet, datasets/PubLayNet/validation-00007-of-00008.parquet]
+  format: plain files
+  restore_to: ~/data/layout-kb/publaynet/raw
+  licence: "Annotations CDLA-Permissive-1.0 (IBM); images under the PMC Open Access Subset terms"
+  notes: "Unchanged HF files of creative-graphic-design/PubLayNet, revision 4bfc1ae32abdad8953c0b81e5cdf236f1745de50; sha256 = HF LFS pins (experiments/E-B1-01/setup.sh). Community copy (IBM tarballs dead). Train/test not downloaded (owner scope 2026-12-17)."
+
+- id: ds-docbank-annotations
+  kind: dataset
+  title: "DocBank annotations without images: token files for 500K pages (DocBank_500K_txt) + COCO json train/valid/test/all"
+  blocks: [B1, B2]
+  experiments: [E-B1-01, E-B1-03]
+  files: [datasets/DocBank/DocBank_500K_txt.zip, datasets/DocBank/MSCOCO_Format_Annotation.zip]
+  format: zip
+  restore_to: ~/data/layout-kb/docbank/raw
+  licence: "Apache-2.0 (README, HF card); the COCO json still declares CC BY-NC-ND 4.0; README: do not re-distribute (keep private)"
+  notes: "Unchanged HF files of liminghao1630/DocBank, revision 783cc7351436c27c64e4f2910c667d50d8e53070; sha256 = HF LFS pins. Page images (50.9 GB) not downloaded. Splits are by page: 88% of test pages come from papers also in train (E-B1-01)."
+
 # ------------------------------------------------------------------------------------------------ models (released)
 - id: m-doclayout-yolo-doclaynet
   kind: model
@@ -527,6 +618,22 @@ entries:
   files: [experiments/E-B3-06/E-B3-06-outputs.tar.zst, experiments/E-B3-06/E-B3-06-outputs.tar.zst.sha256]
   format: tar.zst
 
+- id: exp-E-B3-06-outputs-2026-12-17
+  kind: experiment
+  title: "E-B3-06 extension (Agapet, TranscriboQuest 2025): predictions of 6 methods, logs, prepared datasets, kraken training lists"
+  experiments: [E-B3-06]
+  files: [experiments/E-B3-06/E-B3-06-outputs-2026-12-17.tar.zst, experiments/E-B3-06/E-B3-06-outputs-2026-12-17.tar.zst.sha256]
+  format: tar.zst
+  notes: "Unpacks _preds/E-B3-06, _logs/E-B3-06-missing, arabic-lines/{agapet,tq2025} and _weights/kraken-7.2-blla-lists under DATA_ROOT. The prepared image folders are symlinks into arabic-lines/_raw: restore ds-agapet / ds-transcriboquest-2025 and run get_data.sh to re-extract them."
+
+- id: exp-E-B3-06-makhzan-2026-12-17
+  kind: experiment
+  title: "E-B3-06 OpenITI MAKHZAN run: predictions of 6 methods, logs, prepared dataset, kraken training lists"
+  experiments: [E-B3-06]
+  files: [experiments/E-B3-06/E-B3-06-makhzan-outputs-2026-12-17.tar.zst, experiments/E-B3-06/E-B3-06-makhzan-outputs-2026-12-17.tar.zst.sha256]
+  format: tar.zst
+  notes: "Unpacks _preds/E-B3-06, _logs/E-B3-06-makhzan, arabic-lines/makhzan and _weights/kraken-7.2-blla-lists under DATA_ROOT. Prepared images are symlinks into arabic-lines/_raw/makhzan: restore ds-openiti-makhzan and run get_data.sh to re-extract."
+
 - id: exp-E-B3-07-part1
   kind: experiment
   title: "E-B3-07 few-shot Arabic lines, work folders of the first 45 jobs (models, probabilities, predictions)"
@@ -617,6 +724,104 @@ entries:
   experiments: [E-B1-02]
   files: [experiments/E-B1-02/E-B1-02-outputs.tar.zst]
   notes: "CPU only. Regenerated by experiments/E-B1-02/run.sh in about half an hour. No page images inside."
+
+- id: exp-E-B1-01
+  kind: experiment
+  title: "E-B1-01 dataset audit: common page/box json for PubLayNet val, DocBank/DocLayNet/M6Doc/D4LA test, audit and leakage json, logs"
+  experiments: [E-B1-01]
+  files: [experiments/E-B1-01/E-B1-01-outputs.tar.zst]
+  notes: "CPU only. Tables in runs/20261217-experimenter-b1-dataset-audit/. Annotations only, no page images."
+
+- id: exp-E-B1-03
+  kind: experiment
+  title: "E-B1-03 label-noise sample: 200 pages x 5 datasets (seed 0), static viewer, overlays, boxes.csv and CSV forms"
+  experiments: [E-B1-03]
+  files: [experiments/E-B1-03/E-B1-03-sample.tar.zst]
+  notes: "Contains licensed page images (PMC OA, RVL-CDIP, M6Doc CC BY-NC-ND, DocLayNet): keep private. Unpack anywhere and open E-B1-03/index.html. DocBank pages are drawn from the token files (no images in scope). M6Doc pool 2,723 pages."
+
+- id: exp-E-B0-01
+  kind: experiment
+  title: "E-B0-01 classical page segmentation (XY-cut, RLSA, Docstrum, Voronoi, whitespace) on the 60 probe pages: JSON and PAGE XML per page, method and setting (raw, noframe), overlays"
+  experiments: [E-B0-01]
+  files: [experiments/E-B0-01/E-B0-01-outputs.tar.zst]
+  notes: "CPU only. Regenerated by experiments/E-B0-01/run.sh in about 15 minutes. Overlays show the probe pages (open licences, credits in probe/manifest.csv)."
+
+- id: exp-E-B0-02
+  kind: experiment
+  title: "E-B0-02 five classical methods on PRImA (478 pages): JSON and PAGE XML per page, method and setting, per-page scores"
+  experiments: [E-B0-02]
+  files: [experiments/E-B0-02/E-B0-02-outputs.tar.zst]
+  notes: "CPU only. Contains PRImA-derived PAGE XML: PRImA licence is personal research only, keep private. No page images."
+
+- id: exp-E-B0-03
+  kind: experiment
+  title: "E-B0-03 layout stage of Tesseract, OCRopus (ocropy), kraken legacy and Gamera on the 60 probe pages: JSON and PAGE XML per page, Tesseract TSV, ocropy pseg, overlays"
+  experiments: [E-B0-03]
+  files: [experiments/E-B0-03/E-B0-03-outputs.tar.zst]
+  notes: "CPU only, about 10 minutes of engine time; environments rebuilt by experiments/E-B0-03/setup.sh (Python 2.7 build for ocropy). Probe pages only (open licences)."
+
+- id: exp-E-B0-04
+  kind: experiment
+  title: "E-B0-04 PDF text layer (PyMuPDF, pdfplumber) vs image-based methods on the 26 born-digital probe pages: extracted words/lines/blocks/tables and comparisons"
+  experiments: [E-B0-04]
+  files: [experiments/E-B0-04/E-B0-04-outputs.tar.zst]
+  notes: "CPU only; probe pages are openly licensed. Re-uploaded under the same Drive id after rescoring with E-B0-02's final ignore rule (md5 423b5a7a...)."
+
+- id: exp-E-B6-01-probe
+  kind: experiment
+  title: "E-B6-01 close-out: PaddleOCR-VL, MinerU2.5, GLM-OCR and dots.ocr raw outputs on the 60 probe pages (layout boxes, order, PaddleOCR-VL JSON and Markdown)"
+  experiments: [E-B6-01]
+  files: [experiments/E-B6-01/E-B6-01-probe-outputs.tar.zst, experiments/E-B6-01/E-B6-01-probe-outputs.tar.zst.sha256]
+  notes: "About 2 GPU-h; regenerated by experiments/E-B6-01/run_probe.sh. Probe pages only (open licences). A .sha256 file sits next to it on Drive."
+
+- id: exp-E-B2-03
+  kind: experiment
+  title: "E-B2-01/E-B2-03 six detectors: predictions on the probe set, M6Doc test and D4LA test (COCO results, all scores), per-view score files, mapped and present GT views"
+  experiments: [E-B2-01, E-B2-03]
+  files: [experiments/E-B2-03/E-B2-03-outputs.tar.zst]
+  notes: "DocLayNet test predictions are not inside (they are in exp-shared-predictions, exp-E-B2-02-yolo-doclaynet and the E-B2-04 archives). GT views are derived from M6Doc (CC BY-NC-ND) and D4LA: keep private."
+
+- id: exp-E-B4-02
+  kind: experiment
+  title: "E-B4-02 LayoutReader on ReadingBank test: pointer and word-index predictions (official text+layout and hantian port), per-page scores, smoke checks"
+  experiments: [E-B4-02]
+  files: [experiments/E-B4-02/E-B4-02-outputs.tar.zst]
+  notes: "About 1.8 GPU-h. No ReadingBank text inside (indices and scores only)."
+
+- id: exp-E-B5-01
+  kind: experiment
+  title: "E-B5-01 Table Transformer on PubTables-1M test: raw detection and structure outputs for all 57,125 pages / 93,834 tables, COCO evals, GriTS subset scores, logs"
+  experiments: [E-B5-01, E-B5-02]
+  files: [experiments/E-B5-01/E-B5-01-outputs.tar.zst]
+  notes: "About 1.5 GPU-h. GriTS for all tables can be recomputed from these outputs on CPU (about 4.5 h)."
+
+- id: exp-E-B5-02
+  kind: experiment
+  title: "E-B5-02 TEDS vs GriTS per-table scores on 20,000 PubTables-1M test tables"
+  experiments: [E-B5-02]
+  files: [experiments/E-B5-02/E-B5-02-outputs.tar.zst]
+  notes: "CPU only."
+
+- id: exp-E-B8-03
+  kind: experiment
+  title: "E-B8-03 label-noise training (paused): best.pt of the clean, 10% and 20% runs, the 40% run's epoch-11 last.pt/best.pt, test predictions and scores, trainer logs, noisy label sets (COCO json and YOLO txt) for all four levels"
+  experiments: [E-B8-03]
+  files: [experiments/E-B8-03/E-B8-03-outputs.tar.zst]
+  notes: "About 6.1 GPU-h. Resume the 40% run with the steps in runs/20261217-experimenter-doclayout-yolo-noise-p40-doclaynet9pct/notes.md. Holds DocLayNet-derived labels."
+
+- id: exp-E-B3-04
+  kind: experiment
+  title: "E-B3-04 pixel vs object metrics: per-page region counts, DIVA line PAGE XML and cBAD score.py outputs, baseline-coverage JSON, logs"
+  experiments: [E-B3-04]
+  files: [experiments/E-B3-04/E-B3-04-outputs.tar.zst]
+  notes: "CPU only, rescoring of E-B7-04 and E-B3-07 predictions (those archives stay the source of the predictions). No DIVA GT copies inside."
+
+- id: exp-E-B8-02
+  kind: experiment
+  title: "E-B8-02 attribution maps on the 60 probe pages: EigenCAM (DocLayout-YOLO, RT-DETRv2) and RT-DETRv2 decoder sampling attention, float16 npz per page, with kept boxes and measures.csv"
+  experiments: [E-B8-02]
+  files: [experiments/E-B8-02/E-B8-02-outputs.tar.zst]
+  notes: "GPU about 5 minutes; regenerated by experiments/E-B8-02/run.sh. Maps of probe pages only (open licences)."
 
 # ------------------------------------------------------------------------------------------------ infrastructure
 - id: infra-leftovers-2026-12-16

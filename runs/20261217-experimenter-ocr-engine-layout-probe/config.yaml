@@ -1,0 +1,16 @@
+experiment: E-B0-03
+tier: T0
+machine: DGX, CPU only, 7 processes, one thread each
+pages: probe/ (60 pages, manifest sha256 f9631874f15845ae49d0ace61a8d7e3c632c7db4680f3a1cdc4e912fa65f6ed3)
+engines:
+  tesseract-psm1: {engine: tesseract 5.5.4 via tesserocr 2.13.0, psm: 1 (auto + OSD), lang: eng, model: tessdata_fast 87416418, layout: AnalyseLayout, also: Recognize + TSV}
+  tesseract-psm3: {engine: tesseract 5.5.4 via tesserocr 2.13.0, psm: 3 (auto), lang: eng, model: tessdata_fast 87416418, layout: AnalyseLayout, also: Recognize + TSV}
+  ocropy-default: {engine: ocropy fe78a04 on Python 2.7.18, steps: [ocropus-nlbin defaults, ocropus-gpageseg defaults]}
+  ocropy-nocheck: {engine: ocropy fe78a04 on Python 2.7.18, steps: [ocropus-nlbin defaults, ocropus-gpageseg -n --minscale 1 --maxlines 100000]}
+  kraken-legacy: {engine: kraken 7.3, steps: [binarization.nlbin defaults, pageseg.segment defaults]}
+  gamera-xycut: {engine: gamera 4.1.0, binarisation: to_onebit (otsu), call: projection_cutting(), args: defaults}
+  gamera-rlsa: {engine: gamera 4.1.0, binarisation: to_onebit (otsu), call: runlength_smearing(), args: defaults}
+  gamera-bbox: {engine: gamera 4.1.0, binarisation: to_onebit (otsu), call: bbox_merging(), args: defaults}
+  gamera-kise: {engine: gamera 4.1.0, binarisation: to_onebit (otsu), call: kise_block_extraction(), args: defaults, patch: float slice index fixed}
+postprocessing: {min_region_side_h: 0.5, h: E-B0-01 common.load_page (raw)}
+comparison: runs/20261217-experimenter-classical-segmentation-probe (per-page-raw.csv, per-page-noframe.csv)

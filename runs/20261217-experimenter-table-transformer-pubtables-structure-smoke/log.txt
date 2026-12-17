@@ -1,0 +1,136 @@
+GPU 3 before launch: 425 MiB used
+start 2026-12-17T11:56:50Z step=str n=200
+/home/ihebri/data/layout-kb/_envs/e-b2-04-doclayout-yolo/lib/python3.10/site-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/home/ihebri/data/layout-kb/_envs/e-b2-04-doclayout-yolo/lib/python3.10/site-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=ResNet18_Weights.IMAGENET1K_V1`. You can also use `weights=ResNet18_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+/home/ihebri/data/layout-kb/_src/table-transformer/src/main.py:194: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  loaded_state_dict = torch.load(args.model_load_path,
+{'lr': 5e-05, 'lr_backbone': 1e-05, 'batch_size': 2, 'weight_decay': 0.0001, 'epochs': 20, 'lr_drop': 1, 'lr_gamma': 0.9, 'clip_max_norm': 0.1, 'backbone': 'resnet18', 'num_classes': 6, 'dilation': False, 'position_embedding': 'sine', 'emphasized_weights': {}, 'enc_layers': 6, 'dec_layers': 6, 'dim_feedforward': 2048, 'hidden_dim': 256, 'dropout': 0.1, 'nheads': 8, 'num_queries': 125, 'pre_norm': True, 'masks': False, 'aux_loss': False, 'mask_loss_coef': 1, 'dice_loss_coef': 1, 'ce_loss_coef': 1, 'bbox_loss_coef': 5, 'giou_loss_coef': 2, 'eos_coef': 0.4, 'set_cost_class': 1, 'set_cost_bbox': 5, 'set_cost_giou': 2, 'device': 'cuda', 'seed': 42, 'start_epoch': 0, 'num_workers': 2, 'data_root_dir': '/home/ihebri/data/layout-kb/pubtables-1m/raw/PubTables-1M-Structure', 'config_file': 'structure_config.json', 'data_type': 'structure', 'model_load_path': '/home/ihebri/data/layout-kb/_weights/tatr/pubtables1m_structure_detr_r18.pth', 'load_weights_only': False, 'model_save_dir': None, 'metrics_save_filepath': '/home/ihebri/data/layout-kb/_preds/E-B5-01/20261217-experimenter-table-transformer-pubtables-structure-smoke/gpu-phase-placeholder-metrics.json', 'debug_save_dir': 'debug', 'table_words_dir': '/home/ihebri/data/layout-kb/pubtables-1m/raw/PubTables-1M-Structure/words', 'mode': 'eval', 'debug': False, 'checkpoint_freq': 1, 'train_max_size': None, 'val_max_size': None, 'test_max_size': 200, 'eval_pool_size': 2, 'eval_step': 2500, '__module__': 'main', '__dict__': <attribute '__dict__' of 'Args' objects>, '__weakref__': <attribute '__weakref__' of 'Args' objects>, '__doc__': None}
+----------------------------------------------------------------------------------------------------
+loading model
+loading model from checkpoint
+loading data
+creating index...
+index created!
+Test:  [ 0/50]  eta: 0:06:47  class_error: 0.00  loss: 0.1265 (0.1265)  loss_ce: 0.0005 (0.0005)  loss_bbox: 0.0249 (0.0249)  loss_giou: 0.1012 (0.1012)  loss_ce_unscaled: 0.0005 (0.0005)  class_error_unscaled: 0.0000 (0.0000)  loss_bbox_unscaled: 0.0050 (0.0050)  loss_giou_unscaled: 0.0506 (0.0506)  cardinality_error_unscaled: 0.0000 (0.0000)  time: 8.1470  data: 7.2577  max mem: 652
+Traceback (most recent call last):
+  File "/usr/lib/python3.10/multiprocessing/util.py", line 300, in _run_finalizers
+    finalizer()
+Traceback (most recent call last):
+  File "/usr/lib/python3.10/multiprocessing/util.py", line 224, in __call__
+    res = self._callback(*self._args, **self._kwargs)
+  File "/usr/lib/python3.10/multiprocessing/util.py", line 133, in _remove_temp_dir
+    rmtree(tempdir)
+  File "/usr/lib/python3.10/shutil.py", line 725, in rmtree
+    _rmtree_safe_fd(fd, path, onerror)
+  File "/usr/lib/python3.10/shutil.py", line 681, in _rmtree_safe_fd
+    onerror(os.unlink, fullname, sys.exc_info())
+  File "/usr/lib/python3.10/shutil.py", line 679, in _rmtree_safe_fd
+    os.unlink(entry.name, dir_fd=topfd)
+  File "/usr/lib/python3.10/multiprocessing/util.py", line 300, in _run_finalizers
+    finalizer()
+OSError: [Errno 16] Device or resource busy: '.nfs0000000015b3891400007e63'
+  File "/usr/lib/python3.10/multiprocessing/util.py", line 224, in __call__
+    res = self._callback(*self._args, **self._kwargs)
+  File "/usr/lib/python3.10/multiprocessing/util.py", line 133, in _remove_temp_dir
+    rmtree(tempdir)
+  File "/usr/lib/python3.10/shutil.py", line 725, in rmtree
+    _rmtree_safe_fd(fd, path, onerror)
+  File "/usr/lib/python3.10/shutil.py", line 681, in _rmtree_safe_fd
+    onerror(os.unlink, fullname, sys.exc_info())
+  File "/usr/lib/python3.10/shutil.py", line 679, in _rmtree_safe_fd
+    os.unlink(entry.name, dir_fd=topfd)
+OSError: [Errno 16] Device or resource busy: '.nfs0000000015b02b5a00007e64'
+Test:  [49/50]  eta: 0:00:00  class_error: 0.00  loss: 0.1334 (0.1546)  loss_ce: 0.0092 (0.0243)  loss_bbox: 0.0232 (0.0291)  loss_giou: 0.0799 (0.1012)  loss_ce_unscaled: 0.0092 (0.0243)  class_error_unscaled: 0.0000 (1.2779)  loss_bbox_unscaled: 0.0046 (0.0058)  loss_giou_unscaled: 0.0399 (0.0506)  cardinality_error_unscaled: 0.2500 (0.6250)  time: 0.3940  data: 0.0173  max mem: 901
+Test: Total time: 0:00:23 (0.4619 s / it)
+Averaged stats: class_error: 0.00  loss: 0.1334 (0.1546)  loss_ce: 0.0092 (0.0243)  loss_bbox: 0.0232 (0.0291)  loss_giou: 0.0799 (0.1012)  loss_ce_unscaled: 0.0092 (0.0243)  class_error_unscaled: 0.0000 (1.2779)  loss_bbox_unscaled: 0.0046 (0.0058)  loss_giou_unscaled: 0.0399 (0.0506)  cardinality_error_unscaled: 0.2500 (0.6250)
+Accumulating evaluation results...
+DONE (t=0.51s).
+IoU metric: bbox
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.911
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.976
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.950
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.663
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.910
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.916
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.451
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.873
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.940
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.667
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.939
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.939
+----------------------------------------------------------------------------------------------------
+Results on simple tables (200 total):
+      Accuracy_Con: nan
+         GriTS_Top: nan
+         GriTS_Con: nan
+         GriTS_Loc: nan
+--------------------------------------------------
+Results on complex tables (0 total):
+      Accuracy_Con: --
+         GriTS_Top: --
+         GriTS_Con: --
+         GriTS_Loc: --
+--------------------------------------------------
+Results on all tables (200 total):
+      Accuracy_Con: nan
+         GriTS_Top: nan
+         GriTS_Con: nan
+         GriTS_Loc: nan
+--------------------------------------------------
+Total time taken for 200 samples: 0:00:23.719544
+COCO metrics summary: AP50: 0.976, AP75: 0.950, AP: 0.911, AR: 0.940
+Traceback (most recent call last):
+  File "/usr/lib/python3.10/multiprocessing/util.py", line 300, in _run_finalizers
+    finalizer()
+  File "/usr/lib/python3.10/multiprocessing/util.py", line 224, in __call__
+    res = self._callback(*self._args, **self._kwargs)
+  File "/usr/lib/python3.10/multiprocessing/util.py", line 133, in _remove_temp_dir
+    rmtree(tempdir)
+  File "/usr/lib/python3.10/shutil.py", line 725, in rmtree
+    _rmtree_safe_fd(fd, path, onerror)
+  File "/usr/lib/python3.10/shutil.py", line 681, in _rmtree_safe_fd
+    onerror(os.unlink, fullname, sys.exc_info())
+  File "/usr/lib/python3.10/shutil.py", line 679, in _rmtree_safe_fd
+    os.unlink(entry.name, dir_fd=topfd)
+OSError: [Errno 16] Device or resource busy: '.nfs0000000015b3891600007e65'
+end GPU phase 2026-12-17T11:57:28Z wall_s=38
+start CPU GriTS phase 2026-12-17T11:57:28Z pool=8
+loaded 200 tables in 0 s
+scored 200/200  68 s  eta 0 s
+----------------------------------------------------------------------------------------------------
+Results on simple tables (88 total):
+      Accuracy_Con: 0.9773
+         GriTS_Top: 0.9989
+         GriTS_Con: 0.9991
+         GriTS_Loc: 0.9979
+--------------------------------------------------
+Results on complex tables (112 total):
+      Accuracy_Con: 0.7232
+         GriTS_Top: 0.9782
+         GriTS_Con: 0.9785
+         GriTS_Loc: 0.9699
+--------------------------------------------------
+Results on all tables (200 total):
+      Accuracy_Con: 0.8350
+         GriTS_Top: 0.9873
+         GriTS_Con: 0.9875
+         GriTS_Loc: 0.9822
+--------------------------------------------------
+Total GriTS scoring time for 200 samples: 68 s
+Traceback (most recent call last):
+  File "/usr/lib/python3.10/multiprocessing/util.py", line 300, in _run_finalizers
+    finalizer()
+  File "/usr/lib/python3.10/multiprocessing/util.py", line 224, in __call__
+    res = self._callback(*self._args, **self._kwargs)
+  File "/usr/lib/python3.10/multiprocessing/util.py", line 133, in _remove_temp_dir
+    rmtree(tempdir)
+  File "/usr/lib/python3.10/shutil.py", line 725, in rmtree
+    _rmtree_safe_fd(fd, path, onerror)
+  File "/usr/lib/python3.10/shutil.py", line 681, in _rmtree_safe_fd
+    onerror(os.unlink, fullname, sys.exc_info())
+  File "/usr/lib/python3.10/shutil.py", line 679, in _rmtree_safe_fd
+    os.unlink(entry.name, dir_fd=topfd)
+OSError: [Errno 16] Device or resource busy: '.nfs0000000015b3891600007e66'
+end CPU GriTS phase 2026-12-17T11:58:40Z wall_s=72

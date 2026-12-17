@@ -1,0 +1,127 @@
+GPU 3 before launch: 425 MiB used
+start 2026-12-17T12:40:02Z step=str n=all
+/home/ihebri/data/layout-kb/_envs/e-b2-04-doclayout-yolo/lib/python3.10/site-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/home/ihebri/data/layout-kb/_envs/e-b2-04-doclayout-yolo/lib/python3.10/site-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=ResNet18_Weights.IMAGENET1K_V1`. You can also use `weights=ResNet18_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+/home/ihebri/data/layout-kb/_src/table-transformer/src/main.py:194: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  loaded_state_dict = torch.load(args.model_load_path,
+{'lr': 5e-05, 'lr_backbone': 1e-05, 'batch_size': 2, 'weight_decay': 0.0001, 'epochs': 20, 'lr_drop': 1, 'lr_gamma': 0.9, 'clip_max_norm': 0.1, 'backbone': 'resnet18', 'num_classes': 6, 'dilation': False, 'position_embedding': 'sine', 'emphasized_weights': {}, 'enc_layers': 6, 'dec_layers': 6, 'dim_feedforward': 2048, 'hidden_dim': 256, 'dropout': 0.1, 'nheads': 8, 'num_queries': 125, 'pre_norm': True, 'masks': False, 'aux_loss': False, 'mask_loss_coef': 1, 'dice_loss_coef': 1, 'ce_loss_coef': 1, 'bbox_loss_coef': 5, 'giou_loss_coef': 2, 'eos_coef': 0.4, 'set_cost_class': 1, 'set_cost_bbox': 5, 'set_cost_giou': 2, 'device': 'cuda', 'seed': 42, 'start_epoch': 0, 'num_workers': 2, 'data_root_dir': '/home/ihebri/data/layout-kb/pubtables-1m/raw/PubTables-1M-Structure', 'config_file': 'structure_config.json', 'data_type': 'structure', 'model_load_path': '/home/ihebri/data/layout-kb/_weights/tatr/pubtables1m_structure_detr_r18.pth', 'load_weights_only': False, 'model_save_dir': None, 'metrics_save_filepath': '/home/ihebri/data/layout-kb/_preds/E-B5-01/20261217-experimenter-table-transformer-pubtables-structure/gpu-phase-placeholder-metrics.json', 'debug_save_dir': 'debug', 'table_words_dir': '/home/ihebri/data/layout-kb/pubtables-1m/raw/PubTables-1M-Structure/words', 'mode': 'eval', 'debug': False, 'checkpoint_freq': 1, 'train_max_size': None, 'val_max_size': None, 'test_max_size': None, 'eval_pool_size': 1, 'eval_step': 2500, '__module__': 'main', '__dict__': <attribute '__dict__' of 'Args' objects>, '__weakref__': <attribute '__weakref__' of 'Args' objects>, '__doc__': None}
+----------------------------------------------------------------------------------------------------
+loading model
+loading model from checkpoint
+loading data
+creating index...
+index created!
+Traceback (most recent call last):
+  File "/usr/lib/python3.10/multiprocessing/util.py", line 300, in _run_finalizers
+    finalizer()
+  File "/usr/lib/python3.10/multiprocessing/util.py", line 224, in __call__
+    res = self._callback(*self._args, **self._kwargs)
+  File "/usr/lib/python3.10/multiprocessing/util.py", line 133, in _remove_temp_dir
+    rmtree(tempdir)
+  File "/usr/lib/python3.10/shutil.py", line 725, in rmtree
+    _rmtree_safe_fd(fd, path, onerror)
+  File "/usr/lib/python3.10/shutil.py", line 681, in _rmtree_safe_fd
+    onerror(os.unlink, fullname, sys.exc_info())
+  File "/usr/lib/python3.10/shutil.py", line 679, in _rmtree_safe_fd
+    os.unlink(entry.name, dir_fd=topfd)
+OSError: [Errno 16] Device or resource busy: '.nfs0000000015b38a5200007e7c'
+Traceback (most recent call last):
+  File "/usr/lib/python3.10/multiprocessing/util.py", line 300, in _run_finalizers
+    finalizer()
+  File "/usr/lib/python3.10/multiprocessing/util.py", line 224, in __call__
+    res = self._callback(*self._args, **self._kwargs)
+  File "/usr/lib/python3.10/multiprocessing/util.py", line 133, in _remove_temp_dir
+    rmtree(tempdir)
+  File "/usr/lib/python3.10/shutil.py", line 725, in rmtree
+    _rmtree_safe_fd(fd, path, onerror)
+  File "/usr/lib/python3.10/shutil.py", line 681, in _rmtree_safe_fd
+    onerror(os.unlink, fullname, sys.exc_info())
+  File "/usr/lib/python3.10/shutil.py", line 679, in _rmtree_safe_fd
+    os.unlink(entry.name, dir_fd=topfd)
+OSError: [Errno 16] Device or resource busy: '.nfs0000000015b38a5000007e7d'
+Test:  [    0/23459]  eta: 8 days, 19:35:59  class_error: 0.00  loss: 0.1311 (0.1311)  loss_ce: 0.0353 (0.0353)  loss_bbox: 0.0212 (0.0212)  loss_giou: 0.0747 (0.0747)  loss_ce_unscaled: 0.0353 (0.0353)  class_error_unscaled: 0.0000 (0.0000)  loss_bbox_unscaled: 0.0042 (0.0042)  loss_giou_unscaled: 0.0373 (0.0373)  cardinality_error_unscaled: 1.0000 (1.0000)  time: 32.4719  data: 31.8622  max mem: 598
+Test:  [ 2500/23459]  eta: 0:57:42  class_error: 1.54  loss: 0.1266 (0.1846)  loss_ce: 0.0145 (0.0346)  loss_bbox: 0.0247 (0.0307)  loss_giou: 0.0951 (0.1192)  loss_ce_unscaled: 0.0145 (0.0346)  class_error_unscaled: 1.1236 (1.3396)  loss_bbox_unscaled: 0.0049 (0.0061)  loss_giou_unscaled: 0.0475 (0.0596)  cardinality_error_unscaled: 0.2500 (0.9698)  time: 2.0871  data: 0.0176  max mem: 901
+Test:  [ 5000/23459]  eta: 0:48:10  class_error: 0.00  loss: 0.1199 (0.1587)  loss_ce: 0.0052 (0.0283)  loss_bbox: 0.0201 (0.0277)  loss_giou: 0.0876 (0.1027)  loss_ce_unscaled: 0.0052 (0.0283)  class_error_unscaled: 0.0000 (1.0985)  loss_bbox_unscaled: 0.0040 (0.0055)  loss_giou_unscaled: 0.0438 (0.0513)  cardinality_error_unscaled: 0.0000 (0.8019)  time: 2.4649  data: 0.0155  max mem: 901
+Test:  [ 7500/23459]  eta: 0:40:23  class_error: 3.12  loss: 0.1110 (0.1531)  loss_ce: 0.0146 (0.0272)  loss_bbox: 0.0208 (0.0275)  loss_giou: 0.0760 (0.0985)  loss_ce_unscaled: 0.0146 (0.0272)  class_error_unscaled: 0.0000 (1.0645)  loss_bbox_unscaled: 0.0042 (0.0055)  loss_giou_unscaled: 0.0380 (0.0492)  cardinality_error_unscaled: 0.2500 (0.7539)  time: 2.0422  data: 0.0147  max mem: 901
+Test:  [10000/23459]  eta: 0:33:39  class_error: 0.00  loss: 0.1098 (0.1530)  loss_ce: 0.0064 (0.0279)  loss_bbox: 0.0235 (0.0273)  loss_giou: 0.0827 (0.0978)  loss_ce_unscaled: 0.0064 (0.0279)  class_error_unscaled: 0.0000 (1.1124)  loss_bbox_unscaled: 0.0047 (0.0055)  loss_giou_unscaled: 0.0413 (0.0489)  cardinality_error_unscaled: 0.2500 (0.7692)  time: 1.8943  data: 0.0149  max mem: 901
+Test:  [12500/23459]  eta: 0:27:03  class_error: 1.41  loss: 0.1322 (0.1543)  loss_ce: 0.0175 (0.0288)  loss_bbox: 0.0251 (0.0276)  loss_giou: 0.0859 (0.0978)  loss_ce_unscaled: 0.0175 (0.0288)  class_error_unscaled: 1.1765 (1.1875)  loss_bbox_unscaled: 0.0050 (0.0055)  loss_giou_unscaled: 0.0430 (0.0489)  cardinality_error_unscaled: 0.5000 (0.7871)  time: 1.6412  data: 0.0170  max mem: 901
+Test:  [15000/23459]  eta: 0:20:45  class_error: 1.27  loss: 0.1374 (0.1550)  loss_ce: 0.0236 (0.0292)  loss_bbox: 0.0231 (0.0278)  loss_giou: 0.0936 (0.0980)  loss_ce_unscaled: 0.0236 (0.0292)  class_error_unscaled: 0.6849 (1.2282)  loss_bbox_unscaled: 0.0046 (0.0056)  loss_giou_unscaled: 0.0468 (0.0490)  cardinality_error_unscaled: 0.5000 (0.7896)  time: 1.7586  data: 0.0161  max mem: 901
+Test:  [17500/23459]  eta: 0:14:34  class_error: 10.28  loss: 0.1539 (0.1565)  loss_ce: 0.0179 (0.0298)  loss_bbox: 0.0260 (0.0280)  loss_giou: 0.0963 (0.0987)  loss_ce_unscaled: 0.0179 (0.0298)  class_error_unscaled: 0.0000 (1.2660)  loss_bbox_unscaled: 0.0052 (0.0056)  loss_giou_unscaled: 0.0482 (0.0494)  cardinality_error_unscaled: 0.2500 (0.8017)  time: 1.9545  data: 0.0177  max mem: 901
+Test:  [20000/23459]  eta: 0:08:30  class_error: 0.00  loss: 0.1501 (0.1590)  loss_ce: 0.0514 (0.0307)  loss_bbox: 0.0256 (0.0284)  loss_giou: 0.0986 (0.1000)  loss_ce_unscaled: 0.0514 (0.0307)  class_error_unscaled: 1.2500 (1.3046)  loss_bbox_unscaled: 0.0051 (0.0057)  loss_giou_unscaled: 0.0493 (0.0500)  cardinality_error_unscaled: 0.5000 (0.8267)  time: 2.4332  data: 0.0171  max mem: 901
+Test:  [22500/23459]  eta: 0:02:21  class_error: 2.26  loss: 0.1543 (0.1609)  loss_ce: 0.0310 (0.0313)  loss_bbox: 0.0275 (0.0287)  loss_giou: 0.1040 (0.1009)  loss_ce_unscaled: 0.0310 (0.0313)  class_error_unscaled: 0.7812 (1.3467)  loss_bbox_unscaled: 0.0055 (0.0057)  loss_giou_unscaled: 0.0520 (0.0505)  cardinality_error_unscaled: 0.5000 (0.8427)  time: 2.2162  data: 0.0170  max mem: 901
+Test:  [23458/23459]  eta: 0:00:00  class_error: 0.00  loss: 0.1872 (0.1616)  loss_ce: 0.0126 (0.0315)  loss_bbox: 0.0368 (0.0288)  loss_giou: 0.1344 (0.1013)  loss_ce_unscaled: 0.0126 (0.0315)  class_error_unscaled: 0.0000 (1.3592)  loss_bbox_unscaled: 0.0074 (0.0058)  loss_giou_unscaled: 0.0672 (0.0506)  cardinality_error_unscaled: 0.5000 (0.8496)  time: 0.7887  data: 0.0141  max mem: 901
+Test: Total time: 0:57:51 (0.1480 s / it)
+Averaged stats: class_error: 0.00  loss: 0.1872 (0.1616)  loss_ce: 0.0126 (0.0315)  loss_bbox: 0.0368 (0.0288)  loss_giou: 0.1344 (0.1013)  loss_ce_unscaled: 0.0126 (0.0315)  class_error_unscaled: 0.0000 (1.3592)  loss_bbox_unscaled: 0.0074 (0.0058)  loss_giou_unscaled: 0.0672 (0.0506)  cardinality_error_unscaled: 0.5000 (0.8496)
+Accumulating evaluation results...
+DONE (t=216.69s).
+IoU metric: bbox
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.902
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.970
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.941
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.709
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.875
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.907
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.443
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.856
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.935
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.768
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.910
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.941
+----------------------------------------------------------------------------------------------------
+Results on simple tables (93834 total):
+      Accuracy_Con: nan
+         GriTS_Top: nan
+         GriTS_Con: nan
+         GriTS_Loc: nan
+--------------------------------------------------
+Results on complex tables (0 total):
+      Accuracy_Con: --
+         GriTS_Top: --
+         GriTS_Con: --
+         GriTS_Loc: --
+--------------------------------------------------
+Results on all tables (93834 total):
+      Accuracy_Con: nan
+         GriTS_Top: nan
+         GriTS_Con: nan
+         GriTS_Loc: nan
+--------------------------------------------------
+Total time taken for 93834 samples: 1:02:09.671868
+COCO metrics summary: AP50: 0.970, AP75: 0.941, AP: 0.902, AR: 0.935
+end GPU phase 2026-12-17T13:46:49Z wall_s=4007
+start CPU GriTS phase 2026-12-17T13:46:49Z pool=8
+loaded 93834 tables in 61 s
+random subset: 20000 tables (random.Random(0).sample over tables sorted by id)
+scored 2000/20000  352 s  eta 3171 s
+scored 4000/20000  714 s  eta 2854 s
+scored 6000/20000  1053 s  eta 2458 s
+scored 8000/20000  1386 s  eta 2079 s
+scored 10000/20000  1721 s  eta 1721 s
+scored 12000/20000  2040 s  eta 1360 s
+scored 14000/20000  2353 s  eta 1009 s
+scored 16000/20000  2665 s  eta 666 s
+scored 18000/20000  3010 s  eta 334 s
+scored 20000/20000  3352 s  eta 0 s
+----------------------------------------------------------------------------------------------------
+Results on simple tables (9480 total):
+      Accuracy_Con: 0.9535
+         GriTS_Top: 0.9949
+         GriTS_Con: 0.9939
+         GriTS_Loc: 0.9922
+--------------------------------------------------
+Results on complex tables (10520 total):
+      Accuracy_Con: 0.7163
+         GriTS_Top: 0.9765
+         GriTS_Con: 0.9778
+         GriTS_Loc: 0.9675
+--------------------------------------------------
+Results on all tables (20000 total):
+      Accuracy_Con: 0.8287
+         GriTS_Top: 0.9853
+         GriTS_Con: 0.9854
+         GriTS_Loc: 0.9792
+--------------------------------------------------
+Total GriTS scoring time for 20000 samples: 3354 s
+end CPU GriTS phase 2026-12-17T14:43:53Z wall_s=3424

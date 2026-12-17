@@ -109,7 +109,10 @@ for m in $METHODS; do
 done
 
 # ---------------------------------------------------------------- data
-bash "$KB_ROOT/experiments/shared/get_doclaynet.sh" || die "DocLayNet download"
+# SKIP_DATA=1: envs and weights only (E-B2-01/E-B2-03 reuse these envs on other data).
+if [[ "${SKIP_DATA:-0}" != 1 ]]; then
+  bash "$KB_ROOT/experiments/shared/get_doclaynet.sh" || die "DocLayNet download"
+fi
 
 # ---------------------------------------------------------------- import check (CPU, no GPU needed)
 for m in $METHODS; do

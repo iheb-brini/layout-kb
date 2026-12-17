@@ -1,0 +1,9 @@
+# What was run (2026-12-17), step by step; run.sh does the same in one go:  JOBS=7 bash experiments/E-B0-02/run.sh
+python3 experiments/E-B0-02/to_png.py "$DATA_ROOT/prima/PRImA Layout Analysis Dataset/Images" --jobs 8
+cd experiments/E-B0-02
+python3 run_methods.py "$PRIMA/Images" "$W/raw" --glob '*.png' --jobs 7 --timeout 900
+python3 run_methods.py "$PRIMA/Images" "$W/noframe" --glob '*.png' --jobs 7 --timeout 900 --drop-frames
+python3 test_score.py
+python3 score_prima.py "$PRIMA" "$W" "$W/per-page.csv" --jobs 8 --gt-stats "$W/gt-stats.json"
+# gt-ink-coverage.json (sensitivity check): share of each page's Sauvola ink inside any ground-truth region, computed inline
+python3 summarize.py "$W" runs/20261217-experimenter-classical-segmentation-prima

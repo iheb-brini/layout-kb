@@ -282,6 +282,26 @@ entries:
   files: [datasets/arabic-lines/arabic-lines-rasm-vml-moc.tar.zst]
   notes: "arabic-lines/_raw/{rasm,vml-moc} and the prepared arabic-lines/{rasm,vml-moc}. BADAM, Muharaf and AraMS are separate entries."
 
+- id: ds-agapet
+  kind: dataset
+  title: "Agapet Christian Arabic HTR training data: SA-418, Sin423, BnF Arabe 76 (Transkribus PAGE, 592 pages), as published"
+  blocks: [B3]
+  experiments: [E-B3-06]
+  files: ["datasets/Agapet/SA-418 (13th cent).zip", "datasets/Agapet/Sin423 (17th cent).zip", "datasets/Agapet/BnF Arabe 76 pp 68-78.zip"]
+  licence: "CC-BY-4.0"
+  source: https://zenodo.org/records/15473122
+  notes: "Uploaded by the owner 2026-12-17; md5 of all three zips = Zenodo checksums. get_data.sh expects them as arabic-lines/_raw/agapet/zips/{SA-418,Sin423,BnF_Arabe_76}.zip."
+
+- id: ds-transcriboquest-2025
+  kind: dataset
+  title: "TranscriboQuest 2025 Arabic segmentation data: ten ALTO zips (45 folios), metadata CSV, documentation"
+  blocks: [B3]
+  experiments: [E-B3-06]
+  files: ["datasets/TranscriboQuest2025/berlin_glaser129_alto.zip", "datasets/TranscriboQuest2025/berlin_msoroct2546_alto.zip", "datasets/TranscriboQuest2025/bnf_arabe1031_alto.zip", "datasets/TranscriboQuest2025/bnf_arabe1666_alto.zip", "datasets/TranscriboQuest2025/bnf_arabe3318_alto.zip", "datasets/TranscriboQuest2025/bnf_arabe3431_alto.zip", "datasets/TranscriboQuest2025/gotha_msorienta109_alto.zip", "datasets/TranscriboQuest2025/gotha_msorienta2169_alto.zip", "datasets/TranscriboQuest2025/gotha_msorient_a26_alto.zip", "datasets/TranscriboQuest2025/Istanbul_alto.zip", "datasets/TranscriboQuest2025/TranscriboQuest_2025_Arabic_metadata.csv", "datasets/TranscriboQuest2025/Transcriboquest-Arabic-documentation.pdf"]
+  licence: "CC-BY-SA-4.0"
+  source: https://zenodo.org/records/17107061
+  notes: "Uploaded by the owner 2026-12-17; md5 of the ten zips and the CSV = Zenodo checksums. get_data.sh expects them in arabic-lines/_raw/tq2025/zips/."
+
 # ------------------------------------------------------------------------------------------------ models (released)
 - id: m-doclayout-yolo-doclaynet
   kind: model
@@ -526,6 +546,14 @@ entries:
   experiments: [E-B3-06]
   files: [experiments/E-B3-06/E-B3-06-outputs.tar.zst, experiments/E-B3-06/E-B3-06-outputs.tar.zst.sha256]
   format: tar.zst
+
+- id: exp-E-B3-06-outputs-2026-12-17
+  kind: experiment
+  title: "E-B3-06 extension (Agapet, TranscriboQuest 2025): predictions of 6 methods, logs, prepared datasets, kraken training lists"
+  experiments: [E-B3-06]
+  files: [experiments/E-B3-06/E-B3-06-outputs-2026-12-17.tar.zst, experiments/E-B3-06/E-B3-06-outputs-2026-12-17.tar.zst.sha256]
+  format: tar.zst
+  notes: "Unpacks _preds/E-B3-06, _logs/E-B3-06-missing, arabic-lines/{agapet,tq2025} and _weights/kraken-7.2-blla-lists under DATA_ROOT. The prepared image folders are symlinks into arabic-lines/_raw: restore ds-agapet / ds-transcriboquest-2025 and run get_data.sh to re-extract them."
 
 - id: exp-E-B3-07-part1
   kind: experiment

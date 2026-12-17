@@ -1,0 +1,38 @@
+60 images, 11 categories -> /home/ihebri/data/layout-kb/E-B2-03/probe_dln.json
+[probe/doclayout-yolo] 2026-12-17T11:04:38+01:00 start on GPU 2
+[probe/aryn-deformable-detr] 2026-12-17T11:04:39+01:00 start on GPU 3
+run: {'images': 60, 'wall_s': 31.4, 'infer_s': 29.3, 's_per_image': 0.4883, 's_per_image_basis': 'infer', 'peak_mem_mb': 25131, 'idle_mem_mb': 425, 'peak_above_idle_mb': 24706, 'gpu': 3, 'note': 'wall time includes model load; memory is whole-GPU nvidia-smi sampled every 1 s'}
+[probe/docling-heron] 2026-12-17T11:05:10+01:00 start on GPU 3
+run: {'images': 60, 'wall_s': 34.7, 'infer_s': 33.5, 's_per_image': 0.5583, 's_per_image_basis': 'infer', 'peak_mem_mb': 3239, 'idle_mem_mb': 425, 'peak_above_idle_mb': 2814, 'gpu': 2, 'note': 'wall time includes model load; memory is whole-GPU nvidia-smi sampled every 1 s'}
+[probe/yolo-doclaynet] 2026-12-17T11:05:14+01:00 start on GPU 2
+run: {'images': 60, 'wall_s': 14.8, 'infer_s': 13.5, 's_per_image': 0.225, 's_per_image_basis': 'infer', 'peak_mem_mb': 4035, 'idle_mem_mb': 425, 'peak_above_idle_mb': 3610, 'gpu': 2, 'note': 'wall time includes model load; memory is whole-GPU nvidia-smi sampled every 1 s'}
+[probe/ours-doclayout-yolo-15ep] 2026-12-17T11:05:29+01:00 start on GPU 2
+run: {'images': 60, 'wall_s': 19.0, 'infer_s': 17.7, 's_per_image': 0.295, 's_per_image_basis': 'infer', 'peak_mem_mb': 2979, 'idle_mem_mb': 425, 'peak_above_idle_mb': 2554, 'gpu': 3, 'note': 'wall time includes model load; memory is whole-GPU nvidia-smi sampled every 1 s'}
+[probe/ours-rtdetrv2-r50-12ep] 2026-12-17T11:05:30+01:00 start on GPU 3
+run: {'images': 60, 'wall_s': 49.1, 'infer_s': 18.0, 's_per_image': 0.3, 's_per_image_basis': 'infer', 'peak_mem_mb': 1343, 'idle_mem_mb': 425, 'peak_above_idle_mb': 918, 'gpu': 2, 'note': 'wall time includes model load; memory is whole-GPU nvidia-smi sampled every 1 s'}
+run: {'images': 60, 'wall_s': 63.4, 'infer_s': 8.0, 's_per_image': 0.1333, 's_per_image_basis': 'infer', 'peak_mem_mb': 7293, 'idle_mem_mb': 425, 'peak_above_idle_mb': 6868, 'gpu': 3, 'note': 'wall time includes model load; memory is whole-GPU nvidia-smi sampled every 1 s'}
+Probe set, 60 pages, boxes counted at score >= 0.3. Time is wall time incl. model load.
+
+| method | s/page | peak GPU MB | median boxes | pages with 0 boxes | drawing | form | handwriting | paper | print | report |
+|---|---|---|---|---|---|---|---|---|---|---|
+| doclayout-yolo | 0.558 | 2814 | 4 | 2 | 2 | 5 | 1 | 14 | 4 | 9 |
+| yolo-doclaynet | 0.225 | 3610 | 4 | 2 | 2 | 4 | 1 | 13 | 4 | 8 |
+| aryn-deformable-detr | 0.488 | 24706 | 4 | 0 | 2 | 4 | 1 | 14 | 2 | 10 |
+| docling-heron | 0.295 | 2554 | 28 | 0 | 28 | 74 | 8 | 19 | 46 | 28 |
+| ours-doclayout-yolo-15ep | 0.300 | 918 | 3 | 2 | 2 | 2 | 1 | 14 | 2 | 11 |
+| ours-rtdetrv2-r50-12ep | 0.133 | 6868 | 13 | 0 | 6 | 14 | 4 | 16 | 21 | 22 |
+
+(per-type columns: median boxes per page)
+
+Class shares of all kept boxes:
+
+| method | Caption | Footnote | Formula | List-item | Page-footer | Page-header | Picture | Section-header | Table | Text | Title |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| doclayout-yolo | 0.04 | 0.01 | 0.01 | 0.04 | 0.05 | 0.05 | 0.12 | 0.11 | 0.04 | 0.51 | 0.02 |
+| yolo-doclaynet | 0.02 | 0.01 | 0.02 | 0.00 | 0.06 | 0.05 | 0.14 | 0.09 | 0.06 | 0.52 | 0.02 |
+| aryn-deformable-detr | 0.05 | 0.01 | 0.01 | 0.01 | 0.08 | 0.05 | 0.17 | 0.13 | 0.05 | 0.41 | 0.03 |
+| docling-heron | 0.02 | 0.01 | 0.00 | 0.08 | 0.03 | 0.04 | 0.11 | 0.14 | 0.01 | 0.55 | 0.01 |
+| ours-doclayout-yolo-15ep | 0.05 | 0.01 | 0.03 | 0.03 | 0.06 | 0.05 | 0.19 | 0.11 | 0.05 | 0.43 | 0.00 |
+| ours-rtdetrv2-r50-12ep | 0.05 | 0.01 | 0.01 | 0.07 | 0.04 | 0.04 | 0.14 | 0.15 | 0.04 | 0.43 | 0.04 |
+
+E-B2-01 done: /home/ihebri/Projects/post-icdar/layout-kb/runs/20261217-experimenter-detectors-probe

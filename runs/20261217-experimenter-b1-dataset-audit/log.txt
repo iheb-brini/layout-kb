@@ -1,0 +1,77 @@
+# E-B1-01 log, 2026-12-17 (DGX, CPU only). Steps were run one by one (same commands as run.sh).
+## setup-publaynet.log
+[setup E-B1-01] 17:14:20 get https://huggingface.co/datasets/creative-graphic-design/PubLayNet/resolve/4bfc1ae32abdad8953c0b81e5cdf236f1745de50/data/validation-00000-of-00008.parquet
+[setup E-B1-01] 17:14:32 sha256 ok validation-00000-of-00008.parquet
+[setup E-B1-01] 17:14:32 get https://huggingface.co/datasets/creative-graphic-design/PubLayNet/resolve/4bfc1ae32abdad8953c0b81e5cdf236f1745de50/data/validation-00001-of-00008.parquet
+[setup E-B1-01] 17:14:48 sha256 ok validation-00001-of-00008.parquet
+[setup E-B1-01] 17:14:48 get https://huggingface.co/datasets/creative-graphic-design/PubLayNet/resolve/4bfc1ae32abdad8953c0b81e5cdf236f1745de50/data/validation-00002-of-00008.parquet
+[setup E-B1-01] 17:15:03 sha256 ok validation-00002-of-00008.parquet
+[setup E-B1-01] 17:15:03 get https://huggingface.co/datasets/creative-graphic-design/PubLayNet/resolve/4bfc1ae32abdad8953c0b81e5cdf236f1745de50/data/validation-00003-of-00008.parquet
+[setup E-B1-01] 17:15:17 sha256 ok validation-00003-of-00008.parquet
+[setup E-B1-01] 17:15:17 get https://huggingface.co/datasets/creative-graphic-design/PubLayNet/resolve/4bfc1ae32abdad8953c0b81e5cdf236f1745de50/data/validation-00004-of-00008.parquet
+[setup E-B1-01] 17:15:33 sha256 ok validation-00004-of-00008.parquet
+[setup E-B1-01] 17:15:33 get https://huggingface.co/datasets/creative-graphic-design/PubLayNet/resolve/4bfc1ae32abdad8953c0b81e5cdf236f1745de50/data/validation-00005-of-00008.parquet
+[setup E-B1-01] 17:15:50 sha256 ok validation-00005-of-00008.parquet
+[setup E-B1-01] 17:15:50 get https://huggingface.co/datasets/creative-graphic-design/PubLayNet/resolve/4bfc1ae32abdad8953c0b81e5cdf236f1745de50/data/validation-00006-of-00008.parquet
+[setup E-B1-01] 17:16:07 sha256 ok validation-00006-of-00008.parquet
+[setup E-B1-01] 17:16:07 get https://huggingface.co/datasets/creative-graphic-design/PubLayNet/resolve/4bfc1ae32abdad8953c0b81e5cdf236f1745de50/data/validation-00007-of-00008.parquet
+[setup E-B1-01] 17:16:24 sha256 ok validation-00007-of-00008.parquet
+[setup E-B1-01] 17:16:24 done (publaynet)
+## setup-docbank.log
+[setup E-B1-01] 17:14:20 get https://huggingface.co/datasets/liminghao1630/DocBank/resolve/783cc7351436c27c64e4f2910c667d50d8e53070/MSCOCO_Format_Annotation.zip
+[setup E-B1-01] 17:14:30 sha256 ok MSCOCO_Format_Annotation.zip
+[setup E-B1-01] 17:14:30 get https://huggingface.co/datasets/liminghao1630/DocBank/resolve/783cc7351436c27c64e4f2910c667d50d8e53070/DocBank_500K_txt.zip
+[setup E-B1-01] 17:15:42 sha256 ok DocBank_500K_txt.zip
+[setup E-B1-01] 17:15:42 done (docbank)
+## extract-1.log
+[extract] doclaynet: 4999 pages, 66531 boxes, 11 classes (105s) -> /home/ihebri/data/layout-kb/_work/E-B1-01/pages/doclaynet.json
+[extract] m6doc: 2724 pages, 70866 boxes, 75 classes (105s) -> /home/ihebri/data/layout-kb/_work/E-B1-01/pages/m6doc.json
+[extract] d4la: 2224 pages, 29524 boxes, 27 classes (75s) -> /home/ihebri/data/layout-kb/_work/E-B1-01/pages/d4la.json
+37ccce8c7951dcfd9c7c832bbff5aee71cb59c032ed7021e125e6188e6ac4fe1
+10
+
+[exited with code 0]
+## extract-2.log
+[extract] docbank: 50000 pages, 673303 boxes, 13 classes (31s) -> /home/ihebri/data/layout-kb/_work/E-B1-01/pages/docbank.json
+[extract] publaynet: 11245 pages, 120761 boxes, 5 classes (5s) -> /home/ihebri/data/layout-kb/_work/E-B1-01/pages/publaynet.json
+## audit-1.log
+[audit] doclaynet: 4999 pages, 66531 boxes, empty 5, degenerate 0, out-of-page 18, dup pairs 0, conflict pairs 0
+[audit] m6doc: 2724 pages, 70866 boxes, empty 0, degenerate 0, out-of-page 0, dup pairs 2, conflict pairs 89
+[audit] d4la: 2224 pages, 29524 boxes, empty 0, degenerate 0, out-of-page 0, dup pairs 0, conflict pairs 0
+[audit] docbank: 50000 pages, 673303 boxes, empty 18, degenerate 2686, out-of-page 0, dup pairs 0, conflict pairs 457
+## audit-2.log
+[audit] publaynet: 11245 pages, 120761 boxes, empty 0, degenerate 26, out-of-page 0, dup pairs 0, conflict pairs 0
+## leakage.log (second run; the first stopped on the encrypted M6Doc.zip)
+[leakage] DocBank {'test_pages': 50000, 'test_docs': 41274, 'train': {'pages': 400000, 'docs': 146168, 'same_file_name': 0, 'shared_docs': 35773, 'test_pages_in_shared_docs': 43994, 'examples': ['1401.0016.gz_PRB_SM', '1401.0023.gz_abramson2013-emulateapj-12-30', '1401.0087.gz_Euco2_part2', '1401.0091.gz_Mooney_-_Tau_Regular_Factorization_RMJM', '1401.0105.gz_cohesive']}, 'valid': {'pages': 50000,
+[leakage] DocLayNet done
+[leakage] M6Doc not checked: M6Doc/annotations/instances_test2017.json in datasets/M6Doc/M6Doc.zip is encrypted (zip password needed)
+[leakage] D4LA done
+## report.py -> table.md, metrics.json
+## uploads (grep Copied/exit from the rclone logs)
+2026/12/17 18:57:47 INFO  : E-B1-03-sample.tar.zst: Copied (new)
+exit 0
+2026/12/17 18:58:00 INFO  : E-B1-01-outputs.tar.zst: Copied (new)
+exit 0
+2026/12/17 18:54:34 INFO  : DocBank_500K_txt.zip: Copied (new)
+2026/12/17 18:55:02 INFO  : MSCOCO_Format_Annotation.zip: Copied (new)
+exit 0
+2026/12/17 18:34:49 INFO  : validation-00006-of-00008.parquet: Copied (new)
+2026/12/17 18:35:42 INFO  : validation-00007-of-00008.parquet: Copied (new)
+exit 0
+2026/12/17 17:22:59 INFO  : validation-00002-of-00008.parquet: Copied (new)
+2026/12/17 17:23:01 INFO  : validation-00003-of-00008.parquet: Copied (new)
+exit 143
+2026/12/17 17:53:17 INFO  : D4LA.zip: Multi-thread Copied (new)
+2026/12/17 18:05:32 INFO  : M6Doc_test.zip: Multi-thread Copied (new)
+2026/12/17 18:08:49 INFO  : validation-00000-of-00008.parquet: Copied (new)
+2026/12/17 18:09:45 INFO  : validation-00001-of-00008.parquet: Copied (new)
+2026/12/17 18:10:39 INFO  : validation-00004-of-00008.parquet: Copied (new)
+2026/12/17 18:11:36 INFO  : validation-00005-of-00008.parquet: Copied (new)
+## E-B1-03 sample
+[sample] publaynet: 200 pages, 2260 boxes, image/json size mismatches 0
+[sample] doclaynet: 200 pages, 2620 boxes, image/json size mismatches 0
+[sample] docbank: 200 pages, 2825 boxes, image/json size mismatches 0
+[sample] m6doc: 1 json page(s) without an image in M6Doc_test.zip left out: ['0202_0000_0016.jpg']
+[sample] d4la: 200 pages, 2721 boxes, image/json size mismatches 0
+[sample] m6doc: 1 json page(s) without an image in M6Doc_test.zip left out: ['0202_0000_0016.jpg']
+[sample] m6doc: 200 pages, 5125 boxes, image/json size mismatches 0

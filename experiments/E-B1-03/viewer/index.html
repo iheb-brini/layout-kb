@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>E-B1-03 label-noise audit</title>
+<link rel="stylesheet" href="viewer.css">
+</head>
+<body>
+<header>
+  <strong>E-B1-03 label-noise audit</strong>
+  <select id="ds" aria-label="Dataset"></select>
+  <button id="prev" title="Previous page (left arrow)">&larr;</button>
+  <span id="pos"></span>
+  <button id="next" title="Next page (right arrow)">&rarr;</button>
+  <label><input type="checkbox" id="reviewed"> Page reviewed</label>
+  <label><input type="checkbox" id="labels" checked> Labels</label>
+  <label>Fill <input type="range" id="fill" min="0" max="60" value="12"></label>
+  <span class="spacer"></span>
+  <span id="progress"></span>
+  <button id="export">Export CSV</button>
+  <label class="btn">Import CSV<input type="file" id="import" accept=".csv" hidden></label>
+</header>
+<main>
+  <section id="stage"><div id="wrap"><img id="page" alt=""><svg id="ov"></svg></div></section>
+  <aside>
+    <div id="meta"></div>
+    <div id="note-synth" hidden>DocBank: no page image in scope. The page is drawn from the token file (text at token boxes, grey = graphics). Judge class and extent.</div>
+    <h3>Selected box</h3>
+    <div id="sel">Click a box.</div>
+    <div id="form">
+      <label>Issue <select id="itype"></select></label>
+      <label>Correct class <select id="cclass"><option value=""></option></select></label>
+      <label>Note <input id="inote" type="text"></label>
+      <button id="add">Add issue</button>
+      <button id="missing">Missing box (no box)</button>
+    </div>
+    <h3>Issues on this page</h3>
+    <ol id="issues"></ol>
+    <h3>Classes</h3>
+    <div id="legend"></div>
+  </aside>
+</main>
+<script src="data/publaynet.js"></script>
+<script src="data/docbank.js"></script>
+<script src="data/doclaynet.js"></script>
+<script src="data/m6doc.js"></script>
+<script src="data/d4la.js"></script>
+<script src="viewer.js"></script>
+</body>
+</html>

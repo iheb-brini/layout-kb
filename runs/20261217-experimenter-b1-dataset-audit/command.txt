@@ -1,0 +1,11 @@
+# E-B1-01, run on the DGX 2026-12-17 (CPU and network only). Equivalent to:
+export DATA_ROOT=/home/ihebri/data/layout-kb KB_ROOT=/home/ihebri/Projects/post-icdar/layout-kb
+bash experiments/E-B1-01/setup.sh      # ONLY=env, then ONLY=publaynet and ONLY=docbank in parallel
+bash experiments/E-B1-01/run.sh        # extract.py -> audit.py -> leakage.py -> report.py
+# Steps as actually run (from $DATA_ROOT/_tmp):
+#   $PY -I experiments/E-B1-01/extract.py --work $DATA_ROOT/_work/E-B1-01 --data-root $DATA_ROOT doclaynet m6doc d4la
+#   $PY -I experiments/E-B1-01/extract.py --work $DATA_ROOT/_work/E-B1-01 --data-root $DATA_ROOT docbank publaynet
+#   $PY -I experiments/E-B1-01/audit.py --work $DATA_ROOT/_work/E-B1-01 doclaynet m6doc d4la docbank ; ... publaynet
+#   $PY -I experiments/E-B1-01/leakage.py --work $DATA_ROOT/_work/E-B1-01 --data-root $DATA_ROOT
+#   $PY -I experiments/E-B1-01/report.py --work $DATA_ROOT/_work/E-B1-01 --out runs/20261217-experimenter-b1-dataset-audit
+# PY=$DATA_ROOT/_envs/e-b1-01/bin/python

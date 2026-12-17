@@ -20,7 +20,7 @@ Tables: `table.md`. Raw numbers: `summary.json`. Every issue: `issues.csv` (temp
   only clear violations, when in doubt do not flag; DocBank judged on class and extent only, because its pages are
   drawings of the tokens).
 - Agreement: each judge also re-judged 10 pages of the other half blind (20 double-judged pages per dataset).
-- Wall time about 12 minutes (23:25-23:37), CPU only, about 3.0 M subagent tokens in all.
+- Wall time about 12 minutes (23:20-23:31), CPU only, about 3.0 M subagent tokens in all.
 
 ## Results (main judgement, 200 pages per dataset)
 

@@ -12,6 +12,7 @@
 #
 # Every download also accepts a file the owner saved by hand at the printed path (Zenodo sometimes
 # answers HTTP 403 to the DGX): the size (and md5/sha256 where published) is checked, then used.
+# USER_AGENT (default research-page-fetcher/1.0): Zenodo answers 403 to curl's default agent (2026-12-17).
 set -euo pipefail
 
 : "${KB_ROOT:?set KB_ROOT to the repository root}"
@@ -42,7 +43,7 @@ fetch() {
     log "present: $(basename "$dest") ($size bytes)"
   else
     log "downloading $(basename "$dest") ($size bytes) from $url"
-    if ! curl -fL --retry 5 -C - -o "$dest" "$url"; then
+    if ! curl -fL --retry 5 -C - -A "${USER_AGENT:-research-page-fetcher/1.0}" -o "$dest" "$url"; then
       fail "download of $url failed (Zenodo sometimes answers 403 to this host).
   Download it by hand and save it as
     $dest

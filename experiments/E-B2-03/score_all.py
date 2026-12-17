@@ -3,14 +3,16 @@
 
   python score_all.py --work $DATA_ROOT/E-B2-03 --run RUN_DIR --scorer-python PY --eval-coco eval_coco.py \
       --views views.py --doclaynet-gt test.json --doclaynet-preds m1=path,m2=path,... \
-      --m6doc-gt M6Doc/instances_test2017.json --m6doc-map m6doc_to_doclaynet.json
+      --foreign m6doc=GT.json:m6doc_to_doclaynet.json [--foreign d4la=GT.json:d4la_to_doclaynet.json]
 
 Views:
   doclaynet/native     DocLayNet test, 11 classes, the existing test predictions of E-B2-02 / E-B2-04
   doclaynet/agnostic   same, every box one class
-  m6doc/mapped-ignore  M6Doc test relabelled to DocLayNet classes; unmapped M6Doc classes are ignore regions
-  m6doc/mapped-drop    same, unmapped M6Doc boxes removed (a prediction on them is an FP)
-  m6doc/agnostic       all M6Doc boxes (74 classes) vs all predictions, one class
+  <foreign>/mapped-ignore  foreign test set (M6Doc, D4LA) relabelled to DocLayNet classes with the written map;
+                           unmapped classes are ignore regions
+  <foreign>/mapped-drop    same, unmapped boxes removed (a prediction on them is an FP)
+  <foreign>/agnostic       all foreign boxes (all source classes) vs all predictions, one class
+GT is the 'present' json (images whose file exists). Predictions: $WORK/preds/<foreign>/<method>/pred.json.
 Scorer for every view: experiments/E-B2-02/eval_coco.py (pycocotools COCOeval bbox, default parameters).
 """
 import argparse
@@ -34,8 +36,9 @@ def kendall(a, b):
 
 def main():
     ap = argparse.ArgumentParser()
-    for k in ["work", "run", "scorer-python", "eval-coco", "views", "doclaynet-gt", "doclaynet-preds", "m6doc-gt", "m6doc-map"]:
+    for k in ["work", "run", "scorer-python", "eval-coco", "views", "doclaynet-gt", "doclaynet-preds"]:
         ap.add_argument("--" + k, required=True)
+    ap.add_argument("--foreign", action="append", default=[], help="name=GT.json:MAP.json")
     a = ap.parse_args()
     sc = os.path.join(a.work, "scores"); os.makedirs(sc, exist_ok=True)
 
@@ -60,21 +63,26 @@ def main():
         g, p = agn(a.doclaynet_gt, dpred[m], f"doclaynet-agnostic-{m}")
         res[("doclaynet", "agnostic", m)] = score(g, p, f"{sc}/doclaynet-agnostic-{m}.json", m, "test")
 
-    gts = {}
-    for mode in ["ignore", "drop"]:
-        gts[mode] = os.path.join(a.work, f"m6doc_gt_dln_{mode}.json")
-        if not os.path.exists(gts[mode]):
-            run([a.scorer_python, a.views, "gt-mapped", "--gt", a.m6doc_gt, "--map", a.m6doc_map,
-                 "--dln-cats", a.doclaynet_gt, "--out", gts[mode], "--unmapped", mode])
-    for m in METHODS:
-        pred = os.path.join(a.work, "preds", "m6doc", m, "pred.json")
+    foreign = []
+    for spec in a.foreign:
+        name, rest = spec.split("=", 1)
+        fgt, fmap = rest.split(":", 1)
+        foreign.append(name)
+        gts = {}
         for mode in ["ignore", "drop"]:
-            res[("m6doc", f"mapped-{mode}", m)] = score(gts[mode], pred, f"{sc}/m6doc-mapped-{mode}-{m}.json", m, "test")
-        g, p = agn(a.m6doc_gt, pred, f"m6doc-agnostic-{m}")
-        res[("m6doc", "agnostic", m)] = score(g, p, f"{sc}/m6doc-agnostic-{m}.json", m, "test")
+            gts[mode] = os.path.join(a.work, f"{name}_gt_dln_{mode}.json")
+            if not os.path.exists(gts[mode]):
+                run([a.scorer_python, a.views, "gt-mapped", "--gt", fgt, "--map", fmap,
+                     "--dln-cats", a.doclaynet_gt, "--out", gts[mode], "--unmapped", mode])
+        for m in METHODS:
+            pred = os.path.join(a.work, "preds", name, m, "pred.json")
+            for mode in ["ignore", "drop"]:
+                res[(name, f"mapped-{mode}", m)] = score(gts[mode], pred, f"{sc}/{name}-mapped-{mode}-{m}.json", m, "test")
+            g, p = agn(fgt, pred, f"{name}-agnostic-{m}")
+            res[(name, "agnostic", m)] = score(g, p, f"{sc}/{name}-agnostic-{m}.json", m, "test")
 
-    views = [("doclaynet", "native"), ("doclaynet", "agnostic"), ("m6doc", "mapped-ignore"),
-             ("m6doc", "mapped-drop"), ("m6doc", "agnostic")]
+    views = [("doclaynet", "native"), ("doclaynet", "agnostic")] + [
+        (n, v) for n in foreign for v in ("mapped-ignore", "mapped-drop", "agnostic")]
     speed = {m: json.load(open(os.path.join(a.work, "preds", "m6doc", m, "run.json"))) for m in METHODS}
     metrics = {"views": {f"{d}/{v}": {m: {k: res[(d, v, m)][k] for k in ("coco-map", "coco-map-50", "coco-map-75")}
                                       | {"per_class_ap": res[(d, v, m)]["per_class_ap"]} for m in METHODS} for d, v in views},

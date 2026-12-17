@@ -30,15 +30,18 @@ else
   bash "$HERE/predict.sh" m6doc "$M6IN" "$M6IMG" "${G[0]}" "$A $B"
 fi
 
+# D4LA part (batch 2): set D4LA=1 once $WORK/preds/d4la/<method>/pred.json exist (run_d4la.sh).
+EXTRA_FOREIGN=()
+[ "${D4LA:-0}" = 1 ] && EXTRA_FOREIGN=(--foreign "d4la=$WORK/d4la_test_present.json:$HERE/d4la_to_doclaynet.json")
 PRED_ARGS=""
 for m in $METHODS_ALL; do p="$(doclaynet_pred "$m")"; [ -f "$p" ] || die "DocLayNet prediction for $m missing ($p)"; PRED_ARGS+="$m=$p,"; done
 python3 "$HERE/score_all.py" --work "$WORK" --run "$RUN" --scorer-python "$SPY" --eval-coco "$B202/eval_coco.py" \
-  --views "$HERE/views.py" --doclaynet-gt "$DLN_GT" --doclaynet-preds "${PRED_ARGS%,}" --m6doc-gt "$M6GT" --m6doc-map "$MAP"
+  --views "$HERE/views.py" --doclaynet-gt "$DLN_GT" --doclaynet-preds "${PRED_ARGS%,}" --foreign "m6doc=$M6GT:$MAP" "${EXTRA_FOREIGN[@]}"
 
 { for m in $METHODS_ALL; do echo "## m6doc $m"; cat "$WORK/preds/m6doc/$m/command.txt"; echo "## doclaynet $m (existing predictions)"; doclaynet_pred "$m"; done
   echo "## scoring"; echo "python3 $HERE/score_all.py --work $WORK --run $RUN ..."; } > "$RUN/command.txt"
 { echo "## date"; date -Is; echo "## host"; hostname; nvidia-smi | sed -n 1,12p
   echo "## kb commit"; git -C "$KB_ROOT" rev-parse HEAD
   echo "## shared detector venv"; "$PY" -m pip freeze | grep -iE "^(torch|torchvision|transformers|ultralytics|doclayout|timm|numpy|pycocotools)=="; } > "$RUN/env.txt" 2>&1
-cp "$MAP" "$RUN/m6doc_to_doclaynet.json"
+cp "$MAP" "$RUN/m6doc_to_doclaynet.json"; [ "${D4LA:-0}" = 1 ] && cp "$HERE/d4la_to_doclaynet.json" "$RUN/"
 echo "E-B2-03 done: $RUN"

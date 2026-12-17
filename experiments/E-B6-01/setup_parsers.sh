@@ -17,7 +17,12 @@ W="$DATA_ROOT/_weights"; E="$DATA_ROOT/_envs"
 mkdir -p "$W" "$E"
 
 # ---------------------------------------------------------------- toolkit + data (shared with part 1)
-SKIP_PADDLE=1 bash "$HERE/setup.sh"
+# SKIP_ODB=1 (probe run, run_probe.sh): parsers only, no OmniDocBench toolkit or data.
+if [ "${SKIP_ODB:-0}" = "1" ]; then
+  say "SKIP_ODB=1: skipping the OmniDocBench toolkit and data"
+else
+  SKIP_PADDLE=1 bash "$HERE/setup.sh"
+fi
 
 # ---------------------------------------------------------------- weights
 dl() {  # env_python repo rev dir [file size sha256]

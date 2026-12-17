@@ -312,6 +312,45 @@ entries:
   source: https://zenodo.org/records/19861912
   notes: "Uploaded by the owner 2026-12-17; data zip and TSV md5 = Zenodo checksums. get_data.sh (ACCEPT_MAKHZAN=1) expects them in arabic-lines/_raw/makhzan/."
 
+- id: ds-readingbank-test
+  kind: dataset
+  title: "ReadingBank test split (50,009 pages, words + boxes + gold reading order, Parquet; no page images)"
+  blocks: [B4]
+  experiments: [E-B4-02]
+  files: [datasets/ReadingBank/readingbank-test.tar.zst]
+  licence: "Apache-2.0; README: research use only, do not re-distribute (keep private)"
+  notes: "HF zilongwang/ReadingBank revision dc9308f00d87136714dc0c96be8edf850dc53d7d; both parquet sha256 = HF LFS pins. Unpacks to readingbank/raw under DATA_ROOT. Train/dev not included."
+
+- id: ds-d4la
+  kind: dataset
+  title: "D4LA: 11,092 RVL-CDIP pages (train 8,868 / test 2,224), 27 layout classes, COCO json + PNG + VGT grid pickles"
+  blocks: [B1, B2]
+  experiments: [E-B2-03]
+  files: [datasets/D4LA/D4LA.zip]
+  format: zip
+  restore_to: ~/data/layout-kb/d4la/raw
+  licence: "Apache-2.0 (ModelScope iic/D4LA); page images from RVL-CDIP"
+  notes: "On Drive before 2026-12-17 (uploader unknown); sha256 f777dd440a46c737ea270f3aae2114dadf23423b6098e8e245f3cc0d78dd3d01 = ModelScope pin (revision 2ed9e805). Test 29,524 boxes, train 117,322 (= VGT paper Table 4). The zip also holds .ipynb_checkpoints copies; skip them."
+
+- id: ds-pubtables-1m-test
+  kind: dataset
+  title: "PubTables-1M test split, original archives: detection (57,125 pages) and structure (93,834 table crops), images + PASCAL VOC xml + filelists"
+  blocks: [B5]
+  experiments: [E-B5-01, E-B5-02]
+  files: [datasets/PubTables-1M/PubTables-1M-Detection_Images_Test.tar.gz, datasets/PubTables-1M/PubTables-1M-Detection_Annotations_Test.tar.gz, datasets/PubTables-1M/PubTables-1M-Structure_Images_Test.tar.gz, datasets/PubTables-1M/PubTables-1M-Structure_Annotations_Test.tar.gz, datasets/PubTables-1M/PubTables-1M-Structure_Filelists.tar.gz, datasets/PubTables-1M/PubTables-1M-Detection_Filelists.tar.gz, datasets/PubTables-1M/extract_structure_dataset.sh]
+  format: plain files
+  licence: "CDLA-Permissive-2.0"
+  notes: "Unchanged HF bsmock/pubtables-1m archives (revision 35b1c097), sha256 = HF pins. Unpack as in extract_structure_dataset.sh into pubtables-1m/raw/PubTables-1M-{Detection,Structure}/{images,test}; filelists into those folders. Table words: ds-pubtables-1m-test-words."
+
+- id: ds-pubtables-1m-test-words
+  kind: dataset
+  title: "PubTables-1M table words, test split only (93,834 *_words.json, cut from Structure_Table_Words)"
+  blocks: [B5]
+  experiments: [E-B5-01, E-B5-02]
+  files: [datasets/PubTables-1M/pubtables-1m-structure-test-words.tar.zst]
+  licence: "CDLA-Permissive-2.0"
+  notes: "Unpacks to pubtables-1m/raw/PubTables-1M-Structure/words under DATA_ROOT. Source archive sha256 dbab74fa5fe5354cca229533efe7e374b58dfb3b352c07efcd84bb69169232f9 = HF pin; members from Structure test_filelist.txt (93,834 of 947,642). Page words not stored."
+
 # ------------------------------------------------------------------------------------------------ models (released)
 - id: m-doclayout-yolo-doclaynet
   kind: model

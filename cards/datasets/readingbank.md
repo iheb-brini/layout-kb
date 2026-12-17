@@ -1,0 +1,44 @@
+---
+id: dataset/readingbank
+type: dataset
+title: ReadingBank
+aliases: ["ReadingBank", "ReadingBank dataset", "LayoutReader ReadingBank"]
+blocks: [B4]
+status: found
+scope: in
+sources:
+  - url: https://github.com/doc-analysis/ReadingBank/blob/b8882caf32bb4fa5b809566fb827d04525f54ad1/README.md
+    where: "s1. Official README at commit b8882ca (2026-09-21): sections Download (link to HF zilongwang/ReadingBank; 'Our data can only be used for research purpose. Please DO NOT re-distribute our data.'; 'All the data in our dataset will be protected by Apache 2.0 license'; full page images need the authors' permission) and Statistics (Table 1, split 8:1:1, average words and BLEU bins). Read 2026-12-17."
+  - url: https://huggingface.co/datasets/zilongwang/ReadingBank/tree/dc9308f00d87136714dc0c96be8edf850dc53d7d
+    where: "s2. HF dataset at commit dc9308f0 (2024-08-26): card licence apache-2.0, not gated; dataset_info (test 50,009 examples, dev 49,994, train 399,997); file list with LFS sha256. Read 2026-12-17."
+  - url: https://arxiv.org/abs/2108.11591
+    where: "s3. Wang et al., 'LayoutReader: Pre-training of Text and Layout for Reading Order Detection', EMNLP 2021. Cited for provenance only; not re-read for this card."
+links: [paper/arxiv-2108.11591, method/layoutreader]
+created_by: dataset-agent
+updated: 2026-12-17
+dead_reason: null
+---
+
+## What it is
+
+- 500,000 pages of Word (DOCX) documents from the web; the reading order comes from the DOCX XML and the word boxes from the PDF rendering, aligned by a colouring scheme (weak supervision, not manual) [s1]
+- Split 8:1:1 into train / validation / test [s1]
+- The public release is text and layout only (words, boxes, order) in Parquet. Page images are not public apart from about 100 example pages [s1]
+
+## Facts
+
+| Field | Value | Source |
+| --- | --- | --- |
+| Source | HF `zilongwang/ReadingBank`, linked from the official GitHub README | [s1] [s2] |
+| Revision | `dc9308f00d87136714dc0c96be8edf850dc53d7d` | [s2] |
+| Licence | Apache 2.0 (README and HF card), **plus the README's terms: research use only, do not re-distribute**. Keep the Drive copy private | [s1] [s2] |
+| Test files | `data/test-00000-of-00002.parquet` 91,740,145 B (sha256 `f63d9eee…741d`), `data/test-00001-of-00002.parquet` 89,405,560 B (sha256 `8deb37a8…6500`) | [s2] |
+| Full release | 1,754,141,144 B (train 15 files, dev 2, test 2) | [s2] |
+| Columns | `src`, `tgt` (space-joined words, left-to-right/top-to-bottom order and gold order), `bleu`, `tgt_index` (gold permutation of the `src` words), `src_layout`, `tgt_layout` (one `[x0, y0, x1, y1]` box per word, 0-1000 scale), `original_filename`, `filename`, `page_idx` | [s2], local check |
+| Test counts (README) | 50,009 pages; average 196.55 words, average BLEU 0.6972; BLEU bins 1,232 / 7,329 / 19,555 / 21,893 | [s1] |
+| Test counts (measured 2026-12-17) | 50,009 rows (25,005 + 25,004); average 196.55 words; average BLEU 0.6972; bins 1,232 / 7,329 / 19,555 / 21,893; 37,878 distinct source documents; at most 502 words per page; `tgt_index`, `src_layout`, `tgt_layout` lengths equal the word count on every row | local check |
+
+## Local copy (dataset agent fills)
+
+- `$DATA_ROOT/readingbank/raw/data/test-0000{0,1}-of-00002.parquet` and `$DATA_ROOT/readingbank/raw/README.md` (HF card), 173 MB, kept on the server. Both sha256 match the HF LFS pins. Train and dev were not downloaded.
+- Drive (private, as the README asks for no re-distribution): `datasets/ReadingBank/readingbank-test.tar.zst`, 166,009,337 B, md5 `de5e89f194dae35001159e9cf91414f2`, file id `1jLapyqRTPXMOvyZNXj4ae2_hkNIJo14Q`. It unpacks to `readingbank/raw/` under `$DATA_ROOT`.

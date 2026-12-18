@@ -13,7 +13,10 @@ sources:
     where: "s2 — Sec. 5.2.1, pp. 22-23; Table 9, p. 22"
   - url: https://arxiv.org/pdf/2509.22186v2
     where: "s3 — Sec. 4.3 and Fig. 7, pp. 17-18"
+  - url: https://arxiv.org/pdf/2410.21169v5
+    where: "s4 — survey paper/arxiv-2410.21169, Appendix I.1, Eq. (3), p. 36 (added 2026-12-19, scout L-000001)"
 links:
+  - paper/arxiv-2410.21169
   - paper/arxiv-2509.22186
   - method/mineru2-5
   - dataset/omnidocbench
@@ -59,3 +62,9 @@ dead_reason: null
 
 - In `paper/arxiv-2509.22186`: OmniDocBench (layout annotations), D4LA test set, DocLayNet validation set, all zero-shot (Table 9). [s2]
 - Also used inside the same paper's data engine: pairwise PageIoU between several stochastic inference runs flags hard layout pages (IMIC). [s3]
+
+## Note added 2026-12-19 (scout, L-000001)
+
+- Source s4: https://arxiv.org/pdf/2410.21169v5, `paper/arxiv-2410.21169`, Appendix I.1, Eq. (3), p. 36 (survey, secondary). [s4]
+- The survey gives the same formula (sum of pixel-wise min over sum of pixel-wise max of the coverage counts over the non-background region M) and credits it to MinerU2.5 (appendix ref. [54]). [s4]
+- It presents Page-IoU as a fix for fixed-IoU-threshold metrics when annotation granularity differs from reasonable predictions. [s4]

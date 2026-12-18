@@ -9,7 +9,9 @@ scope: in
 sources:
   - url: https://www.primaresearch.org/www/assets/papers/ICDAR2009_Antonacopoulos_Dataset.pdf   # s1
     where: "paper/doi-10-1109-icdar-2009-271, authors' copy: Sec. 2.2 p. 297, Sec. 2.4 pp. 298-299, refs [7]-[9] p. 300. Read 2026-12-19."
-links: [paper/doi-10-1109-icdar-2009-271, dataset/prima-lad, paper/doi-10-1007-11669487-27]
+  - url: https://www.primaresearch.org/www/assets/papers/ICDAR2011_Clausner_PerformanceEvaluation.pdf   # s2
+    where: "paper/doi-10-1109-icdar-2011-282, authors' copy: Sec. II p. 1405, Sec. III.B p. 1405, Sec. III.E p. 1406, Sec. VI p. 1408. Read 2026-12-19."
+links: [paper/doi-10-1109-icdar-2009-271, dataset/prima-lad, paper/doi-10-1007-11669487-27, paper/doi-10-1109-icdar-2011-282, metric/prima-measure]
 created_by: scout
 updated: 2026-12-19
 dead_reason: null
@@ -42,3 +44,10 @@ Card started from a dataset paper that uses the format (scout, L-000032); the fo
 
 - `paper/doi-10-1109-icdar-2009-271` (this card's source; uses the format) [s1]
 - Antonacopoulos, Karatzas, Bridson 2006, DAS, LNCS pp. 302-311 (ref. [7], p. 300) [s1]
+
+## Added 2026-12-19 (scout, L-000035)
+
+- In the 2011 description, region outlines are polygons; text regions have text lines, words and glyphs below them; the format supports text content for GT and OCR results, flexible reading order, region layers and region hierarchies (Sec. II, p. 1405) [s2]
+- Reading order is defined hierarchically between text regions with ordered and unordered groups, which `metric/prima-measure` evaluates (Sec. III.B, p. 1405) [s2]
+- An XML schema for evaluation profiles and evaluation results was added to the PAGE format framework (Sec. III.E, p. 1406) [s2]
+- Layers and nested regions are "already part of" the GT and result schema in 2011, but not yet supported by the evaluation tool (Sec. VI, p. 1408) [s2]

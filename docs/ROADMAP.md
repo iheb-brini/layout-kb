@@ -75,6 +75,11 @@ The same steps apply to every block. Only the owner opens and closes.
 
 ## 4. Phase 0 — pipeline and B0 (December 2026)
 
+> **Status on 2026-12-19 (plan approved by the owner).** Experiments ran ahead of this roadmap: 30 of 33 are done across B0–B8 (789 rows in `results/results.csv`), while the knowledge base did not move (66 cards, none verified, none in B0; 101 slugs used in results have no card). The next phase therefore catches the knowledge base up:
+> - **A. Close Phase 0 (19–31 Dec):** card checker (`scripts/check_cards.py`) and orchestrator (`scripts/orchestrate.py`) written; curator agent added; curate B0's 30 proposals; run B0 seed and queued leads to ≥30 cards passing the checker; link E-B0-01…04 results; owner spot-checks 10 cards, makes decisions 3 and 4, closes B0.
+> - **B. January 2027:** cards for the 101 missing slugs (by number of result rows: datasets, then methods, then metrics); `read_paper` leads for reproduced results that lack a reported row; curator verification passes; B1 and B2 reports (their experiments are done).
+> - **C. DGX, small runs only:** E-B4-03 LayoutReader re-run; PaddleOCR-VL on a TextBite subset (cap 6 GPU-h); E-B7-02 waits for a drawing dataset (search lead); E-B8-01 full grid deferred.
+
 **Goal (HANDOVER section 12):** the pipeline runs end to end on B0 with at least 30 cards, every one sourced.
 
 **Agents enabled:** scout and curator; reference chaser from week 2.
@@ -216,7 +221,7 @@ Proposed windows: B1 in January, B2 in February, March for overruns and the firs
 
 ## 9. Decisions waiting on the owner
 
-1. **How agents are launched.** Proposed: Claude Code agents in `.claude/agents/` (handover section 8.9), started by the orchestrator with the lead JSON. Still open: whether the orchestrator calls them headless (`claude -p`) on the server, and which model each uses (finder and progress-reporter are set to Sonnet, explorer and report-writer inherit the session's model).
+1. **How agents are launched.** *Decided 2026-12-19 (owner approved the next-phase plan):* `scripts/orchestrate.py run` starts the Claude Code agent for the lead's kind headless (`claude -p --agent <name>`) on the local workstation, one lead at a time, with the lead JSON as its task, then runs `scripts/check_cards.py` on the cards it touched and makes one commit per lead. Models: `resource-finder` and `progress-reporter` on Sonnet; `resource-explorer`, `curator` and `report-writer` inherit the default (Opus). The curator now has its own agent (`.claude/agents/curator.md`).
 2. **Software that is not one GitHub repository.** Five old items have no card type: PRImA tools, DIVA tools (an organisation), eScriptorium (GitLab), OCR-D (an organisation), Transkribus (a platform). Options: allow `code/<name>` ids for them, or leave them out.
 3. **B0 report.** Section 12 enables only scout, curator and reference chaser in Phase 0, so no writer or reviewer runs. Either B0 closes without a report, or the report is written in January.
 4. **Legacy hints after B0** (HANDOVER section 14.7).

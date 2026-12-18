@@ -33,17 +33,31 @@ if [ -e "$RUN_DIR" ] && [ "${OVERWRITE:-0}" != 1 ]; then echo "$RUN_DIR exists; 
 rm -rf "$RUN_DIR"; mkdir -p "$RUN_DIR" "$WORK/page" "$WORK/raw"
 LOG="$WORK/log.txt"; : > "$LOG"
 
-finish() {  # copy the log, truncating the middle when over 200 KB (HANDOVER 6.6)
-  local sz; sz=$(stat -c %s "$LOG" 2>/dev/null || echo 0)
+finish() {  # stop the GPU sampler, then copy the log, truncating the middle when over 200 KB (HANDOVER 6.6)
+  local sz
+  set +e  # a failing step here (full disk on 2026-12-17) must not skip the rest of the cleanup
+  [ -n "${MON_PID:-}" ] && kill "$MON_PID" 2>/dev/null
+  # Stopped by a signal while a step was running: stop that step too, or it keeps its GPU.
+  [ -n "${CHILD:-}" ] && kill -TERM "$CHILD" 2>/dev/null
+  sz=$(stat -c %s "$LOG" 2>/dev/null || echo 0)
   if [ "$sz" -gt 204800 ]; then
     { head -c 102400 "$LOG"; printf '\n\n[... %s bytes cut; full log: %s ...]\n\n' "$((sz - 204800))" "$LOG"; tail -c 102400 "$LOG"; } > "$RUN_DIR/log.txt"
   else cp "$LOG" "$RUN_DIR/log.txt"; fi
-  [ -n "${MON_PID:-}" ] && kill "$MON_PID" 2>/dev/null || true
+  return 0
 }
 trap finish EXIT
+trap 'exit 129' HUP; trap 'exit 130' INT; trap 'exit 143' TERM  # so finish runs and sees CHILD
 exec > >(tee -a "$LOG") 2>&1
 log() { printf '[run_one %(%H:%M:%S)T] %s\n' -1 "$*"; }
-runcmd() { printf '%q ' "$@" >> "$RUN_DIR/command.txt"; echo >> "$RUN_DIR/command.txt"; "$@"; }
+# Steps run in the background and are waited for: a trapped signal interrupts `wait` at once
+# (a foreground step would delay the trap until it ends), and finish can stop $CHILD.
+# setpriv --pdeathsig also stops the step if this script is SIGKILLed (no trap runs then).
+CHILD=""
+PDEATH=(); setpriv --pdeathsig TERM -- true 2>/dev/null && PDEATH=(setpriv --pdeathsig TERM --)
+runcmd() {
+  printf '%q ' "$@" >> "$RUN_DIR/command.txt"; echo >> "$RUN_DIR/command.txt"
+  local rc=0; "${PDEATH[@]}" "$@" & CHILD=$!; wait "$CHILD" || rc=$?; CHILD=""; return "$rc"
+}
 echo "# commands run by experiments/E-B3-06/run_one.sh $METHOD $DS (CUDA_VISIBLE_DEVICES=${CUDA_VISIBLE_DEVICES:-unset})" > "$RUN_DIR/command.txt"
 log "$RUN_ID  gpu=${CUDA_VISIBLE_DEVICES:-unset}  limit=$LIMIT  work=$WORK"
 
@@ -104,7 +118,14 @@ EOF
 # ---------------------------------------------------------------- GPU memory monitor
 GPU_LOG="$RUN_DIR/gpu_mem.csv"; MON_PID=""
 if command -v nvidia-smi >/dev/null 2>&1; then
-  nvidia-smi ${CUDA_VISIBLE_DEVICES:+-i "$CUDA_VISIBLE_DEVICES"} --query-gpu=index,memory.used --format=csv,noheader,nounits -l 2 > "$GPU_LOG" 2>/dev/null &
+  # One query every 2 s while this script is alive, so the sampler also ends if the script is SIGKILLed
+  # (an `nvidia-smi -l` left behind held gpu_mem.csv open and blocked removing the run folder).
+  : > "$GPU_LOG"
+  ( while kill -0 $$ 2>/dev/null; do
+      nvidia-smi ${CUDA_VISIBLE_DEVICES:+-i "$CUDA_VISIBLE_DEVICES"} --query-gpu=index,memory.used \
+        --format=csv,noheader,nounits >> "$GPU_LOG" 2>/dev/null || true
+      sleep 2
+    done ) > /dev/null 2>&1 &
   MON_PID=$!
 fi
 

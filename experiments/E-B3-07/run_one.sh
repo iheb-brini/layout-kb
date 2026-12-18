@@ -83,10 +83,22 @@ echo "$KNOBS" > "$W/knobs.txt"
 
 exec > >(tee -a "$W/log_full.txt") 2>&1
 log() { printf '[%s %(%H:%M:%S)T] %s\n' "$JOB$SUF" -1 "$*"; }
-runcmd() { printf '%q ' "$@" >> "$RUN_DIR/command.txt"; echo >> "$RUN_DIR/command.txt"; "$@"; }
+# Steps run in the background and are waited for: a trapped signal interrupts `wait` at once
+# (a foreground step would delay the trap until it ends), and the EXIT trap can stop $CHILD.
+# setpriv --pdeathsig also stops the step if this script is SIGKILLed (no trap runs then).
+CHILD=""
+PDEATH=(); setpriv --pdeathsig TERM -- true 2>/dev/null && PDEATH=(setpriv --pdeathsig TERM --)
+runcmd() {
+  printf '%q ' "$@" >> "$RUN_DIR/command.txt"; echo >> "$RUN_DIR/command.txt"
+  local rc=0; "${PDEATH[@]}" "$@" & CHILD=$!; wait "$CHILD" || rc=$?; CHILD=""; return "$rc"
+}
+trap 'exit 129' HUP; trap 'exit 130' INT; trap 'exit 143' TERM  # so the EXIT trap runs and sees CHILD
 MON_PID=""
 finish_log() {
-  [ -n "$MON_PID" ] && kill "$MON_PID" 2>/dev/null || true
+  set +e  # a failing step here (e.g. a full disk) must not skip the rest of the cleanup
+  [ -n "$MON_PID" ] && kill "$MON_PID" 2>/dev/null
+  # Stopped by a signal while a step was running: stop that step too, or it keeps its GPU.
+  [ -n "${CHILD:-}" ] && kill -TERM "$CHILD" 2>/dev/null
   "$KPY" "$HERE/eb307.py" truncate-log --src "$W/log_full.txt" --dst "$RUN_DIR/log.txt" --max-bytes 204800 || true
 }
 trap finish_log EXIT
@@ -126,7 +138,13 @@ ENVPY="$KPY"; [ "$METHOD" != kraken-ft ] && ENVPY="$UPY"
 
 GPU_SEL=(); [[ "${CUDA_VISIBLE_DEVICES:-}" =~ ^[0-9]+$ ]] && GPU_SEL=(-i "$CUDA_VISIBLE_DEVICES")
 if command -v nvidia-smi >/dev/null 2>&1; then
-  nvidia-smi --query-gpu=index,memory.used --format=csv,noheader,nounits -l 2 "${GPU_SEL[@]}" >> "$W/gpu_mem.csv" 2>/dev/null &
+  # One query every 2 s while this script is alive, so the sampler also ends if the script is
+  # SIGKILLed (an `nvidia-smi -l` left behind keeps the csv open and its folder can't be removed).
+  ( while kill -0 $$ 2>/dev/null; do
+      nvidia-smi --query-gpu=index,memory.used --format=csv,noheader,nounits "${GPU_SEL[@]}" \
+        >> "$W/gpu_mem.csv" 2>/dev/null || true
+      sleep 2
+    done ) > /dev/null 2>&1 &
   MON_PID=$!
 fi
 

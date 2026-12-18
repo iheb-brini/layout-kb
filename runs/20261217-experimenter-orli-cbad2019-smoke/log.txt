@@ -1,0 +1,43 @@
+[E-B3-03 19:11:43] run 20261217-experimenter-orli-cbad2019-smoke device=cuda:0 limit=5 weights=/home/ihebri/.local/share/htrmopo/c690cc12-0cf5-59dd-af71-69cdef2392b2/orli_base.safetensors
+prepared 5 pages in /home/ihebri/data/layout-kb/_work/E-B3-03/20261217-experimenter-orli-cbad2019-smoke
+Compiling dataset ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 0:00:00 0:00:04 5/5
+Output file written to /home/ihebri/data/layout-kb/_work/E-B3-03/20261217-experimenter-orli-cbad2019-smoke/test.arrow
+Pages: 5
+Lines: 129
+Maximum lines in a page: 35
+│ Pages evaluated                │      5 │
+│ Avg predicted lines/page       │   25.6 │
+│ Avg GT lines/page              │   25.8 │
+│ Pages truncated (no EOS)       │  0 / 5 │
+│                                │        │
+│ Detection Precision            │ 0.9803 │
+│ Detection Recall               │ 0.9747 │
+│ Detection F1                   │ 0.9775 │
+│                                │        │
+│ Spearman Footrule (norm)       │ 0.0022 │
+│ Kendall Tau                    │ 0.9977 │
+│ GT coverage (matched / GT)     │ 0.9818 │
+│ Pred coverage (matched / pred) │ 0.9875 │
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+You are using a CUDA device ('NVIDIA A100-SXM4-40GB') that has Tensor Cores. To properly utilize them, you should set `torch.set_float32_matmul_precision('medium' | 'high')` which will trade-off precision for performance. For more details, read https://pytorch.org/docs/stable/generated/torch.set_float32_matmul_precision.html#torch.set_float32_matmul_precision
+/home/ihebri/data/layout-kb/_envs/e-b3-03/lib/python3.10/site-packages/torch/nn/functional.py:2920: UserWarning: Mismatch dtype between input and weight: input dtype = float, weight dtype = c10::BFloat16, Cannot dispatch to fused implementation. (Triggered internally at /pytorch/aten/src/ATen/native/layer_norm.cpp:344.)
+  return torch.rms_norm(input, normalized_shape, weight, eps)
+done: 5 new pages in 8 s; torch 2.9.1+cu126, precision bf16-true
+{"precision": 0.9823897163361128, "recall": 0.9766544179770801, "f1": 0.9795136718257584, "spearman_footrule": 0.0, "kendall_tau": 1.0, "gt_coverage": 0.9878787878787879, "pred_coverage": 0.99375, "avg_num_pred": 25.6, "avg_num_gt": 25.8, "num_pages": 5, "truncated_pages": 0, "frame_wh": [1440, 1920], "tolerance_px": 10.0}
+{"precision": 1.0, "recall": 1.0, "f1": 1.0, "spearman_footrule": 0.0, "kendall_tau": 1.0, "gt_coverage": 1.0, "pred_coverage": 1.0, "avg_num_pred": 25.8, "avg_num_gt": 25.8, "num_pages": 5, "truncated_pages": 0, "frame_wh": [1440, 1920], "tolerance_px": 10.0}
+{"pages": 5, "missing_predictions": 0, "unreadable_predictions": 0, "hypothesis_lines": 128}
+{"P": 0.9798, "R": 0.9754, "F": 0.9776, "pages_total": 5, "pages_loaded": 5, "gt_lines": 129, "hypo_lines": 128, "load_errors": 0}
+{"P": 1.0, "R": 1.0, "F": 1.0, "pages_total": 5, "pages_loaded": 5, "gt_lines": 129, "hypo_lines": 129, "load_errors": 0}
+# E-B3-03 — Orli base model on cBAD 2019 test, reproduced from released weights
+
+Pages: 5.
+
+| scorer | P | R | F | note |
+| --- | ---: | ---: | ---: | --- |
+| reported (paper, r-0084) | 0.9378 | 0.9302 | 0.9340 | `orli test` metric per README |
+| **ours, `orli test` (paper protocol, README command)** | **0.9803** | **0.9747** | **0.9775** | cov. 0.9818 (reported 0.9406); pages without EOS 0 / 5; 25.6 pred vs 25.8 GT lines/page |
+| ours, infer.py predictions, orli/metrics.py (1440x1920 frame, tol 10) | 0.9824 | 0.9767 | 0.9795 | cov. 0.9879 (reported 0.9406); pages without EOS 0 / 5; 25.6 pred vs 25.8 GT lines/page |
+| ours, Transkribus jar v0.1.3 (same predictions) | 0.9798 | 0.9754 | 0.9776 | 5/5 pages, 128 hyp. vs 129 GT lines |
+
+For comparison, same pages and jar: kraken 7.2 blla stock model F 0.9181 (r-0205), fine-tuned on cBAD 2019 F 0.9152 (r-0203).
+[E-B3-03 19:12:52] done: /home/ihebri/Projects/post-icdar/layout-kb/runs/20261217-experimenter-orli-cbad2019-smoke

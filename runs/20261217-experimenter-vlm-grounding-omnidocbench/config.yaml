@@ -1,0 +1,147 @@
+experiment: E-B6-02
+tier: T2
+machine: DGX, one A100 40 GB (GPU 2)
+pages: 'OmniDocBench v1.5: 400 pages (fixed random subset of 400, seed 0, stratified by data_source)'
+models:
+  qwen:
+    weights: Qwen/Qwen2.5-VL-7B-Instruct@cc594898137f460bfe9f0759e9844b3ce807cfb5
+    dtype: bfloat16
+    attn: sdpa
+    class: Qwen2_5_VLForConditionalGeneration
+    min_pixels: 401408
+    max_pixels: 1605632
+    coords: absolute pixels of the resized input (image_grid_thw*14)
+  internvl:
+    weights: OpenGVLab/InternVL3-8B@853e3a797a661694b1b8ece0cb72dc2b23e3dac9
+    dtype: bfloat16
+    attn: eager vision (no flash-attn installed)
+    class: AutoModel trust_remote_code
+    tiles: 448 px, dynamic_preprocess max_num 12 + thumbnail
+    coords: 0-1000 of image width/height
+decoding:
+  do_sample: false
+  max_new_tokens: 4096
+  batch_size: 1
+prompt_id: e-b6-02-v1
+labels:
+- title
+- text
+- abandon
+- figure
+- figure_caption
+- table
+- table_caption
+- table_footnote
+- isolate_formula
+- formula_caption
+prompts:
+  qwen_system: You are a helpful assistant
+  qwen_user: 'Outline the position of every layout element on this document page and output all the coordinates in JSON format.
+
+    Give each element a label from this list, and use no other label:
+
+    - title: the document title or a section / paragraph heading
+
+    - text: a paragraph or block of body text, a list item, an abstract or a reference entry
+
+    - abandon: page furniture: running header, footer, page number, page footnote or margin note
+
+    - figure: a picture, photo, chart, diagram, drawing or code listing
+
+    - figure_caption: the caption of a figure
+
+    - table: a table (the whole grid)
+
+    - table_caption: the caption or title of a table
+
+    - table_footnote: a note printed right under a table that belongs to that table
+
+    - isolate_formula: a displayed mathematical formula on its own line(s)
+
+    - formula_caption: the number of a displayed formula, such as (1)
+
+    Output one JSON list with one object per element: {"bbox_2d": [x1, y1, x2, y2], "label": "<label>"}. Give separate boxes
+    to separate paragraphs, headings and captions. Cover every element on the page, from top to bottom.'
+  internvl_user: '<image>
+
+    Please detect and label all layout elements in the following document page and mark their positions.
+
+    Use only these labels:
+
+    - title: the document title or a section / paragraph heading
+
+    - text: a paragraph or block of body text, a list item, an abstract or a reference entry
+
+    - abandon: page furniture: running header, footer, page number, page footnote or margin note
+
+    - figure: a picture, photo, chart, diagram, drawing or code listing
+
+    - figure_caption: the caption of a figure
+
+    - table: a table (the whole grid)
+
+    - table_caption: the caption or title of a table
+
+    - table_footnote: a note printed right under a table that belongs to that table
+
+    - isolate_formula: a displayed mathematical formula on its own line(s)
+
+    - formula_caption: the number of a displayed formula, such as (1)
+
+    Answer with one line per label: <ref>label</ref><box>[[x1, y1, x2, y2], [x1, y1, x2, y2], ...]</box>, with coordinates
+    normalised to 0-1000. Give separate boxes to separate paragraphs, headings and captions. Cover every element on the page.'
+parsing: 'parse_vlm.py (status ok / salvaged / empty / unparsable; clip, drop degenerate; ''label: [box]'' line salvage)'
+label_synonyms:
+  heading: title
+  section_header: title
+  section_heading: title
+  section_title: title
+  doc_title: title
+  paragraph_title: title
+  header_title: title
+  subtitle: title
+  paragraph: text
+  list_item: text
+  list: text
+  reference: text
+  abstract: text
+  body_text: text
+  text_block: text
+  header: abandon
+  footer: abandon
+  page_header: abandon
+  page_footer: abandon
+  page_number: abandon
+  page_footnote: abandon
+  margin_note: abandon
+  image: figure
+  picture: figure
+  chart: figure
+  diagram: figure
+  photo: figure
+  drawing: figure
+  code: figure
+  image_caption: figure_caption
+  picture_caption: figure_caption
+  formula: isolate_formula
+  equation: isolate_formula
+  isolated_formula: isolate_formula
+  display_formula: isolate_formula
+  isolate_equation: isolate_formula
+  formula_number: formula_caption
+  equation_number: formula_caption
+  equation_caption: formula_caption
+  caption: CAPTION
+  footnote: FOOTNOTE
+score_per_box: 1.0
+post_processing: exact duplicate (class, box) dropped; bare caption/footnote resolved by nearest table vs figure (E-B6-01
+  rule)
+dataset:
+  name: OmniDocBench
+  version: v1.5
+  hf_revision: 91fe284bbfacfa687959ae3eb00846ca852aa907
+  restored_from: Drive catalogue ds-omnidocbench
+toolkit:
+  commit: 59b103c4b47d3a01fada83491585d6512a40c0bc
+  task: detection_eval / COCODet (mmeval, maxDets 100)
+  config: experiments/E-B6-01/layout_detection.yaml

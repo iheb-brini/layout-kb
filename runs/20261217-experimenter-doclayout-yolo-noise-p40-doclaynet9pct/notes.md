@@ -1,12 +1,25 @@
 # 20261217-experimenter-doclayout-yolo-noise-p40-doclaynet9pct
 
-**Status: PAUSED after epoch 11 of 15, not scored on test.** The owner put E-B8-03 to todo on 2026-12-17; the
-training on GPU 1 was stopped at 19:37 (kill -TERM of its own process group) right after epoch 11's checkpoint was
-written. Nothing in this folder is a result yet.
+**Status: DONE, 15/15 epochs, DocLayNet test mAP 59.67 (AP50 78.15, AP75 65.95; r-0762, r-0763).**
+Epochs 1-11 ran on GPU 1 (18:27-19:37); the owner then put E-B8-03 to todo and the run was paused (kill -TERM of its
+own process group right after epoch 11's checkpoint). At 22:06 the owner said "use 4,5 for another experiment too
+it's free, you can take a short one from the TODO", and the run was resumed from the epoch-11 last.pt on GPU 4
+(22:35-23:01, 4 epochs in 0.400 h), then predicted and scored on the 4,999 test pages (23:06). Resume chain:
+`$DATA_ROOT/_work/E-B8-03/resume_p40.sh` (Drive restore, `run.sh fetch` re-stream with stream MD5 ok, `run.sh
+prepare` re-creating identical noisy labels (73,463 boxes, as before), `RESUME=1 GPU=4 P=40 run.sh train`), log
+`$DATA_ROOT/_logs/E-B8-03-resume-p40.log`. Train exit code 1 is the known final-validation crash after
+model.fuse() (`'Conv' object has no attribute 'bn'`), as for the other three levels; all epochs and best.pt were
+saved. The NFS `.nfs*` "Device or resource busy" tracebacks in the log are dataloader temp-dir cleanup at the
+restart and harmless. Val-1000 mAP50-95 for epochs 12-15 (trainer's fp16 validator): 59.4, 61.8, 61.9, 63.8 (mAP50 78.7,
+79.9, 80.7, 82.0); epoch 15 is best. Train GPU-h 1.579 in total (both parts). Outputs on Drive:
+`experiments/E-B8-03/E-B8-03-p40-final.tar.zst` (final best.pt/last.pt, pred_test.json, score_test.json, full
+log); local copies deleted.
+
+The text below was written at the pause and is kept for the record.
 
 Experiment E-B8-03 (training under injected label noise), noise level **p = 0.40**. DocLayout-YOLO
 (YOLOv10m-doclayout, DocSynth300K pretrain) fine-tuned on the fixed 9% subset of DocLayNet train (6,244 pages, seed 0,
-`experiments/E-B8-03/subset_train_9pct_seed0.txt`), best.pt chosen on 1,000 val pages (seed 0); the plan is to score
+`experiments/E-B8-03/subset_train_9pct_seed0.txt`), best.pt chosen on 1,000 val pages (seed 0); scored on
 the full DocLayNet test with `experiments/E-B2-02/eval_coco.py`, as for the other three levels.
 
 ## State at the stop

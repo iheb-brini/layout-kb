@@ -1,0 +1,16 @@
+experiment: E-B3-01
+tier: T2
+machine: DGX p01r10srv02, CPU only, 8 processes
+dataset: dataset/cbad-2017 (READ-ICDAR2017-cBAD v4, Zenodo 1491441, CC-BY-SA-4.0), Drive datasets/cbad-2017/cbad-2017.zip
+split: test (Track A simple 539 pages, Track B complex 1010 pages); parameters chosen on every 3rd train page (72 + 90)
+settings: {simple: [regions, page], complex: [page]}
+evaluator: TranskribusBaseLineEvaluationScheme v0.1.3 (commit 7a2c86abcb41), txt input, dynamic tolerance, no -r
+baseline_rule: polygon_lower_quarter_v1 (experiments/shared/arabic_lines/alines.py) on the hull of each line's component boxes
+max_side_px: 3000
+binarisation: {sauvola_k: 0.2, sauvola_r: 128.0, window_share: 0.02, global_ceiling: 0.95, drop_frames: true}
+large_components: {h: 3.0, w_h: 15.0}
+min_len_h: 1.5
+max_tilt_deg: 30.0
+pp: {'angles_deg': (-5.0, 5.0, 0.5), 'sigma_h': 0.25, 'peak_dist_h': 0.75, 'peak_rel': 0.05, 'gap_h': 8.0}
+rlsa: {'c_h': 3.0, 'open_w_h': 1.0, 'min_core_w_h': 1.0}
+docstrum: {'k': 5, 'angle_tol_deg': 30.0, 'f_t': 8.0, 'f_pa': 1.3, 'f_pe': 3.0, 'large_h': 3.0, 'large_w_h': 15.0}

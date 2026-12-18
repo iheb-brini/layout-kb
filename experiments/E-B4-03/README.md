@@ -13,6 +13,23 @@ This pack is row `E-B4-03` in `resources/experiments.csv` (approved 2026-11-28, 
 
 The input is a historical page together with its ground-truth (GT) regions or lines. How well do rule-based orderings, a layout-only LayoutReader and the PaddleOCR-VL parser recover the annotated reading order? Because the GT geometry is given, detection errors are kept out of the comparison. PaddleOCR-VL is the one exception: it orders its own blocks, so it is scored on the GT items it matches.
 
+## Re-run needed: LayoutReader (2026-12-18)
+
+`layoutreader_infer.py` read the port's output the wrong way round until 2026-12-18. `parse_logits` returns `orders[k]` = the input box read k-th (the port's own `v3/eval.py` and training labels; checked in E-B4-02, `runs/20261217-experimenter-layoutreader-readingbank/notes.md`). The script sorted the boxes by `orders` instead, which gives the inverse permutation. On ReadingBank the wrong reading scores BLEU 0.5405 against 0.8169 for the right one.
+
+- Affected rows: r-0221, r-0222 (TextBite), r-0229, r-0230 (OCR-D-DTA), r-0237, r-0238 (AraMS-28k), all from `runs/20261201-experimenter-reading-order-historical-layoutreader`. Rules and PaddleOCR-VL rows are not affected.
+- Fixed in `gather_order()`; `test_layoutreader_order.py` checks it and fails on a non-permutation.
+- Re-run LayoutReader only (rules are cheap and repeat as a check; PaddleOCR-VL is skipped):
+
+```bash
+cd $KB_ROOT/experiments/E-B4-03
+ACCEPT_ARAMS=1 ACCEPT_LAYOUTREADER_NC=1 bash setup.sh     # rebuilds the ro-layoutreader venv and data if deleted
+DATASETS="textbite ocrd-dta arams" SKIP_PVL=1 GPU_IDS="0" bash run.sh
+```
+
+- Check that the rule rows equal r-0215..r-0220, r-0223..r-0228 and r-0231..r-0236 exactly (same data), then propose new `layoutreader` rows that supersede the six above, with the old ids named in `conditions`.
+- Optional: `DATASETS=cbad2019 CBAD_SPLITS=test` for the silver check (its order is a tool's export order, so it stays out of any gold comparison).
+
 ## Quick start (DGX)
 
 ```bash
@@ -144,6 +161,7 @@ No official implementation was used. The two constants (1.6 and 0.3) are our cho
   - Boxes are scaled to 0–1000 by page size.
   - At most 510 boxes per page (`MAX_LEN` in `helpers.py`); larger pages are skipped and counted.
 - Input order: our `naive` order, matching the README's "left-to-right and top-to-bottom" source order.
+- Output: `orders[k]` is the input box read k-th, so the prediction is `[feed_ids[j] for j in orders]` (fixed 2026-12-18; see "Re-run needed" above).
 - `layoutreader-mirror` mirrors x first, for right-to-left pages.
 - It is labelled in the results as a LayoutReader-style layout-only model, not as Microsoft's checkpoint.
 

@@ -111,7 +111,7 @@ make_env() {  # make_env <dir> <pip args...>
 # ------------------------------------------------------------------ 1. CPU venv (rules, metrics, scoring)
 make_env "$ENV_EVAL" "${EVAL_PINS[@]}"
 say "unit tests of the metric, rule and loader code"
-( cd "$HERE" && "$ENV_EVAL/bin/python" -m unittest test_ro_metrics test_ro_rules_data ) || die "unit tests failed"
+( cd "$HERE" && "$ENV_EVAL/bin/python" -m unittest test_ro_metrics test_ro_rules_data test_layoutreader_order ) || die "unit tests failed"
 
 # ------------------------------------------------------------------ 2. LayoutReader (layout only), GPU
 # Licence gate (HANDOVER rule 7.5): hantian/layoutreader weights and FreeOCR-AI/layoutreader code are

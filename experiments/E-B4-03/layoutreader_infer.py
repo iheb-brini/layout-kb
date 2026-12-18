@@ -11,8 +11,16 @@ https://github.com/ppaanngggg/layoutreader (now FreeOCR-AI/layoutreader) at comm
 `helpers.py` (v3/) is not copied into this repository (CC BY-NC-SA 4.0); setup.sh fetches it at the
 pinned commit and passes its folder here with --helpers-dir.
 
-`orders[i]` is the predicted reading position of input box i (labels are the target index of each
-source box, v3/helpers.py DataCollator). The prediction is the input boxes sorted by `orders`.
+`orders[k]` is the input box read k-th ("gather"), as the port's own v3/eval.py reads it
+(`pred_texts = [source_texts[idx] for idx in pred_index]`) and as its training labels are built
+(tools.py: target_index[reading position] = source position). The prediction is
+`[feed_ids[j] for j in orders]` (gather_order below).
+
+Fixed 2026-12-18. Before, this script read `orders[i]` as the reading position of input box i
+("scatter", the inverse permutation). E-B4-02 showed on ReadingBank that the scatter reading gives
+BLEU 0.5405 and the gather reading 0.8169 (runs/20261217-experimenter-layoutreader-readingbank).
+Rows r-0221, r-0222, r-0229, r-0230, r-0237, r-0238 came from the scatter reading and are superseded
+by the re-run.
 
 Input order: the model was trained on ReadingBank with left-to-right, top-to-bottom source order
 (README tables). We feed the boxes in our `naive` order (ro_rules.py), never in GT order.
@@ -49,6 +57,14 @@ def norm_boxes(items, width, height, mirror):
             b[1], b[3] = b[3], b[1]
         out.append(b)
     return out
+
+
+def gather_order(feed_ids, orders):
+    """Reading order of the fed items: orders[k] is the index (into feed_ids) of the item read k-th."""
+    n = len(feed_ids)
+    if sorted(orders) != list(range(n)):
+        raise ValueError(f"parse_logits did not return a permutation of 0..{n - 1}: {list(orders)[:20]}")
+    return [feed_ids[j] for j in orders]
 
 
 def main():
@@ -91,7 +107,7 @@ def main():
                 inputs = prepare_inputs(boxes2inputs(boxes), model)
                 logits = model(**inputs).logits.cpu().squeeze(0)
                 orders = parse_logits(logits, len(boxes))
-                pred = [feed_ids[k] for k in sorted(range(len(feed_ids)), key=lambda k: (orders[k], k))]
+                pred = gather_order(feed_ids, orders)
                 row.update({"order": pred, "seconds": round(time.time() - t, 4)})
                 fo.write(json.dumps(row, ensure_ascii=False) + "\n")
             n += 1

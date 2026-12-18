@@ -87,7 +87,7 @@ echo "# $(date -Is) entry: bash $PACK/run.sh  DATASETS='$DATASETS' LIMIT=$LIMIT 
 } > "$RUN_DIR/env.txt" 2>&1
 
 # ------------------------------------------------------------------ 0. unit tests of the metric code
-( cd "$PACK" && run "$PYE" -m unittest test_ro_metrics test_ro_rules_data ) || die "unit tests failed"
+( cd "$PACK" && run "$PYE" -m unittest test_ro_metrics test_ro_rules_data test_layoutreader_order ) || die "unit tests failed"
 
 # ------------------------------------------------------------------ 1. prepare GT pages (CPU)
 for ds in $DATASETS; do

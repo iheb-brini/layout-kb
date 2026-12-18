@@ -215,10 +215,10 @@ def run_one(lead, a):
         return "dry-run"
     before = set(changed_paths())
     set_lead(lead["id"], status="assigned", assigned_to=agent)
-    cmd = ["claude", "-p", "--agent", agent, "--permission-mode", "acceptEdits",
-           "--allowedTools", TOOLS, prompt_for(lead, role)]
+    cmd = ["claude", "-p", "--agent", agent, "--permission-mode", "acceptEdits", "--allowedTools", TOOLS]
     if a.model:
-        cmd[2:2] = ["--model", a.model]
+        cmd += ["--model", a.model]
+    cmd += ["--", prompt_for(lead, role)]  # after `--`, so the CLI never reads it as a flag value
     out_dir = ROOT / "logs" / "orchestrator"
     out_dir.mkdir(parents=True, exist_ok=True)
     transcript = out_dir / f"{lead['id']}.txt"

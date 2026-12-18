@@ -1,0 +1,4 @@
+# commands run by experiments/E-B3-03/run.sh
+python /home/ihebri/Projects/post-icdar/layout-kb/experiments/E-B3-03/prep.py --raw /home/ihebri/data/layout-kb/cbad-2019/raw --work /home/ihebri/data/layout-kb/_work/E-B3-03/20261217-experimenter-orli-cbad2019-smoke --limit 3 
+orli compile -o /home/ihebri/data/layout-kb/_work/E-B3-03/20261217-experimenter-orli-cbad2019-smoke/test.arrow --allow-textless -r 1920 1440 -F /home/ihebri/data/layout-kb/_work/E-B3-03/20261217-experimenter-orli-cbad2019-smoke/xml.lst 
+orli -d cpu --precision bf16-mixed --threads 8 --workers 2 test --no-compile --load /home/ihebri/.local/share/htrmopo/c690cc12-0cf5-59dd-af71-69cdef2392b2/orli_base.safetensors /home/ihebri/data/layout-kb/_work/E-B3-03/20261217-experimenter-orli-cbad2019-smoke/test.arrow 

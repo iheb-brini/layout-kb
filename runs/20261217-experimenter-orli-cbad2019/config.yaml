@@ -1,0 +1,15 @@
+experiment: E-B3-03
+machine: DGX p01r10srv02
+device: "cuda:0"
+cpu_threads: 4
+method: method/orli (Orli base model, orli_base.safetensors, Zenodo 10.5281/zenodo.20558179, md5 a9a6b0caf497203e758dbd4fc624af10)
+code: orli 0.0.2 (PyPI, 2026-06-05; git head f495aee does not work with the released weights), kraken 7.0.3 as pulled by orli (kraken~=7.0.2)
+precision: {orli_test: bf16-mixed, infer: bf16-true}   # README: "The base model *only* works in bfloat16 precision!"
+dataset: dataset/cbad-2019 (Zenodo 3568023, CC-BY-4.0), Drive datasets/cbad-2019/cbad-2019.tar.zst
+split: test (1511 pages)
+limit_pages: 0
+reported: "r-0084 F 0.9340 (P 0.9378, R 0.9302), arXiv 2606.04166v1 Table 3 row high-res base"
+scoring_paper: "orli compile -o test.arrow --allow-textless -r 1920 1440; orli -d DEVICE --precision bf16-mixed test --no-compile --load W test.arrow (defaults tolerance 10, match_threshold 0.5, batch 8)"
+inference: "infer.py: kraken SegmentationTaskModel + OrliSegmentationInferenceConfig(precision=bf16-true, max_predicted_lines=768) (= orli.pred.segment)"
+scoring_a2: "orli_metric.py: orli.metrics.evaluate_page in the 1440x1920 input frame, 16-point polylines, tolerance 10, match_threshold 0.5; aggregate_metrics (page macro-average)"
+scoring_b: "Transkribus BaseLineEvaluationScheme v0.1.3, txt input, dynamic tolerance, no -r"

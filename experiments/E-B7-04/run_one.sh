@@ -59,7 +59,16 @@ rm -rf "$RUN_DIR" "$W"; mkdir -p "$RUN_DIR/eval" "$RUN_DIR/examples" "$W"
 
 exec > >(tee -a "$RUN_DIR/log.txt") 2>&1
 log() { printf '[%s %(%H:%M:%S)T] %s\n' "$RUN_ID" -1 "$*"; }
-runcmd() { printf '%q ' "$@" >> "$RUN_DIR/command.txt"; echo >> "$RUN_DIR/command.txt"; "$@"; }
+# Steps run in the background and are waited for: a trapped signal interrupts `wait` at once
+# (a foreground step would delay the trap until it ends), and the EXIT trap can stop $CHILD.
+# setpriv --pdeathsig also stops the step if this script is SIGKILLed (no trap runs then).
+CHILD=""
+PDEATH=(); setpriv --pdeathsig TERM -- true 2>/dev/null && PDEATH=(setpriv --pdeathsig TERM --)
+runcmd() {
+  printf '%q ' "$@" >> "$RUN_DIR/command.txt"; echo >> "$RUN_DIR/command.txt"
+  local rc=0; "${PDEATH[@]}" "$@" & CHILD=$!; wait "$CHILD" || rc=$?; CHILD=""; return "$rc"
+}
+trap 'exit 129' HUP; trap 'exit 130' INT; trap 'exit 143' TERM  # so the EXIT trap runs and sees CHILD
 echo "# commands run by experiments/E-B7-04/run_one.sh $*, in order" > "$RUN_DIR/command.txt"
 JAVA_BIN="$(cat "$KENV/java_path.txt")"
 LAE_JAR="$(cat "$TOOLS/diva_lae_jar_path.txt")"
@@ -88,10 +97,20 @@ ENVPY="$KPY"; [ "$METHOD" = unet ] && ENVPY="$UPY"
 GPU_LOG="$RUN_DIR/gpu_mem.csv"; MON_PID=""
 if command -v nvidia-smi >/dev/null 2>&1; then
   sel=(); [[ "${CUDA_VISIBLE_DEVICES:-}" =~ ^[0-9]+$ ]] && sel=(-i "$CUDA_VISIBLE_DEVICES")
-  nvidia-smi "${sel[@]}" --query-gpu=index,memory.used --format=csv,noheader,nounits -l 5 > "$GPU_LOG" 2>/dev/null &
+  # One query every 5 s while this script is alive, so the sampler also ends if the script is
+  # SIGKILLed (an `nvidia-smi -l` left behind keeps gpu_mem.csv open and the run folder can't be removed).
+  : > "$GPU_LOG"
+  ( while kill -0 $$ 2>/dev/null; do
+      nvidia-smi "${sel[@]}" --query-gpu=index,memory.used --format=csv,noheader,nounits >> "$GPU_LOG" 2>/dev/null || true
+      sleep 5
+    done ) > /dev/null 2>&1 &
   MON_PID=$!
 fi
-cleanup() { [ -n "$MON_PID" ] && kill "$MON_PID" 2>/dev/null || true; }
+cleanup() {  # also the EXIT trap: stop the sampler and, after a signal, the step still running
+  [ -n "$MON_PID" ] && kill "$MON_PID" 2>/dev/null
+  [ -n "${CHILD:-}" ] && kill -TERM "$CHILD" 2>/dev/null
+  return 0
+}
 trap cleanup EXIT
 
 [ -f "$SUBSET" ] && cp "$SUBSET" "$RUN_DIR/train_pages.txt"

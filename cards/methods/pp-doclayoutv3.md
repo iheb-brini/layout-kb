@@ -4,11 +4,11 @@ type: method
 title: PP-DocLayoutV3
 aliases: ["PP-DocLayout-V3", "PPDocLayoutV3"]
 blocks: [B6, B2, B4]
-status: found
+status: verified
 scope: in
 sources:
   - url: https://arxiv.org/abs/2601.21957v2            # s1
-    where: "Sec. 1 Introduction (first bullet), p. 3"
+    where: "Title page p. 1 (Source Code link); Sec. 1 Introduction (first bullet), p. 3"
   - url: https://arxiv.org/abs/2601.21957v2            # s2
     where: "Sec. 2.1.1 PP-DocLayoutV3, Figure 3, Eq. (1)-(2), pp. 5-6"
   - url: https://arxiv.org/abs/2601.21957v2            # s3
@@ -20,9 +20,9 @@ sources:
   - url: https://huggingface.co/PaddlePaddle/PP-DocLayoutV3   # s6
     where: "HF API (sha 241f8bdfc77a7c7bee915a5057aaee58c235a8d3): cardData.license apache-2.0, gated false, inference.pdiparams 130,806,572 bytes; file inference.yml lines 1-6 (arch DETR), 12-15 (Resize 800 x 800, keep_ratio false), 27-52 (label_list); read 2026-12-19"
   - url: https://arxiv.org/abs/2603.10910               # s7
-    where: "GLM-OCR report: uses PP-DocLayout-V3 as its layout stage, cites reference [7] (see paper/arxiv-2603.10910 card)"
+    where: "GLM-OCR report v2: Abstract p. 1; Sec. 1 p. 3 ('The layout stage is powered by PP-DocLayout-V3 [7]'); reference [7] p. 15 = arXiv 2601.21957"
   - url: results/results.csv                            # s8
-    where: "s8: rows r-1381..r-1388 (method = method/paddleocr-vl-1-5, kind reproduced, conditions 'layout stage only', PP-DocLayoutV3@241f8bdf), read 2026-12-19"
+    where: "s8: rows r-1381..r-1388 and r-1929..r-1931 (method = method/paddleocr-vl-1-5, kind reproduced, conditions 'layout stage only', PP-DocLayoutV3@241f8bdf), read 2026-12-19"
 links:
   - paper/arxiv-2601.21957
   - method/paddleocr-vl-1-5
@@ -62,7 +62,7 @@ dead_reason: null
 
 ## Reported results
 - None in the report as a standalone model; it is evaluated only inside the PaddleOCR-VL-1.5 pipeline (see `method/paddleocr-vl-1-5`). [s5]
-- Our reproduced layout-only rows with this model (r-1381 to r-1388) are filed under `method/paddleocr-vl-1-5`. [s8]
+- Our reproduced layout-only rows with this model (r-1381 to r-1388, r-1929 to r-1931) are filed under `method/paddleocr-vl-1-5`. [s8]
 
 ## Code / weights
 - Weights: https://huggingface.co/PaddlePaddle/PP-DocLayoutV3, licence apache-2.0 (model card metadata), not gated, `inference.pdiparams` 130,806,572 bytes. [s6]

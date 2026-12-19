@@ -4,7 +4,7 @@ type: method
 title: PaddleOCR-VL-1.5
 aliases: ["PaddleOCR-VL 1.5", "PaddleOCR-VL-1.5-0.9B (name of the VLM stage alone)"]
 blocks: [B6, B8]
-status: found
+status: verified
 scope: in
 sources:
   - url: https://arxiv.org/abs/2601.21957v2            # s1
@@ -30,7 +30,7 @@ sources:
   - url: https://arxiv.org/abs/2601.21957v2            # s11
     where: "Title page, p. 1 (Source Code and Models links)"
   - url: results/results.csv                            # s12
-    where: "s12: rows with method = method/paddleocr-vl-1-5, read 2026-12-19: reproduced r-1381..r-1388 (runs/20261219-experimenter-paddleocr-vl-1-5-textbite-subset150-zeroshot, -textbite-zeroshot-full, -horae-lsv2-zeroshot, -omnidocbench-layout); secondary reported r-0905..r-0908 (survey arXiv 2410.21169 Table 2) and r-1584 (OmniDocBench README)"
+    where: "s12: rows with method = method/paddleocr-vl-1-5, read 2026-12-19: reproduced r-1381..r-1388 (runs/20261219-experimenter-paddleocr-vl-1-5-textbite-subset150-zeroshot, -textbite-zeroshot-full, -horae-lsv2-zeroshot, -omnidocbench-layout) and r-1929..r-1931 (runs/20261219-experimenter-paddleocr-vl-1-5-doclaynet-zeroshot); reported from this report r-1903..r-1922; secondary reported r-0905..r-0908 (survey arXiv 2410.21169 Table 2) and r-1584 (OmniDocBench README); merged by curator L-000414"
 links:
   - paper/arxiv-2601.21957
   - method/paddleocr-vl
@@ -75,12 +75,12 @@ dead_reason: null
 - Text spotting encodes each text instance as text followed by eight location tokens from a vocabulary `<LOC_0>` to `<LOC_1000>`. [s3]
 
 ## Reported results
-- Rows from the report (all `kind: reported`, whole pipeline) are proposed in `results/inbox/L-000348.csv`. [s4] [s5]
+- Rows from the report (all `kind: reported`, whole pipeline) are r-1903 to r-1922 in `results/results.csv` (r-1923 to r-1928 are the PaddleOCR-VL rows of Table 3). [s4] [s5] [s12]
 - OmniDocBench v1.5, 1,355 pages: Overall 94.50; Table TEDS 92.76; Table TEDS-S 95.79; Reading Order Edit 0.042 (Table 2). [s4]
 - Real5-OmniDocBench: Overall 92.05; Scanning 93.43, Warping 91.25, Screen Photography 91.76, Illumination 92.16, Skew 91.66 (Table 3). [s5]
 - Same benchmark, PaddleOCR-VL: Overall 85.54, Skew 77.47 (Table 3). [s5]
 - The report gives no standalone layout score (mAP) for the layout stage and no ablation that swaps it. [s8]
-- Our reproduced rows, layout stage only (PP-DocLayoutV3 boxes, VLM not run): r-1381 to r-1388 in `results/results.csv` (TextBite, HORAE-LSv2, OmniDocBench v1.5; COCO mAP and AP50); see those rows for runs and conditions. [s12]
+- Our reproduced rows, layout stage only (PP-DocLayoutV3 boxes, VLM not run): r-1381 to r-1388 (TextBite, HORAE-LSv2, OmniDocBench v1.5; COCO mAP and AP50) and r-1929 to r-1931 (DocLayNet test, mapped and class-agnostic) in `results/results.csv`; see those rows for runs and conditions. [s12]
 - Secondary copies of the OmniDocBench v1.5 numbers: r-0905 to r-0908 (survey arXiv 2410.21169) and r-1584 (OmniDocBench README leaderboard). [s12]
 
 ## Code / weights

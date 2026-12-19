@@ -4,7 +4,7 @@ type: dataset
 title: Real5-OmniDocBench
 aliases: []
 blocks: [B8, B6]
-status: found
+status: verified
 scope: in
 sources:
   - url: https://arxiv.org/abs/2601.21957v2            # s1

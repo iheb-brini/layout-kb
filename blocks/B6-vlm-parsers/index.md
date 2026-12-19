@@ -1,6 +1,6 @@
 # B6 Layout inside VLM parsers — index
 
-**Status:** not opened by the owner (scheduled for Phase 3, Jul-Sep 2027), but it already has cards, runs and queued leads. · **Maintained by:** curator · **Last curated:** 2026-12-19 (L-000211)
+**Status:** not opened by the owner (scheduled for Phase 3, Jul-Sep 2027), but it already has cards, runs and queued leads. · **Maintained by:** curator · **Last curated:** 2026-12-19 (L-000414)
 
 ## Scope
 
@@ -9,15 +9,15 @@
 - Metrics: mAP and the end-to-end score.
 - Source: HANDOVER.md section 3. Out-of-scope topics are in section 2: text, formula and table recognition are noted only, never expanded.
 
-## Cards (19 with B6 in `blocks`)
+## Cards (24 with B6 in `blocks`)
 
 | Type | Count | found | verified | reproduced | dead |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| paper | 6 | 6 | 0 | 0 | 0 |
-| dataset | 1 | 1 | 0 | 0 | 0 |
-| method | 5 | 2 | 3 | 0 | 0 |
+| paper | 8 | 8 | 0 | 0 | 0 |
+| dataset | 2 | 1 | 1 | 0 | 0 |
+| method | 7 | 0 | 7 | 0 | 0 |
 | concept | 1 | 1 | 0 | 0 | 0 |
-| metric | 6 | 2 | 4 | 0 | 0 |
+| metric | 6 | 1 | 5 | 0 | 0 |
 | code | 0 | 0 | 0 | 0 | 0 |
 
 - **paper:**
@@ -25,44 +25,53 @@
   - `paper/arxiv-2603.10910` (GLM-OCR, seed)
   - `paper/arxiv-2509.22186` (MinerU2.5)
   - `paper/arxiv-2512.02498` (dots.ocr)
+  - `paper/arxiv-2601.21957` (PaddleOCR-VL-1.5; new in L-000348)
+  - `paper/arxiv-2507.05595` (PaddleOCR 3.0)
   - `paper/arxiv-2412.07626` (OmniDocBench; shared with B1 and B4)
   - `paper/arxiv-2410.21169` (survey; shared with B0, B1, B2 and B5)
-- **dataset:** `dataset/xdocparse` (announced, not released)
+- **dataset:**
+  - `dataset/real5-omnidocbench` (verified in L-000414; shared with B8)
+  - `dataset/xdocparse` (announced, not released)
 - **method:**
   - `method/paddleocr-vl` (verified)
   - `method/mineru2-5` (verified)
   - `method/dots-ocr` (verified)
-  - `method/glm-ocr`
-  - `method/pp-doclayoutv2`
+  - `method/glm-ocr` (verified in L-000414)
+  - `method/pp-doclayoutv2` (verified in L-000414)
+  - `method/paddleocr-vl-1-5` (verified in L-000414)
+  - `method/pp-doclayoutv3` (verified in L-000414)
 - **concept:** `concept/document-parsing`
 - **metric:**
   - `metric/omnidocbench-overall` (verified)
   - `metric/pageiou` (verified)
   - `metric/reading-order-edit-distance` (verified)
   - `metric/teds-s` (verified)
-  - `metric/teds`
+  - `metric/teds` (verified in L-000413)
   - `metric/dots-ocr-layout-f1`
 - **code:** none yet. Four `check_code` leads were accepted in L-000211.
 - **Ids linked from B6 cards but with no card** (number of linking cards in brackets):
   - OmniDocBench dataset slugs: `dataset/omnidocbench` (14), `dataset/omnidocbench-v1-5` (11), `dataset/omnidocbench-v1-0` (6)
   - metrics: `metric/omnidocbench-overall-edit` (5), `metric/layout-f1-iou-50-95` (3)
   - other datasets: `dataset/dots-ocr-bench` (4), `dataset/olmocr-bench` (3)
-  - methods: `method/pp-structurev3` (3), `method/paddleocr-vl-1-5` (a lead is queued)
+  - methods: `method/pp-structurev3` (3), `method/rt-detr`, `method/relation-detr`
+  - papers: `paper/arxiv-2603.04205` (Real5-OmniDocBench paper; lead L-000403 queued)
   - code: four `code/` ids
   - plus more ids linked once or twice.
 
 ## Coverage (datasets × methods)
 
-Counts of rows in `results/results.csv` on 2026-12-19, after the L-000211 merge. A row counts here if its dataset is an OmniDocBench version, XDocParse or dots.ocr-bench, or if its method is one of the B6 parsers.
+Counts of rows in `results/results.csv` on 2026-12-19, after the L-000414 merge (up to r-1931). A row counts here if its dataset is an OmniDocBench version, Real5-OmniDocBench, XDocParse or dots.ocr-bench, or if its method is one of the B6 parsers or grounding-prompt VLMs.
 
 | Dataset | Methods | Reported rows | Reproduced rows |
 | --- | ---: | ---: | ---: |
-| dataset/omnidocbench-v1-5 | 49 | 165 | 23 |
+| dataset/omnidocbench-v1-5 | 51 | 169 | 29 |
 | dataset/omnidocbench-v1-0 | 9 | 53 | 0 |
-| dataset/omnidocbench (version not given) | 2 | 12 | 0 |
+| dataset/omnidocbench (version not given) | 3 | 14 | 0 |
+| dataset/real5-omnidocbench | 2 | 22 (r-1907 to r-1928) | 0 |
 | dataset/xdocparse | 1 | 3 | 0 |
 | dataset/dots-ocr-bench | 1 | 2 | 0 |
-| dataset/d4la, dataset/doclaynet (MinerU2.5, PageIoU) | 1 each | 3 each | 0 |
+| dataset/d4la (MinerU2.5, PageIoU) | 1 | 3 | 0 |
+| dataset/doclaynet (MinerU2.5 PageIoU; PaddleOCR-VL-1.5 layout stage, E-B6-01 add-on) | 2 | 3 | 3 (r-1929 to r-1931) |
 | dataset/textbite, dataset/horae-lsv2, dataset/ocr-d-layout-gt-dta (B7/B4 runs with B6 parsers) | 2, 2, 1 | 0 | 8, 4, 2 |
 
 B6 parsers on OmniDocBench v1.5. "Reproduced" is our layout-only COCO evaluation on all 1,355 pages (E-B6-01). "Reported" is the end-to-end Overall, which is a different metric, so the two columns cannot be compared:
@@ -70,7 +79,7 @@ B6 parsers on OmniDocBench v1.5. "Reproduced" is our layout-only COCO evaluation
 | Method | Reported rows | Reproduced rows | Reproduced mAP / AP50 (pct) | Reported Overall (pct) |
 | --- | ---: | ---: | --- | --- |
 | method/paddleocr-vl | 7 | 2 | 49.86 / 62.84 (r-0393, r-0394) | 92.86 (r-0001, r-0901, r-1587) |
-| method/paddleocr-vl-1-5 | 5 | 2 | 51.54 / 64.92 (r-1387, r-1388) | 94.50 (r-0905, r-1584) |
+| method/paddleocr-vl-1-5 | 9 | 2 | 51.54 / 64.92 (r-1387, r-1388) | 94.50 (r-0905, r-1584, r-1903) |
 | method/glm-ocr | 10 | 2 | 51.2 / 64.36 (r-0395, r-0396) | 94.62 (r-0067, r-0909); 94.35 (r-1585) |
 | method/mineru2-5 | 5 (+5 under `dataset/omnidocbench`) | 2 | 37.71 / 48.81 (r-0397, r-0398) | 90.67 (r-0008, r-0897); 90.93 (r-1590) |
 | method/dots-ocr | 5 (+7 under `dataset/omnidocbench`) | 2 | 38.87 / 49.52 (r-0399, r-0400) | 88.41 (r-0857, r-1598) |
@@ -78,12 +87,15 @@ B6 parsers on OmniDocBench v1.5. "Reproduced" is our layout-only COCO evaluation
 | method/internvl3-8b (grounding prompt, E-B6-02) | 0 | 2 | 0.25 / 0.77 on a 400-page subset (r-0777, r-0778) | n/a |
 
 - No reproduced row tests a reported number. None of the papers reports a layout mAP for its parser, so every reproduced row is a new measurement, not a reproduction.
+- PaddleOCR-VL-1.5 layout stage (PP-DocLayoutV3) on DocLayNet test, zero-shot, our own label map: 33.78 mAP / 53.53 AP50 mapped, 57.59 class-agnostic mAP (r-1929 to r-1931). DocLayout-YOLO and Docling Heron, trained on DocLayNet, reach 76.28 (r-0191) and 68.90 (r-0189); the gap is mostly label-set mismatch plus training data, not comparable as a ranking.
 - The reading-order baselines (xy-cut, top-to-bottom, column-aware: r-0553 to r-0561) belong to B4.
 
 ## Leads
 
 - Seeds (HANDOVER section 12): PaddleOCR-VL (L-000012) and GLM-OCR (L-000019) are done.
 - The other B6 `read_paper` leads that are done: L-000013 (MinerU2.5) and L-000018 (dots.ocr).
+- L-000414 ranked the 2 B6 inbox proposals from L-000348: both accepted (`chase_refs` on PaddleOCR-VL-1.5 at priority 2; `read_paper` HunyuanOCR, arXiv 2511.19575, at priority 3). Details in `leads/curated/L-000414.jsonl`.
+- Queue on 2026-12-19: 22 B6 leads open, 1 assigned (before L-000414 is applied).
 - L-000211 ranked the 24 B6 inbox proposals:
   - accepted 21: 1 at priority 1, 15 at priority 2, 5 at priority 3;
   - marked 3 dead: two duplicates of the PaddleOCR-VL-1.5 backlog lead, and the out-of-scope CDM paper.
@@ -141,15 +153,20 @@ Open questions taken from the cards:
     - P/R/F1@PageIoU is never defined, and F1 is above both P and R in some cells;
     - the label mapping to 5 broad categories is not given (`paper/arxiv-2509.22186`).
 12. XDocParse is "will release" with no public copy (`dataset/xdocparse`). Its download lead is accepted at priority 3 and is expected to block.
+13. **PaddleOCR-VL-1.5 speed:** Table 6 (1.4335 pages/s, A100, FastDeploy) and Table A8 (2.0160 pages/s, A100, FastDeploy, 72 DPI) differ; the report does not explain why (`method/paddleocr-vl-1-5`).
+14. **PP-DocLayoutV3** has no standalone layout score and no parameter count in its report; our r-1381 to r-1388 and r-1929 to r-1931 are the only layout numbers, and they are filed under `method/paddleocr-vl-1-5` (`method/pp-doclayoutv3`).
+15. **Real5-OmniDocBench:** page count, licence and Hugging Face access terms are not checked. L-000403 (its own paper, arXiv 2603.04205) should cover them (`dataset/real5-omnidocbench`).
+16. **Empty `card` column:** the reproduced PaddleOCR-VL-1.5 rows r-1381 to r-1388 and r-1929 to r-1931 have no `card` value, because `method/paddleocr-vl-1-5` did not exist when they were written. Rows are never overwritten; the method card points to them instead.
+17. No disagreement over 1 point among the 29 rows merged in L-000414: the four OmniDocBench v1.5 rows from the PaddleOCR-VL-1.5 report (r-1903 to r-1906) equal the survey rows r-0905 to r-0908 and README row r-1584.
 
 ## Budget used (defaults from HANDOVER section 9)
 
 | Budget | Limit | Used |
 | --- | --- | --- |
 | Citation depth | hop ≤ 3 | max hop 2 (in queue and inbox) |
-| Papers carded | ≤ 150 | 6 paper cards with B6 (2 of them shared seeds of B0/B1) |
+| Papers carded | ≤ 150 | 8 paper cards with B6 (2 of them shared seeds of B0/B1); 5 % |
 | Downloads | ≤ 200 GB total, ≤ 50 GB per dataset | OmniDocBench 1.55 GB (measured, `resources/storage.csv`; shared with B1/B4). Parser and VLM weights are not measured. |
-| GPU | ≤ 40 GPU-hours total, ≤ 6 hours per run | **about 39 GPU-h (about 98 %)**, from the run notes listed below |
+| GPU | ≤ 40 GPU-hours total, ≤ 6 hours per run | **about 39.3 GPU-h (about 98 %)**, from the run notes listed below |
 
 GPU-hours from the run notes of E-B6-01 and E-B6-02:
 
@@ -162,6 +179,7 @@ GPU-hours from the run notes of E-B6-01 and E-B6-02:
 | `20261210-experimenter-mineru2-5-omnidocbench` | about 1.34 |
 | `20261217-experimenter-vlm-grounding-probe` | 1.30 (3404 + 1267 GPU-s) |
 | `20261210-experimenter-glm-ocr-omnidocbench` | 0.085 |
+| `20261219-experimenter-paddleocr-vl-1-5-doclaynet-zeroshot` | 0.272 (scored run 0.096 plus the threshold diagnostic) |
 | `20261219-experimenter-paddleocr-vl-1-5-omnidocbench-layout` | 0.047 |
 
 - PaddleOCR-VL runs on TextBite, HORAE-LSv2 and OCR-D are counted under B7 (E-B7-03) and B4 (E-B4-03).

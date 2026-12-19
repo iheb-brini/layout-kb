@@ -4,7 +4,7 @@ type: method
 title: PP-DocLayoutV2
 aliases: ["PP-DocLayoutV2 (layout stage of PaddleOCR-VL)"]
 blocks: [B6, B2, B4]
-status: found
+status: verified
 scope: in
 sources:
   - url: https://arxiv.org/abs/2510.14528v4            # s1
@@ -18,7 +18,7 @@ sources:
   - url: https://arxiv.org/abs/2510.14528v4            # s5
     where: "Full text of v4 PDF, pp. 1-71: text search for 'mAP', 'DocLayNet', 'D4LA', 'M6Doc', 'PubLayNet', 'DocStructBench', 'parameters' (2026-11-28)"
   - url: https://huggingface.co/PaddlePaddle/PP-DocLayoutV2  # s6
-    where: "Model card metadata (license: apache-2.0); README.md lines 17-60; file inference.yml lines 9-15 (Preprocess) and 27-52 (label_list); API file tree (sizes); read 2026-11-28"
+    where: "Model card metadata (license: apache-2.0); README.md lines 17-60; file inference.yml lines 9-15 (Preprocess) and 27-52 (label_list); API file tree (sizes); read 2026-11-28; re-checked 2026-12-19 at revision b73668227b14316a38f8b345d6b474e4f1f0b84d"
   - url: https://github.com/PaddlePaddle/PaddleOCR     # s7
     where: "Repository page; GitHub API repos/PaddlePaddle/PaddleOCR field license (Apache-2.0); read 2026-11-28"
 links:
@@ -33,7 +33,7 @@ links:
   - metric/reading-order-edit-distance
   - code/paddlepaddle-paddleocr
 created_by: scout
-updated: 2026-11-28
+updated: 2026-12-19
 dead_reason: null
 ---
 
@@ -62,7 +62,7 @@ dead_reason: null
 ## Reported results
 - No layout detection result is reported: the paper contains no mAP value and does not mention DocLayNet, D4LA, M6Doc, PubLayNet or DocStructBench. [s5]
 - Reading order is measured only through the whole parser: Reading Order Edit 0.043 on OmniDocBench v1.5 (Table 2), and 0.045 (EN) / 0.063 (ZH) on OmniDocBench v1.0 (Table 3). [s3]
-- Those rows are in `results/inbox/L-000012.csv` under `method/paddleocr-vl`, because they are end-to-end scores of the two-stage pipeline, not of this model alone. [s3]
+- Those rows are r-0002, r-0006 and r-0007 in `results/results.csv` under `method/paddleocr-vl`, because they are end-to-end scores of the two-stage pipeline, not of this model alone. [s3]
 - Claim without numbers: "higher performance with fewer parameters" than LayoutReader. [s1]
 - Qualitative evidence only: layout detection examples (Figures A9-A11), reading order examples (Figures A12-A13), comparison images against MinerU2.5 and dots.ocr (Figures A30-A31). [s4]
 

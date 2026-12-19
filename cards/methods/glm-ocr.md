@@ -4,7 +4,7 @@ type: method
 title: GLM-OCR
 aliases: ["GLM-OCR SDK", "glmocr", "zai-org/GLM-OCR"]
 blocks: [B6]
-status: found
+status: verified
 scope: in
 sources:
   - url: https://arxiv.org/abs/2603.10910v2            # s1
@@ -20,7 +20,7 @@ sources:
   - url: https://github.com/zai-org/GLM-OCR/blob/0288f96bb9e78cb439883eaa725eeae90bd177c5/glmocr/config.yaml   # s6
     where: "config.yaml at commit 0288f96: maas lines 24-38; max_workers line 109; task_prompt_mapping lines 132-135; pdf_dpi line 138; layout block lines 176-310 (model_dir 180, threshold 183, use_polygon 205-211, layout_nms 214, layout_unclip_ratio 215-217, layout_merge_bboxes_mode 221-246, label_task_mapping 252-282, id2label 285-310)"
   - url: https://github.com/zai-org/GLM-OCR/blob/0288f96bb9e78cb439883eaa725eeae90bd177c5/glmocr/layout/layout_detector.py   # s7
-    where: "layout_detector.py at commit 0288f96: imports lines 11-14; model loading lines 80-83; process() lines 289-420 (label-to-task mapping and 'abandon' filter 382-388, box normalisation 389-393, region dict 405-414)"
+    where: "layout_detector.py at commit 0288f96: imports lines 11-14; model loading lines 80-83; process() lines 289-418 (label-to-task mapping and 'abandon' filter 382-388, box normalisation 389-393, region dict 405-414)"
   - url: https://github.com/zai-org/GLM-OCR/blob/0288f96bb9e78cb439883eaa725eeae90bd177c5/glmocr/utils/layout_postprocess_utils.py   # s8
     where: "layout_postprocess_utils.py at commit 0288f96: apply_layout_postprocess lines 179-345 (order_seq read at 217, NMS call at 238, sort by order at 331-333)"
   - url: https://github.com/zai-org/GLM-OCR/blob/0288f96bb9e78cb439883eaa725eeae90bd177c5/glmocr/postprocess/result_formatter.py   # s9
@@ -28,12 +28,13 @@ sources:
   - url: https://github.com/zai-org/GLM-OCR/blob/0288f96bb9e78cb439883eaa725eeae90bd177c5/glmocr/pipeline/_workers.py   # s10
     where: "_workers.py at commit 0288f96: region cropping lines 283-308; 'skip' regions lines 355-368"
   - url: https://github.com/zai-org/GLM-OCR/blob/0288f96bb9e78cb439883eaa725eeae90bd177c5/README.md   # s11
-    where: "README.md at commit 0288f96: 'Option 2: Self-host' line 103; 'Modular Architecture' lines 283-292; 'License' lines 331-337; glmocr/config.py line 119 (MaaSApiConfig.enabled default) in the same commit"
+    where: "README.md at commit 0288f96: 'Option 2: Self-host' line 103; 'Modular Architecture' lines 283-292; 'License' lines 331-337; maas.enabled false commented '(default)' line 190; glmocr/config.py line 119 (MaaSApiConfig.enabled default) in the same commit"
   - url: https://huggingface.co/zai-org/GLM-OCR         # s12
     where: "Model card front matter (license: mit); Hub API /api/models/zai-org/GLM-OCR fields safetensors.total, usedStorage, gated; read 2026-11-28"
 links:
   - paper/arxiv-2603.10910
   - method/pp-doclayout
+  - method/pp-doclayoutv3
   - dataset/omnidocbench
   - dataset/omnidocbench-v1-5
   - metric/omnidocbench-overall
@@ -43,7 +44,7 @@ links:
   - paper/arxiv-2601.21957
   - code/zai-org-glm-ocr
 created_by: scout
-updated: 2026-11-28
+updated: 2026-12-19
 dead_reason: null
 ---
 
@@ -90,8 +91,8 @@ Lines tagged [s1]-[s5] come from the paper (arXiv v2). Lines tagged [s6]-[s11] d
 - The README code comment calls `maas.enabled: false` "(default)", while `config.yaml` line 35 and `config.py` line 119 set it to true in the same commit. [s11]
 
 ## Reported results
-- Rows in `results/inbox/L-000019.csv` (to be numbered by the curator): OmniDocBench v1.5 Overall 94.62, Reading Order Edit 0.044, Table TEDS 93.96, Table TEDS-S 96.39 (Table 4, p. 8). [s3]
-- One more row from the bar chart: OmniDocBench v1.5 Table TEDS 93.5 (Figure 1, p. 1), which differs from the 93.96 in Table 4. [s1] [s3]
+- Rows r-0067 to r-0070 in `results/results.csv`: OmniDocBench v1.5 Overall 94.62, Reading Order Edit 0.044, Table TEDS 93.96, Table TEDS-S 96.39 (Table 4, p. 8). [s3]
+- One more row from the bar chart: OmniDocBench v1.5 Table TEDS 93.5 (Figure 1, p. 1; row r-0071), which differs from the 93.96 in Table 4. [s1] [s3]
 - All are end-to-end pipeline scores; the paper reports no layout detection score for the layout stage. [s5]
 
 ## Code / weights

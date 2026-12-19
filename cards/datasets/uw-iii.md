@@ -21,7 +21,9 @@ sources:
     where: "paper/doi-10-1006-cviu-2001-0933 (Liang, Phillips & Haralick, CVIU 84, 2001, pp. 144-159), publisher-typeset PDF on Haralick's site, sha256 95b0db7b...c5f1; printed page numbers. Read 2026-12-19 (added by L-000096)."
   - url: https://www-live.dfki.de/fileadmin/user_upload/import/2027_icpr06PixAccRep_FsDkTmb.pdf   # s7
     where: "paper/doi-10-1109-icpr-2006-934 (Shafait, Keysers & Breuel, ICPR 2006, pp. 872-875), author PDF on the DFKI server, sha256 f3e2e7e5...c324; PDF p. N = proceedings p. 871+N. Read 2026-12-19 (added by L-000097)."
-links: [paper/doi-10-1007-3-540-45869-7-23, paper/doi-10-1145-3355610, paper/doi-10-1109-icdar-2003-1227629, paper/doi-10-1109-34-910877, paper/doi-10-1109-tpami-2010-194, paper/doi-10-1006-cviu-2001-0933, paper/doi-10-1109-icpr-2006-934, metric/pixel-correspondence-errors]
+  - url: https://www.haralick.org/book_chapters/guyon_97.pdf   # s8
+    where: "paper/doi-10-1142-9789812830968-0030 (Guyon, Haralick, Hull & Phillips, Handbook of Character Recognition and Document Image Analysis, World Scientific 1997, Ch. 30, pp. 779-799; written by the database's makers, before UW-III was issued), author-hosted scan, sha256 4f499985...2d75; printed page numbers. Read 2026-12-19 (added by L-000074)."
+links: [paper/doi-10-1142-9789812830968-0030, dataset/uw-ii, paper/doi-10-1007-3-540-45869-7-23, paper/doi-10-1145-3355610, paper/doi-10-1109-icdar-2003-1227629, paper/doi-10-1109-34-910877, paper/doi-10-1109-tpami-2010-194, paper/doi-10-1006-cviu-2001-0933, paper/doi-10-1109-icpr-2006-934, metric/pixel-correspondence-errors]
 created_by: scout
 updated: 2026-12-19
 dead_reason: null
@@ -104,3 +106,16 @@ Stub card started from a paper that uses the dataset (scout, L-000034). s1 only 
 - Stated issue: zone ground truth is at paragraph level, so two consecutive paragraphs are two zones; paragraph splits are often marked only by indentation, which inflates undersegmentation counts (Sec. 4, p. 3) [s7]
 - Dataset reference as printed: Guyon, Haralick, Hull, Phillips, 'Data sets for OCR and document image understanding research', Handbook of character recognition and document image analysis, 1997, pp. 779-799 (ref. [9], p. 4) [s7]
 - Results with `metric/pixel-correspondence-errors`: 70 rows in `results/inbox/L-000097.csv` (Tables 1-3, pp. 3-4) [s7]
+
+## Note from paper/doi-10-1142-9789812830968-0030 (scout, L-000074, 2026-12-19)
+
+- Source search for L-000074: the UW-III manual cited by later users (Phillips, User's Reference Manual, CD-ROM, 1996) was not found online; this 1997 handbook chapter by the database's makers is the closest open source found (Sec. 4, p. 791) [s8]
+- The chapter predates the release: UW-III "will be issued in 1996" and "will have line drawings and word bounding boxes for each English page in the UW-I and UW-II document image databases" (Sec. 4, p. 791) [s8]
+- English page counts it gives for the earlier sets: UW-I 1147 journal pages; UW-II 623 journal pages and 62 memorandums; these differ from the 1600 / 1601 pages later users report for UW-III, and s8 does not reconcile them (Sec. 4, p. 791) [s8]
+- Distribution as stated: "The databases are distributed on a CDROM media"; no licence, price or terms are given (Sec. 4, p. 791) [s8]
+- Scanning: 300 ppi, Fujitsu 3096 or Ricoh IS50; image kinds include binary from originals, from 1st and later-generation photocopies, gray scale from originals, and synthetic noise-free LaTeX images (Sec. 4, p. 791) [s8]
+- Ground-truth files per page in the UW databases: page condition, page attribute, page bounding box (header / footer / live matter), zone bounding box, zone attribute, and text ground truth (Sec. 4, pp. 791-792) [s8]
+- Zone content and text zone label value lists are printed in full on p. 796; they are copied in the paper card `paper/doi-10-1142-9789812830968-0030` (Sec. 4.3.3, p. 796) [s8]
+- Zones carry reading order via "threading": a next-zone pointer within each logical unit (Sec. 4.3.2, p. 795) [s8]
+- Known issue stated by the makers: zone boxes are hand-drawn, not the smallest bounding rectangle, and adjacent boxes may overlap (Sec. 4.3.1, p. 795) [s8]
+- Not in s8: what the "A" and "C" page classes in [s1] mean, the final page count, licence and any current download location (Sec. 4, pp. 791-797) [s8]

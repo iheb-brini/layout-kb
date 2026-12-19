@@ -13,7 +13,9 @@ sources:
     where: "paper/doi-10-1109-34-910877 (Mao & Kanungo, IEEE TPAMI 23(3) 2001, pp. 242-256), IEEE-typeset PDF on the NLM LHNCBC site, sha256 f7616b58...f294. Printed page = PDF page + 241. Read 2026-12-19 (added by L-000091)."
   - url: https://web.archive.org/web/20160408210141id_/http://haralick.org/conferences/geometric_logical.pdf   # s3
     where: "paper/doi-10-1109-cvpr-1994-323855 (Haralick, CVPR 1994, pp. 385-390), Wayback copy of the author scan, image only, sha256 7ff84c31...b0a5; locations are PDF pages 1-6 (no printed page numbers). Read 2026-12-19 (added by L-000101)."
-links: [paper/doi-10-1109-icdar-1995-602059, dataset/uw-iii, paper/doi-10-1109-34-910877, paper/doi-10-1109-cvpr-1994-323855]
+  - url: https://www.haralick.org/book_chapters/guyon_97.pdf   # s4
+    where: "paper/doi-10-1142-9789812830968-0030 (Guyon, Haralick, Hull & Phillips, Handbook of Character Recognition and Document Image Analysis, World Scientific 1997, Ch. 30, pp. 779-799), author-hosted scan, sha256 4f499985...2d75; printed page numbers. Read 2026-12-19 (added by L-000074)."
+links: [paper/doi-10-1142-9789812830968-0030, dataset/uw-ii, paper/doi-10-1109-icdar-1995-602059, dataset/uw-iii, paper/doi-10-1109-34-910877, paper/doi-10-1109-cvpr-1994-323855]
 created_by: scout
 updated: 2026-12-19
 dead_reason: null
@@ -58,3 +60,12 @@ The aliases "UW-I" and "UW1" are this card's short names, not names printed in s
 - Haralick 1994 describes the data set of Phillips et al. (1993a,b) as having over 1000 English document images from scientific and technical articles, labelled with geometric layout and logical structure (Sec. 4, PDF p. 5) [s3]
 - Its refs: [29] Phillips, Chen & Haralick, "CD-ROM Document Database Standard", 2nd ICDAR 1993, pp. 478-483; [30] Phillips, Ha, Haralick & Dori, "The Implementation Methodology for a CD-ROM English Document Database", 2nd ICDAR 1993, pp. 484-487 (refs, PDF p. 6) [s3]
 - The survey does not use the name "UW English Document Image Database I"; that this is the same database is not stated in s3 and is left to the curator (Sec. 4, PDF p. 5) [s3]
+
+## Note from paper/doi-10-1142-9789812830968-0030 (scout, L-000074, 2026-12-19)
+
+Source added: s4 = https://www.haralick.org/book_chapters/guyon_97.pdf (Guyon, Haralick, Hull & Phillips 1997, Handbook of Character Recognition and Document Image Analysis, Ch. 30, pp. 779-799; author-hosted scan, sha256 4f499985...2d75; printed pages) [s4]
+
+- Guyon et al. name it "UW-I" and give 1147 pages of English technical journal articles (Sec. 4, p. 791) [s4]
+- They cite UW-I and UW-II together as ref. [10]: Phillips, Ha, Haralick & Dori, "The implementation methodology for a CD-ROM English document database", ICDAR, Tsukuba, October 1993, pp. 484-487 (Sec. 4, p. 791; References, p. 799) [s4]
+- UW-I also holds isolated degraded characters made with Baird's degradation model, OCR-accuracy scoring software and image degradation software (Sec. 4, p. 791) [s4]
+- Estimated character substitution error rate of its text ground truth: about 60 per million characters (Sec. 4.4, p. 797) [s4]

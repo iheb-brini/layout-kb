@@ -4,7 +4,7 @@ type: metric
 title: "GriTS-Con (grid table similarity, cell text content)"
 aliases: ["GriTS_Con", "GriTSCon", "GriTSCont", "GriTS-Con", "grits_con", "grid table similarity for cell content"]
 blocks: [B5]
-status: found
+status: verified
 scope: in
 sources:
   - url: https://arxiv.org/abs/2203.12555v3

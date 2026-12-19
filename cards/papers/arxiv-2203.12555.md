@@ -4,7 +4,7 @@ type: paper
 title: "GriTS: Grid table similarity metric for table structure recognition"
 aliases: ["GriTS paper", "Smock et al. 2023 (ICDAR)"]
 blocks: [B5]
-status: found
+status: verified
 scope: in
 sources:
   - url: https://arxiv.org/abs/2203.12555v3
@@ -24,7 +24,7 @@ sources:
   - url: https://github.com/microsoft/table-transformer/blob/16d124f616109746b7785f03085100f1f6247575/README.md
     where: "s8: README at commit 16d124f: line 10 (paper listed), line 21 (04/19/2023: accepted at ICDAR 2023), lines 239-242 (GriTS computed during structure evaluation). Read 2026-12-19"
   - url: https://doi.org/10.1007/978-3-031-41734-4_33
-    where: "s9: OpenAlex record W4385991106 (api.openalex.org, title search), publication year 2023, source 'Lecture notes in computer science', not open access; the arXiv record is listed as the OA location. Read 2026-12-19"
+    where: "s9: OpenAlex record W4385991106 (api.openalex.org, title search), publication year 2023, source 'Lecture notes in computer science'; open_access is_oa true, oa_status green, oa_url the arXiv PDF (the LNCS landing page is the publisher copy). Read 2026-12-19, re-checked by curator L-000453"
   - url: https://github.com/microsoft/table-transformer/blob/16d124f616109746b7785f03085100f1f6247575/src/grits.py
     where: "s10: src/grits.py at commit 16d124f: factored_2dmss lines 166-214, grits_top 373-388, grits_loc 391-397, grits_con 400-406, grits_from_html 466-497"
 links: [metric/grits-loc, metric/grits-top, metric/grits-con, metric/teds, method/table-transformer, dataset/pubtables-1m, paper/arxiv-2110.00061, code/microsoft-table-transformer]
@@ -72,7 +72,8 @@ dead_reason: null
 
 ## Code and weights
 
-- Code: https://github.com/microsoft/table-transformer (named in the abstract); GriTS lives in `src/grits.py` [s2][s10]
+- Code: https://github.com/microsoft/table-transformer (the abstract says "Code will be released at" this URL, p. 1); GriTS lives in `src/grits.py` [s2][s10]
+- 2026-12-19 (curator L-000453): the proposal L-000148-1 is now open queue lead L-000282 (`check_code` `code/microsoft-table-transformer`); the repository lists this paper (README line 10) [s8]
 - No code card yet; a `check_code` lead for this repository was already proposed (L-000148-1 on paper/arxiv-2110.00061) [s8]
 
 ## Limitations stated by authors

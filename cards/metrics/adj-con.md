@@ -4,7 +4,7 @@ type: metric
 title: "AdjCon (adjacency relation F-score for table structure)"
 aliases: ["AdjCont", "AdjCon", "Adj_Con", "adjacency relations", "cell adjacency relations", "DAR_Con (original)", "dar_con_original", "directed adjacency relations", "DAR"]
 blocks: [B5]
-status: found
+status: verified
 scope: in
 sources:
   - url: "https://web.archive.org/web/20180205002404/http://www.orsigiorgio.net:80/wp-content/papercite-data/pdf/gho*12.pdf"

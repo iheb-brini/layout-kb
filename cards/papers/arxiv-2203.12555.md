@@ -50,6 +50,7 @@ dead_reason: null
 - Ideal-metric properties listed: task isolation, cell isolation, 2D order preservation, row/column equivalence, cell position invariance (Sec. 3, pp. 5-6) [s4]
 - GriTS_f(A, B) = 2 * sum f(Ã[i,j], B̃[i,j]) / (|A| + |B|); recall divides by |A| (GT), precision by |B| (prediction) (Eq. (6), p. 7) [s4]
 - `metric/grits-top`: entries are each cell's span box relative to the grid position, [θ−j, ρ−i, θ−j+β, ρ−i+α]; f = IoU (Sec. 3.3, p. 8) [s4]
+- 2026-12-19 (L-000176): `metric/grits-top` now has its own card, `cards/metrics/grits-top.md`, written from Sec. 3.3 (p. 8) and `src/grits.py` [s4][s10]
 - `metric/grits-con`: entries are cell text; f = normalised longest common subsequence (Sec. 3.3, p. 8) [s4]
 - `metric/grits-loc`: entries are cell bounding boxes; f = IoU (Sec. 3.3, p. 7) [s4]
 - Factored 2D-MSS: nested DP aligning rows and columns separately, O(|A| · |B|); GriTS is the lower bound (Secs. 3.4-3.5, pp. 8-9) [s5]

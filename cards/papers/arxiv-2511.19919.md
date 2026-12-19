@@ -4,7 +4,7 @@ type: paper
 title: "HybriDLA: Hybrid Generation for Document Layout Analysis"
 aliases: ["HybriDLA", "doi:10.1609/aaai.v40i4.37308"]
 blocks: [B2]
-status: found
+status: verified
 scope: in
 sources:
   - url: https://arxiv.org/abs/2511.19919v1
@@ -21,14 +21,18 @@ sources:
     where: "s6 - first author's homepage, publication entry 'HybriDLA: Hybrid Generation for Document Layout Analysis'; read 2026-11-28"
   - url: https://api.github.com/users/yufanchen96/repos?per_page=100&sort=pushed
     where: "s7 - public repository list of the first author's GitHub account; read 2026-11-28"
+  - url: results/results.csv
+    where: "s8 - rows r-0019..r-0028 (method/hybridla, kind reported), read 2026-12-19"
+  - url: leads/queue.jsonl
+    where: "s9 - leads with from = paper/arxiv-2511.19919 in leads/queue.jsonl (L-000372, L-000374, L-000378, L-000392) and leads/done.jsonl (L-000323), read 2026-12-19"
 links: [method/hybridla, dataset/doclaynet, dataset/m6doc, metric/coco-map, method/dlaformer, method/rodla]
 created_by: scout
-updated: 2026-11-28
+updated: 2026-12-19
 dead_reason: null
 ---
 
 ## Summary (≤5 lines)
-- Authors: Yufan Chen, Omar Moured, Ruiping Liu, Junwei Zheng, Kunyu Peng, Jiaming Zhang, Rainer Stiefelhagen; arXiv v1 submitted 25 Nov 2025; Comments field: "Accepted by AAAI 2026 (Oral)". [s1]
+- Authors: Yufan Chen, Omar Moured, Ruiping Liu, Junwei Zheng, Kunyu Peng, Jiaming Zhang, Rainer Stiefelhagen; arXiv v1 submitted 25 Nov 2025; Comments field: "Accepted by AAAI 2026 (Oral). Project page at https://yufanchen96.github.io/projects/HybriDLA". [s1]
 - Published in Proceedings of the AAAI Conference on Artificial Intelligence, vol. 40, issue 4, pp. 3147-3155, issued 2026-03-14, DOI 10.1609/aaai.v40i4.37308. [s4]
 - Proposes HybriDLA, a vision-only layout detector with a multi-scale feature fusion encoder and a decoder that combines autoregressive query expansion with diffusion-style box refinement (Abstract p. 1; HybriDLA Framework pp. 3-4). [s2]
 - Best reported numbers: 83.5 mAP on DocLayNet (Table 1, p. 5) and 71.4 mAP on M6Doc (Table 2, p. 6), both with an InternImage backbone, 392M parameters. [s2]
@@ -57,7 +61,7 @@ dead_reason: null
 - The paper introduces no dataset; the abstract's "All data and models will be made publicly available" names no new data set (Abstract, p. 1). [s2]
 
 ## Reported results
-- All HybriDLA rows in the table below are also written to `results/inbox/L-000014.csv`; values are mAP in percent, vision-only, with 300 initial + 300 AQE queries on DocLayNet (Tables 1-2, pp. 5-6; Table 5, p. 7). [s2]
+- All HybriDLA rows in the table below are rows r-0019..r-0028 of `results/results.csv` [s8]; values are mAP in percent, vision-only, with 300 initial + 300 AQE queries on DocLayNet (Tables 1-2, pp. 5-6; Table 5, p. 7). [s2]
 
 | Dataset | Backbone | #Params | mAP | Where | Source |
 | --- | --- | --- | --- | --- | --- |
@@ -74,6 +78,7 @@ dead_reason: null
 
 - The ten values above are identical in the HTML rendering of Tables 1 and 2; the ablation values quoted below were checked the same way against Tables 3-7. [s3]
 - Baselines in Tables 1-2 were retrained by the authors under the same setting, except DLAFormer, whose number is taken from its own paper because its code is not released ("Experiment Setup", p. 5; Appendix B, DLAFormer item, p. 11). [s2]
+- The p. 5 sentence reads "Every model is optimized with a batch size of 40, except for DLAFormer, retrained in the same setting to ensure comparability"; Appendix B (p. 11) says DLAFormer's code was not open-sourced and only its published results are compared. The appendix is the clearer statement (curator L-000457). [s2]
 - Nearest baselines on DocLayNet: RoDLA with InternImage 80.5 mAP (vision-only), DLAFormer with ResNet-50 83.8 mAP (vision + layout + text) (Table 1, p. 5). [s2]
 - Nearest baselines on M6Doc: DiT with Cascade R-CNN 70.2 mAP, RoDLA with InternImage 70.0 mAP; Table 2 has no DLAFormer or Co-DINO row (Table 2, p. 6). [s2]
 - Ablations (all on DocLayNet): AQE added to a ResNet-50 DETR+Deformable+DINO model, 75.3 to 76.8 mAP (Table 3, p. 6). [s2]
@@ -90,6 +95,7 @@ dead_reason: null
 
 ## Code and weights
 - None found as of 2026-11-28. [s5]
+- Re-checked by curator L-000457 on 2026-12-19: project page still HTTP 404; the GitHub account still lists VL-DocIR, RPD, GraphDoc and RoDLA only; the homepage entry still links only "Paper" (ojs.aaai.org article 37308) and "arXiv". [s5] [s6] [s7]
 - The abstract says "All data and models will be made publicly available at https://yufanchen96.github.io/projects/HybriDLA" (Abstract, p. 1). [s2]
 - That project page returned HTTP 404 on 2026-11-28 (also with a trailing slash and in lower case). [s5]
 - The first author's homepage lists the paper with two links only, "Paper" (AAAI proceedings) and "arXiv"; no code link. [s6]
@@ -107,9 +113,13 @@ dead_reason: null
 
 ## Leads raised
 - `leads/inbox/L-000014-1.json`: `chase_refs` on this paper (B2 seed). [s2]
+- Queue ids after `apply` (curator L-000457, 2026-12-19): L-000014-1 → L-000372 (open), -2 → L-000374 (open), -3 → L-000378 (open), -4 → L-000323 (dead), -5 → L-000392 (open). [s9]
 - `leads/inbox/L-000014-2.json`: `read_paper` DLAFormer, arXiv:2405.11757, cited as Wang, Hu and Huo 2024 (References, p. 9). [s2]
 - `leads/inbox/L-000014-3.json`: `read_paper` RoDLA, cited as Chen et al. 2024, CVPR (References, p. 8). [s2]
 - `leads/inbox/L-000014-4.json`: `read_paper` M6Doc, cited as Cheng et al. 2023, CVPR (References, p. 8). [s2]
 - `leads/inbox/L-000014-5.json`: `read_paper` SwinDocSegmenter, cited as Banerjee et al. 2023, ICDAR (References, p. 8). [s2]
 - No `check_code` lead: no repository or weights exist to check. [s5]
 - No `download_dataset` lead: the paper introduces no dataset (Abstract, p. 1; "Experiment Setup", p. 4). [s2]
+
+## Curator notes
+- Curator L-000457 (2026-12-19): every claim line checked against the arXiv abstract page and API (authors, v1 25 Nov 2025, comment, licence), the v1 PDF (pp. 1-13, all tables), Crossref 10.1609/aaai.v40i4.37308 (vol. 40, issue 4, pp. 3147-3155, issued 2026-03-14), the project page, homepage and GitHub list. All hold. Pointers to the merged rows and queue ids are added. Status set to verified. [s1] [s2] [s4] [s5] [s6] [s7] [s8] [s9]

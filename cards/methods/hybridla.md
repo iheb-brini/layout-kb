@@ -4,7 +4,7 @@ type: method
 title: HybriDLA
 aliases: ["HybriDLA: Hybrid Generation for Document Layout Analysis", "Hybrid Method (ours)"]
 blocks: [B2]
-status: found
+status: verified
 scope: in
 sources:
   - url: https://arxiv.org/pdf/2511.19919v1
@@ -15,9 +15,11 @@ sources:
     where: "s3 - project page named in the abstract; returned HTTP 404 on 2026-11-28"
   - url: https://api.github.com/users/yufanchen96/repos?per_page=100&sort=pushed
     where: "s4 - public repository list of the first author's GitHub account; read 2026-11-28"
+  - url: results/results.csv
+    where: "s5 - rows r-0019..r-0028 (method/hybridla, kind reported), read 2026-12-19"
 links: [paper/arxiv-2511.19919, dataset/doclaynet, dataset/m6doc, metric/coco-map]
 created_by: scout
-updated: 2026-11-28
+updated: 2026-12-19
 dead_reason: null
 ---
 
@@ -45,7 +47,7 @@ dead_reason: null
 - Training uses denoising queries built from perturbed ground truth, an auxiliary loss on every decoder layer, and auxiliary heads ("Hybrid Generative Decoder", p. 4). [s1]
 
 ## Reported results
-- Rows are in `results/inbox/L-000014.csv` until the curator merges them into `results/results.csv` and assigns `result_id`s; all are `reported`, metric `metric/coco-map`, in percent (Tables 1-2, pp. 5-6). [s1]
+- Rows r-0019..r-0028 of `results/results.csv` (DocLayNet r-0019..r-0023, M6Doc r-0024..r-0028); all are `reported`, metric `metric/coco-map`, in percent (Tables 1-2, pp. 5-6). [s1] [s5]
 
 - `dataset/doclaynet`, rows 1-5: 74.4 (ResNet-50), 76.9 (ResNet-101), 78.8 (ViT-L), 80.4 (Swin-L), 83.5 (InternImage) (Table 1, p. 5). [s1]
 - `dataset/m6doc`, rows 6-10: 62.1 (ResNet-50), 64.7 (ResNet-101), 68.6 (ViT-L), 68.1 (Swin-L), 71.4 (InternImage) (Table 2, p. 6). [s1]
@@ -58,6 +60,7 @@ dead_reason: null
 
 ## Code / weights
 - None found as of 2026-11-28; no `code/` card exists for this method. [s3]
+- Re-checked by curator L-000457 on 2026-12-19: the project page still returns HTTP 404 (also with a trailing slash and in lower case), and the GitHub account still lists the same four repositories. [s3] [s4]
 - The abstract promises data and models at https://yufanchen96.github.io/projects/HybriDLA (Abstract, p. 1). [s1]
 - That page returned HTTP 404 on 2026-11-28. [s3]
 - The first author's GitHub account has no repository named HybriDLA (four public repositories: VL-DocIR, RPD, GraphDoc, RoDLA). [s4]
@@ -67,3 +70,6 @@ dead_reason: null
 - Training: 36 epochs, base batch size 40, AdamW, learning rate 2e-4, weight decay 1e-4, step drop by 10x at epoch 30, gradient clipping 0.5, EMA 0.9999, on Nvidia A100 GPUs; the number of GPUs and the wall-clock time are not stated (Appendix B "Implementation Details", p. 12). [s1]
 - Inference speed, GPU memory and FLOPs: not stated (full text, pp. 1-15). [s1]
 - The authors state that the method "comes with a high inference cost" and is "less practical for real-time or large-scale processing" (Appendix A "Limitations", p. 10). [s1]
+
+## Curator notes
+- Curator L-000457 (2026-12-19): every claim line checked against arXiv 2511.19919v1 (PDF, 15 pages: p. 1 abstract and copyright footnote, p. 3 Pipeline Overview / FFE / Figure 2, p. 4 Experiment Setup and Hybrid Generative Decoder with Eq. 1, p. 5 Table 1, p. 6 Tables 2-3, p. 7 Tables 4-5, p. 10 Limitations, p. 12 Implementation Details and Table 6, p. 13 Table 7), the project page and the GitHub repo list. All hold; the results pointer now names r-0019..r-0028. Status set to verified. [s1] [s3] [s4] [s5]

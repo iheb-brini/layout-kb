@@ -4,7 +4,7 @@ type: dataset
 title: "canonical-DocLayNet"
 aliases: ["canonical-DocLayNet", "DocLayNet canonical", "DocLayNet-canonical", "canonical DocLayNet"]
 blocks: [B1, B2]
-status: found
+status: verified
 scope: in
 sources:
   - url: https://arxiv.org/abs/2509.11720v1            # s1
@@ -14,12 +14,12 @@ sources:
   - url: https://arxiv.org/abs/2509.11720v1            # s3
     where: "Section 'Evaluation Methods', p. 3; Table 3 (block 'DocLayNet canonical') and caption, p. 4; Section 'Results', text, p. 5"
   - url: https://huggingface.co/api/datasets?author=docling-project&limit=100   # s4
-    where: "JSON list read 2026-11-28: 31 dataset ids; none contains 'canonical'"
+    where: "JSON list read 2026-11-28: 31 dataset ids; none contains 'canonical'. Re-read 2026-12-19 by curator L-000457: 35 ids, none contains 'canon'"
   - url: https://arxiv.org/html/2509.11720v1           # s5
     where: "whole text searched 2026-11-28 for a download link, a licence statement or a release statement for canonical-DocLayNet: none; the only URLs in the paper are github.com/docling-project/docling, huggingface.co/ds4sd/models, commoncrawl.org, github.com/docling-project/docling-eval and those in the reference list"
 links: [paper/arxiv-2509.11720, dataset/doclaynet, method/docling-heron, metric/coco-map]
 created_by: scout
-updated: 2026-11-28
+updated: 2026-12-19
 dead_reason: null
 ---
 
@@ -41,7 +41,7 @@ dead_reason: null
 | Licence | not stated in the paper | [s5] |
 | Access | not stated in the paper; no public copy found (no dataset id containing "canonical" in the `docling-project` listing on the Hugging Face Hub) | [s5] [s4] |
 | Download URL(s) and size | none found | [s4] |
-| Official metric + eval script | The paper scores it with "COCO-tools" mAP-50:95 on the test split, all predicted boxes, no post-processing; no script, implementation or version is named | [s3] |
+| Official metric + eval script | The paper scores it with mAP-50:95 from "the COCO-Tools package (Blumenfeld et al. 2014)" on the test split, all predicted boxes, no post-processing; no script, version or commit is named (wording corrected by curator L-000457: the paper does name the package) | [s3] |
 
 ## Known issues (label noise, overlaps, leakage)
 - The filter is an automatic detector; its precision and recall for the delta classes are not reported, so retained pages may still contain delta-class elements and clean pages may have been dropped. [s1]
@@ -52,3 +52,6 @@ dead_reason: null
 
 ## Local copy (dataset agent fills)
 - No local copy: no public download source was found on 2026-11-28, so no `download_dataset` lead was proposed. [s4]
+
+## Curator notes
+- Curator L-000457 (2026-12-19): every claim line checked against arXiv 2509.11720v1 (PDF; 'Data' p. 1-2, Table 1 p. 2, 'Evaluation Methods' p. 3, Table 3 p. 4, 'Results' p. 5, reference list p. 10) and the HF dataset list. All hold after the metric-row wording fix. Status set to verified. [s1] [s2] [s3] [s4] [s5]

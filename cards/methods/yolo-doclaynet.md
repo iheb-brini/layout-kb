@@ -4,13 +4,13 @@ type: method
 title: "YOLO DocLayNet (hantian / FreeOCR-AI release)"
 aliases: ["yolo-doclaynet", "hantian/yolo-doclaynet", "FreeOCR-AI/yolo-doclaynet", "ppaanngggg/yolo-doclaynet", "YOLO26-L DocLayNet", "yolo26l-doclaynet", "YOLOv8-DocLayNet"]
 blocks: [B2]
-status: found
+status: verified
 scope: in
 sources:
   - url: https://huggingface.co/hantian/yolo-doclaynet/blob/49b97586dbd3bdae169e8f5e165710d0facf5f1e/README.md
     where: "s1: Hugging Face model card README at revision 49b97586dbd3bdae169e8f5e165710d0facf5f1e (read in full 2026-12-19; byte-identical to main): YAML header lines 1-10 (license agpl-3.0, datasets ds4sd/DocLayNet); line 12 (link to GitHub); 'Introduction' lines 14-19; 'Method' lines 25-31; 'Usage' lines 33-41; 'Dataset' lines 43-64"
   - url: https://huggingface.co/api/models/hantian/yolo-doclaynet/tree/49b97586dbd3bdae169e8f5e165710d0facf5f1e
-    where: "s2: Hub model API (https://huggingface.co/api/models/hantian/yolo-doclaynet) and tree API at the revision, read 2026-12-19: sha 49b97586..., createdAt 2024-05-15T09:39:44Z, lastModified 2026-02-28T14:32:21Z, 23 .pt files (yolo26 n/s/m/l, yolov10 n/s/m/b/l, yolov11 n/s/m/l, yolov12 n/s/m/l, yolov8 n/s/m/l/x); yolo26l-doclaynet.pt 53,098,213 bytes, LFS sha256 073e36227b23d9125636a68babbdf5ae0326581f5464cdbb160c0a15cc2ce95b"
+    where: "s2: Hub model API (https://huggingface.co/api/models/hantian/yolo-doclaynet) and tree API at the revision, read 2026-12-19: sha 49b97586..., createdAt 2024-05-15T09:39:44Z, lastModified 2026-02-28T14:32:21Z, 22 .pt files (yolo26 n/s/m/l, yolov10 n/s/m/b/l, yolov11 n/s/m/l, yolov12 n/s/m/l, yolov8 n/s/m/l/x; count corrected from 23 by curator L-000457, tree API re-read 2026-12-19); yolo26l-doclaynet.pt 53,098,213 bytes, LFS sha256 073e36227b23d9125636a68babbdf5ae0326581f5464cdbb160c0a15cc2ce95b"
   - url: https://huggingface.co/api/models/hantian/yolo-doclaynet/commits/main
     where: "s3: commit list read 2026-12-19: 28 commits; first 'initial commit' 2024-05-15; 'Upload yolov8n-doclaynet.pt' 2024-05-16; yolov9m/s/t deleted 2026-02-28 13:30-13:31; yolo26l-doclaynet.pt uploaded 13:35, deleted 14:32:00 and re-uploaded 14:32:21 on 2026-02-28 (head 49b97586dbd3)"
   - url: https://github.com/FreeOCR-AI/yolo-doclaynet/blob/61de66bdb4ce60382e72c8e29c1cb33ed7a7306b/README.md
@@ -18,13 +18,13 @@ sources:
   - url: https://github.com/FreeOCR-AI/yolo-doclaynet/blob/61de66bdb4ce60382e72c8e29c1cb33ed7a7306b/convert_dataset.py
     where: "s5: convert_dataset.py whole file (64 lines): class names lines 18-30; bbox division by 1025 lines 51-55; category_id - 1 line 58"
   - url: https://github.com/FreeOCR-AI/yolo-doclaynet/blob/61de66bdb4ce60382e72c8e29c1cb33ed7a7306b/train.py
-    where: "s6: train.py whole file (defaults lines 6-13: epochs 40, imgsz 1024, batch 8, seed 42, mosaic 1.0; model.train lines 25-34) and eval.py whole file (model.val on split test, batch 8, lines 5-12) at the same commit"
+    where: "s6: train.py whole file (defaults lines 6-12: epochs 40, imgsz 1024, batch 8, seed 42, mosaic 1.0; model.train lines 25-34) and eval.py whole file (model.val on split test, batch 8, lines 5-12) at the same commit"
   - url: https://api.github.com/repos/FreeOCR-AI/yolo-doclaynet
     where: "s7: GitHub API read 2026-12-19 (the old path ppaanngggg/yolo-doclaynet returns 301 to repository id 800009983): full_name FreeOCR-AI/yolo-doclaynet, license AGPL-3.0, created 2024-05-13T14:27:11Z, pushed 2026-03-10T04:55:11Z, 165 stars, language Python; commits API: 49 commits, head 61de66bdb4ce 2026-03-10 'update yolov26x model'"
   - url: results/results.csv
-    where: "s8: rows with method = method/yolo-doclaynet, read 2026-12-19: 7 rows, all reproduced: r-0199, r-0200, r-0602, r-0603, r-0614, r-0615, r-0625"
+    where: "s8: rows with method = method/yolo-doclaynet, read 2026-12-19: 23 rows; 7 reproduced (r-0199, r-0200, r-0602, r-0603, r-0614, r-0615, r-0625) and 16 reported from the README (r-1959..r-1974, merged by curator L-000457)"
   - url: runs/20261201-experimenter-yolo-doclaynet-doclaynet/notes.md
-    where: "s9: sections 'Known differences', 'Result vs reported' (PROVISIONAL paragraph with per-class AP and AP75) and 'Surprises / problems' (predict.py 165.9 s for 4,999 images, 0.0332 s/img; 3,605 MiB one mid-run sample; DocLayNet test 4,999 images / 66,531 boxes)"
+    where: "s9: sections 'Known differences', 'Result vs reported' (PROVISIONAL paragraph with per-class AP and AP75) and 'Surprises / problems' (predict.py 165.9 s for 4,999 images, 0.0332 s/img; 3,605 MiB one mid-run sample; DocLayNet test 4,999 images / 66,531 boxes); config.yaml lines 12-13 (batch 8, precision fp32) and env.txt line 69 (NVIDIA A100-SXM4-40GB) in the same run folder"
   - url: runs/20261217-experimenter-detectors-same-protocol/notes.md
     where: "s10: 'Answer' paragraph, results table row 'yolo-doclaynet (YOLO26-L)', item 5 'Speed and memory' table (YOLO26-L 0.154 s/page, 3,610 MB peak, M6Doc 2,723 pages, one image at a time, machine load average about 250)"
   - url: leads/queue.jsonl
@@ -36,7 +36,7 @@ dead_reason: null
 ---
 
 ## What it is (≤5 lines)
-- A family of Ultralytics YOLO detectors (YOLOv8, v9, v10, v11, v12, YOLO26) fine-tuned on DocLayNet by one author and released as `hantian/yolo-doclaynet` on Hugging Face, licence agpl-3.0 in the card header. [s1] [s2]
+- A family of Ultralytics YOLO detectors (YOLOv8, v9, v10, v11, v12, YOLO26) fine-tuned on DocLayNet by one author and released as `hantian/yolo-doclaynet` on Hugging Face, licence agpl-3.0 in the card header; the YOLOv9 files were later deleted. [s1] [s2] [s3]
 - The code is the GitHub repository FreeOCR-AI/yolo-doclaynet (formerly ppaanngggg/yolo-doclaynet), AGPL-3.0, created 2024-05-13. [s1] [s7]
 - The author states the work as: a script converting DocLayNet to YOLO format, code for training, testing and serving, and trained YOLO models "in all sizes and versions". [s4]
 - No paper or technical report exists; the README and model card are the only defining sources, and they cite only Ultralytics and the DocLayNet repository. [s1] [s4]
@@ -62,7 +62,7 @@ dead_reason: null
 - README table "Parameters/mAP50-95", described as the DocLayNet test set; YOLO26 column: n 2.4M/0.774, s 9.5M/0.803, m 20.4M/0.81, l 24.8M/0.82, x 55.7M/0.819. [s4]
 - Other columns (Large size): YOLOv12 0.792, YOLOv11 0.793, YOLOv10 0.790, YOLOv9 0.782, YOLOv8 0.783. [s4]
 - Per-class YOLO26-L (test, mAP50-95): Caption 0.77, Footnote 0.823, Formula 0.816, List-item 0.879, Page-footer 0.699, Page-header 0.786, Picture 0.811, Section-header 0.761, Table 0.893, Text 0.908, Title 0.878; "All" row 66,454 boxes. [s4]
-- YOLO26 n/s/m/l/x overall and YOLO26-L per-class values are written to results/inbox/L-000191.csv (16 rows, kind reported, unit fraction). [s4]
+- YOLO26 n/s/m/l/x overall and YOLO26-L per-class values are rows r-1959..r-1974 of results/results.csv (16 rows, kind reported, unit fraction; overall YOLO26-L 0.82 is r-1962). [s4] [s8]
 - Reproduced (ours), YOLO26-L at revision 49b97586, longest side 1024 letterbox, conf 0.001, NMS IoU 0.7, max 300 boxes, pycocotools COCOeval bbox: [s8] [s9]
   - DocLayNet test (4,999 images): COCO mAP 77.31 pct (r-0199), AP50 88.36 pct (r-0200), class-agnostic mAP 84.95 pct (r-0625). [s8] [s9]
   - Zero-shot M6Doc test, mapped to DocLayNet classes: mAP 21.46 pct (r-0602); class-agnostic 43.42 pct (r-0603). [s8] [s10]
@@ -75,7 +75,7 @@ dead_reason: null
 - The YOLOv9 weights were deleted from the Hub on 2026-02-28, although the README still lists YOLOv9 results. [s3] [s4]
 - The "x" (extra-large) checkpoints of YOLOv10, v11, v12 and YOLO26 are not on the Hub; the README links them to paid buymeacoffee.com pages. [s2] [s4]
 - `yolo26l-doclaynet.pt` was uploaded, deleted and re-uploaded on 2026-02-28; our runs used the last upload (revision 49b97586). [s3] [s8]
-- Code: https://github.com/FreeOCR-AI/yolo-doclaynet (AGPL-3.0, 49 commits, last push 2026-03-10); no `code/` card yet (check_code proposed as L-000191-1). [s7]
+- Code: https://github.com/FreeOCR-AI/yolo-doclaynet (AGPL-3.0, 49 commits, last push 2026-03-10); no `code/` card yet; the `check_code` proposal L-000191-1 was accepted at priority 3 by curator L-000457. [s7]
 - Our runs used predictor `experiments/E-B2-02/predict.py` and scorer `experiments/E-B2-02/eval_coco.py`. [s8] [s9]
 
 ## Compute

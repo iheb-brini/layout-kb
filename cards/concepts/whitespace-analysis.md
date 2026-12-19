@@ -13,7 +13,9 @@ sources:
     where: "paper/doi-10-1145-3355610 (BinMakhashen & Mahmoud 2019 survey), publisher PDF via Wayback: Sec. 4.3.4 p. 109:18, Sec. 4.4 p. 109:19. Read 2026-12-19. Secondary source."
   - url: https://www-live.dfki.de/fileadmin/user_upload/import/1998_2003-breuel-icdar.pdf   # s3
     where: "paper/doi-10-1109-icdar-2003-1227629 (Breuel ICDAR 2003), author copy on DFKI site: Abstract p. 1, Sec. 1 p. 1, Sec. 2.4 p. 3. Read 2026-12-19."
-links: [paper/doi-10-1007-3-540-45869-7-23, method/whitespace-cover-branch-and-bound, method/constrained-line-finding, paper/doi-10-1145-3355610, paper/doi-10-1109-icdar-2003-1227629, method/oriented-whitespace-rectangles]
+  - url: https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/35094.pdf   # s4
+    where: "paper/doi-10-1109-icdar-2009-257 (Smith, ICDAR 2009), author's copy: Sec. 1 PDF p. 1, Sec. 2 PDF pp. 1-2, Sec. 10 PDF p. 5. Read 2026-12-19."
+links: [paper/doi-10-1007-3-540-45869-7-23, method/whitespace-cover-branch-and-bound, method/constrained-line-finding, paper/doi-10-1145-3355610, paper/doi-10-1109-icdar-2003-1227629, method/oriented-whitespace-rectangles, paper/doi-10-1109-icdar-2009-257, method/tesseract-tab-stop-layout]
 created_by: scout
 updated: 2026-12-19
 dead_reason: null
@@ -54,6 +56,12 @@ Card started from one paper (scout, L-000034); other whitespace papers should ap
 - Rectangles suit background description because text regions are usually near-rectangular, so the background is the union of a small number of whitespace rectangles (Sec. 1, p. 1) [s3]
 - Pitfall: axis-aligned whitespace rectangles fail on pages rotated even slightly, since long gutters can be very narrow; `method/oriented-whitespace-rectangles` searches over orientation instead of deskewing first (Sec. 1, p. 1) [s3]
 - Many locally maximal whitespace rectangles are not meaningful; meaningful ones have foreground components close to their sides (Sec. 2.4, p. 3) [s3]
+
+## Note from paper/doi-10-1109-icdar-2009-257 (scout, L-000039, 2026-12-19)
+
+- Smith 2009 counts whitespace analysis [5-7] (Baird et al. 1990, Pavlidis & Zhou 1992, Breuel 2002) as a third family next to bottom-up and top-down methods; it finds column gaps bottom-up by looking for white rectangles, and "mostly" still fails on non-rectangular regions (Sec. 1, PDF p. 1) [s4]
+- Stated weaknesses of white rectangles: background noise or background images break them, and their ends run on into perpendicular whitespace, so they do not match the region ends (Sec. 2, PDF p. 1) [s4]
+- `method/tesseract-tab-stop-layout` replaces the search for the space between columns with a search for the tab-stops marking column edges (Sec. 2, PDF p. 2; Sec. 10, PDF p. 5) [s4]
 
 ## Open questions
 

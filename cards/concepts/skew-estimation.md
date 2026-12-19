@@ -9,7 +9,9 @@ scope: in
 sources:
   - url: https://web.archive.org/web/20201230134730id_/https://tev.fbk.eu/sites/tev.fbk.eu/files/doclayout_itc-irst-tr9703-09.pdf   # s1
     where: "paper/s2-10885035 (Cattoni, Coianiz, Messelodi, Modena, ITC-irst TR9703-09, January 1998), Wayback PDF: Sec. 2 pp. 4-5, Sec. 3 pp. 5-13, Tables 1-2 pp. 14-15. Printed page numbers (printed p. N = PDF p. N+1). Read 2026-12-19. Secondary source (review)."
-links: [paper/s2-10885035, concept/docstrum, concept/whitespace-analysis]
+  - url: https://web.archive.org/web/20160408210141id_/http://haralick.org/conferences/geometric_logical.pdf   # s2
+    where: "paper/doi-10-1109-cvpr-1994-323855 (Haralick, CVPR 1994, pp. 385-390), Wayback copy of the author scan, image only, sha256 7ff84c31...b0a5; locations are PDF pages 1-6 (no printed page numbers). Read 2026-12-19 (added by L-000101)."
+links: [paper/s2-10885035, concept/docstrum, concept/whitespace-analysis, paper/doi-10-1109-cvpr-1994-323855]
 created_by: scout
 updated: 2026-12-19
 dead_reason: null
@@ -41,3 +43,10 @@ Card started from a review (secondary source); the primary papers it cites are n
 
 - Review: Cattoni et al. 1998, Sec. 3 (pp. 5-13) [s1]
 - Primary works it cites include Postl 1986 [16], Baird 1987 [17], Srihari & Govindaraju 1989 [21], O'Gorman 1993 [29], Yu & Jain 1996 [27] (refs, pp. 58-59) [s1]
+
+## Note from paper/doi-10-1109-cvpr-1994-323855 (scout, L-000101, 2026-12-19)
+
+- Haralick 1994 reviews three skew methods, results as quoted (secondary); rows in `results/inbox/L-000101.csv` (Sec. 2, PDF pp. 3-4) [s2]
+- Hinds et al. 1990: Hough transform of a burst image from a 4x-subsampled 300 dpi page; rotation angle correct on all 13 test images (Sec. 2, PDF p. 3) [s2]
+- Ishitani 1993: skew as the angle that maximises the variance of white-to-black transition counts along lines, angle step .01 degree; 40 images at 300 dpi, within .12 degrees (Sec. 2, PDF p. 3) [s2]
+- Ittner & Baird 1993: angle that optimises alignment of projected connected-component centres, iterative; within 3 minutes of arc, failing perhaps one in a thousand images (Sec. 2, PDF pp. 3-4) [s2]

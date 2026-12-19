@@ -15,7 +15,9 @@ sources:
     where: "paper/doi-10-1016-j-patcog-2016-10-023 (Eskenazi, Gomez-Krämer, Ogier, Pattern Recognition 64, 2017), HAL accepted manuscript, printed manuscript pages (PDF page = printed + 1) and manuscript line numbers: Sec. 1 p. 2 l. 16-17, ref [2] p. 32, Sec. 4.2.1 p. 11 l. 265-268, Sec. 6.1 p. 21 l. 528. Read 2026-12-19. Secondary source (survey)."
   - url: https://www-live.dfki.de/fileadmin/user_upload/import/2027_icpr06PixAccRep_FsDkTmb.pdf   # s4
     where: "paper/doi-10-1109-icpr-2006-934 (Shafait, Keysers & Breuel, ICPR 2006, pp. 872-875), author PDF on the DFKI server, sha256 f3e2e7e5...c324; PDF p. N = proceedings p. 871+N. Read 2026-12-19 (added by L-000097)."
-links: [paper/doi-10-1145-3355610, concept/layout-analysis-strategy, paper/s2-10885035, paper/doi-10-1016-j-patcog-2016-10-023, paper/doi-10-1109-icpr-2006-934, metric/pixel-correspondence-errors]
+  - url: https://web.archive.org/web/20160408210141id_/http://haralick.org/conferences/geometric_logical.pdf   # s5
+    where: "paper/doi-10-1109-cvpr-1994-323855 (Haralick, CVPR 1994, pp. 385-390), Wayback copy of the author scan, image only, sha256 7ff84c31...b0a5; locations are PDF pages 1-6 (no printed page numbers). Read 2026-12-19 (added by L-000101)."
+links: [paper/doi-10-1145-3355610, concept/layout-analysis-strategy, paper/s2-10885035, paper/doi-10-1016-j-patcog-2016-10-023, paper/doi-10-1109-icpr-2006-934, metric/pixel-correspondence-errors, paper/doi-10-1109-cvpr-1994-323855]
 created_by: scout
 updated: 2026-12-19
 dead_reason: null
@@ -64,3 +66,10 @@ Card started from a survey (secondary source). Seed lead L-000005 ("Document ana
 - The 'smearing algorithm' of Wong, Casey & Wahl 1982 (ref. [17]) evaluated at text-line level on all 1600 UW-III pages with `metric/pixel-correspondence-errors` (Sec. 4, pp. 2-3; refs, p. 4) [s4]
 - Text-line ground truth (105379 lines): 103838 segmented lines, To = 3248, Tu = 1312, Cm = 4121, Cf = 40390 (Table 2, p. 3) [s4]
 - Authors' reading: text lines merged with noise blocks are classified as non-text, giving many missed errors (Sec. 4, p. 3) [s4]
+
+## Note from paper/doi-10-1109-cvpr-1994-323855 (scout, L-000101, 2026-12-19)
+
+- Haralick 1994 restates Wahl et al. 1982 constrained run length smoothing in morphological terms: a horizontal closing (structuring element length 300) intersected with a vertical closing (length 500), then a horizontal closing (length 30) (Sec. 2, PDF p. 2) [s5]
+- Bounding rectangles of the connected components of the result are the block segments; block features include component area, black pixel count, mean horizontal black run length, bounding-rectangle height and width (Sec. 2, PDF p. 2) [s5]
+- Classes named: text, horizontal solid black lines, graphic and halftone images, vertical solid black lines; the survey notes no performance measure was given (Sec. 2, PDF p. 2) [s5]
+- Units of the lengths 300, 500 and 30 are not stated in the survey (Sec. 2, PDF p. 2) [s5]

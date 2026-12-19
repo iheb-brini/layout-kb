@@ -11,7 +11,9 @@ sources:
     where: "paper/doi-10-1109-icdar-1995-602059 (Ha, Haralick & Phillips, ICDAR '95; a user of the dataset, not its source), copy of the publisher PDF on Haralick's site: Sec. 4 and ref. [9], p. 955. Read 2026-12-19."
   - url: https://lhncbc.nlm.nih.gov/LHC-publications/PDF/pub2001008.pdf   # s2
     where: "paper/doi-10-1109-34-910877 (Mao & Kanungo, IEEE TPAMI 23(3) 2001, pp. 242-256), IEEE-typeset PDF on the NLM LHNCBC site, sha256 f7616b58...f294. Printed page = PDF page + 241. Read 2026-12-19 (added by L-000091)."
-links: [paper/doi-10-1109-icdar-1995-602059, dataset/uw-iii, paper/doi-10-1109-34-910877]
+  - url: https://web.archive.org/web/20160408210141id_/http://haralick.org/conferences/geometric_logical.pdf   # s3
+    where: "paper/doi-10-1109-cvpr-1994-323855 (Haralick, CVPR 1994, pp. 385-390), Wayback copy of the author scan, image only, sha256 7ff84c31...b0a5; locations are PDF pages 1-6 (no printed page numbers). Read 2026-12-19 (added by L-000101)."
+links: [paper/doi-10-1109-icdar-1995-602059, dataset/uw-iii, paper/doi-10-1109-34-910877, paper/doi-10-1109-cvpr-1994-323855]
 created_by: scout
 updated: 2026-12-19
 dead_reason: null
@@ -50,3 +52,9 @@ The aliases "UW-I" and "UW1" are this card's short names, not names printed in s
 ## Note from paper/doi-10-1109-34-910877 (scout, L-000091, 2026-12-19)
 
 - Mao & Kanungo 2001 state that 978 of the 1,601 UW-III pages correspond to University of Washington I data set pages, and use that subset (Sec. 8.1, p. 250) [s2]
+
+## Note from paper/doi-10-1109-cvpr-1994-323855 (scout, L-000101, 2026-12-19)
+
+- Haralick 1994 describes the data set of Phillips et al. (1993a,b) as having over 1000 English document images from scientific and technical articles, labelled with geometric layout and logical structure (Sec. 4, PDF p. 5) [s3]
+- Its refs: [29] Phillips, Chen & Haralick, "CD-ROM Document Database Standard", 2nd ICDAR 1993, pp. 478-483; [30] Phillips, Ha, Haralick & Dori, "The Implementation Methodology for a CD-ROM English Document Database", 2nd ICDAR 1993, pp. 484-487 (refs, PDF p. 6) [s3]
+- The survey does not use the name "UW English Document Image Database I"; that this is the same database is not stated in s3 and is left to the curator (Sec. 4, PDF p. 5) [s3]

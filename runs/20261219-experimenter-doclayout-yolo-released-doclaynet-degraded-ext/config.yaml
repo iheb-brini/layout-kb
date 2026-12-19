@@ -1,0 +1,13 @@
+experiment: E-B8-01
+part: follow-up 2026-12-19 (combined degradations, seed repeats, bootstrap CIs)
+method: doclayout-yolo-released
+tier: T2
+machine: DGX
+gpus: "4 5"
+dataset: doclaynet test, 500 random pages, seed 801 (same subset.json as 2026-12-16)
+weights: "/home/ihebri/data/layout-kb/_work/E-B8-01-ext/root/_weights/E-B2-04/doclayout_yolo_doclaynet_imgsz1120_docsynth_pretrain.pt"
+weights_sha256: 0ddfc7f411ec23aab661091ca8da6b25abe7bdce6afa3a515811c92d7ccfb1db
+degradations: experiments/E-B8-01/degrade.py COMBOS (parts applied left to right, each at level k)
+seed_offsets: [0, 1, 2] for noise-1,noise-2,noise-3,blur+noise-1,blur+noise-2,blur+noise-3,skew+noise-1,skew+noise-2,skew+noise-3
+bootstrap: experiments/E-B8-01/bootstrap_ci.py, 1000 page resamples, seed 0, CPU
+scorer: experiments/E-B2-02/eval_coco.py

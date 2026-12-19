@@ -1,0 +1,57 @@
+{
+  "dataset": "horae-lsv2",
+  "note": "Class mapping for E-B7-03 zero-shot scoring on HORAE-LSv2. The mapping is OURS (no official one exists). Sources of the label lists are in README.md, section 'Class mapping'. A value is null (box dropped from the mapped view, kept in the agnostic views), one HORAE class, or a list of HORAE classes (the box is copied once per listed class, so it competes in each of those classes' AP separately).",
+  "gt_classes": ["single_page", "text", "text_line", "rubrication", "miniature", "initial", "decoration"],
+  "mapped_gt_classes": ["text", "rubrication", "miniature", "initial", "decoration"],
+  "agnostic_blocks_exclude_gt": ["text_line", "single_page"],
+  "sources": {
+    "doclaynet": {
+      "used_by": ["doclayout-yolo", "aryn-deformable-detr", "docling-heron"],
+      "labels_from": "DocLayNet COCO categories 1..11 (github.com/DS4SD/DocLayNet); E-B2-02 predict.py maps every model to these names and drops heron's 6 extra classes",
+      "map": {
+        "Caption": null,
+        "Footnote": null,
+        "Formula": null,
+        "List-item": "text",
+        "Page-footer": null,
+        "Page-header": null,
+        "Picture": ["miniature", "initial", "decoration"],
+        "Section-header": "rubrication",
+        "Table": null,
+        "Text": "text",
+        "Title": "rubrication"
+      }
+    },
+    "pp-doclayoutv2": {
+      "used_by": ["paddleocr-vl"],
+      "labels_from": "PP-DocLayoutV2/inference.yml label_list, as listed in experiments/E-B6-01/convert_to_omnidocbench.py LABEL_MAP (25 labels)",
+      "map": {
+        "doc_title": "rubrication",
+        "paragraph_title": "rubrication",
+        "text": "text",
+        "abstract": "text",
+        "content": "text",
+        "reference": "text",
+        "reference_content": "text",
+        "vertical_text": "text",
+        "aside_text": "text",
+        "header": null,
+        "header_image": null,
+        "footer": null,
+        "footer_image": null,
+        "number": null,
+        "footnote": null,
+        "image": ["miniature", "initial", "decoration"],
+        "chart": ["miniature", "initial", "decoration"],
+        "seal": ["miniature", "initial", "decoration"],
+        "algorithm": null,
+        "table": null,
+        "display_formula": null,
+        "formula_number": null,
+        "figure_title": null,
+        "vision_footnote": null,
+        "inline_formula": null
+      }
+    }
+  }
+}

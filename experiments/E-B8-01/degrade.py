@@ -9,6 +9,19 @@ needs new ground truth (rotate_box). Levels 1-3 are our own choice, not a publis
   jpeg    JPEG re-compression, quality factor, 4:2:0 chroma
   lowres  downsample to this fraction of the side, then back up to the original size
   skew    rotation in degrees about the page centre, white fill, size kept
+
+Combined kinds (added 2026-12-19, E-B8-01 follow-up): the parts are applied LEFT TO RIGHT as written in the name, and
+level k of a combination applies every part at its own level k (e.g. skew+blur+jpeg-3 = skew 5 deg, then blur sigma 3,
+then JPEG quality 5). The single kinds above are unchanged, byte for byte.
+
+  blur+noise      optics blur, then sensor noise
+  lowres+jpeg     low-resolution capture (down and back up), then JPEG re-compression of the full-size page
+  skew+noise      page placed at an angle, then sensor noise
+  skew+blur+jpeg  "scan-like": angle, then blur, then JPEG
+
+Seeds: noise draws from default_rng([801 + seed_offset, image_id]). seed_offset=0 (the default) gives exactly the
+pages of the 2026-12-16 run; offsets 1 and 2 are the extra repeats. Noise inside a combination uses the same draw as
+the single noise kind for that page and offset.
 """
 import io
 import math
@@ -24,23 +37,50 @@ LEVELS = {
     "skew": [1.0, 3.0, 5.0],
 }
 CONDITIONS = ["clean"] + [f"{k}-{i}" for k in LEVELS for i in (1, 2, 3)]
+COMBOS = {
+    "blur+noise": ["blur", "noise"],
+    "lowres+jpeg": ["lowres", "jpeg"],
+    "skew+noise": ["skew", "noise"],
+    "skew+blur+jpeg": ["skew", "blur", "jpeg"],
+}
+COMBO_CONDITIONS = [f"{k}-{i}" for k in COMBOS for i in (1, 2, 3)]
+RANDOM_KINDS = ["noise"] + [k for k, parts in COMBOS.items() if "noise" in parts]
+
+
+def is_random(cond):
+    return cond != "clean" and cond.rsplit("-", 1)[0] in RANDOM_KINDS
+
+
+def skew_level(cond):
+    """1-3 if the condition turns the page (needs gt-skew-<level>.json), else None."""
+    if cond == "clean":
+        return None
+    kind, lvl = cond.rsplit("-", 1)
+    return int(lvl) if "skew" in COMBOS.get(kind, [kind]) else None
 
 
 def parse(cond):
     if cond == "clean":
         return "clean", None
     kind, lvl = cond.rsplit("-", 1)
+    if kind in COMBOS:
+        return kind, [LEVELS[p][int(lvl) - 1] for p in COMBOS[kind]]
     return kind, LEVELS[kind][int(lvl) - 1]
 
 
-def apply(img, cond, image_id):
+def apply(img, cond, image_id, seed_offset=0):
     kind, v = parse(cond)
     if kind == "clean":
+        return img
+    if kind in COMBOS:
+        lvl = cond.rsplit("-", 1)[1]
+        for part in COMBOS[kind]:
+            img = apply(img, f"{part}-{lvl}", image_id, seed_offset)
         return img
     if kind == "blur":
         return img.filter(ImageFilter.GaussianBlur(v))
     if kind == "noise":
-        rng = np.random.default_rng([801, int(image_id)])
+        rng = np.random.default_rng([801 + int(seed_offset), int(image_id)])
         a = np.asarray(img, dtype=np.float32)
         a = a + rng.standard_normal(a.shape, dtype=np.float32) * v
         return Image.fromarray(np.clip(np.rint(a), 0, 255).astype(np.uint8))

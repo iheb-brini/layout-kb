@@ -1,0 +1,27 @@
+I've written the draft B1 report at `blocks/B1-datasets/report.md`, about 1,475 words plus tables. The log is at `logs/writer/L-000481.md`. I used only cards and results rows. Claims that rest on a card still marked `found` are labelled "(unverified)", and the block is not closed.
+
+What the report finds:
+- **Every carded start dataset has a documented problem.**
+  - PubLayNet's split sizes differ between the paper and the copy we hold.
+  - DocBank has two conflicting licences, and 88 % of its test pages come from papers that also have pages in train.
+  - M6Doc's full download is password-protected behind an application form, and its test zip is missing one image.
+  - D4LA names its second split differently in the paper and the release.
+- **DocLayNet has no dataset card.** All our in-domain reproduced detector scores are on DocLayNet test. On M6Doc and D4LA we only have zero-shot runs with remapped classes.
+- **One reported number matches one of ours under the same conditions:** Docling heron on DocLayNet test, 69.9 reported vs 68.9 measured. That 1.0-point gap is right at the edge of our tolerance.
+- **Three other gaps between reported and measured scores:**
+  - yolo-doclaynet: the README says 0.82; we measured 77.31 % with a different scorer. This one is not yet in the B1 index's list of disagreements.
+  - Aryn's model: its card says 57.1 with no split or scorer named; we measured 74.43 %.
+  - DocLayout-YOLO: the reported row is the 2026 model, while we ran the 2024 checkpoint.
+- **The label-quality numbers were judged by Claude agents, not by you.** For example, DocBank shows a clear label problem on 91.5 % of 200 sampled pages and PubLayNet on 2.5 %. They should be spot-checked by hand before anyone cites them.
+
+Things the curator should fix:
+- The card counts in the B1 index are out of date: `dataset/d4la`, `dataset/canonical-doclaynet` and `dataset/uw-i` are now verified.
+- The machine-judge method has no card.
+- The heron and DocLayout-YOLO method cards don't mention our reproduced rows (r-0189, r-0191), so the report cites the rows directly.
+
+The reviewer still needs to check the report in a separate run.
+
+OUTCOME: done
+
+[stderr]
+Warning: no stdin data received in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.

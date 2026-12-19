@@ -17,7 +17,9 @@ sources:
     where: "paper/doi-10-1109-icpr-2006-934 (Shafait, Keysers & Breuel, ICPR 2006, pp. 872-875), author PDF on the DFKI server, sha256 f3e2e7e5...c324; PDF p. N = proceedings p. 871+N. Read 2026-12-19 (added by L-000097)."
   - url: https://web.archive.org/web/20160408210141id_/http://haralick.org/conferences/geometric_logical.pdf   # s5
     where: "paper/doi-10-1109-cvpr-1994-323855 (Haralick, CVPR 1994, pp. 385-390), Wayback copy of the author scan, image only, sha256 7ff84c31...b0a5; locations are PDF pages 1-6 (no printed page numbers). Read 2026-12-19 (added by L-000101)."
-links: [paper/doi-10-1145-3355610, concept/layout-analysis-strategy, paper/s2-10885035, paper/doi-10-1016-j-patcog-2016-10-023, paper/doi-10-1109-icpr-2006-934, metric/pixel-correspondence-errors, paper/doi-10-1109-cvpr-1994-323855]
+  - url: http://bitsavers.informatik.uni-stuttgart.de/pdf/ibm/IBM_Journal_of_Research_and_Development/266/ibmrd2606B.pdf   # s6
+    where: "paper/doi-10-1147-rd-266-0647 (Wong, Casey & Wahl, IBM J. Res. Dev. 26(6) 647-656, 1982), bitsavers scan, sha256 2423d754...3f7a; printed page numbers (PDF p. N = printed p. 646+N): p. 649, p. 651, refs p. 656. Read in full 2026-12-19 (added by L-000190). Primary source."
+links: [paper/doi-10-1145-3355610, concept/layout-analysis-strategy, paper/s2-10885035, paper/doi-10-1016-j-patcog-2016-10-023, paper/doi-10-1109-icpr-2006-934, metric/pixel-correspondence-errors, paper/doi-10-1109-cvpr-1994-323855, paper/doi-10-1147-rd-266-0647, method/rlsa]
 created_by: scout
 updated: 2026-12-19
 dead_reason: null
@@ -73,3 +75,12 @@ Card started from a survey (secondary source). Seed lead L-000005 ("Document ana
 - Bounding rectangles of the connected components of the result are the block segments; block features include component area, black pixel count, mean horizontal black run length, bounding-rectangle height and width (Sec. 2, PDF p. 2) [s5]
 - Classes named: text, horizontal solid black lines, graphic and halftone images, vertical solid black lines; the survey notes no performance measure was given (Sec. 2, PDF p. 2) [s5]
 - Units of the lengths 300, 500 and 30 are not stated in the survey (Sec. 2, PDF p. 2) [s5]
+
+## Note from paper/doi-10-1147-rd-266-0647 (scout, L-000190, 2026-12-19)
+
+- Primary text of Wong, Casey & Wahl 1982 now read: rule as printed, 0s become 1s if the number of adjacent 0s is ≤ C; 1s unchanged (p. 649) [s6]
+- Thresholds as printed: row C_h = 300, column C_v = 500, AND of the two bit-maps, then horizontal C_s = 30, at 240 pixels per inch; the third threshold is C_s, not C_h as in [s2] (p. 649) [s6]
+- The paper's example with C = 4 also fills the runs of 0s at both ends of the sequence (p. 649) [s6]
+- On origin: the paper says one of the authors had used an RLSA earlier [6, 7] (Wahl, Abele, Scherl 1981) to detect long white lines, extended here to block segmentation; by its own account this paper is not the first use of RLSA (p. 649; refs, p. 656) [s6]
+- Block classification constants C_21 = 3, C_22 = 3, C_23 = 5 confirmed, matching [s2] (p. 651) [s6]
+- The 1982 algorithm, its classes and the repo's runs are carded as `method/rlsa` (p. 649-651) [s6]

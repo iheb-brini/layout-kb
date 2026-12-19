@@ -4,7 +4,7 @@ type: method
 title: PP-DocLayout
 aliases: [PP-DocLayout-L, PP-DocLayout-M, PP-DocLayout-S]
 blocks: [B2]
-status: found
+status: verified
 scope: in
 sources:
   - url: https://arxiv.org/abs/2503.17213
@@ -21,7 +21,7 @@ sources:
     where: "s6. LICENSE file on default branch release/3.7, lines 1-3 ('Apache License, Version 2.0'). Fetched 2026-11-28."
 links: [paper/arxiv-2503.17213, dataset/pp-doclayout-dataset, metric/map-50, method/rt-detr, method/pp-picodet, method/doclayout-yolo, paper/arxiv-2410.12628, code/paddlepaddle-paddlex]
 created_by: scout
-updated: 2026-11-28
+updated: 2026-12-19
 dead_reason: null
 ---
 
@@ -57,7 +57,7 @@ dead_reason: null
 
 ## Reported results
 
-- The six rows below are in `results/inbox/L-000016.csv` (the curator assigns `result_id`s); all are on the authors' own 500-image evaluation set, `dataset/pp-doclayout-dataset`, which is not public (Sec. 4.1, p. 4; README line 25) [s1] [s2]
+- The six rows below are `results/results.csv` r-0037..r-0042; all are on the authors' own 500-image evaluation set, `dataset/pp-doclayout-dataset`, for which neither the paper nor the model page gives a download location (Sec. 4.1, p. 4; README line 25) [s1] [s2]
 
 | Variant | Condition | mAP@0.5 (%) | Location | Source |
 | --- | --- | --- | --- | --- |
@@ -77,7 +77,7 @@ dead_reason: null
 - Repository licence: Apache License, Version 2.0 (LICENSE lines 1-3) [s6]
 - Weights: https://huggingface.co/PaddlePaddle/PP-DocLayout-L, https://huggingface.co/PaddlePaddle/PP-DocLayout-M, https://huggingface.co/PaddlePaddle/PP-DocLayout-S; licence tag `apache-2.0` on each (README line 2) [s2] [s3] [s4]
 - Inference-model archives and training-model `.pdparams` files are also linked per model in the repository documentation (lines 81, 90, 99) [s5]
-- Not run by this lead; `check_code` proposed in `leads/inbox/L-000016-1.json` [s1]
+- Not run by this lead; `check_code` proposed in `leads/inbox/L-000016-1.json`, accepted by curator L-000212 [s1]
 
 ## Compute
 

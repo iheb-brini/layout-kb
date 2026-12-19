@@ -1,0 +1,14 @@
+L-000212 (curate B2) is done: 28 lead proposals accepted, 2 marked dead, 4 cards verified, and `scripts/check_cards.py` passes on all 5 cards I touched. Nothing is committed.
+
+- **Leads:** 30 B2 proposals ranked in `leads/curated/L-000212.jsonl` (3 high, 13 normal, 12 low priority). The 2 dead ones are duplicates of DocLayout-YOLO 2024 (L-000015-1) and RT-DETRv2 (open lead L-000164). A dry run of `orchestrate.py apply` gives accept 28, dead 2, skip 0.
+- **Results, resources, duplicates:** both inboxes were empty, so no rows were merged and nothing went into `resources/experiments.csv`. No reported B2 rows disagree by more than 1 point, and there are no duplicate cards.
+- **Verification:** `method/doclayout-yolo`, `paper/arxiv-2610.28171`, `method/pp-doclayout` and `paper/arxiv-2503.17213` are now verified. The fixes were result pointers and one overstated "not public" line. `dataset/publaynet` already failed the checker; I fixed it, but it stays `found` because "IBM's downloads are gone" came from you, not a source, so it moved to Open questions.
+- **B2 index:** rewritten with the 18 cards, coverage table, budget, legacy tally (0 checks, 0 `hold` rows) and 11 open questions. The log is `logs/curator/L-000212.md`.
+
+For you:
+- **GPU budget:** B2 has used about 171 of its 40 GPU-hours, mostly the E-B2-04 training you approved. No new B2 GPU run should start without your decision; I set the PaddleX `check_code` lead to run CPU-only or wait.
+- **Block not opened:** 28 B2 leads now enter the queue although B2 is Phase 1. Filter B2 out of `orchestrate.py run` if it should wait.
+- **Missing dataset cards:** DocLayNet and M6Doc carry 164 B2 rows but have no cards; their leads L-000009 and L-000169 are open and could be raised.
+- **PubLayNet storage:** its `storage.csv` row is still a 100 GB estimate; the HF card declares about 107.6 GB. I left the row unchanged; decide whether to record the declared figure.
+
+OUTCOME: done

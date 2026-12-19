@@ -4,7 +4,7 @@ type: method
 title: DocLayout-YOLO
 aliases: []
 blocks: [B2]
-status: found
+status: verified
 scope: in
 sources:
   - url: https://arxiv.org/pdf/2610.28171v1
@@ -31,7 +31,7 @@ links:
   - dataset/indicdlp
   - metric/coco-map
 created_by: scout
-updated: 2026-11-28
+updated: 2026-12-19
 dead_reason: null
 ---
 
@@ -55,16 +55,16 @@ Everything below describes the 2026 version (paper/arxiv-2610.28171, repository 
 - PALA: for each query token, attend along its full feature-map column and its full row in two parallel branches with separate softmax normalisation, then sum both with a 5x5 depth-wise-conv positional term and project (Sec. 4, Eq. 1-3, p. 4-5). [s1]
 - Stated cost O(BHW(H+W)C), between global attention O(BH^2W^2C) and Area Attention O(BH^2W^2C/A) (Sec. 4, Eq. 4, p. 5). [s1]
 - Everything else in YOLOv12 is unchanged: R-ELAN aggregation, number and placement of attention blocks, projections, positional branch, MLP, normalisation (App. A "Architecture Details", p. 16). [s1]
-- Pre-training data come from Mesh-candidate BestFit, a 2D-bin-packing-style page synthesiser that fills a mesh of free regions with best-fitting DocBank element crops (Sec. 3.2, p. 4; App. E, p. 27-28). [s1]
+- Pre-training data come from Mesh-candidate BestFit, a page synthesiser that fills a mesh of free regions with best-fitting DocBank element crops, described as following "principles of 2D Bin-packing" (Sec. 1, p. 2; Sec. 3.2, p. 4; App. E, p. 27-28). [s1]
 - FlashAttention is integrated into PALA in the main models (Sec. 5.1, p. 6); it is disabled in the attention comparison of Table 7 (Sec. 5.4 "Page-Axis Layout Attention", p. 9). [s1]
 
 ## Reported results
-- Rows for this method are in `results/inbox/L-000015.csv` (8 rows, kind `reported`), to be merged into `results/results.csv` by the curator. [s1]
+- Rows for this method from arXiv 2610.28171 are `results/results.csv` r-0029..r-0036 (8 rows, kind `reported`). [s1]
 - Covered there: X size on D4LA, M6Doc, HJDataset, PRIMA-LAD (Table 2, p. 6; Table 3, p. 7), L size on PRIMA-LAD (Table 2, p. 6), X size on PubLayNet, DocLayNet, IndicDLP (Table S4, p. 19). [s1]
 - Per-size, ablation and robustness tables are listed, not transcribed, in paper/arxiv-2610.28171 under "Reported results". [s1]
 
 ## Code / weights
-- code/opendatalab-doclayout-yolo (card not yet written; `check_code` proposed in `leads/inbox/L-000015-2.json`): https://github.com/opendatalab/DocLayout-YOLO/tree/release-v2, licence GNU AGPL v3.0 (README "License", LICENSE). [s2]
+- code/opendatalab-doclayout-yolo (card not yet written; `check_code` lead L-000015-2 accepted by curator L-000212): https://github.com/opendatalab/DocLayout-YOLO/tree/release-v2, licence GNU AGPL v3.0 (README "License", LICENSE). [s2]
 - The code is a modified Ultralytics source tree that keeps the `ultralytics` Python namespace (NOTICE; README "Acknowledgement"). [s2]
 - Model config named in the README training command: `ultralytics/cfg/models/v12/yolov12-doclayout.yaml` (README "Training"). [s2]
 - Weights: https://huggingface.co/juliozhao/DocLayout-YOLO, with pre-training checkpoints for N/S/M/L/X and fine-tuned checkpoints for D4LA, M6Doc, HJDataset and PRIMA-LAD in each size (file list). [s3]

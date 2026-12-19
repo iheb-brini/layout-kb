@@ -4,7 +4,7 @@ type: paper
 title: "DocLayout-YOLO: Axis-Attentive Document Layout Detector with Mesh-Guided Synthetic Pretraining"
 aliases: []
 blocks: [B2]
-status: found
+status: verified
 scope: in
 sources:
   - url: https://arxiv.org/abs/2610.28171v1
@@ -35,7 +35,7 @@ links:
   - dataset/docbank
   - metric/coco-map
 created_by: scout
-updated: 2026-11-28
+updated: 2026-12-19
 dead_reason: null
 ---
 
@@ -71,7 +71,7 @@ dead_reason: null
 - The paper does not name the tool that computes mAP50:95 (no mention of pycocotools or of the Ultralytics validator in the text; searched full PDF text). [s2]
 
 ## Reported results
-Rows below are in `results/inbox/L-000015.csv` (own method only; baselines not copied). All are mAP50:95 in %. [s2]
+Rows below are `results/results.csv` r-0029..r-0036 (own method only; baselines not copied). All are mAP50:95 in %. [s2]
 
 | Model | Dataset | Value | Where | Source |
 | --- | --- | --- | --- | --- |

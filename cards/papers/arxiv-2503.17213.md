@@ -4,7 +4,7 @@ type: paper
 title: "PP-DocLayout: A Unified Document Layout Detection Model to Accelerate Large-Scale Data Construction"
 aliases: [PP-DocLayout]
 blocks: [B2]
-status: found
+status: verified
 scope: in
 sources:
   - url: https://arxiv.org/abs/2503.17213
@@ -23,7 +23,7 @@ sources:
     where: "s7. Model page README: line 2 (license), line 19 (introduction); file inference.yml lines 12-14 (target_size). Fetched 2026-11-28."
 links: [method/pp-doclayout, dataset/pp-doclayout-dataset, dataset/doclaynet, dataset/publaynet, metric/map-50, method/rt-detr, method/pp-picodet, method/doclayout-yolo, paper/arxiv-2410.12628, code/paddlepaddle-paddlex]
 created_by: scout
-updated: 2026-11-28
+updated: 2026-12-19
 dead_reason: null
 ---
 
@@ -70,8 +70,8 @@ dead_reason: null
 
 ## Reported results
 
-- All six rows of the table below are also in `results/inbox/L-000016.csv`; metric is mAP at IoU threshold 0.5, in percent (Sec. 4.5, p. 5) [s1]
-- Evaluation set for every row: the authors' own 500-image evaluation set, not public (Sec. 4.1, p. 4; model page README line 25) [s1] [s5]
+- All six rows of the table below are also `results/results.csv` r-0037..r-0042; metric is mAP at IoU threshold 0.5, in percent (Sec. 4.5, p. 5) [s1]
+- Evaluation set for every row: the authors' own 500-image evaluation set; no download location is given for it (Sec. 4.1, p. 4; model page README line 25) [s1] [s5]
 
 | Model | Condition | mAP@0.5 (%) | Location | Source |
 | --- | --- | --- | --- | --- |

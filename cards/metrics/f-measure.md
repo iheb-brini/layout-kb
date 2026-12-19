@@ -25,6 +25,8 @@ sources:
     where: "ICDAR2007 Page Segmentation Competition (Antonacopoulos, Gatos, Bridson; ICDAR 2007 pp. 1279-1283; DOI 10.1109/ICDAR.2007.4377121 per Crossref), authors' copy, 5 pages = pp. 1279-1283: Sec. 2 p. 1280; Sec. 4 Eqs. (1)-(5) p. 1281; Sec. 6 p. 1282; Figs. 3-4 p. 1283. sha256 782f6cbd5992cc6db41618fda8f3b903b50933e70bf0bb2072d7ab702f9b3604. Read in full 2026-12-19."
   - url: https://www.primaresearch.org/tools/PerformanceEvaluation   # s9
     where: "PRImA Tools > Performance Evaluation page, read 2026-12-19: 'Layout Evaluation' entry and download terms text."
+  - url: results/results.csv   # s10
+    where: "rows with metric = metric/f-measure, read 2026-12-19 by curator L-000458: 58 rows, all kind reported; r-1684 to r-1740 (every fourth id, 15 rows) come from paper/arxiv-2012.14163 (Doc-UFCN) Tables II and IV"
 links: [metric/match-table-f-measure, metric/line-f-measure, metric/prima-measure, metric/cbad-f-value, paper/doi-10-1145-3355610, paper/doi-10-1109-icdar-2009-275, paper/doi-10-1109-icdar-2009-257, paper/doi-10-1109-icdar-2011-282, paper/doi-10-1109-icdar-2007-4377117, dataset/icdar2007-page-segmentation-competition, dataset/icdar2009-page-segmentation-competition, dataset/prima-lad, dataset/cbad, dataset/diva-hisdb, dataset/impact]
 created_by: scout
 updated: 2026-12-19
@@ -80,13 +82,16 @@ This book has no paper card yet: it has no DOI or arXiv id, and its Semantic Sch
 - ICDAR2009 page segmentation competition set: 18 reported rows, r-0937 to r-0954, from the ICDAR2009 PSC Fig. 3 (Fig. 3, p. 1373) [s5]
 - ICDAR2007 page segmentation competition test set: 20 reported rows, r-1040 to r-1059, from Smith 2009 Table 1 (Table 1, PDF p. 5) [s6]
 - cBAD, PRImA, DIVA-HisDB and IMPACT: 5 reported rows, r-0921 to r-0925, copied in the survey's Table 4 from the cited works (Table 4, p. 109:28) [s4]
+- BALSAC, HORAE, READ-BAD and DIVA-HisDB: 15 reported rows for `method/doc-ufcn`, r-1684 to r-1740 (every fourth id), from `paper/arxiv-2012.14163` Tables II and IV; added after this card was written [s10]
 
 ## Reported results
 
-- 43 rows of results/results.csv use `metric/f-measure`, all `kind: reported`, none reproduced: r-0921 to r-0925, r-0937 to r-0954, r-1040 to r-1059 (grep of results/results.csv on 2026-12-19; sources as in the section above) [s4] [s5] [s6]
+- 58 rows of results/results.csv use `metric/f-measure`, all `kind: reported`, none reproduced: r-0921 to r-0925, r-0937 to r-0954, r-1040 to r-1059, and every fourth id from r-1684 to r-1740 (count on 2026-12-19, curator L-000458; the scout's count of 43 predates the Doc-UFCN rows) [s4] [s5] [s6] [s10]
 
 ## Open questions
 
 - Semantic Scholar corpus id of van Rijsbergen, Information Retrieval (2nd ed., 1979): the API returned HTTP 429 for every request on 2026-12-19; a paper card waits for it (proposed lead L-000156-1).
 - Who first named 1 - E the "F-measure" (often attributed to the MUC evaluations, around 1992): not checked against a primary source.
 - Exact definition (pixel- or region-based, averaging over pages, β) of the F-measure printed in the ICDAR2009 PSC Fig. 3 and in Smith 2009 Table 1.
+- Curator L-000458 (2026-12-19): all 9 sources fetched again and every claim line checked (van Rijsbergen formula images P.149.1, P.174.3, P.175.1 viewed; ICDAR2009 PSC pdf pp. 2-5 = pp. 1371-1374; ICDAR2007 PSC sha256 matches). One line failed: the row count (43) was stale, 58 rows now use this slug; fixed with s10. Left `found` for a re-check.
+- Doc-UFCN (`paper/arxiv-2012.14163`) F-measure: whether it is pixel-level 2PR/(P+R) with β = 1 is for that paper card to state; not checked here.

@@ -31,7 +31,7 @@ The general technique is described in `concept/rlsa`; this card is the 1982 algo
 
 ## Paradigm
 
-- Rule-based; classification thresholds C_21, C_22, C_23 set by hand on several training documents (p. 651) [s1]
+- Rule-based; classification parameters C_21, C_22, C_23 "assigned ... based on several training documents"; the decision boundaries adapt to each page through the text-cluster means H_m and R_m (p. 651) [s1]
 
 ## Inputs / outputs
 
@@ -43,13 +43,13 @@ The general technique is described in `concept/rlsa`; this card is the 1982 algo
 - Basic RLSA on a sequence: 0s become 1s if the number of adjacent 0s is ≤ a limit C; 1s stay 1s. Example with C = 4: x = 00010000010100001000000011000 gives y = 11110000011111111000000011111, so runs of 0s at the sequence ends are filled too (p. 649) [s1]
 - Applied row by row with C_h = 300 and column by column with C_v = 500, the two bit-maps ANDed, then a further horizontal RLSA with C_s = 30; values in pixels at 240 ppi (p. 649) [s1]
 - Blocks are labelled; per block: black pixels BC, x_min, Δx, y_min, Δy, original black pixels DC, horizontal white-black transitions TC (p. 649-650) [s1]
-- Features: H = Δy, E = Δx/Δy, S = BC/(ΔxΔy), R = DC/TC (mean black run length); H_m and R_m are estimated from blocks in a tightly bounded text region of the R-H plane (p. 650-651) [s1]
+- Features: H = Δy, E = Δx/Δy, S = BC/(ΔxΔy), and the mean horizontal black run length, printed as R_m = DC/TC (p. 650); the class rules and the R-H plane call the block value R and use H_m and R_m for the means of the text cluster, estimated from blocks in a tightly defined text region of the R-H plane (p. 650-651) [s1]
 - Classes: text R < C_21 R_m and H < C_22 H_m; horizontal line R > C_21 R_m and H < C_22 H_m; graphic/halftone E > 1/C_23 and H > C_22 H_m; vertical line E < 1/C_23 and H > C_22 H_m; C_21 = 3, C_22 = 3, C_23 = 5 (p. 651) [s1]
 
 ## Reported results
 
 - The 1982 paper reports no quantitative score, only one worked example (Fig. 2, Table 1) and "satisfactory performance" (p. 651; p. 655) [s1]
-- Reported by others: UW-III, all 1600 pages, text-line level, `metric/pixel-correspondence-errors`: rows r-1280 to r-1286 (from `paper/doi-10-1109-icpr-2006-934`) [s2]
+- Reported by others: UW-III, all 1600 pages, text-line level (from `paper/doi-10-1109-icpr-2006-934`): r-1280 number of segmented zones (count, no metric card) and r-1281 to r-1286 `metric/pixel-correspondence-errors` [s2]
 
 ## Reproduced results (our runs)
 
@@ -73,3 +73,8 @@ The general technique is described in `concept/rlsa`; this card is the 1982 algo
 ## Compute
 
 - Not stated for the segmentation step; the system ran on an IBM 3033 host with an IBM Series/1 for scanning (p. 648) [s1]
+
+## Open questions
+
+- Curator L-000458 (2026-12-19): every claim line checked against s1 (bitsavers scan, printed pp. 649-651 read from 150 dpi renders), s2 (results.csv rows), s3 and s4 (files at commit e2b0875). Three lines failed and were fixed: (1) "set by hand" is not in s1, which says the values were "assigned ... based on several training documents" (p. 651); (2) s1 prints the per-block run-length feature as R_m = DC/TC (p. 650), not R = DC/TC; (3) r-1280 is a segmented-zone count, not `metric/pixel-correspondence-errors`. Left `found` for a re-check.
+- `method/rlsa` and `concept/rlsa` are kept as a deliberate method/concept pair (the method card points to the concept card), like `method/xy-cut` / `concept/xy-cut`. Not a duplicate.

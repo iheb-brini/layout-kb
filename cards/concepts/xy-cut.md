@@ -8,7 +8,7 @@ status: found
 scope: in
 sources:
   - url: https://web.archive.org/web/20200628030006/https://dl.acm.org/doi/pdf/10.1145/3355610   # s1
-    where: "paper/doi-10-1145-3355610 (BinMakhashen & Mahmoud 2019, ACM CSUR 52(6) Art. 109), publisher PDF via Wayback: Sec. 4.3.3 p. 109:18, Sec. 4.3.4 p. 109:18, refs [40] [74] [85] [105] [142] [157] pp. 109:31-109:36. Read 2026-12-19."
+    where: "paper/doi-10-1145-3355610 (BinMakhashen & Mahmoud 2019, ACM CSUR 52(6) Art. 109), publisher PDF via Wayback: Sec. 4.3.3 p. 109:18, Sec. 4.3.4 p. 109:18, refs [40] [74] [85] [105] [142] [157] pp. 109:31-109:36 ([40] p. 109:31, [74] p. 109:32, [85] p. 109:33, [105] p. 109:34, [142] p. 109:35, [157] p. 109:36). Read 2026-12-19."
   - url: https://web.archive.org/web/20261202141609id_/https://digitalcommons.unl.edu/cgi/viewcontent.cgi?context=cseconfwork&article=1292   # s2
     where: "paper/s2-59683040 (Nagy & Seth, ICPR 1984, Proceedings Vol. 1), scanned PDF via Wayback snapshot of UNL Digital Commons; printed pp. 347-349 = PDF pp. 3-5. Read from page images 2026-12-19 (added by L-000003)."
   - url: https://api.crossref.org/works?query.bibliographic=Recursive+X-Y+cut+using+bounding+boxes+of+connected+components+Ha+Haralick+Phillips   # s3
@@ -40,7 +40,7 @@ Card started from a survey (secondary source). The originating paper, Nagy & Set
 ## Definition
 
 - A top-down method that uses projection profiles to decide where to cut a page into blocks; attributed by the survey to Nagy et al. [105] (Sec. 4.3.3, p. 109:18) [s1]
-- Ref [105] as printed: George Nagy and Sharad Seth, 1984, "Hierarchical representation of optically scanned documents", International Conference on Pattern Recognition, pp. 347-349 (refs, p. 109:33) [s1]
+- Ref [105] as printed: George Nagy and Sharad Seth, 1984, "Hierarchical representation of optically scanned documents", International Conference on Pattern Recognition, pp. 347-349 (refs, p. 109:34) [s1]
 
 ## Why it matters for layout
 
@@ -50,11 +50,12 @@ Card started from a survey (secondary source). The originating paper, Nagy & Set
 ## Related methods / metrics
 
 - Variants named: heuristic-based [40]; cuts from projections of bounding boxes (Ha, Haralick & Phillips 1995 [74]); edit-cost-guided segmentation [157] (Sec. 4.3.3, p. 109:18) [s1]
+- Ref [74] as printed: Ha, Haralick & Phillips 1995, "Document page decomposition by the bounding-box project", 3rd ICDAR, pp. 1119-1122; not the pp. 952-955 "Recursive X-Y cut" paper (refs, p. 109:32) [s1]
 - Combined with whitespace analysis in [85] (Sec. 4.3.4, p. 109:18) [s1]
 
 ## Canonical sources
 
-- Nagy & Seth 1984, ICPR (ref [105], p. 109:33) [s1]
+- Nagy & Seth 1984, ICPR (ref [105], p. 109:34) [s1]
 
 ## Primary definition (appended 2026-12-19 by scout, L-000003)
 
@@ -72,7 +73,7 @@ Card started from a survey (secondary source). The originating paper, Nagy & Set
 
 - The recursive alternating horizontal/vertical decomposition into an X-Y tree is described in Nagy & Seth, ICPR 1984 (pp. 347-348) [s2]
 - "Recursive X-Y cut using bounding boxes of connected components" by Jaekyu Ha, R.M. Haralick and I.T. Phillips is a 3rd ICDAR paper, pp. 952-955, DOI 10.1109/icdar.1995.602059 [s3]
-- The survey already lists that 1995 work as a variant (cuts from projections of bounding boxes) and credits the method to Nagy et al. [s1]
+- The survey credits the method to Nagy et al. [105] and lists a bounding-box-projection variant as [74], but its [74] is a different Ha, Haralick & Phillips ICDAR 1995 paper (pp. 1119-1122), not this one (Sec. 4.3.3, p. 109:18; refs, p. 109:32) [s1]
 - What the 1995 paper itself claims was not read here (metadata only) [s3]
 
 ## Bounding-box variant, Ha, Haralick & Phillips 1995 (appended 2026-12-19 by scout, L-000036)
@@ -142,3 +143,8 @@ Card started from a survey (secondary source). The originating paper, Nagy & Set
 ## Note (appended 2026-12-19 by scout, L-000154)
 
 - A method card `method/xy-cut` now exists, with Nagy & Seth 1984 as its primary source and pointers to the 46 result rows that use it (pp. 347-348) [s2]
+
+## Open questions
+
+- Curator L-000458 (2026-12-19): verification of all 11 sources. Three lines failed and were fixed: ref [105] of s1 is on p. 109:34, not 109:33 (two lines); the attribution note said the survey lists the pp. 952-955 "Recursive X-Y cut" paper as a variant, but the survey's [74] is "Document page decomposition by the bounding-box project", 3rd ICDAR 1995, pp. 1119-1122 (refs, p. 109:32). All other claim lines hold. Left `found` for a re-check of the fixed lines.
+- Whether the survey's [74] (pp. 1119-1122) describes the same bounding-box X-Y cut as `paper/doi-10-1109-icdar-1995-602059` (pp. 952-955) is not checked: the pp. 1119-1122 paper has no card yet; open lead L-000081 (read_paper, DOI 10.1109/icdar.1995.602115) targets it.

@@ -4,7 +4,7 @@ type: dataset
 title: UW English Document Image Database I (UW-I)
 aliases: ["UW English Document Image Database I", "UW-I", "UW1"]
 blocks: [B0, B1]
-status: found
+status: verified
 scope: in
 sources:
   - url: https://www.haralick.org/conferences/71280952.pdf   # s1
@@ -75,3 +75,4 @@ Source added: s4 = https://www.haralick.org/book_chapters/guyon_97.pdf (Guyon, H
 - Curator L-000209 (2026-12-19): the scout numbered the two Haralick 1994 references [29] and [30]; the reference list of s3 is author-year and unnumbered, so the numbers were replaced by 1993a / 1993b.
 - Curator L-000410 (2026-12-19): the L-000209 change above was wrong. The reference list of s3 is numbered ([1] to [37], PDF pp. 5-6); only the in-text citations are author-year. [29] and [30] are Phillips et al. 1993a and 1993b, as the scout wrote. The line now gives both. Every other claim line was checked again against s1-s4 and holds (s1 ref. [9] read from a page image, because the text layer garbles the reference numbers). Left `found` for one more check of the fixed line. All other claim lines were checked against s1-s4 and hold.
 - Ha et al. cite "English Document Database Standard" (s1 ref. [9]); Haralick 1994 (s3) and Guyon et al. 1997 (s4) cite "CD-ROM Document Database Standard" by the same authors, ICDAR 1993, pp. 478-483. Whether these are one paper under two titles is for lead L-000036-1 to settle.
+- Curator L-000458 (2026-12-19): re-check done. All four sources fetched again (s2-s4 sha256 prefixes match the ones recorded in `sources`; s1 has none recorded); s3 refs [29] and [30] and Sec. 4 'Reflections' read from 110 dpi renders of PDF pp. 5-6; s4 p. 791 = PDF p. 12, p. 797 = PDF p. 18, p. 799 = PDF p. 20. Every claim line holds; status set to `verified`. The title question in the line above stays open.

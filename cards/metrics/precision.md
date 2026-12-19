@@ -26,7 +26,8 @@ dead_reason: null
 ---
 
 Defining source used here: C. J. van Rijsbergen, Information Retrieval, 2nd ed., London: Butterworths, 1979 (first ed. 1975), Chapter 7, read in the author's open online edition [s1] [s2]
-Van Rijsbergen attributes the quantity to Cleverdon, who "as early as 1966" listed the precision of a system among six measurable quantities; the cited work is Cleverdon, Mills and Keen, "Factors Determining the Performance of Indexing Systems", ASLIB Cranfield Project, 1966 (ref. 27) [s1]
+Van Rijsbergen attributes the quantity to Cleverdon, who "as early as 1966" listed the precision of a system among six measurable quantities; that sentence carries no reference number [s1]
+The chapter's reference list has one 1966 work by Cleverdon: ref. 27, Cleverdon, Mills and Keen, "Factors Determining the Performance of Indexing Systems", Vol. I Design, Vol. II Test Results, ASLIB Cranfield Project, 1966; the text cites [27] only for Vickery's 1965 measure [s1]
 That 1966 report was not read for this card; see Open questions [s1]
 No paper card is written for the textbook: lead L-000324 (paper card for this book) was closed `dead` by the curator in L-000209 as out of scope; this card cites the chapter directly, like `metric/f-measure` [s1]
 
@@ -77,6 +78,7 @@ No paper card is written for the textbook: lead L-000324 (paper card for this bo
 
 ## Open questions
 
-- Who introduced the term "precision" (and the earlier "relevance ratio" / "pertinency factor" names)? The chapter credits Cleverdon 1966 (Cranfield II report, Vol. 1); that report was not read here. Proposed as lead L-000171-1.
+- Who introduced the term "precision" (and the earlier "relevance ratio" / "pertinency factor" names)? The chapter credits Cleverdon "as early as 1966" without a reference number; that ref. 27 (Cranfield report) is the work meant is an inference from the reference list (curator L-000412). The report was not read. Lead L-000171-1 was closed `dead` by curator L-000412 (out of scope, same ruling as L-000324); the owner may reopen it.
+- Curator L-000412 (2026-12-19): all other claim lines hold against s1-s6 (chapter sha256 and images P.148/P.149.1, preface, Smith 2009 Table 1 incl. all 20 rows r-1080 to r-1099, ICDAR2009 PSC pp. 1370-1374, ICDAR2007 PSC (0 hits for precision/recall), Clausner 2011 Sec. III.B). One line was wrong: the chapter does not cite ref. 27 at the 1966 sentence; reworded. Status left `found`.
 - Exact counting unit, averaging and class handling of the precision in Smith 2009 Table 1 (computed by A. Antonacopoulos, method not published in the paper).
 - Whether the PRImA Layout Evaluation tool computes precision on pixels or regions (tool licence is research-only; not downloaded).

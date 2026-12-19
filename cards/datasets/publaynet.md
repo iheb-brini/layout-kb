@@ -4,7 +4,7 @@ type: dataset
 title: PubLayNet
 aliases: ["PubLayNet", "PubLayNet dataset"]
 blocks: [B1, B2]
-status: found
+status: verified
 scope: in
 sources:
   - url: https://huggingface.co/datasets/creative-graphic-design/PubLayNet/tree/4bfc1ae32abdad8953c0b81e5cdf236f1745de50
@@ -12,7 +12,9 @@ sources:
   - url: https://github.com/ibm-aur-nlp/PubLayNet/blob/a9a8113e2336612e33eb4e49113e03137dd817af/LICENSE.md
     where: "s2. Official repository LICENSE.md at commit a9a8113, read 2026-12-17: 'The annotations in this dataset belong to IBM and are licensed under a Community Data License Agreement – Permissive – Version 1.0 License'; 'IBM does not own the copyright of the images. Use of the images must abide by the PMC Open Access Subset Terms of Use.' The IBM download links in the README no longer work (owner, 2026-12-17)."
   - url: https://arxiv.org/abs/1908.07836v1
-    where: "s3. Zhong, Tang, Jimeno Yepes, 'PubLayNet: largest dataset ever for document layout analysis', ICDAR 2019. Table I p. 2 (what each of the 5 categories contains; footnotes a-d on inline titles, figure/table labels, nested lists, sub-figures). Read 2026-12-17."
+    where: "s3. Zhong, Tang, Jimeno Yepes, 'PubLayNet: largest dataset ever for document layout analysis', ICDAR 2019. Table I p. 2 (what each of the 5 categories contains; footnotes a-d on inline titles, figure/table labels, nested lists, sub-figures). Read 2026-12-17; re-read by the curator 2026-12-19 (L-000412), adding Sec. III-B1 p. 2 and Table II p. 3 (pages and instances per split)."
+  - url: https://datasets-server.huggingface.co/rows?dataset=creative-graphic-design/PubLayNet&config=default&split=validation&offset=0&length=1
+    where: "s4. HF dataset viewer API, validation row 0 at revision 4bfc1ae3, read by the curator 2026-12-19 (L-000412): image_id 341427, file_name PMC4055390_00006.jpg, width 601, height 792; annotation category {category_id 1, name 0 (= ClassLabel 'text')}, bbox [50.58, 490.86, 240.15, 252.16] (x, y, w, h in page pixels, inside 601 x 792), segmentation served as an image of the page size (601 x 792)."
 links: [paper/arxiv-1908.07836, dataset/doclaynet, dataset/docbank]
 created_by: dataset-agent
 updated: 2026-12-19
@@ -38,7 +40,9 @@ dead_reason: null
 | Source | HF `creative-graphic-design/PubLayNet` (community copy, not gated, licence field cdla-permissive-1.0) | [s1] |
 | Revision | `4bfc1ae32abdad8953c0b81e5cdf236f1745de50` | [s1] |
 | Licence | Annotations CDLA-Permissive-1.0 (IBM). Images: PMC Open Access Subset terms of use (per-article licences) | [s2] |
-| Format | Parquet with the page JPEG bytes and COCO-like annotations; category = ClassLabel index (text 0, title 1, list 2, table 3, figure 4; `category_id` = index + 1); `bbox` COCO xywh in page pixels; segmentation stored as a PNG mask, not polygons | [s1], local check |
+| Format | Parquet with the page image (`file_name` .jpg) and COCO-like annotations; category = ClassLabel index (text 0, title 1, list 2, table 3, figure 4); in the row checked, `category_id` 1 has ClassLabel 0 (text), i.e. index + 1; `bbox` COCO x, y, w, h in page pixels; segmentation stored as an image mask, not polygons | [s1] [s4] |
+| Paper's split sizes (Table II) | training 340,391 / development 11,858 / testing 11,983 pages; instances e.g. text 2,376,702 / 93,528 / 95,780. These differ from the HF copy's 335,703 / 11,245 / 11,405 (see Open questions) | [s1] [s3] |
+| Size (whole HF copy) | 214 parquet files, 107,597,638,930 B: train 199 files 100,764,697,054 B; validation 8 files 3,440,885,401 B; test 7 files 3,392,056,475 B (HF tree listing at revision 4bfc1ae3, read 2026-12-19 by curator L-000412). Over the 50 GB per-dataset limit as a whole | [s1] |
 | Validation files | `data/validation-0000{0..7}-of-00008.parquet`, 3,440,885,401 B in total. sha256 = HF LFS pins (in `experiments/E-B1-01/setup.sh`) | [s1] |
 
 ## Local copy (dataset agent fills)
@@ -66,3 +70,5 @@ dead_reason: null
 
 - Curator L-000212 (2026-12-19): the statement that IBM's own downloads are gone came from the owner (2026-12-17), not from a source, so it was moved here. The README link `https://dax-cdn.cdn.appdomain.cloud/dax-publaynet/1.0.0/PubLayNet_PDF.tar.gz` (README at commit a9a8113) gave no HTTP response from this machine on 2026-12-19. A citable record of the withdrawal (IBM / DAX notice) is still missing.
 - Curator L-000212: checked against s1-s3 on 2026-12-19. Holds: HF revision 4bfc1ae3, not gated, licence cdla-permissive-1.0, splits 335,703 / 11,245 / 11,405, 8 validation files totalling 3,440,885,401 B, ClassLabel text/title/list/table/figure and the feature schema; LICENSE.md wording on annotations (CDLA-Permissive-1.0) and images (PMC OA terms); Table I and its footnotes a-d. Reworded: the five class sub-bullets now carry their own tag, and "page headers, page footers and formulas are not labelled" now states what Table I and Sec. III-B1 say.
+- Curator L-000412 (2026-12-19): the paper's Table II gives 340,391 / 11,858 / 11,983 pages for training / development / testing, while the HF copy (s1) and our E-B1-01 count give 335,703 / 11,245 / 11,405. Which public release the HF copy follows (and whether its test split carries the official test annotations) is not stated in s1-s4.
+- Curator L-000412 (2026-12-19): set `verified`. Every tagged line was checked against s1-s4; the Format row's "local check" is replaced by the dataset-viewer row (s4); "PNG mask" is now "image mask" (s1 declares the type `image` only).

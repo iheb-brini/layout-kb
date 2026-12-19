@@ -4,7 +4,7 @@ type: dataset
 title: M6Doc
 aliases: ["M6Doc", "M^6Doc", "M6Doc dataset", "hiuyi/M6Doc"]
 blocks: [B1, B2]
-status: found
+status: verified
 scope: in
 sources:
   - url: https://arxiv.org/pdf/2305.08719v2
@@ -18,7 +18,7 @@ sources:
   - url: resources/storage.csv
     where: "s5 - row 'M6Doc' (basis measured, 2026-12-16): stored on Drive datasets/M6Doc/, full zip 13.4 GB, test zip 4.0 GB"
   - url: results/results.csv
-    where: "s6 - rows with dataset 'dataset/m6doc', read 2026-12-19: r-0024 to r-0028, r-0030 (reported); r-0600 to r-0611, r-0771, r-0772 (reproduced)"
+    where: "s6 - rows with dataset 'dataset/m6doc', read 2026-12-19: r-0024 to r-0028, r-0030 (reported); r-0600 to r-0611, r-0771, r-0772 (reproduced); the M6Doc paper's own rows, merged by curator L-000412 as r-1822 to r-1894 (73 rows, 58 of them on dataset/m6doc)"
 links: [paper/arxiv-2305.08719, method/transdlanet, method/hybridla, method/doclayout-yolo, method/yolo-doclaynet, method/aryn-deformable-detr, method/docling-heron, method/rtdetrv2, method/machine-judge-claude, dataset/doclaynet, dataset/publaynet, dataset/docbank, metric/coco-map, metric/coco-ap50, metric/coco-map-class-agnostic]
 created_by: scout
 updated: 2026-12-19
@@ -59,7 +59,8 @@ dead_reason: null
 - E-B1-01 audit: `M6Doc_test.zip` is missing `0202_0000_0016.jpg` (2,723 of 2,724 images); 2 near-duplicates found; train/val leakage not checked because the full zip is encrypted. [s4]
 
 ## Results on this dataset
-- Reported in the M6Doc paper: 17 methods in Table 3 and per-subset TransDLANet scores; rows in `results/inbox/L-000169.csv` (Table 3 p. 7; Supp. Table 10 p. 14). [s1]
+- Reported in the M6Doc paper: 17 methods in Table 3 and per-subset TransDLANet scores (Table 3 p. 7; Supp. Table 10 p. 14). [s1]
+- These are rows r-1822 to r-1894 (merged by curator L-000412; they also hold the paper's DocLayNet, PubLayNet and DocBank rows from Tables 4-5 and Supp. Tables 4-6). [s6]
 - Reported elsewhere: r-0024 to r-0028 (HybriDLA, five backbones) and r-0030 (DocLayout-YOLO 2026 version). [s6]
 - Reproduced, zero-shot from DocLayNet-trained detectors on the test zip, mapped to 11 DocLayNet classes or class-agnostic: r-0600 to r-0611. [s6]
 - Reproduced, machine-judged label-issue audit on 200 test pages: r-0771 (pages with a label issue), r-0772 (issues per 100 boxes). [s6]
@@ -72,3 +73,4 @@ dead_reason: null
 - Page counts per split (train / val / test) are not in the paper; only the 6:1:3 ratio and instance counts are. [s1]
 - Which of the paper's splits the release's `val2017` corresponds to, and whether test is also inside `M6Doc.zip`. [s2]
 - Which note-subset label version (v1 or v2) is in the release. [s1]
+- Curator L-000412 (2026-12-19): set `verified`. Every tagged line was checked against s1 (arXiv v2 PDF, 21 pp., incl. the 74 Table 2 labels one by one and Supp. pp. 11, 15, 17), s2 (README at 0f84673, line numbers as cited; GitHub API licence null), s3 (HF API: sha 1f188a81, gated false, both sizes and sha256), s4 (run notes lines 11-14, 27, 31-33, 36, 41) and s5. Only the results pointer changed (inbox file merged as r-1822 to r-1894).

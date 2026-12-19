@@ -20,7 +20,9 @@ sources:
   - url: https://arxiv.org/pdf/2101.07370v1   # s6
     where: "paper/arxiv-2101.07370 (FCN+EM): Sec. 3.3 'VML-MOC', PDF p. 5; Sec. 4.1 (blob lines drawn by hand for VML-MOC), PDF p. 6; Sec. 5.4 and Table 2, PDF pp. 11-12"
   - url: experiments/shared/arabic_lines/datasets.json   # s7
-    where: "This repository, entry slug 'vml-moc': files (Zenodo URL, bytes, md5), split 'official: train 20 (pool 18 + val 2 seeded) / test 10', annotation 'side notes only ... no baselines', notes (same source pages as VML-AHTE)"
+    where: "This repository, entry slug 'vml-moc': files (Zenodo URL, bytes, md5), split 'official: train 20 (pool 18 + val 2 seeded) / test 10', annotation 'side notes only ... no baselines', notes (same source pages as VML-AHTE); entry slug 'vml-ahte', notes (AHTE annotates main text, MOC the side notes; AHTE's train split holds moc_test_* pages)"
+  - url: experiments/shared/arabic_lines/prepare.py   # s10
+    where: "This repository, function read_vml_moc (lines 234-237): zip layout moc_dataset/{train,test}/moc_{split}_xml/*.xml and moc_{split}_images/*.png (20 train, 10 test)"
   - url: runs/20261211-experimenter-oracle-vml-moc-zeroshot/metrics.json   # s8
     where: "This repository, E-B3-06 oracle run: flags.pages 10, flags.gt_lines 634, flags.gt_baselines_derived 634, flags.baseline_rule polygon_lower_quarter_v1"
   - url: results/results.csv   # s9
@@ -69,6 +71,7 @@ dead_reason: null
 
 ## Open questions
 - Curator check (L-000454, 2026-12-19): the row ids for pp-ocrv5-det, pp-ocrv5-det-quad and Surya were off by one (r-0426, r-0434, r-0442 are AraMS-28k rows) and are fixed. "ASAR workshop at ICDAR 2019" was not in the arXiv PDF; it now quotes the Zenodo record. All other lines held against s1-s9. Left `found` for a re-check.
+- Curator re-check (L-000459, 2026-12-19): every line held against s1-s9 (s4 Zenodo API, s5 HTTP 200 with 29,340,701 B, BGU URL HTTP 404, rows r-0408 to r-0441 and r-1660 to r-1674, r-1949 to r-1952) except two locator faults: the zip layout in "Local copy" is in `prepare.py`, not in `datasets.json` (s10 added), and the AHTE side of the shared-pages note is in the vml-ahte entry (s7 locator widened). Left `found`.
 
 ## Local copy (dataset agent fills)
-- Not filled by a dataset agent. Experiment scripts fetch the Zenodo zip into `$DATA_ROOT/arabic-lines/_raw/vml-moc` (layout moc_dataset/{train,test}/moc_{split}_xml and moc_{split}_images). [s7]
+- Not filled by a dataset agent. Experiment scripts fetch the Zenodo zip into `$DATA_ROOT/arabic-lines/_raw/vml-moc` (layout moc_dataset/{train,test}/moc_{split}_xml and moc_{split}_images). [s7] [s10]

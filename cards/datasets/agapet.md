@@ -26,7 +26,7 @@ sources:
   - url: results/results.csv   # s9
     where: "This repository, results/results.csv as of 2026-12-19: rows whose dataset column is dataset/agapet: r-0543 to r-0547, all kind reproduced, metric/cbad-f-value, split test"
   - url: https://zenodo.org/records/14382311/files/Some%20notes%20on%20Agapet.pdf   # s10
-    where: "Project report 'Agapet - Advanced HTR for Christian Arabic Manuscripts' (H. Ibrahim, Zenodo 14382311, 2024-12-11), read in full 2026-12-19: p. 1 'Background' (project aims), pp. 3-4 paragraph on polygon errors"
+    where: "Project report 'Agapet - Advanced HTR for Christian Arabic Manuscripts' (H. Ibrahim, Zenodo 14382311, 2024-12-11), read in full 2026-12-19: p. 1 'Background' (project aims), PDF p. 5 paragraph on polygon errors and footnote 3 (locator corrected by curator L-000459; the PDF has 10 pages)"
 links: [paper/doi-10-5281-zenodo-15473122, concept/page-xml, metric/cbad-f-value, method/kraken-blla, method/surya, method/doc-ufcn, method/pp-ocrv5-det, method/pp-ocrv5-det-quad]
 created_by: scout
 updated: 2026-12-19
@@ -54,7 +54,7 @@ dead_reason: null
 
 ## Known issues (label noise, overlaps, leakage)
 - On SA-418, only the main text block is annotated: marginal notes, headers, bottom notes and lines of the facing page have no GT lines, so detectors' precision is understated. [s8]
-- The record does not say that every line on a page is segmented; completeness was not checked on all files. [s5]
+- The record calls SA-418 and Sinai Arabic 423 "Full segmentation", yet our run found unannotated marginal and facing-page lines on SA-418 (above); completeness was not checked on all files. [s2] [s5] [s8]
 - Sinai Arabic 423 images in our copy are low-resolution (1132 x 800 px); the record counts 478 pages across 239 images (two pages per image). [s2] [s5] [s8]
 - The project report attributes HTR errors to automatically drawn line polygons that are "slightly shifted"; whether the released polygons are corrected was not checked. [s2] [s10]
 - Zenodo returns HTTP 403 to curl's default user agent; a generic user agent works. [s8]
@@ -69,6 +69,7 @@ dead_reason: null
 - Not filled by a dataset agent. E-B3-06 took the three zips from the owner's Drive copy (md5 = Zenodo checksums) into `$DATA_ROOT/arabic-lines/_raw/agapet` via `experiments/shared/arabic_lines/get_data.sh`, prepared with `prepare.py`. [s5] [s8]
 
 ## Open questions
+- Curator check (L-000459, 2026-12-19): the s10 page locator was wrong (the polygon paragraph is on PDF p. 5, not pp. 3-4), and the line "the record does not say that every line is segmented" conflicted with the record's "Full segmentation" wording; both fixed. Every other line held against s1-s10 (Zenodo API with a non-curl user agent; curl's default agent got HTTP 403 again). Left `found`.
 - Exact PAGE region types per manuscript (marginal regions present or not).
 - Whether BnF Arabe 76 pages were used for test only ("used for further testing of the eScriptorium models" per the record) and which pages the Agapet models trained on.
 - Where the Agapet HTR models are published (the record names Transkribus and eScriptorium/Kraken formats without a link).

@@ -4,7 +4,7 @@ type: metric
 title: "DIVA layout analysis Mean IU (pixel-level, multi-label, DIVA LayoutAnalysisEvaluator)"
 aliases: ["Mean IU (Jaccard index)", "mean Jaccard index (IU)", "macro-averaged IU", "DIVA-eval Mean IU", "ICDAR 2017 HisDoc layout Mean IU", "LayoutAnalysisEvaluator Mean IU"]
 blocks: [B3, B7]
-status: found
+status: verified
 scope: in
 sources:
   - url: https://arxiv.org/abs/1712.01656v1

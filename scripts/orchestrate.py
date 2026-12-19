@@ -76,9 +76,10 @@ def next_id(*lists):
     return n + 1
 
 
-def pick(queue, block=None, kinds=None, exclude=()):
+def pick(queue, block=None, kinds=None, exclude=(), origin=None):
     cands = [l for l in queue if l.get("status") == "open"
              and (not block or l.get("block") == block) and l.get("block") not in exclude
+             and (not origin or l.get("from") == origin)
              and l.get("kind") in (kinds or DEFAULT_KINDS) and l.get("kind") in AGENTS]
     cands.sort(key=lambda l: (l.get("priority", 2), KIND_ORDER.get(l["kind"], 1),
                               (l.get("params") or {}).get("rank", 999), l["id"]))
@@ -257,7 +258,7 @@ def cmd_run(a):
         sys.exit("uncommitted changes under " + " ".join(COMMIT_PATHS) + ": commit or stash them first")
     n = 0
     while n < a.max:
-        lead = pick(read_jsonl(QUEUE), a.block, a.kinds, a.exclude_blocks)
+        lead = pick(read_jsonl(QUEUE), a.block, a.kinds, a.exclude_blocks, a.origin)
         if not lead:
             print("no open lead with an enabled agent")
             break
@@ -284,6 +285,7 @@ def main():
     p = sub.add_parser("run")
     p.add_argument("--block")
     p.add_argument("--kinds", type=kinds, default=DEFAULT_KINDS, help="enabled lead kinds, comma-separated")
+    p.add_argument("--origin", help="only leads whose `from` equals this, e.g. card-backlog")
     p.add_argument("--exclude-blocks", type=kinds, default=[], help="blocks to skip, comma-separated")
     p.add_argument("--max", type=int, default=1, help="leads to work before stopping")
     p.add_argument("--timeout", type=int, default=90, help="minutes per lead")

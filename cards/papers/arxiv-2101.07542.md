@@ -25,6 +25,8 @@ sources:
     where: "Sec. VI 'Experiments' and Table I 'Performance percentage of two methods on the VML-MOC test set', PDF p. 5"
   - url: https://arxiv.org/pdf/2101.07542v1   # s9
     where: "Sec. VII 'Conclusion and future work', PDF pp. 5-6; Acknowledgment and References [1], [12], [27], PDF p. 6"
+  - url: https://zenodo.org/records/3559101   # s10
+    where: "Zenodo dataset record via API (zenodo.org/api/records/3559101), fetched 2026-12-19 (curator L-000454): description, reference [1] '3rd International workshop on Arabic and derived Script Analysis and Recognition (ASAR), pp. 13 - 18, 2019'"
 links: [dataset/vml-moc, dataset/vml-ahte, method/unnamed-kurar-barakat-2019-multi-oriented-gaussian, metric/line-iou, metric/pixel-iou, paper/arxiv-2101.07370]
 created_by: scout
 updated: 2026-12-19
@@ -33,9 +35,9 @@ dead_reason: null
 
 ## Summary (≤5 lines)
 - Publishes VML-MOC, 30 binarised handwritten pages of side notes whose text lines are skewed in [0°, 180°] or curved. [s4] [s5]
-- Evaluates a learning-free multi-oriented Gaussian text line extraction method and a single-oriented Gaussian baseline (ref. [1]) on the 10 test pages. [s4] [s8]
+- Evaluates a multi-oriented Gaussian text line extraction method (no training step in Sec. IV) and a single-oriented Gaussian baseline (ref. [1]) on the 10 test pages. [s4] [s5] [s6] [s8]
 - Multi-oriented Gaussian: mean pixel IU 80.96%, mean line IU 60.99%. [s8]
-- Venue: ICDAR 2019 Workshops (ASAR), pp. 13-18, DOI 10.1109/ICDARW.2019.50109; arXiv v1 2021-01-19 (CC BY 4.0). [s1] [s2] [s3]
+- Venue: 2019 International Conference on Document Analysis and Recognition Workshops (ICDARW), pp. 13-18, DOI 10.1109/ICDARW.2019.50109; the Zenodo dataset record names the workshop as the 3rd ASAR. arXiv v1 2021-01-19 (CC BY 4.0). [s1] [s2] [s3] [s10]
 
 ## Task(s) addressed
 - B3: text line segmentation/extraction (pixel labels per line) for multiply oriented and curved handwritten lines. [s4]
@@ -53,7 +55,7 @@ dead_reason: null
 ## Reported results
 - Metric: ICDAR2017 line segmentation evaluator (github.com/DIVA-DIA/DIVA_Line_Segmentation_Evaluator); Line IU uses line precision and recall threshold 0.75; scores averaged over test pages. [s7]
 - Table I, VML-MOC test: multi-oriented Gaussian mean pixel IU 80.96, mean line IU 60.99; single-oriented Gaussian [1] 37.88 / 12.89 (pct). [s8]
-- Rows in `results/inbox/L-000201.csv`. [s8]
+- Rows r-1949 to r-1952 in `results/results.csv` (merged by curator L-000454). [s8]
 
 ## Code and weights
 - None found in the paper; only the evaluator link is given. [s7] [s9]
@@ -66,3 +68,7 @@ dead_reason: null
 - leads/inbox/L-000201-1.json (`download_dataset` dataset/vml-moc, Zenodo 3559101). [s5]
 - leads/inbox/L-000201-2.json (`read_paper` ref. [1], Cohen et al. 2014, single-oriented Gaussian baseline). [s9]
 - leads/inbox/L-000201-3.json (`read_paper` ref. [12], Asi et al. 2015, origin of the multi-oriented method). [s9]
+
+## Open questions
+- Curator check (L-000454, 2026-12-19): "ASAR" was in none of s1-s3; s10 (Zenodo record) now carries it. "Learning-free" is not the paper's word; the summary now says Sec. IV has no training step. The "10 test pages" line lacked the Sec. III tag (s5). All other lines held. Left `found` for a re-check.
+- Result rows r-1949 and r-1950 still say "learning-free" in `conditions`; rows are never overwritten, read it as "no training step described".

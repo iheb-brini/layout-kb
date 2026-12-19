@@ -24,7 +24,7 @@ sources:
   - url: runs/20261211-experimenter-oracle-vml-moc-zeroshot/metrics.json   # s8
     where: "This repository, E-B3-06 oracle run: flags.pages 10, flags.gt_lines 634, flags.gt_baselines_derived 634, flags.baseline_rule polygon_lower_quarter_v1"
   - url: results/results.csv   # s9
-    where: "This repository, results/results.csv as of 2026-12-19: rows with dataset dataset/vml-moc: r-0408, r-0417, r-0426, r-0434, r-0442 (reproduced); r-1660 to r-1674 (reported, paper/arxiv-2101.07370)"
+    where: "This repository, results/results.csv as of 2026-12-19: rows with dataset dataset/vml-moc: r-0408, r-0417, r-0425, r-0433, r-0441 (reproduced); r-1660 to r-1674 (reported, paper/arxiv-2101.07370); r-1949 to r-1952 (reported, paper/arxiv-2101.07542)"
 links: [paper/arxiv-2101.07542, paper/arxiv-2101.07370, dataset/vml-ahte, metric/line-iou, metric/pixel-iou, metric/cbad-f-value, metric/line-f-measure, metric/detection-rate, metric/recognition-accuracy, method/unnamed-kurar-barakat-2019-multi-oriented-gaussian, method/doc-ufcn, method/kraken-blla, method/pp-ocrv5-det, method/pp-ocrv5-det-quad, method/surya]
 created_by: scout
 updated: 2026-12-19
@@ -35,7 +35,7 @@ dead_reason: null
 - A benchmark of 30 handwritten document images for extracting heavily skewed and curved text lines, from the Visual Media Lab (Ben-Gurion University). [s1] [s4]
 - The lines are side notes written on page margins by different writers over the years, at orientations from 0° to 180° or curvilinear. [s1] [s4]
 - Images are binarised and contain only the side notes, so methods face no page segmentation or main-text/side-text separation. [s1] [s4]
-- Introduced by `paper/arxiv-2101.07542` (ASAR workshop at ICDAR 2019); the official release is Zenodo record 3559101 (CC BY 4.0). [s1] [s4]
+- Introduced by `paper/arxiv-2101.07542`; the Zenodo record cites it as the 3rd International Workshop on Arabic and derived Script Analysis and Recognition (ASAR), pp. 13-18, 2019, DOI 10.1109/ICDARW.2019.50109. The official release is Zenodo record 3559101 (CC BY 4.0). [s1] [s4]
 
 ## Facts
 | Field | Value | Source |
@@ -55,16 +55,20 @@ dead_reason: null
 - The paper says the images "purely contain binarized side notes"; the E-B3-06 result conditions say main-text lines a method finds count against precision, which implies main text in the images used. Unresolved; check the Zenodo images. [s1] [s9]
 - The paper's download URL (cs.bgu.ac.il) is dead (HTTP 404); a beratkurar.github.io copy exists but its zip is 29,340,701 bytes, not the Zenodo 27,133,981 bytes, so the two may differ. [s5] [s4]
 - Our reproduced rows used the github.io copy; their match to Zenodo 3559101 is marked UNVERIFIED. [s9]
+- The Fig. 4 caption of the introducing paper swaps the colour codes: it gives (0, 0, 1) to background pixels inside polygons and (128, 0, 0) to foreground pixels, while the text of Sec. III.C and the labels in Fig. 4 give text line (0, 0, 1) and boundary (128, 0, 0). The Facts table follows the text. [s2]
 - No baselines in the GT: our cBAD scores use baselines derived from GT polygons (634 of 634 test lines). [s8]
 - The dataset paper does not name the script of the notes; "Arabic" comes from the Zenodo keywords and the venue. [s1] [s4]
 
 ## Reported results
-- Introducing paper, Table I (test, pct): multi-oriented Gaussian mean pixel IU 80.96, mean line IU 60.99; single-oriented Gaussian 37.88 / 12.89; rows in `results/inbox/L-000201.csv`, not yet merged. [s3]
+- Introducing paper, Table I (test, pct): multi-oriented Gaussian mean pixel IU 80.96, mean line IU 60.99; single-oriented Gaussian 37.88 / 12.89; rows r-1949 to r-1952 in `results/results.csv`. [s3]
 - `paper/arxiv-2101.07370`, Table 2: FCN+EM, FCN+EM+Aug, Human+EM rows r-1660 to r-1674 (Line IU, Pixel IU, DR, RA, FM). [s6] [s9]
 - That paper's Table 2 row for its ref. [5] prints 60.99 and 80.96, the same two values as Table I of the introducing paper. [s3] [s6]
 
 ## Results in this repository
-- Reproduced, cBAD F on the 10 test pages, zero-shot (E-B3-06): r-0408 (`method/doc-ufcn`), r-0417 (`method/kraken-blla`), r-0426 (`method/pp-ocrv5-det`), r-0434 (`method/pp-ocrv5-det-quad`), r-0442 (`method/surya`). [s9]
+- Reproduced, cBAD F on the 10 test pages, zero-shot (E-B3-06): r-0408 (`method/doc-ufcn`), r-0417 (`method/kraken-blla`), r-0425 (`method/pp-ocrv5-det`), r-0433 (`method/pp-ocrv5-det-quad`), r-0441 (`method/surya`). [s9]
+
+## Open questions
+- Curator check (L-000454, 2026-12-19): the row ids for pp-ocrv5-det, pp-ocrv5-det-quad and Surya were off by one (r-0426, r-0434, r-0442 are AraMS-28k rows) and are fixed. "ASAR workshop at ICDAR 2019" was not in the arXiv PDF; it now quotes the Zenodo record. All other lines held against s1-s9. Left `found` for a re-check.
 
 ## Local copy (dataset agent fills)
 - Not filled by a dataset agent. Experiment scripts fetch the Zenodo zip into `$DATA_ROOT/arabic-lines/_raw/vml-moc` (layout moc_dataset/{train,test}/moc_{split}_xml and moc_{split}_images). [s7]

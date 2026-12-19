@@ -4,7 +4,7 @@ type: metric
 title: Match-score-table F-measure (detection rate / recognition rate, one2one / one2many / many2one)
 aliases: ["DR/RR F-measure", "pixel-level evaluation framework", "PLEF", "MatchScore F-measure", "ICDAR 2003 page segmentation F-measure"]
 blocks: [B0, B3]
-status: found
+status: verified
 scope: in
 sources:
   - url: https://web.archive.org/web/20200628030006/https://dl.acm.org/doi/pdf/10.1145/3355610   # s1
@@ -77,3 +77,4 @@ Card started from a survey that restates the formulas from refs [9], [69], [93];
 ## Open questions
 
 - Curator check (L-000410, 2026-12-19): two lines failed against s1. The survey's printed Eq. (4) has R_j (rendered at 200 dpi), not R_i, so the transcription and the 'survey writes R_i' line were wrong; both now state what is printed. The weights pitfall said more than s1 states and was rephrased. The Smith 2009 comparison had no source on this card; s4 was added. All s2 and s3 lines hold. Left `found` for a re-check.
+- Curator re-check (L-000454, 2026-12-19): every claim line held against s1-s4. s1 Wayback PDF re-fetched (HTTP 200, sha256 prefix 7f50901234ff, same file as the owner copy); s2 Eq. (1) prints R_j, s3 Eq. (1) prints R_i (rendered at 200 dpi); s3 SM and text-EDM values, weights, set description and Sec. 2 quote match; s4 Table 1 F-Measure BESUS Text 95.8 %, Overall 90.2 %. Set `verified`.

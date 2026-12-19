@@ -11,7 +11,9 @@ sources:
     where: "paper/doi-10-1109-icdar-2011-282, authors' copy, pp. 1404-1408; location given on each line. Read 2026-12-19."
   - url: https://web.archive.org/web/20200628030006/https://dl.acm.org/doi/pdf/10.1145/3355610   # s2
     where: "paper/doi-10-1145-3355610 (BinMakhashen & Mahmoud 2019 survey), publisher PDF via Wayback: Sec. 5.2.3 pp. 109:26-109:27, Eq. (10)-(11), Fig. 13. Read 2026-12-19. Secondary source."
-links: [paper/doi-10-1109-icdar-2011-282, concept/page-xml, paper/doi-10-1109-icdar-2007-4377117, paper/doi-10-1109-icpr-2008-4761541, paper/doi-10-1145-3355610]
+  - url: https://www.primaresearch.org/www/assets/papers/ICDAR2009_Antonacopoulos_Competition.pdf   # s3
+    where: "paper/doi-10-1109-icdar-2009-275 (ICDAR2009 PSC report), authors' copy: Sec. 1 p. 1370, Sec. 4 pp. 1371-1372, Sec. 6-7 pp. 1373-1374, Fig. 4-6. Read 2026-12-19 (scout, L-000037)."
+links: [paper/doi-10-1109-icdar-2011-282, concept/page-xml, paper/doi-10-1109-icdar-2007-4377117, paper/doi-10-1109-icpr-2008-4761541, paper/doi-10-1145-3355610, paper/doi-10-1109-icdar-2009-275, dataset/icdar2009-page-segmentation-competition]
 created_by: scout
 updated: 2026-12-19
 dead_reason: null
@@ -67,3 +69,13 @@ Card started from the 2011 framework paper (scout, L-000035). The measure was us
 - Survey's Eq. (11): SR = Σ w_i / Σ (w_i / (1 − ER_i)), summed over i = 1..N (Sec. 5.2.3, p. 109:27) [s2]
 - Affected area: the result-region area for false detection, foreground pixel count for the other error types (Sec. 5.2.3, p. 109:27) [s2]
 - These formulas are the survey's restatement; compare with the 2011 definition above before implementing (Sec. 5.2.3, p. 109:27) [s2]
+
+## Note from paper/doi-10-1109-icdar-2009-275 (scout, L-000037, 2026-12-19)
+
+- The ICDAR2009 PSC is where the name "PRImA measure" is used for results; it replaced the pixel-based precision/recall-type scoring of earlier editions (Sec. 1 p. 1370; Sec. 4 p. 1371; Sec. 6 p. 1373) [s3]
+- 2009 description: three stages (interval-based representation, region correspondence, error qualification and quantification), evaluation system cited as Antonacopoulos & Bridson ICDAR2007 (Sec. 4, pp. 1371-1372) [s3]
+- 2009 conditions: wrongly detected region (no GT overlap); correctly detected region (GT fully overlapped by one result region); split; merge; partially or wholly missed region. Misclassification is not in this list (Sec. 4, p. 1372) [s3]
+- Allowable vs non-allowable: merges within reading order allowable; merges violating reading order or across region types non-allowable; splits violating reading order non-allowable, others allowable (Sec. 4, p. 1372) [s3]
+- Context and scenario significance are "expressed by corresponding adjustable weights"; weight values and the combining formula are not given in the 2009 paper (Sec. 4, p. 1372) [s3]
+- Reported variants in 2009: per region type under the full-recognition scenario with equal region weights; Overall; Overall text-weighted; Text / Non-text / Overall (Sec. 6 p. 1373; Fig. 4-6 p. 1374) [s3]
+- Pitfall: the same methods score close on F-measure (Overall 78.35-93.14%) but far apart on the PRImA measure (Overall 20.81-77.55%) on the same set (Fig. 3 p. 1373; Fig. 5 p. 1374) [s3]

@@ -4,6 +4,8 @@
 The model call copies E-B2-04's predict_yolo.py and predict_detr.py, so `clean` gives the same boxes as those scripts.
 Finished conditions are skipped, so a stopped run can be restarted. --device is the PHYSICAL GPU id for both
 families (DocLayout-YOLO's select_device overwrites CUDA_VISIBLE_DEVICES; see E-B2-04/common.sh).
+--seed-offset K (default 0) changes the noise draw (degrade.py); with K > 0 the files are pred-<condition>.sK.json,
+so the seed-0 files keep their old names.
 """
 import argparse
 import json
@@ -33,6 +35,7 @@ def main():
     ap.add_argument("--device", required=True)
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--seed-offset", type=int, default=0)
     a = ap.parse_args()
     os.makedirs(a.out_dir, exist_ok=True)
 
@@ -70,13 +73,14 @@ def main():
 
         def __getitem__(self, i):
             im = Image.open(os.path.join(a.img_dir, images[i]["file_name"])).convert("RGB")
-            im = degrade.apply(im, self.cond, images[i]["id"])
+            im = degrade.apply(im, self.cond, images[i]["id"], a.seed_offset)
             if a.family == "yolo":
                 return i, np.ascontiguousarray(np.asarray(im)[:, :, ::-1])  # BGR, as cv2.imread gives predict(path)
             return i, tf(im), torch.tensor(im.size)
 
     for cond in a.conditions:
-        out = f"{a.out_dir}/pred-{cond}.json"
+        key = cond if a.seed_offset == 0 else f"{cond}.s{a.seed_offset}"
+        out = f"{a.out_dir}/pred-{key}.json"
         if os.path.exists(out):
             print(f"skip {cond}: {out} exists", flush=True)
             continue
@@ -104,7 +108,7 @@ def main():
         with open(out + ".tmp", "w") as f:
             json.dump(res, f)
         os.replace(out + ".tmp", out)
-        print(f"{cond}: {len(res)} boxes, {len(images)} pages, {time.time() - t0:.0f} s", flush=True)
+        print(f"{key}: {len(res)} boxes, {len(images)} pages, {time.time() - t0:.0f} s", flush=True)
 
 
 if __name__ == "__main__":

@@ -9,7 +9,11 @@ scope: in
 sources:
   - url: https://web.archive.org/web/20200628030006/https://dl.acm.org/doi/pdf/10.1145/3355610   # s1
     where: "paper/doi-10-1145-3355610 (BinMakhashen & Mahmoud 2019, ACM CSUR 52(6) Art. 109), publisher PDF via Wayback: Sec. 4.3.3 p. 109:18, Sec. 4.3.4 p. 109:18, refs [40] [74] [85] [105] [142] [157] pp. 109:31-109:36. Read 2026-12-19."
-links: [paper/doi-10-1145-3355610, concept/layout-analysis-strategy, concept/whitespace-analysis]
+  - url: https://web.archive.org/web/20261202141609id_/https://digitalcommons.unl.edu/cgi/viewcontent.cgi?context=cseconfwork&article=1292   # s2
+    where: "paper/s2-59683040 (Nagy & Seth, ICPR 1984, Proceedings Vol. 1), scanned PDF via Wayback snapshot of UNL Digital Commons; printed pp. 347-349 = PDF pp. 3-5. Read from page images 2026-12-19 (added by L-000003)."
+  - url: https://api.crossref.org/works?query.bibliographic=Recursive+X-Y+cut+using+bounding+boxes+of+connected+components+Ha+Haralick+Phillips   # s3
+    where: "Crossref top hit, fetched 2026-12-19: DOI 10.1109/icdar.1995.602059, title 'Recursive X-Y cut using bounding boxes of connected components', authors Jaekyu Ha, R.M. Haralick, I.T. Phillips, container 'Proceedings of 3rd International Conference on Document Analysis and Recognition', page 952-955, issued date empty. Metadata only; full text not read (added by L-000003)."
+links: [paper/doi-10-1145-3355610, concept/layout-analysis-strategy, concept/whitespace-analysis, paper/s2-59683040]
 created_by: scout
 updated: 2026-12-19
 dead_reason: null
@@ -35,3 +39,22 @@ Card started from a survey (secondary source). The originating paper, Nagy & Set
 ## Canonical sources
 
 - Nagy & Seth 1984, ICPR (ref [105], p. 109:33) [s1]
+
+## Primary definition (appended 2026-12-19 by scout, L-000003)
+
+- Nagy & Seth 1984 define the "X-Y tree": each node is a rectangle, its successors are rectangles from horizontal partitions ("X-cuts") or from vertical partitions ("Y-cuts") of the parent (p. 347) [s2]
+- X-cut-sets and Y-cut-sets alternate strictly level by level; the first subdivision may be either direction; the root is the whole page and the leaves tile it (pp. 347-348) [s2]
+- Naming as printed: an X-cut is a horizontal partition, a Y-cut a vertical one; the paper uses "X-cuts", "Y-cuts" and "X-Y tree", not the phrase "X-Y cut" (pp. 347-348) [s2]
+- Cut decision: a rectangle is cut along a predetermined direction after examining a number of "pixel vectors" running across its width or height, with possible backtracking, likened to token scanning in a compiler (p. 348) [s2]
+- The paper does not use the term "projection profile" (pp. 347-349) [s2]
+- Cutting rules are context dependent (e.g. paragraph gaps wider than line gaps) and are organised by a page grammar whose terminal symbols are the final blocks; a block index of H/V cut counts selects the rule for the next cut (p. 348) [s2]
+- Stated properties: complete tiling of the page; only rectangles produced; one linear (horizontal or vertical) subdivision per level; unlike quadtrees, independent of the choice of origin; shallower than K-D trees; extendable to three or more dimensions for multi-page documents (p. 348) [s2]
+- Stated assumption: most pages are "modular", i.e. can be partitioned into nested rectangles (p. 347) [s2]
+- The 1984 paper reports no experiment or numeric result (pp. 347-349) [s2]
+
+## Attribution note (appended 2026-12-19 by scout, L-000003)
+
+- The recursive alternating horizontal/vertical decomposition into an X-Y tree is described in Nagy & Seth, ICPR 1984 (pp. 347-348) [s2]
+- "Recursive X-Y cut using bounding boxes of connected components" by Jaekyu Ha, R.M. Haralick and I.T. Phillips is a 3rd ICDAR paper, pp. 952-955, DOI 10.1109/icdar.1995.602059 [s3]
+- The survey already lists that 1995 work as a variant (cuts from projections of bounding boxes) and credits the method to Nagy et al. [s1]
+- What the 1995 paper itself claims was not read here (metadata only) [s3]

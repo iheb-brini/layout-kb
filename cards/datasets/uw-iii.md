@@ -4,7 +4,7 @@ type: dataset
 title: UW3 database (UW-III)
 aliases: ["UW3", "UW3 database", "UW-3"]
 blocks: [B0, B1]
-status: found
+status: verified
 scope: in
 sources:
   - url: https://static.aminer.org/pdf/PDF/000/140/219/two_geometric_algorithms_for_layout_analysis.pdf   # s1

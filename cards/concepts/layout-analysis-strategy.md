@@ -4,13 +4,13 @@ type: concept
 title: Layout analysis strategies (bottom-up, top-down, hybrid)
 aliases: ["bottom-up layout analysis", "top-down layout analysis", "hybrid layout analysis", "page segmentation strategy"]
 blocks: [B0]
-status: found
+status: verified
 scope: in
 sources:
   - url: https://web.archive.org/web/20200628030006/https://dl.acm.org/doi/pdf/10.1145/3355610   # s1
     where: "paper/doi-10-1145-3355610 (BinMakhashen & Mahmoud 2019, ACM CSUR 52(6) Art. 109), publisher PDF via Wayback: Sec. 2.2 p. 109:4, Sec. 4 p. 109:12 (Fig. 8), Sec. 4.2-4.4 pp. 109:13-109:19, Sec. 4.6 pp. 109:20-109:21, Fig. 12(a) p. 109:23, Sec. 6 p. 109:29. Read 2026-12-19."
   - url: https://lhncbc.nlm.nih.gov/LHC-publications/PDF/pub2003015.pdf   # s2
-    where: "paper/doi-10-1117-12-476326 (Mao, Rosenfeld & Kanungo 2003, Proc. SPIE 5010), author PDF hosted by NLM LHNCBC, 11 PDF pages, locations are PDF pages: Sec. 2 pp. 1-2. Read 2026-12-19."
+    where: "paper/doi-10-1117-12-476326 (Mao, Rosenfeld & Kanungo 2003, Proc. SPIE 5010), author PDF hosted by NLM LHNCBC, 11 PDF pages, locations are PDF pages: Sec. 2 p. 2 (Sec. 2 starts on PDF p. 2; page corrected by curator L-000089). Read 2026-12-19."
   - url: https://web.archive.org/web/20201230134730id_/https://tev.fbk.eu/sites/tev.fbk.eu/files/doclayout_itc-irst-tr9703-09.pdf   # s3
     where: "paper/s2-10885035 (Cattoni, Coianiz, Messelodi, Modena, ITC-irst TR9703-09, January 1998), Wayback PDF: Sec. 4 p. 17, footnote 2 p. 17, Fig. 1 p. 16. Printed page numbers (printed p. N = PDF p. N+1). Read 2026-12-19. Secondary source (review)."
 links: [paper/doi-10-1145-3355610, concept/xy-cut, concept/rlsa, concept/docstrum, concept/voronoi-page-segmentation, concept/whitespace-analysis, concept/document-layout-types, paper/doi-10-1117-12-476326, paper/s2-10885035]
@@ -47,13 +47,13 @@ Card started from one survey (scout, L-000002) [s1]
 
 ## Note added 2026-12-19 (scout, L-000041): Mao, Rosenfeld & Kanungo 2003
 
-- The same three-way split (top-down, bottom-up, hybrid) for physical layout analysis algorithms (Sec. 2, p. 1) [s2]
-- Top-down: start from the whole image and split it iteratively until a criterion is met (Sec. 2, p. 1) [s2]
-- Bottom-up: start from pixels, cluster them into connected components such as characters, then into words, lines or zones (Sec. 2, p. 1) [s2]
-- Hybrid: a mix of the two (Sec. 2, p. 1) [s2]
-- Bottom-up examples given: Docstrum (O'Gorman), Voronoi diagram (Kise et al.), run-length smearing (Wahl et al.), Jain and Yu, Fletcher and Kasturi (Sec. 2, p. 1) [s2]
-- Top-down examples: X-Y cut (Nagy et al.), shape-directed covers (Baird et al.); hybrid: split-and-merge (Pavlidis and Zhou) (Sec. 2, p. 1) [s2]
-- RLSA is classed as bottom-up here, while BinMakhashen & Mahmoud 2019 list RLSA under top-down (Mao et al. Sec. 2, p. 1; BinMakhashen & Mahmoud Sec. 4.3, p. 109:17) [s2] [s1]
+- The same three-way split (top-down, bottom-up, hybrid) for physical layout analysis algorithms (Sec. 2, p. 2) [s2]
+- Top-down: start from the whole image and split it iteratively until a criterion is met (Sec. 2, p. 2) [s2]
+- Bottom-up: start from pixels, cluster them into connected components such as characters, then into words, lines or zones (Sec. 2, p. 2) [s2]
+- Hybrid: a mix of the two (Sec. 2, p. 2) [s2]
+- Bottom-up examples given: Docstrum (O'Gorman), Voronoi diagram (Kise et al.), run-length smearing (Wahl et al.), Jain and Yu, Fletcher and Kasturi (Sec. 2, p. 2) [s2]
+- Top-down examples: X-Y cut (Nagy et al.), shape-directed covers (Baird et al.); hybrid: split-and-merge (Pavlidis and Zhou) (Sec. 2, p. 2) [s2]
+- RLSA is classed as bottom-up here, while BinMakhashen & Mahmoud 2019 list RLSA under top-down (Mao et al. Sec. 2, p. 2; BinMakhashen & Mahmoud Sec. 4.3, p. 109:17) [s2] [s1]
 - Most of these algorithms, per the survey, create no hierarchical description and give no way to estimate parameters from ground truth (Sec. 2, p. 2) [s2]
 
 ## Note from paper/s2-10885035 (scout, L-000073, 2026-12-19)

@@ -4,11 +4,11 @@ type: concept
 title: Docstrum (document spectrum)
 aliases: ["Docstrum", "document spectrum"]
 blocks: [B0]
-status: found
+status: verified
 scope: in
 sources:
   - url: https://web.archive.org/web/20200628030006/https://dl.acm.org/doi/pdf/10.1145/3355610   # s1
-    where: "paper/doi-10-1145-3355610 (BinMakhashen & Mahmoud 2019, ACM CSUR 52(6) Art. 109), publisher PDF via Wayback: Sec. 3.1 p. 109:7, Sec. 4.2.1 p. 109:13, Sec. 4.2.4 p. 109:16, ref [111] p. 109:34. Read 2026-12-19."
+    where: "paper/doi-10-1145-3355610 (BinMakhashen & Mahmoud 2019, ACM CSUR 52(6) Art. 109), publisher PDF via Wayback: Sec. 3.1 p. 109:7, Sec. 4.2.1 p. 109:13, Sec. 4.2.4 p. 109:16, ref [1] p. 109:29, ref [111] p. 109:34. Read 2026-12-19."
   - url: https://web.archive.org/web/20201230134730id_/https://tev.fbk.eu/sites/tev.fbk.eu/files/doclayout_itc-irst-tr9703-09.pdf   # s2
     where: "paper/s2-10885035 (Cattoni, Coianiz, Messelodi, Modena, ITC-irst TR9703-09, January 1998), Wayback PDF: Sec. 3.3 p. 9, Sec. 4.1.1 pp. 17-18, Table 2 p. 15, Table 3 p. 40. Printed page numbers (printed p. N = PDF p. N+1). Read 2026-12-19. Secondary source (review)."
 links: [paper/doi-10-1145-3355610, concept/layout-analysis-strategy, concept/voronoi-page-segmentation, paper/s2-10885035]
@@ -31,7 +31,7 @@ Card started from a survey (secondary source). The originating paper is lead L-0
 
 ## Related methods / metrics
 
-- Voronoi++ (Agrawal & Doermann 2009 [1]) combines Docstrum and Voronoi features (Sec. 4.2.4, p. 109:16) [s1]
+- Voronoi++ (Agrawal & Doermann 2009 [1]) combines Docstrum and Voronoi features (Sec. 4.2.4, p. 109:16; authors and title from ref [1], p. 109:29) [s1]
 
 ## Canonical sources
 

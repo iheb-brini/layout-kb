@@ -4,7 +4,7 @@ type: concept
 title: Run Length Smearing Algorithm (RLSA)
 aliases: ["RLSA", "run-length smoothing", "run length smearing", "smearing"]
 blocks: [B0]
-status: found
+status: verified
 scope: in
 sources:
   - url: https://web.archive.org/web/20200628030006/https://dl.acm.org/doi/pdf/10.1145/3355610   # s1

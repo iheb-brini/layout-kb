@@ -9,7 +9,9 @@ scope: in
 sources:
   - url: https://web.archive.org/web/20200628030006/https://dl.acm.org/doi/pdf/10.1145/3355610   # s1
     where: "paper/doi-10-1145-3355610 (BinMakhashen & Mahmoud 2019, ACM CSUR 52(6) Art. 109), publisher PDF via Wayback: Sec. 5.2 p. 109:24, Sec. 5.2.1 p. 109:25, Eq. (4)-(7), Sec. 5.2.3 p. 109:27. Read 2026-12-19."
-links: [paper/doi-10-1145-3355610, metric/line-f-measure, metric/prima-measure]
+  - url: https://www.primaresearch.org/www/assets/papers/ICDAR2003_Antonacopoulos_Competition.pdf   # s2
+    where: "paper/doi-10-1109-icdar-2003-1227750 (ICDAR2003 PSC report), authors' copy: Sec. 4 p. 690, Eq. (1)-(5); Sec. 2 p. 689; Sec. 6 p. 691. Read 2026-12-19 (scout, L-000040)."
+links: [paper/doi-10-1145-3355610, metric/line-f-measure, metric/prima-measure, paper/doi-10-1109-icdar-2003-1227750, dataset/icdar2003-page-segmentation-competition]
 created_by: scout
 updated: 2026-12-19
 dead_reason: null
@@ -39,3 +41,22 @@ Card started from a survey that restates the formulas from refs [9], [69], [93];
 ## Datasets that use it
 
 - The survey says the metric is used in several studies and competitions [9, 47, 67, 117, 118], without naming datasets (Sec. 5.2.1, p. 109:25) [s1]
+
+## Primary definition from the ICDAR2003 PSC report (appended 2026-12-19, scout, L-000040)
+
+- Used as the evaluation of the ICDAR2003 Page Segmentation Competition; based on counting matches between detected and ground-truth entities, following refs [5-7] (Phillips & Chhabra and co-authors, graphics recognition evaluation) (Sec. 4, p. 690) [s2]
+- Eq. (1): MatchScore(i, j) = a · T(G_j ∩ R_j ∩ I) / T((G_j ∪ R_j) ∩ I), a = 1 if g_j = r_i else 0; I is the set of all image points, G_j / R_i the points inside ground-truth region j / result region i, T counts set elements; one global MatchScore table for all entities (Sec. 4, p. 690) [s2]
+- The printed Eq. (1) has R_j where the text defines R_i as the result region (Sec. 4, p. 690) [s2]
+- The survey's Eq. (4) writes R_i (Sec. 5.2.1, p. 109:25) [s1]
+- The values come from the intersection of the ON pixel sets of result and ground truth (Sec. 4, p. 690) [s2]
+- Eq. (2): DetectRate_i = w1·one2one_i/N_i + w2·g_one2many_i/N_i + w3·g_many2one_i/N_i, N_i = ground-truth elements of entity i (Sec. 4, p. 690) [s2]
+- Eq. (3): RecognAccuracy_i = w4·one2one_i/M_i + w5·d_one2many_i/M_i + w6·d_many2one_i/M_i, M_i = result elements of entity i (Sec. 4, p. 690) [s2]
+- The primary source has separate counts for ground-truth-side (g_one2many, g_many2one) and detection-side (d_one2many, d_many2one) matches, computed "following the steps of [5]" (Sec. 4, p. 690) [s2]
+- The survey writes one2many and many2one without the g_/d_ distinction (Sec. 5.2.1, p. 109:25) [s1]
+- Eq. (4): Entity Detection Metric EDM_i = 2·DetectRate_i·RecognAccuracy_i / (DetectRate_i + RecognAccuracy_i) (Sec. 4, p. 690) [s2]
+- Eq. (5): Segmentation Metric SM = Σ_i N_i·EDM_i / Σ_i N_i over all entities (Sec. 4, p. 690) [s2]
+- Weights used in ICDAR2003: w1 = 1, w2 = 0.75, w3 = 0.75, w4 = 1, w5 = 0.75, w6 = 0.75 (Sec. 6, p. 691) [s2]
+- Entities in ICDAR2003: text, graphics, line-art, separator, noise (Sec. 3, pp. 689-690) [s2]
+- Reference implementation: the competition evaluation system was not published, only its principles (Sec. 2, p. 689) [s2]
+- Name check: the primary source calls EDM the "Entity Detection Metric" and SM the "Segmentation Metric" (Sec. 4, p. 690) [s2]
+- Dataset that uses it: `dataset/icdar2003-page-segmentation-competition` (Sec. 6, p. 691) [s2]

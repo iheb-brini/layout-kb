@@ -9,7 +9,9 @@ scope: in
 sources:
   - url: https://web.archive.org/web/20200628030006/https://dl.acm.org/doi/pdf/10.1145/3355610   # s1
     where: "paper/doi-10-1145-3355610 (BinMakhashen & Mahmoud 2019, ACM CSUR 52(6) Art. 109), publisher PDF via Wayback: Sec. 3.1 p. 109:7, Sec. 4.2.1 p. 109:13, Sec. 4.2.4 p. 109:16, ref [111] p. 109:34. Read 2026-12-19."
-links: [paper/doi-10-1145-3355610, concept/layout-analysis-strategy, concept/voronoi-page-segmentation]
+  - url: https://web.archive.org/web/20201230134730id_/https://tev.fbk.eu/sites/tev.fbk.eu/files/doclayout_itc-irst-tr9703-09.pdf   # s2
+    where: "paper/s2-10885035 (Cattoni, Coianiz, Messelodi, Modena, ITC-irst TR9703-09, January 1998), Wayback PDF: Sec. 3.3 p. 9, Sec. 4.1.1 pp. 17-18, Table 2 p. 15, Table 3 p. 40. Printed page numbers (printed p. N = PDF p. N+1). Read 2026-12-19. Secondary source (review)."
+links: [paper/doi-10-1145-3355610, concept/layout-analysis-strategy, concept/voronoi-page-segmentation, paper/s2-10885035]
 created_by: scout
 updated: 2026-12-19
 dead_reason: null
@@ -34,3 +36,11 @@ Card started from a survey (secondary source). The originating paper is lead L-0
 ## Canonical sources
 
 - O'Gorman 1993, IEEE TPAMI (ref [111], p. 109:34) [s1]
+
+## Note from paper/s2-10885035 (scout, L-000073, 2026-12-19)
+
+- Cattoni et al. 1998 describe the docstrum (O'Gorman [29]) as: for each connected component, take its k nearest neighbours; each pair becomes (d, φ), distance and angle between centroids; skew is the mode of the smoothed φ histogram (Sec. 3.3, p. 9) [s2]
+- The choice of k is said to be not critical, though a good choice needs some geometric information on the document (Sec. 3.3, p. 9) [s2]
+- Layout steps as described: remove noise, cluster components by area; estimate between-character spacing from d where φ is near the skew and between-line spacing from d where φ is near perpendicular; text lines by transitive closure of within-line pairs with a least-squares fit; blocks by merging close parallel or collinear lines (Sec. 4.1.1, pp. 17-18) [s2]
+- Stated scope: a single formatted page with one orientation; O'Gorman suggests an extension to regions with different formats and orientations (Sec. 4.1.1, p. 18) [s2]
+- Table 3 entry: binary 300 dpi, rectangular blocks, text-only clean documents with detached characters; multiple skews dealt with (Table 3, p. 40) [s2]

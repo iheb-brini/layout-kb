@@ -11,7 +11,9 @@ sources:
     where: "paper/doi-10-1145-3355610 (BinMakhashen & Mahmoud 2019, ACM CSUR 52(6) Art. 109), publisher PDF via Wayback: Sec. 2.2 p. 109:4, Sec. 4 p. 109:12 (Fig. 8), Sec. 4.2-4.4 pp. 109:13-109:19, Sec. 4.6 pp. 109:20-109:21, Fig. 12(a) p. 109:23, Sec. 6 p. 109:29. Read 2026-12-19."
   - url: https://lhncbc.nlm.nih.gov/LHC-publications/PDF/pub2003015.pdf   # s2
     where: "paper/doi-10-1117-12-476326 (Mao, Rosenfeld & Kanungo 2003, Proc. SPIE 5010), author PDF hosted by NLM LHNCBC, 11 PDF pages, locations are PDF pages: Sec. 2 pp. 1-2. Read 2026-12-19."
-links: [paper/doi-10-1145-3355610, concept/xy-cut, concept/rlsa, concept/docstrum, concept/voronoi-page-segmentation, concept/whitespace-analysis, concept/document-layout-types, paper/doi-10-1117-12-476326]
+  - url: https://web.archive.org/web/20201230134730id_/https://tev.fbk.eu/sites/tev.fbk.eu/files/doclayout_itc-irst-tr9703-09.pdf   # s3
+    where: "paper/s2-10885035 (Cattoni, Coianiz, Messelodi, Modena, ITC-irst TR9703-09, January 1998), Wayback PDF: Sec. 4 p. 17, footnote 2 p. 17, Fig. 1 p. 16. Printed page numbers (printed p. N = PDF p. N+1). Read 2026-12-19. Secondary source (review)."
+links: [paper/doi-10-1145-3355610, concept/xy-cut, concept/rlsa, concept/docstrum, concept/voronoi-page-segmentation, concept/whitespace-analysis, concept/document-layout-types, paper/doi-10-1117-12-476326, paper/s2-10885035]
 created_by: scout
 updated: 2026-12-19
 dead_reason: null
@@ -53,3 +55,8 @@ Card started from one survey (scout, L-000002) [s1]
 - Top-down examples: X-Y cut (Nagy et al.), shape-directed covers (Baird et al.); hybrid: split-and-merge (Pavlidis and Zhou) (Sec. 2, p. 1) [s2]
 - RLSA is classed as bottom-up here, while BinMakhashen & Mahmoud 2019 list RLSA under top-down (Mao et al. Sec. 2, p. 1; BinMakhashen & Mahmoud Sec. 4.3, p. 109:17) [s2] [s1]
 - Most of these algorithms, per the survey, create no hierarchical description and give no way to estimate parameters from ground truth (Sec. 2, p. 2) [s2]
+
+## Note from paper/s2-10885035 (scout, L-000073, 2026-12-19)
+
+- Cattoni et al. 1998 define bottom-up (group pixels into words, lines, paragraphs), top-down (split the page recursively, usually with high-level structural knowledge) and hybrid (both) (footnote 2, p. 17) [s3]
+- They call this split 'somewhat forced', noting the same algorithm is sometimes assigned to different classes by different authors, and replace it with a taxonomy by objective and technique (Sec. 4, p. 17; Fig. 1, p. 16) [s3]

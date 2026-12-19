@@ -9,7 +9,9 @@ scope: in
 sources:
   - url: https://web.archive.org/web/20200628030006/https://dl.acm.org/doi/pdf/10.1145/3355610   # s1
     where: "paper/doi-10-1145-3355610 (BinMakhashen & Mahmoud 2019, ACM CSUR 52(6) Art. 109), publisher PDF via Wayback: Sec. 2.1 pp. 109:2-109:3, Fig. 1 p. 109:3, Sec. 4.6 p. 109:20, Fig. 12(d) p. 109:23, ref [82] p. 109:32. Read 2026-12-19."
-links: [paper/doi-10-1145-3355610, concept/layout-analysis-strategy, concept/xy-cut, concept/whitespace-analysis]
+  - url: https://web.archive.org/web/20201230134730id_/https://tev.fbk.eu/sites/tev.fbk.eu/files/doclayout_itc-irst-tr9703-09.pdf   # s2
+    where: "paper/s2-10885035 (Cattoni, Coianiz, Messelodi, Modena, ITC-irst TR9703-09, January 1998), Wayback PDF: Sec. 4.5 pp. 37-38. Printed page numbers (printed p. N = PDF p. N+1). Read 2026-12-19. Secondary source (review)."
+links: [paper/doi-10-1145-3355610, concept/layout-analysis-strategy, concept/xy-cut, concept/whitespace-analysis, paper/s2-10885035]
 created_by: scout
 updated: 2026-12-19
 dead_reason: null
@@ -40,3 +42,9 @@ Card started from a survey that cites Kise 2014 (ref [82]); Kise's chapter is pr
 ## Canonical sources
 
 - Kise 2014, "Page segmentation techniques in document analysis", Handbook of Document Image Processing and Recognition, pp. 135-175 (ref [82], p. 109:32) [s1]
+
+## Note from paper/s2-10885035 (scout, L-000073, 2026-12-19)
+
+- Cattoni et al. 1998 quote three differing definitions of Manhattan layout: Baird [38] (isolated convex blocks partitioned by horizontal and vertical line segments through white space), O'Gorman [29] (blocks separable by vertical and horizontal cuts), Haralick [2] (all regions rectangular, same orientation, each pair disjoint or nested) (Sec. 4.5, p. 38) [s2]
+- They therefore avoid the term and use four groups: decomposable by horizontal and vertical cuts (xy-cut); partitionable into rectangular blocks; regions enclosable by right polygons (orthogonal polygons without holes); freely shaped (Sec. 4.5, p. 38; footnote 3) [s2]
+- Tables 3-7 tag each reviewed algorithm with one of these layout groups (Tables 3-7, pp. 40-44) [s2]

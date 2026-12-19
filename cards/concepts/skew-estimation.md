@@ -1,0 +1,43 @@
+---
+id: concept/skew-estimation
+type: concept
+title: Skew estimation (document skew angle detection)
+aliases: ["skew detection", "skew angle estimation", "deskewing", "skew correction"]
+blocks: [B0]
+status: found
+scope: in
+sources:
+  - url: https://web.archive.org/web/20201230134730id_/https://tev.fbk.eu/sites/tev.fbk.eu/files/doclayout_itc-irst-tr9703-09.pdf   # s1
+    where: "paper/s2-10885035 (Cattoni, Coianiz, Messelodi, Modena, ITC-irst TR9703-09, January 1998), Wayback PDF: Sec. 2 pp. 4-5, Sec. 3 pp. 5-13, Tables 1-2 pp. 14-15. Printed page numbers (printed p. N = PDF p. N+1). Read 2026-12-19. Secondary source (review)."
+links: [paper/s2-10885035, concept/docstrum, concept/whitespace-analysis]
+created_by: scout
+updated: 2026-12-19
+dead_reason: null
+---
+
+Card started from a review (secondary source); the primary papers it cites are not yet carded [s1]
+
+## Definition
+
+- Skew estimation detects the deviation of the document orientation angle from the horizontal or vertical direction (Sec. 2, p. 4) [s1]
+- It is a preprocessing module of geometric layout analysis; it may run on the input image, after binarization, or only on text regions after page decomposition (Sec. 2, p. 5) [s1]
+
+## Why it matters for layout
+
+- Many page decomposition methods require a deskewed input; others handle one skew angle, and a few handle differently skewed regions on one page (Sec. 4.5, p. 38) [s1]
+- The review says small skew is often introduced by copying or scanning, and flat-bed scanning at high rates made the no-skew assumption unreliable (Sec. 2, p. 4) [s1]
+
+## Related methods / metrics
+
+- Families listed by the review: projection-profile analysis, Hough transform, nearest-neighbour clustering of connected components, cross-correlation between lines; also gradient analysis, Fourier spectrum, morphological transforms and subspace line detection (SLIDE) (Sec. 3, p. 5) [s1]
+- Projection profile: compute a profile per candidate angle and pick the angle that optimises an objective ("premium"), e.g. Postl: sum of squared differences between successive bins; Baird: sum of squared bins over bounding-box bottom midpoints with coarse-to-fine angle search (Sec. 3.1, pp. 5-6) [s1]
+- Hough transform: each black pixel maps to ρ = x cos θ + y sin θ; aligned pixels give peaks; variants reduce the number of points mapped (Sec. 3.2, p. 7) [s1]
+- Nearest-neighbour clustering: e.g. the docstrum estimates skew as the mode of the smoothed histogram of nearest-neighbour angles; see `concept/docstrum` (Sec. 3.3, p. 9) [s1]
+- Cross-correlation: estimate skew from vertical shifts that best correlate profiles or signatures of vertical strips (Sec. 3.4, p. 10) [s1]
+- Trade-offs stated by the review: projection-profile and Hough accuracy is set by angle step / θ resolution at the cost of time; Hough needs much memory and struggles with sparse text; nearest-neighbour methods need costly connected components but best handle multiple skews; correlation methods need an a priori maximum skew but are fast (Sec. 3.6, pp. 12-13) [s1]
+- No common database of skewed documents was used, so accuracy and time could not be compared rigorously; Tables 1-2 list each method's declared skew range and accuracy (Sec. 3.6, p. 13; Tables 1-2, pp. 14-15) [s1]
+
+## Canonical sources
+
+- Review: Cattoni et al. 1998, Sec. 3 (pp. 5-13) [s1]
+- Primary works it cites include Postl 1986 [16], Baird 1987 [17], Srihari & Govindaraju 1989 [21], O'Gorman 1993 [29], Yu & Jain 1996 [27] (refs, pp. 58-59) [s1]

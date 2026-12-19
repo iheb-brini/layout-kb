@@ -17,7 +17,9 @@ sources:
     where: "paper/doi-10-1109-icdar-1995-602059 (Ha, Haralick & Phillips, ICDAR '95), copy of the publisher PDF on Haralick's site, printed pp. 952-955. Read in full 2026-12-19 (added by L-000036)."
   - url: https://web.archive.org/web/20251128074043id_/https://digitalcommons.unl.edu/cgi/viewcontent.cgi?article=1036&context=csearticles   # s5
     where: "paper/doi-10-1109-34-221173 (Krishnamoorthy, Nagy, Seth & Viswanathan, IEEE TPAMI 15(7) 1993), Wayback copy of the UNL Digital Commons PDF, printed pp. 737-747 = PDF pp. 2-12. Read in full 2026-12-19 (added by L-000065)."
-links: [paper/doi-10-1145-3355610, concept/layout-analysis-strategy, concept/whitespace-analysis, paper/s2-59683040, paper/doi-10-1109-icdar-1995-602059, paper/doi-10-1109-34-221173, method/syntactic-xy-tree-segmentation]
+  - url: https://web.archive.org/web/20201230134730id_/https://tev.fbk.eu/sites/tev.fbk.eu/files/doclayout_itc-irst-tr9703-09.pdf   # s6
+    where: "paper/s2-10885035 (Cattoni, Coianiz, Messelodi, Modena, ITC-irst TR9703-09, January 1998), Wayback PDF: Sec. 4.2.2 pp. 23-24, Table 5 p. 42, refs [54] p. 61, [84] p. 64. Printed page numbers (printed p. N = PDF p. N+1). Read 2026-12-19. Secondary source (review)."
+links: [paper/doi-10-1145-3355610, concept/layout-analysis-strategy, concept/whitespace-analysis, paper/s2-59683040, paper/doi-10-1109-icdar-1995-602059, paper/doi-10-1109-34-221173, method/syntactic-xy-tree-segmentation, paper/s2-10885035]
 created_by: scout
 updated: 2026-12-19
 dead_reason: null
@@ -84,3 +86,10 @@ Card started from a survey (secondary source). The originating paper, Nagy & Set
 - The paper names two kinds of X-Y tree: a "logical" one whose blocks are meaningful entities, and a "transition-cut" one with a cut at every 0-1 and 1-0 profile transition (Sec. III, p. 745) [s5]
 - It states the X-Y tree approach is extremely sensitive to skew (Sec. II-A, p. 739) [s5]
 - Method card: `method/syntactic-xy-tree-segmentation` [s5]
+
+## Note from paper/s2-10885035 (scout, L-000073, 2026-12-19)
+
+- Cattoni et al. 1998 call it Recursive X-Y Cuts (RXYC) and cite Nagy & Seth 1984 [54] and Nagy, Seth & Stoddard 1985 [84] (Sec. 4.2.2, p. 23) [s6]
+- As described: clean, deskewed binary input; recursive split into rectangular blocks forming a tree; horizontal and vertical projection profiles computed alternately; cuts at profile valleys wider than a threshold, which may vary by recursion level and document class (Sec. 4.2.2, p. 23) [s6]
+- A priori information is needed especially for the stop criterion; suitable only for layouts decomposable by a sequence of horizontal and vertical subdivisions (Sec. 4.2.2, p. 23) [s6]
+- Uses named: Wang & Srihari [55] chose RXYC over RLSA for newspapers; Nagy et al. [56, 57] combine it with functional labelling; Sylwester & Seth [58] give a trainable variant (Sec. 4.2.2, pp. 23-24) [s6]

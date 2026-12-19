@@ -9,7 +9,9 @@ scope: in
 sources:
   - url: https://web.archive.org/web/20200628030006/https://dl.acm.org/doi/pdf/10.1145/3355610   # s1
     where: "paper/doi-10-1145-3355610 (BinMakhashen & Mahmoud 2019, ACM CSUR 52(6) Art. 109), publisher PDF via Wayback: Sec. 4.3.2 p. 109:18, ref [162] p. 109:36. Read 2026-12-19."
-links: [paper/doi-10-1145-3355610, concept/layout-analysis-strategy]
+  - url: https://web.archive.org/web/20201230134730id_/https://tev.fbk.eu/sites/tev.fbk.eu/files/doclayout_itc-irst-tr9703-09.pdf   # s2
+    where: "paper/s2-10885035 (Cattoni, Coianiz, Messelodi, Modena, ITC-irst TR9703-09, January 1998), Wayback PDF: Sec. 4.2.1 pp. 22-23, Sec. 4.4.1 pp. 32-33, ref [53] p. 61. Printed page numbers (printed p. N = PDF p. N+1). Read 2026-12-19. Secondary source (review)."
+links: [paper/doi-10-1145-3355610, concept/layout-analysis-strategy, paper/s2-10885035]
 created_by: scout
 updated: 2026-12-19
 dead_reason: null
@@ -36,3 +38,13 @@ Card started from a survey (secondary source). Seed lead L-000005 ("Document ana
 ## Canonical sources
 
 - Wahl, Wong & Casey 1982 (ref [162], p. 109:36) [s1]
+
+## Note from paper/s2-10885035 (scout, L-000073, 2026-12-19)
+
+- Cattoni et al. 1998 attribute RLSA to Wong, Casey & Wahl [53], 'Document Analysis System', IBM J. Res. Dev. 26(6):647-656, 1982 (Sec. 4.2.1, p. 22; ref [53], p. 61) [s2]
+- Rule as given: on a row or column, 0s become 1s if their run length is ≤ a threshold C; 1s stay unchanged; neighbouring black areas closer than C pixels are linked (Sec. 4.2.1, pp. 22-23) [s2]
+- Applied by rows and by columns, giving two bitmaps combined with a logical AND, then an extra horizontal smoothing; for 240 dpi images the thresholds quoted are Ch = 300, Cv = 500, and Ch = 30 for the final pass (Sec. 4.2.1, p. 23) [s2]
+- Input must be a clean, deskewed bitmap; thresholds are set a priori; only rectangularly structured layouts; a post-processing step is needed to get rectangular blocks; text output is small blocks, usually text lines (Sec. 4.2.1, pp. 22-23) [s2]
+- The same paper classifies the smeared blocks with features H, E = Δx/Δy, S = BC/(ΔxΔy), R = DC/TC and rules with C21 = 3, C22 = 3, C23 = 5 into text, horizontal line, graphics/halftone, vertical line (Sec. 4.4.1, pp. 32-33) [s2]
+- The review lists RLSA as used, with modifications, in several systems [18, 82, 83, 79, 77] (Sec. 4.2.1, p. 23) [s2]
+- Attribution differs from the 2019 survey above, which names Wahl et al. 1982 (CGIP) [s1]; both are 1982 papers by the same three authors; the seed lead L-000005 should settle which first defines RLSA (Sec. 4.2.1, p. 22) [s2]

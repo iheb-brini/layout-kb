@@ -15,7 +15,9 @@ sources:
     where: "paper/doi-10-1109-icdar-2003-1227629 (Breuel ICDAR 2003), author copy on DFKI site: Abstract p. 1, Sec. 1 p. 1, Sec. 2.4 p. 3. Read 2026-12-19."
   - url: https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/35094.pdf   # s4
     where: "paper/doi-10-1109-icdar-2009-257 (Smith, ICDAR 2009), author's copy: Sec. 1 PDF p. 1, Sec. 2 PDF pp. 1-2, Sec. 10 PDF p. 5. Read 2026-12-19."
-links: [paper/doi-10-1007-3-540-45869-7-23, method/whitespace-cover-branch-and-bound, method/constrained-line-finding, paper/doi-10-1145-3355610, paper/doi-10-1109-icdar-2003-1227629, method/oriented-whitespace-rectangles, paper/doi-10-1109-icdar-2009-257, method/tesseract-tab-stop-layout]
+  - url: https://web.archive.org/web/20201230134730id_/https://tev.fbk.eu/sites/tev.fbk.eu/files/doclayout_itc-irst-tr9703-09.pdf   # s5
+    where: "paper/s2-10885035 (Cattoni, Coianiz, Messelodi, Modena, ITC-irst TR9703-09, January 1998), Wayback PDF: Sec. 4.1.4 pp. 21-22, Sec. 4.2.4 p. 26, Tables 4-5 pp. 41-42. Printed page numbers (printed p. N = PDF p. N+1). Read 2026-12-19. Secondary source (review)."
+links: [paper/doi-10-1007-3-540-45869-7-23, method/whitespace-cover-branch-and-bound, method/constrained-line-finding, paper/doi-10-1145-3355610, paper/doi-10-1109-icdar-2003-1227629, method/oriented-whitespace-rectangles, paper/doi-10-1109-icdar-2009-257, method/tesseract-tab-stop-layout, paper/s2-10885035]
 created_by: scout
 updated: 2026-12-19
 dead_reason: null
@@ -66,3 +68,10 @@ Card started from one paper (scout, L-000034); other whitespace papers should ap
 ## Open questions
 
 - Curator check (L-000061, 2026-12-19): the line naming the canonical source said "DAS 2002", which the preprint [s1] does not state; the venue now points to the paper card. The rectangular-cover line was re-located (the connected-component detail is in Sec. 2.1, p. 2, not Sec. 1). Card left `found`; re-check after these fixes.
+
+## Note from paper/s2-10885035 (scout, L-000073, 2026-12-19)
+
+- Cattoni et al. 1998 group 'analysis of the background structure' as its own technique, for text segmentation (Baird [44, 45]) and page segmentation (Normand & Viard-Gaudin [62]; Kise et al. [63]) (Fig. 1, p. 16) [s5]
+- Baird: filter components too small or large to be text, deskew, enumerate all maximal white rectangles, rank them by area and aspect ratio; the top N cover the background and the uncovered regions are the blocks; larger N gives finer approximations; needs only a rough text-size range (Sec. 4.1.4, pp. 21-22) [s5]
+- Normand & Viard-Gaudin: a 2D extension of RLSA; each background pixel gets the size of the largest octagonal structuring element that fits; thresholding at decreasing values builds a tree whose selected nodes are the blocks; automatic node selection remains open (Sec. 4.2.4, p. 26) [s5]
+- Kise et al.: thin the background and keep chains forming loops around blocks, filtering chains by distance to foreground and a 'difference of average line widths'; thresholds depend on document spacing, and wide word gaps (titles) cause errors (Sec. 4.2.4, p. 26) [s5]

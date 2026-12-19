@@ -11,7 +11,9 @@ sources:
     where: "paper/doi-10-1145-3355610 (BinMakhashen & Mahmoud 2019, ACM CSUR 52(6) Art. 109), publisher PDF via Wayback: Abstract p. 109:1, Sec. 1 p. 109:2, Sec. 2.2 p. 109:4. Read 2026-12-19."
   - url: https://lhncbc.nlm.nih.gov/LHC-publications/PDF/pub2003015.pdf   # s2
     where: "paper/doi-10-1117-12-476326 (Mao, Rosenfeld & Kanungo 2003, Proc. SPIE 5010), author PDF hosted by NLM LHNCBC, 11 PDF pages, locations are PDF pages: Abstract and Sec. 1 p. 1, Sec. 2 pp. 1-2, Sec. 3 p. 3, Sec. 5 p. 7. Read 2026-12-19."
-links: [paper/doi-10-1145-3355610, concept/layout-analysis-strategy, concept/page-xml, paper/doi-10-1117-12-476326]
+  - url: https://web.archive.org/web/20201230134730id_/https://tev.fbk.eu/sites/tev.fbk.eu/files/doclayout_itc-irst-tr9703-09.pdf   # s3
+    where: "paper/s2-10885035 (Cattoni, Coianiz, Messelodi, Modena, ITC-irst TR9703-09, January 1998), Wayback PDF: Sec. 1 p. 2, Sec. 2 pp. 3-5, Sec. 7 pp. 48-49. Printed page numbers (printed p. N = PDF p. N+1). Read 2026-12-19. Secondary source (review)."
+links: [paper/doi-10-1145-3355610, concept/layout-analysis-strategy, concept/page-xml, paper/doi-10-1117-12-476326, paper/s2-10885035]
 created_by: scout
 updated: 2026-12-19
 dead_reason: null
@@ -48,3 +50,9 @@ Card started from one survey (scout, L-000002); primary papers that introduced t
 - Physical layout can be represented by style parameters (sizes of and gaps between characters, words, lines, zones), by rule-derived trees, or by formal grammars (Sec. 2, p. 1) [s2]
 - Logical structure can be represented by logical labels on physical components (no relations between them), or by trees from rules or formal grammars (Sec. 3, p. 3) [s2]
 - The survey states that much logical structure work assumes physical layout analysis is already done (Sec. 5, p. 7) [s2]
+
+## Note from paper/s2-10885035 (scout, L-000073, 2026-12-19)
+
+- Cattoni et al. 1998 use 'geometric layout analysis' for the physical side: a hierarchical description of classified homogeneous blocks and their spatial relations, at several levels of detail (Sec. 2, p. 3) [s3]
+- Logical layout analysis assigns logical roles (titles, paragraphs, captions, headings) and relations such as hierarchy, caption-to-figure references and reading order, usually against an a priori model (Sec. 1, p. 2; Sec. 7, p. 48) [s3]
+- They state the two are not well separated: some geometric ambiguities can be resolved only at the logical level, and approaches exist where segmentation and classification run together (Sec. 1, p. 3; Sec. 7, p. 49) [s3]

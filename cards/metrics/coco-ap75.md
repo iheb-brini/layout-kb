@@ -16,7 +16,7 @@ sources:
   - url: runs/20261216-experimenter-coco-map-behaviour-doclaynet-val
     where: "s4: our run (experiment E-B1-02), table.md first table, column AP75, rows jitter-px-1/2/3, jitter-rel-0.05/0.1, pad-px-2, pad-px--2, base, base-merge5, base-merge1; condition definitions in experiments/E-B1-02/README.md, section 'Conditions (perturb.py)'"
   - url: results/results.csv
-    where: "s5: rows with metric = metric/coco-ap75 (8 rows on 2026-12-19: r-0694, r-0698, r-0718, r-0722, r-0730, r-0734, r-1497, r-1501), columns result_id, method, dataset, split, value, unit, kind, conditions, source"
+    where: "s5: rows with metric = metric/coco-ap75 (8 rows on 2026-12-19: r-0694, r-0698, r-0717, r-0721, r-0729, r-0733, r-1496, r-1500; ids corrected by the curator, L-000456), columns result_id, method, dataset, split, value, unit, kind, conditions, source"
 links:
   - metric/coco-map
   - metric/coco-ap50
@@ -66,19 +66,20 @@ dead_reason: null
 - Relative edge noise of 5 % of the box side gives AP75 94.8; at 10 % AP75 falls to 21.4 while AP50 stays at 98.5 (DocLayNet val). [s4]
 - AP75 depends on the class list. The same imperfect predictions on DocLayNet val give AP75 33.0 with the 11 classes, 48.1 after merging to 5 classes and 40.0 with 1 class. [s4]
 - Rows in this repository report AP75 as a fraction (0-1), following the source paper and README; mAP rows elsewhere are often in percent. Check `unit` before comparing. [s5]
-- Rows were scored with the TATR repository evaluation (`src/main.py --mode eval`, which calls `detr/datasets/coco_eval.py` and pycocotools, per the rows' `conditions`), not directly with `cocoeval.py`. [s5]
+- The README rows (r-0717, r-0721) and our reproduced rows (r-0729, r-0733) name the TATR repository evaluation (`src/main.py --mode eval`) in their `conditions`; only r-0729 also names `detr/datasets/coco_eval.py` and pycocotools as the scorer. The paper rows (r-0694, r-0698, r-1496, r-1500) do not state the scorer. [s5]
 
 ## Which datasets use it
 
 The rows of `results/results.csv` with `metric/coco-ap75` (8 rows on 2026-12-19: 6 reported, 2 reproduced), all on PubTables-1M (`dataset/pubtables-1m`). [s5]
 
 - Reported, paper Table 3 (arXiv 2110.00061v3, p. 7), Table Transformer (DETR R18): r-0694 (detection, 0.988), r-0698 (structure + functional analysis, 0.948). [s5]
-- Reported, paper Table 3, Faster R-CNN R18 baseline: r-1497 (detection, 0.927), r-1501 (structure + functional analysis, 0.785). [s5]
-- Reported, repository README for the released weights: r-0718 (detection, 0.989), r-0722 (structure, TATR-v1.0, 0.941). [s5]
-- Reproduced with the released weights and the TATR repository evaluation (experiment E-B5-01): r-0730 (detection, 0.9892), r-0734 (structure, 0.9413). [s5]
+- Reported, paper Table 3, Faster R-CNN R18 baseline: r-1496 (detection, 0.927), r-1500 (structure + functional analysis, 0.785). [s5]
+- Reported, repository README for the released weights: r-0717 (detection, 0.989), r-0721 (structure, TATR-v1.0, 0.941). [s5]
+- Reproduced with the released weights and the TATR repository evaluation (experiment E-B5-01): r-0729 (detection, 0.9892), r-0733 (structure, 0.9413). [s5]
 
 ## Open questions
 
 - Does the TATR wrapper `detr/datasets/coco_eval.py` change anything relative to pycocotools `COCOeval.summarize()` for AP75 (e.g. how it merges per-process results)? Not read for this card.
 - The Matlab `CocoEval.m` was not read; the page says it is equivalent to `cocoeval.py`.
 - Why the class-merging effect on AP75 is not monotonic in run E-B1-02 (5 classes 48.1, 1 class 40.0) is not explained in the run notes read here.
+- Curator L-000456 (2026-12-19): every claim line was checked against s1-s5 (COCO page sha256 2e434ed6...ab579 and cocoeval.py sha256 e514af40...10534 re-fetched and matching; COCO paper; run E-B1-02 `table.md`; `results/results.csv`). Two lines failed and were fixed. (1) Six of the eight row ids were off by one (the AR rows' ids: r-0718, r-0722, r-0730, r-0734, r-1497, r-1501 are `metric/coco-ar` rows); the values were right and are now on the AP75 ids. (2) "Rows were scored with the TATR repository evaluation ... per the rows' conditions" was true only of the README and reproduced rows; the paper rows state no scorer.

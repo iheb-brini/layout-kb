@@ -53,7 +53,7 @@ dead_reason: null
 - Proposals are matched to annotations one to one, by a greedy bipartite matching (Sec. 4.1 p. 8; Appendix A p. 15). [s3]
 - The authors chose the lower bound 0.5 because it is the PASCAL detection criterion (footnote 5, p. 12). [s3]
 - They motivate the linear weighting by the almost linear rise of detector score with IoU between 0.4 and 0.8 (Sec. 5.1 'Localisation', p. 11). [s3]
-- On PASCAL VOC 2007, at 1,000 proposals, AR correlates with detector mAP at 0.961 (LM-LLDA), 0.978 (R-CNN), 0.928 and 0.877 (Fast R-CNN without and with box regression) (Fig. 13, p. 13). [s3]
+- On PASCAL VOC 2007, at 1,000 proposals per method (Sec. 5.4, p. 12), AR correlates with detector mAP at 0.928 (LM-LLDA with box regression), 0.978 (R-CNN without box regression), 0.961 and 0.877 (Fast R-CNN without and with box regression) (Fig. 13 panels a-d, p. 13). [s3]
 - The COCO page links this paper and says COCO AR "is related to the metric of the same name used in proposal evaluation but is computed on a per-category basis". [s1]
 
 ## Reference implementation
@@ -63,7 +63,7 @@ dead_reason: null
 - `accumulate` pools the top `maxDet` detections of every image and computes recall = cumulative true positives / `npig`. The last value is stored in `recall[t, k, a, m]`. [s2]
 - `recall` is -1 for settings with no ground truth; `_summarize` averages only the entries above -1. [s2]
 - Ground truth marked `iscrowd` or `ignore`, or outside the area range, is ignored. A detection matched to it counts neither as a true positive nor in `npig`. [s2]
-- In this repository, all PubTables-1M AR rows come from Table Transformer's evaluation (`src/main.py --mode eval`). Their `conditions` name `detr/datasets/coco_eval.py` with pycocotools as the scorer. [s4]
+- In this repository, the README rows (r-0718, r-0722) and our reproduced rows (r-0730, r-0734) name Table Transformer's evaluation (`src/main.py --mode eval`) in their `conditions`; only r-0730 also names `detr/datasets/coco_eval.py` with pycocotools as the scorer. The paper rows (r-0695, r-0699, r-1497, r-1501) do not state the scorer. [s4]
 
 ## Known pitfalls
 
@@ -90,3 +90,4 @@ dead_reason: null
 - Table Transformer's `detr/datasets/coco_eval.py` wrapper was not read here; whether it changes any COCOeval parameter is unchecked.
 - The PubTables-1M paper does not say which detection limit its "AR" column uses.
 - CocoEval.m (Matlab) was not read.
+- Curator L-000456 (2026-12-19): every claim line was checked against s1-s6 (COCO page and cocoeval.py re-fetched, same sha256; Hosang et al. read in full with Fig. 13 rendered; run logs L66-71 and L212-217 and `metrics.json`; PubTables-1M Table 3; `results/results.csv`). Two lines failed and were fixed. (1) The Fig. 13 correlations were attached to the wrong detectors: the panels read (a) LM-LLDA with box regression 0.928, (b) R-CNN without 0.978, (c) Fast R-CNN without 0.961, (d) Fast R-CNN with 0.877. (2) "All PubTables-1M AR rows come from Table Transformer's evaluation" was true only of the README and reproduced rows; the paper rows state no scorer.

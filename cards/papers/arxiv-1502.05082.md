@@ -50,7 +50,7 @@ dead_reason: null
 
 ## Reported results
 - All numbers are natural-image proposal and detection results (Fig. 6-15, Tables 2-5). None were copied to `results/inbox/`, because they are out of scope. [s1]
-- The metric-relevant findings are on `metric/coco-ar`: correlation of AR with mAP of 0.961 (LM-LLDA), 0.978 (R-CNN), 0.928 and 0.877 (Fast R-CNN without and with box regression), PASCAL VOC 2007, 1,000 proposals (Fig. 13, p. 13). [s1]
+- The metric-relevant findings are on `metric/coco-ar`: correlation of AR with mAP of 0.928 (LM-LLDA with box regression), 0.978 (R-CNN without box regression), 0.961 and 0.877 (Fast R-CNN without and with box regression), PASCAL VOC 2007, 1,000 proposals (Sec. 5.4 p. 12; Fig. 13 panels a-d, p. 13). [s1]
 - Restricting AR to IoU 0.5-0.7 raises the correlation for Fast R-CNN with box regression to 0.949 (Sec. 5.4, p. 13). [s1]
 
 ## Code and weights
@@ -65,3 +65,7 @@ dead_reason: null
 
 ## Leads raised
 - None. The paper's subject (natural-image proposals) is out of scope; the COCO API `check_code` lead was already proposed by L-000153. [s1]
+
+## Open questions
+
+- Curator L-000456 (2026-12-19): the Fig. 13 correlations were attached to the wrong detectors (LM-LLDA and Fast R-CNN without box regression swapped). Checked on a render of p. 13 and corrected here and on `metric/coco-ar`. The rest of this card was not verified in this run.

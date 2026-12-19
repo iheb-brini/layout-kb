@@ -12,7 +12,7 @@ sources:
   - url: https://www.primaresearch.org/www/assets/papers/ICDAR2009_Antonacopoulos_Competition.pdf                     # s2
     where: "paper/doi-10-1109-icdar-2009-275 (ICDAR2009 PSC report), authors' copy: Sec. 1 p. 1370, Sec. 6 p. 1373, Fig. 6 p. 1374. Re-read 2026-12-19 from data/papers/icdar-2009-page-segmentation-competition-2009.pdf (scout, L-000147)."
   - url: https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/35094.pdf                   # s3
-    where: "paper/doi-10-1109-icdar-2009-257 (Smith, Hybrid Page Layout Analysis via Tab-Stop Detection, ICDAR 2009), Sec. 7 and Table 1, PDF p. 5, as recorded on that paper card (scout, L-000039); not re-read for this lead."
+    where: "paper/doi-10-1109-icdar-2009-257 (Smith, Hybrid Page Layout Analysis via Tab-Stop Detection, ICDAR 2009), Sec. 7 'Testing and results' and Table 1, PDF p. 5. First taken from that paper card (scout, L-000039); re-read by the curator 2026-12-19 (L-000456) from data/papers/hybrid-page-layout-analysis-via-tab-stop-detection-2009.pdf."
 links: [paper/doi-10-1109-icdar-2007-4377121, paper/doi-10-1109-icdar-2009-275, paper/doi-10-1109-icdar-2009-257, dataset/prima-lad, dataset/icdar2003-page-segmentation-competition, dataset/icdar2009-page-segmentation-competition, metric/match-table-f-measure, metric/prima-measure, metric/f-measure, method/icdar2007-psc-besus, method/icdar2007-psc-tsinghua1, method/icdar2007-psc-tsinghua2, method/tesseract-tab-stop-layout, method/fraunhofer-newspaper-segmenter, method/dice]
 created_by: scout
 updated: 2026-12-19
@@ -43,7 +43,7 @@ Card started from the competition report, which is the only primary description 
 | Download URL(s) and size | Not stated in the source (whole paper) | [s1] |
 | Official metric + eval script | 2007: pixel-based MatchScore, EDM per entity and SM (`metric/match-table-f-measure`), weights 1/0.75/0.75/1/0.75/0.75; evaluation system not released (Sec. 2 p. 1280; Sec. 4 p. 1281; Sec. 6 p. 1282) | [s1] |
 | Later metrics on this set | PRImA measure (`metric/prima-measure`) in the ICDAR2009 PSC (Sec. 6 p. 1373; Fig. 6 p. 1374) | [s2] |
-| Later metrics on this set (cont.) | PRImA metric, F-measure, recall, precision in Smith 2009; values computed by A. Antonacopoulos (Sec. 7 and Table 1, PDF p. 5) | [s3] |
+| Later metrics on this set (cont.) | PRImA metric, F-measure, recall, precision in Smith 2009, "computed on only the 2007 test set"; the author thanks "Apostolos Antonocopoulos [sic] for providing these results" (Sec. 7 and Table 1, PDF p. 5) | [s3] |
 | Funding / creation | Google supported creation of the dataset (Acknowledgement, p. 1283) | [s1] |
 
 ## Known issues (label noise, overlaps, leakage)
@@ -56,10 +56,10 @@ Card started from the competition report, which is the only primary description 
 
 ## Reported results
 
-Rows in `results/results.csv` that use this dataset (107 rows, all `reported`, 0 reproduced, on 2026-12-19):
+Rows in `results/results.csv` that use this dataset (122 rows, all `reported`, 0 reproduced, recounted by the curator on 2026-12-19, L-000456):
 - r-0983 to r-1009: ICDAR2009 PSC Fig. 6, PRImA measure Non-text / Text / Overall for 9 methods (DICE, Fraunhofer, REGIM-ENIS, Tesseract, FineReader 8.1, OCRopus 0.3.1, BESUS, TH1, TH2) (Fig. 6, p. 1374) [s2]
 - r-1020 to r-1039 (PRImA metric), r-1040 to r-1059 (F-measure), r-1060 to r-1079 (recall), r-1080 to r-1099 (precision): Smith 2009 Table 1, columns Noise / Sep / Text / Image / Overall for 2007-Besus, 2007-TH1, 2007-TH2, Tesseract (Table 1, PDF p. 5) [s3]
-- New in `results/inbox/L-000147.csv`: 15 rows from the 2007 report itself, EDM per entity (Fig. 3) and SM (Fig. 4) for BESUS, TH1, TH2 (Figs. 3-4, p. 1283) [s1]
+- r-1759 to r-1773 (`metric/match-table-f-measure`): 15 rows from the 2007 report itself, EDM per entity (Fig. 3) and SM (Fig. 4) for BESUS, TH1, TH2 (Figs. 3-4, p. 1283) [s1]
 
 ## Local copy (dataset agent fills)
 
@@ -70,3 +70,4 @@ Rows in `results/results.csv` that use this dataset (107 rows, all `reported`, 0
 - Is the 2007 training/evaluation subset publicly downloadable today, and under which licence? The report names no URL or licence. A web search on 2026-12-19 found no download page for it; the PRImA layout dataset (`dataset/prima-lad`) is the likely parent, but which of its pages form the 32-image set is not documented in the sources read.
 - Size of the training set: not stated in s1.
 - Smith 2009 does not state the test-set size; that it is the same 32 images as s1/s2 is assumed by the row labels, not stated in s3.
+- Curator L-000456 (2026-12-19): every claim line was checked against s1, s2 and s3. One line failed: the Facts row said the Smith 2009 values were "computed by A. Antonacopoulos"; s3 says only that he provided them (Sec. 7, PDF p. 5). Who computed them, and with which version of the evaluation tool, is not stated. The row now quotes s3. The results pointer to `results/inbox/L-000147.csv` now gives the merged ids r-1759 to r-1773.

@@ -1,6 +1,6 @@
 # B1 Datasets and evaluation — index
 
-**Status:** in progress (cards, downloads and runs exist ahead of the Phase 1 schedule) · **Scheduled:** Phase 1 (Jan-Mar 2027) · **Maintained by:** curator · **Last curate:** L-000412, 2026-12-19
+**Status:** in progress (cards, downloads and runs exist ahead of the Phase 1 schedule) · **Scheduled:** Phase 1 (Jan-Mar 2027) · **Maintained by:** curator · **Last curate:** L-000456, 2026-12-19
 
 ## Scope
 
@@ -13,23 +13,24 @@
 
 | Type | Count | found | verified | reproduced | dead |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| paper | 13 | 11 | 2 | 0 | 0 |
-| dataset | 16 | 10 | 6 | 0 | 0 |
+| paper | 14 | 11 | 3 | 0 | 0 |
+| dataset | 16 | 8 | 8 | 0 | 0 |
 | method | 0 | 0 | 0 | 0 | 0 |
 | concept | 0 | 0 | 0 | 0 | 0 |
-| metric | 10 | 6 | 4 | 0 | 0 |
+| metric | 12 | 8 | 4 | 0 | 0 |
 | code | 0 | 0 | 0 | 0 | 0 |
-| **total** | **39** | **27** | **12** | **0** | **0** |
+| **total** | **42** | **27** | **15** | **0** | **0** |
 
-These are the cards whose `blocks` include B1. Most are shared with B0 or B2, and some with B3-B7. Methods evaluated on B1 datasets are carded under B2 or B0 (e.g. `method/transdlanet`, the M6Doc paper's own method, is a B2 card).
+These are the cards whose `blocks` include B1 (recounted by L-000456; three new cards since L-000412: `metric/coco-ap75`, `metric/coco-ar`, `paper/arxiv-1502.05082`). Most are shared with B0 or B2, and some with B3-B7. Methods evaluated on B1 datasets are carded under B2 or B0 (e.g. `method/transdlanet`, the M6Doc paper's own method, is a B2 card).
 
 **Papers**
 - `paper/arxiv-1405.0312`: Microsoft COCO, the origin of the COCO format and metric family. Found. Scope `in`, for the format and metrics only.
 - `paper/arxiv-2305.08719`: M6Doc (CVPR 2023). Found (L-000169). Its chase_refs lead is accepted here (L-000169-2).
-- `paper/arxiv-2412.07626`: OmniDocBench. Found. The B1 seed L-000011 is still open; this card came from another lead.
+- `paper/arxiv-1502.05082`: Hosang et al., "What makes for effective detection proposals?" (TPAMI), origin of average recall. Found (L-000196). L-000456 corrected its Fig. 13 correlation line.
+- `paper/arxiv-2412.07626`: OmniDocBench. Verified (by another block's curate run). The B1 seed L-000011 is still open; this card came from another lead.
 - `paper/doi-10-1007-s11263-009-0275-4`: PASCAL VOC challenge paper (Everingham et al. 2010). Found.
 - `paper/doi-10-1109-icdar-2009-271`: PRImA Layout Analysis Dataset (ICDAR 2009). Verified.
-- `paper/doi-10-1109-icdar-2007-4377117`: Performance Analysis Framework (ICDAR 2007). Found.
+- `paper/doi-10-1109-icdar-2007-4377117`: Performance Analysis Framework (ICDAR 2007). Found; checked by L-000456, one line fixed (see Open questions 13).
 - `paper/doi-10-1109-icdar-2007-4377121`: ICDAR2007 Page Segmentation Competition. Found.
 - `paper/doi-10-1109-icdar-2009-275`: ICDAR2009 Page Segmentation Competition. Verified.
 - `paper/doi-10-1109-icdar-2011-282`: Scenario-driven performance evaluation (ICDAR 2011). Found.
@@ -50,15 +51,15 @@ These are the cards whose `blocks` include B1. Most are shared with B0 or B2, an
   - `dataset/pp-doclayout-dataset`: found.
   - `dataset/meshlayout-1m`: found. No public download.
   - `dataset/maurdor`: found. Written from a survey only.
-  - `dataset/ocr-d-layout-gt-dta`: found (shared with B3, B4, B7).
+  - `dataset/ocr-d-layout-gt-dta`: verified (by another block's curate run; shared with B3, B4, B7).
 - Classical and evaluation sets:
   - `dataset/prima-lad`: verified.
   - `dataset/uw-iii`: verified.
   - `dataset/uw-ii`: verified.
   - `dataset/uw-i`: found.
   - `dataset/icdar2003-page-segmentation-competition`: found.
-  - `dataset/icdar2007-page-segmentation-competition`: found.
-  - `dataset/icdar2009-page-segmentation-competition`: found.
+  - `dataset/icdar2007-page-segmentation-competition`: found; checked by L-000456, one line fixed (Open questions 13).
+  - `dataset/icdar2009-page-segmentation-competition`: **verified (L-000456)**.
 
 **Metrics**
 - Verified:
@@ -68,6 +69,8 @@ These are the cards whose `blocks` include B1. Most are shared with B0 or B2, an
   - `metric/pageiou`
 - Found:
   - `metric/precision` and `metric/recall` (L-000171, L-000172; checked by L-000412, one line fixed on each, left `found`)
+  - `metric/coco-ap75` (L-000195; checked by L-000456, two lines fixed, left `found`)
+  - `metric/coco-ar` (L-000196; checked by L-000456, two lines fixed, left `found`)
   - `metric/f-measure`
   - `metric/dots-ocr-layout-f1`
   - `metric/frequency-weighted-iou`
@@ -91,12 +94,11 @@ Metrics:
 - `metric/pages-with-label-issue`: 5
 - `metric/unstated`: 4
 - `metric/success-rate`: 1
-- `metric/coco-ap75` and `metric/coco-ar`: open leads L-000195 and L-000196
 - About 200 rows on the classical sets (mostly `dataset/uw-iii`) hold free-text metric names (Open questions 4).
 
 ## Coverage (datasets × methods)
 
-These are the rows of `results/results.csv` on a B1 dataset, counted on 2026-12-19. The file ends at r-1894. L-000412 merged r-1822 to r-1894 (73 reported rows from the M6Doc paper).
+These are the rows of `results/results.csv` on a B1 dataset, recounted by L-000456 on 2026-12-19. The file ends at r-1958. Since L-000412, three B1 rows were added by other blocks' curate runs: r-1929 to r-1931 (PaddleOCR-VL-1.5 zero-shot on DocLayNet test, reproduced). L-000456 merged no rows (the two B1 inbox files held only headers).
 
 A dataset counts as B1 if either:
 - its dataset card is tagged B1, or
@@ -104,7 +106,7 @@ A dataset counts as B1 if either:
 
 OmniDocBench rows are end-to-end parser scores, so they are counted under B6.
 
-Rows: 686 (485 reported, 201 reproduced)
+Rows: 689 (485 reported, 204 reproduced)
 
 Deep-learning-era and PRImA datasets, by method:
 
@@ -127,6 +129,7 @@ Deep-learning-era and PRImA datasets, by method:
 | dataset/doclaynet | method/machine-judge-claude | 0 | 2 | label-issues-per-100-boxes, pages-with-label-issue |
 | dataset/doclaynet | method/mask-rcnn | 2 | 0 | coco-map |
 | dataset/doclaynet | method/mineru2-5 | 3 | 0 | pageiou |
+| dataset/doclaynet | method/paddleocr-vl-1-5 | 0 | 3 | coco-ap50, coco-map, coco-map-class-agnostic |
 | dataset/doclaynet | method/rtdetrv2 | 0 | 36 | coco-ap50, coco-map, coco-map-class-agnostic |
 | dataset/doclaynet | method/surya | 2 | 0 | surya-coverage-precision, surya-coverage-recall |
 | dataset/doclaynet | method/transdlanet | 3 | 0 | coco-map |
@@ -208,14 +211,16 @@ Datasets where both reported and reproduced rows exist:
 
 - Open in the queue (B1), on 2026-12-19:
   - Seeds: L-000008 (PubLayNet), L-000009 (DocLayNet), L-000010 (DocBank), L-000011 (OmniDocBench).
-  - `read_paper`: 25 open in total (the 4 seeds, the card-backlog leads L-000195 `metric/coco-ap75` and L-000196 `metric/coco-ar`, and L-000299 to L-000319 from L-000209's ranking, except the code and download leads below).
+  - `read_paper`: 23 open in total (the 4 seeds and L-000299 to L-000319 from L-000209's ranking, except the code and download leads below).
+  - `chase_refs`: L-000441 (M6Doc paper; was proposal L-000169-2).
   - `check_code`: L-000307 (`code/docling-project-docling-eval`), L-000308 (`code/cocodataset-cocoapi`).
-  - `download_dataset`: L-000320 (MAURDOR), L-000321 (MeshLayout-1M), L-000322 (UW-III).
-- Done (B1): L-000153, L-000156, L-000169 (`dataset/m6doc`, M6Doc paper, `method/transdlanet`), L-000171 (`metric/precision`), L-000172 (`metric/recall`). Dead: L-000323, L-000324.
+  - `download_dataset`: L-000320 (MAURDOR), L-000321 (MeshLayout-1M), L-000322 (UW-III), L-000442 (M6Doc; was proposal L-000169-1).
+- Done (B1): L-000153, L-000156, L-000169 (`dataset/m6doc`, M6Doc paper, `method/transdlanet`), L-000171 (`metric/precision`), L-000172 (`metric/recall`), L-000195 (`metric/coco-ap75`), L-000196 (`metric/coco-ar`, `paper/arxiv-1502.05082`). Dead: L-000323, L-000324, L-000443 (was proposal L-000171-1).
 - L-000412 ranked the 3 B1 inbox proposals (`leads/curated/L-000412.jsonl`, log `logs/curator/L-000412.md`):
   - accepted p2: L-000169-2 (`chase_refs` on the M6Doc paper);
   - accepted p2: L-000169-1 (`download_dataset` M6Doc; CC BY-NC-ND 4.0 and an encrypted full zip, so the dataset agent must escalate under rule 7.5);
   - dead: L-000171-1 (Cranfield 1966 IR report; out of scope, same ruling as L-000324).
+- L-000456 found **no B1 proposals** in `leads/inbox/` (21 files, all other blocks). `leads/curated/L-000456.jsonl` is empty; `orchestrate.py apply --dry-run` gives accept 0, dead 0, skip 0.
 - Legacy leads staged in `legacy/leads/B1/`: 0. B1 has 3 `seed-hint` rows in `legacy/mapping.csv`, attached to seeds L-000008, L-000009 and L-000010.
 - Legacy document that bears on this block as a whole (hints only, HANDOVER rule 7.11): `legacy/docs/01_original_prompt/datasets_and_tools.md`.
 
@@ -225,13 +230,14 @@ Datasets where both reported and reproduced rows exist:
 | ---: | ---: | ---: | ---: | ---: | ---: |
 | 0 | 0 | 0 | 0 | 0 | 0 |
 
-- The five finished B1 `read_paper` leads (L-000153, L-000156, L-000169, L-000171, L-000172) had no `params.legacy`. There are no `params.covers` entries to account for.
+- The seven finished B1 `read_paper` leads (L-000153, L-000156, L-000169, L-000171, L-000172, L-000195, L-000196) had no `params.legacy`. There are no `params.covers` entries to account for.
 - The three seeds that carry legacy hints (L-000008, L-000009, L-000010) are still open.
-- `legacy/mapping.csv` has **no** `action: hold` rows for B1. All 3 B1 rows are `seed-hint`.
+- `legacy/mapping.csv` has **no** `action: hold` rows for B1. All 3 B1 rows are `seed-hint` (re-checked by L-000456).
 
 ## Open questions
 
 1. **Disagreements > 1 point: none new.**
+   - L-000456 merged no rows. The three new B1 rows (r-1929 to r-1931, PaddleOCR-VL-1.5 on DocLayNet, reproduced) have no reported counterpart.
    - L-000412 merged 73 reported rows from the M6Doc paper (r-1822 to r-1894).
    - Within them, same method, dataset and metric differ only where conditions differ: TransDLANet on M6Doc is 64.5 (all 74 classes, Table 3) vs 66.83 / 64.81 / 69.96 (common-label subsets for DocBank, PubLayNet, DocLayNet, Supp. Tables 4-6); on DocLayNet 72.3 (Table 4) vs 71.37 (common labels); on PubLayNet 94.5 vs 94.49.
    - None of the new rows shares method, dataset and conditions with an earlier row.
@@ -263,14 +269,24 @@ Datasets where both reported and reproduced rows exist:
     - `dataset/m6doc`: page counts per split, which split `val2017` holds, and the note-subset label version are still open.
 11. **Paper card for a dataset record.** `paper/doi-10-5281-zenodo-19348674` and `dataset/ocr-d-layout-gt-dta` describe the same Zenodo record (same DOI, same files). It is a paper/dataset pair like M6Doc's, but there is no paper behind it. Not merged. Owner: decide whether a Zenodo dataset record gets a paper card, or whether the paper card should be `dead` as a duplicate of the dataset card.
 
+12. **AR / AP75 scorer for PubTables-1M rows.**
+    - Only the reproduced detection rows (r-0729 AP75, r-0730 AR) name `detr/datasets/coco_eval.py` with pycocotools. The paper rows (Table 3 of arXiv 2110.00061) state no scorer and no AR detection limit.
+    - Table Transformer's `coco_eval.py` wrapper has not been read (open on `metric/coco-ap75` and `metric/coco-ar`). Open lead L-000308 (`code/cocodataset-cocoapi`) does not cover it.
+    - Why AP75 on DocLayNet val is not monotonic under class merging in E-B1-02 (11 classes 33.0, 5 classes 48.1, 1 class 40.0) is unexplained.
+13. **Fixes from L-000456's verification (all left `found`).**
+    - `dataset/icdar2007-page-segmentation-competition`: Smith 2009 says Antonacopoulos "provided" the Table 1 values, not that he computed them. Which tool version produced them is not stated.
+    - `paper/doi-10-1109-icdar-2007-4377117`: the ICDAR2009 use of this framework is now sourced to the 2009 report. Whether the 2009 PRImA measure is this 2007 system unchanged is not stated.
+    - `metric/coco-ap75`: six row ids were off by one (they pointed at AR rows); fixed.
+    - `metric/coco-ar` and `paper/arxiv-1502.05082`: the Fig. 13 correlations of LM-LLDA (0.928) and Fast R-CNN without box regression (0.961) were swapped; fixed.
+
 ## Budget used (defaults from HANDOVER section 9)
 
 | Budget | Limit | Used |
 | --- | --- | --- |
-| Citation depth | hop ≤ 3 | Accepted proposals are hop 0-3. Two earlier ones are at hop 3, the limit (L-000074-2 and L-000074-4). L-000412 accepted one hop-0 `chase_refs` and one hop-1 download. |
-| Papers carded | ≤ 150 | 13 paper cards tagged B1 (9 shared with other blocks). With the 25 open `read_paper` leads: 38 (25 %). |
-| Downloads | ≤ 200 GB total, ≤ 50 GB per dataset | About 55.6 GB held on Drive (28 %); breakdown below. No download since L-000209. |
-| GPU | ≤ 40 GPU-h total, ≤ 6 h per run | 0 GPU-h. E-B1-01, E-B1-02 and E-B1-03 ran on CPU (`resources/experiments.csv`, run notes). GPU runs on B1 datasets belong to the E-B2-* and E-B6-* experiments and are counted there. |
+| Citation depth | hop ≤ 3 | Accepted proposals are hop 0-3. Two earlier ones are at hop 3, the limit (L-000074-2 and L-000074-4). L-000412 accepted one hop-0 `chase_refs` and one hop-1 download; L-000456 had no proposals. |
+| Papers carded | ≤ 150 | 14 paper cards tagged B1 (9 shared with other blocks). With the 23 open `read_paper` leads: 37 (25 %). |
+| Downloads | ≤ 200 GB total, ≤ 50 GB per dataset | About 55.6 GB held on Drive (28 %); breakdown below. No download since L-000209 (unchanged at L-000456). |
+| GPU | ≤ 40 GPU-h total, ≤ 6 h per run | 0 GPU-h. E-B1-01, E-B1-02 and E-B1-03 ran on CPU (`resources/experiments.csv`, run notes). GPU runs on B1 datasets belong to the E-B2-* and E-B6-* experiments and are counted there (including the PaddleOCR-VL-1.5 DocLayNet run behind r-1929 to r-1931). |
 
 Downloads held on Drive (sources: `resources/storage.csv` and the dataset cards):
 - DocLayNet core: 30.01 GB

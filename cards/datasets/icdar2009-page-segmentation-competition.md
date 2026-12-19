@@ -4,7 +4,7 @@ type: dataset
 title: ICDAR2009 Page Segmentation Competition evaluation set
 aliases: ["ICDAR2009 PSC dataset", "ICDAR 2009 page segmentation dataset"]
 blocks: [B0, B1]
-status: found
+status: verified
 scope: in
 sources:
   - url: https://www.primaresearch.org/www/assets/papers/ICDAR2009_Antonacopoulos_Competition.pdf   # s1

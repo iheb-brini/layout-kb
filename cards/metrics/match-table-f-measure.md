@@ -13,6 +13,8 @@ sources:
     where: "paper/doi-10-1109-icdar-2003-1227750 (ICDAR2003 PSC report), authors' copy: Sec. 4 p. 690, Eq. (1)-(5); Sec. 2 p. 689; Sec. 6 p. 691. Read 2026-12-19 (scout, L-000040)."
   - url: https://www.primaresearch.org/www/assets/papers/ICDAR2007_Antonacopoulos_PageSegmentationCompetition.pdf   # s3
     where: "ICDAR2007 Page Segmentation Competition (Antonacopoulos, Gatos, Bridson; DOI 10.1109/ICDAR.2007.4377121 per Crossref), authors' copy = pp. 1279-1283: Sec. 2 p. 1280; Sec. 4 Eqs. (1)-(5) p. 1281; Sec. 6 p. 1282; Figs. 3-4 p. 1283. Read in full 2026-12-19 (scout, L-000156)."
+  - url: https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/35094.pdf   # s4
+    where: "paper/doi-10-1109-icdar-2009-257 (Smith, ICDAR 2009), author's copy: Table 1 'Results on the ICDAR 2007 set', PDF p. 5. Read 2026-12-19 (added by curator L-000410)."
 links: [paper/doi-10-1145-3355610, metric/line-f-measure, metric/prima-measure, paper/doi-10-1109-icdar-2003-1227750, dataset/icdar2003-page-segmentation-competition, metric/f-measure, dataset/icdar2007-page-segmentation-competition]
 created_by: scout
 updated: 2026-12-19
@@ -24,7 +26,7 @@ Card started from a survey that restates the formulas from refs [9], [69], [93];
 ## Definition
 
 - Pixel-level evaluation: counts pixel matches between segmentation results and ground truth, possibly using foreground pixels of image I only (Sec. 5.2.1, p. 109:25) [s1]
-- Match score table, Eq. (4): MS(i, j) = α · T(G_j ∩ R_i ∩ I) / T((G_j ∪ R_i) ∩ I), where T counts pixels and α = 1 if the entity labels agree, else 0 (Sec. 5.2.1, p. 109:25) [s1]
+- Match score table, Eq. (4) as printed: MS(i, j) = α · T(G_j ∩ R_j ∩ I) / T((G_j ∪ R_j) ∩ I), α = 1 if g_i = r_i, else 0; T counts pixel matches, and the text defines R_i as the segmented region i (Sec. 5.2.1, p. 109:25) [s1]
 - From the table, one2one, one2many and many2one match counts are derived (Sec. 5.2.1, p. 109:25) [s1]
 - Eq. (5): DR = w1·one2one/N + w2·one2many/N + w3·many2one/N, with N the number of ground-truth elements (Sec. 5.2.1, p. 109:25) [s1]
 - Eq. (6): RR = w4·one2one/M + w5·one2many/M + w6·many2one/M, with M the number of segmented elements (Sec. 5.2.1, p. 109:25) [s1]
@@ -38,7 +40,7 @@ Card started from a survey that restates the formulas from refs [9], [69], [93];
 
 - The survey writes DR ≈ precision and RR ≈ recall, but by Eq. (5)-(6) DR is normalised by ground-truth count and RR by result count, the opposite of the usual mapping; check the primary source (Sec. 5.2.1, p. 109:25) [s1]
 - The survey's summary calls pixel-based evaluation rigid, without in-depth error analysis (Sec. 5.2.3 summary, p. 109:27) [s1]
-- Weights w1-w6 change the score; reported values are not comparable unless the weights match (Sec. 5.2.1, p. 109:25) [s1]
+- Weights w1-w6 enter Eqs. (5)-(6) directly and are chosen per analysis objective, so a value is defined only together with its weights (Sec. 5.2.1, Eqs. (5)-(6), p. 109:25) [s1]
 
 ## Datasets that use it
 
@@ -49,7 +51,8 @@ Card started from a survey that restates the formulas from refs [9], [69], [93];
 - Used as the evaluation of the ICDAR2003 Page Segmentation Competition; based on counting matches between detected and ground-truth entities, following refs [5-7] (Phillips & Chhabra and co-authors, graphics recognition evaluation) (Sec. 4, p. 690) [s2]
 - Eq. (1): MatchScore(i, j) = a · T(G_j ∩ R_j ∩ I) / T((G_j ∪ R_j) ∩ I), a = 1 if g_j = r_i else 0; I is the set of all image points, G_j / R_i the points inside ground-truth region j / result region i, T counts set elements; one global MatchScore table for all entities (Sec. 4, p. 690) [s2]
 - The printed Eq. (1) has R_j where the text defines R_i as the result region (Sec. 4, p. 690) [s2]
-- The survey's Eq. (4) writes R_i (Sec. 5.2.1, p. 109:25) [s1]
+- The survey's printed Eq. (4) also writes R_j, while its text defines R_i (Sec. 5.2.1, p. 109:25) [s1]
+- The ICDAR2007 report's Eq. (1) writes R_i, matching the definition in its text (Sec. 4, p. 1281) [s3]
 - The values come from the intersection of the ON pixel sets of result and ground truth (Sec. 4, p. 690) [s2]
 - Eq. (2): DetectRate_i = w1·one2one_i/N_i + w2·g_one2many_i/N_i + w3·g_many2one_i/N_i, N_i = ground-truth elements of entity i (Sec. 4, p. 690) [s2]
 - Eq. (3): RecognAccuracy_i = w4·one2one_i/M_i + w5·d_one2many_i/M_i + w6·d_many2one_i/M_i, M_i = result elements of entity i (Sec. 4, p. 690) [s2]
@@ -69,4 +72,8 @@ Card started from a survey that restates the formulas from refs [9], [69], [93];
 - Set: 32 bi-level page images, 47% technical articles and 53% magazine pages; region types text, graphics, line art, separator, noise (Sec. 3, pp. 1280-1281) [s3]
 - Averaged SM: BESUS 55.75%, TH2 55.46%, TH1 51.75%; averaged text EDM: BESUS 68.29%, TH1 53.82%, TH2 58.56% (Sec. 6, p. 1282; Figs. 3-4, p. 1283) [s3]
 - The evaluation system "was not made available (only the principles were publicised)" (Sec. 2, p. 1280) [s3]
-- These EDM/SM values differ from the "F-measure" values printed for the same methods on the same set in Smith 2009; see `metric/f-measure` (Sec. 6, p. 1282) [s3]
+- These EDM/SM values (Sec. 6, p. 1282) differ from the "F-Measure" block Smith 2009 prints for the same methods on the same set, e.g. BESUS Text 95.8%, Overall 90.2%; see `metric/f-measure` (Table 1, PDF p. 5) [s3] [s4]
+
+## Open questions
+
+- Curator check (L-000410, 2026-12-19): two lines failed against s1. The survey's printed Eq. (4) has R_j (rendered at 200 dpi), not R_i, so the transcription and the 'survey writes R_i' line were wrong; both now state what is printed. The weights pitfall said more than s1 states and was rephrased. The Smith 2009 comparison had no source on this card; s4 was added. All s2 and s3 lines hold. Left `found` for a re-check.

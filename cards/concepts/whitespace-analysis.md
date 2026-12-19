@@ -4,7 +4,7 @@ type: concept
 title: Whitespace (background structure) analysis
 aliases: ["background structure analysis", "whitespace cover", "white streams", "maximal empty rectangles"]
 blocks: [B0]
-status: found
+status: verified
 scope: in
 sources:
   - url: https://static.aminer.org/pdf/PDF/000/140/219/two_geometric_algorithms_for_layout_analysis.pdf   # s1
@@ -18,7 +18,7 @@ sources:
   - url: https://web.archive.org/web/20201230134730id_/https://tev.fbk.eu/sites/tev.fbk.eu/files/doclayout_itc-irst-tr9703-09.pdf   # s5
     where: "paper/s2-10885035 (Cattoni, Coianiz, Messelodi, Modena, ITC-irst TR9703-09, January 1998), Wayback PDF: Sec. 4.1.4 pp. 21-22, Sec. 4.2.4 p. 26, Tables 4-5 pp. 41-42. Printed page numbers (printed p. N = PDF p. N+1). Read 2026-12-19. Secondary source (review)."
   - url: https://hal.science/hal-01388088/document   # s6
-    where: "paper/doi-10-1016-j-patcog-2016-10-023 (Eskenazi, Gomez-Krämer, Ogier, Pattern Recognition 64, 2017), HAL accepted manuscript, printed manuscript pages (PDF page = printed + 1) and manuscript line numbers: Sec. 3.1 p. 8 l. 172-174, Sec. 4.3 p. 12 l. 292-296, Sec. 6.1 pp. 20-21 l. 520-528. Read 2026-12-19. Secondary source (survey)."
+    where: "paper/doi-10-1016-j-patcog-2016-10-023 (Eskenazi, Gomez-Krämer, Ogier, Pattern Recognition 64, 2017), HAL accepted manuscript, printed manuscript pages (PDF page = printed + 1) and manuscript line numbers: Sec. 3.1 pp. 7-8 l. 172-174, Sec. 4.3 p. 12 l. 292-296, Sec. 6.1 pp. 20-21 l. 520-528. Read 2026-12-19. Secondary source (survey)."
   - url: https://www-live.dfki.de/fileadmin/user_upload/import/2027_icpr06PixAccRep_FsDkTmb.pdf   # s7
     where: "paper/doi-10-1109-icpr-2006-934 (Shafait, Keysers & Breuel, ICPR 2006, pp. 872-875), author PDF on the DFKI server, sha256 f3e2e7e5...c324; PDF p. N = proceedings p. 871+N. Read 2026-12-19 (added by L-000097)."
   - url: https://www.primaresearch.org/www/assets/papers/ICDAR1995_Antonacopoulos_WhiteTiles.pdf   # s8
@@ -74,23 +74,24 @@ Card started from one paper (scout, L-000034); other whitespace papers should ap
 ## Open questions
 
 - Curator check (L-000061, 2026-12-19): the line naming the canonical source said "DAS 2002", which the preprint [s1] does not state; the venue now points to the paper card. The rectangular-cover line was re-located (the connected-component detail is in Sec. 2.1, p. 2, not Sec. 1). Card left `found`; re-check after these fixes.
+- Curator re-check (L-000410, 2026-12-19): every claim line checked against s1-s8; all hold. Three locations made exact: Cattoni's Baird refs [44, 45] are named in Sec. 4.1.4 (p. 21) as well as next to Fig. 1; Eskenazi l. 172 is on printed p. 7, l. 173-174 on p. 8; the ICPR 2006 '1600 pages' sentence is on PDF p. 3. s6 was read from the Wayback copy of the same HAL URL (snapshot 20240413162250), because HAL served a bot check. Set `verified`.
 
 ## Note from paper/s2-10885035 (scout, L-000073, 2026-12-19)
 
-- Cattoni et al. 1998 group 'analysis of the background structure' as its own technique, for text segmentation (Baird [44, 45]) and page segmentation (Normand & Viard-Gaudin [62]; Kise et al. [63]) (Fig. 1, p. 16) [s5]
+- Cattoni et al. 1998 group 'analysis of the background structure' as its own technique, for text segmentation (Baird [44, 45]) and page segmentation (Normand & Viard-Gaudin [62]; Kise et al. [63]) (Fig. 1 and text, p. 16; Sec. 4.1.4, p. 21) [s5]
 - Baird: filter components too small or large to be text, deskew, enumerate all maximal white rectangles, rank them by area and aspect ratio; the top N cover the background and the uncovered regions are the blocks; larger N gives finer approximations; needs only a rough text-size range (Sec. 4.1.4, pp. 21-22) [s5]
 - Normand & Viard-Gaudin: a 2D extension of RLSA; each background pixel gets the size of the largest octagonal structuring element that fits; thresholding at decreasing values builds a tree whose selected nodes are the blocks; automatic node selection remains open (Sec. 4.2.4, p. 26) [s5]
 - Kise et al.: thin the background and keep chains forming loops around blocks, filtering chains by distance to foreground and a 'difference of average line widths'; thresholds depend on document spacing, and wide word gaps (titles) cause errors (Sec. 4.2.4, p. 26) [s5]
 
 ## Note from paper/doi-10-1016-j-patcog-2016-10-023 (scout, L-000094, 2026-12-19)
 
-- Eskenazi et al. 2017 put white space analysis under straight-line identification (group one), where the 'lines' may be invisible white-space alignments (Sec. 3.1, p. 8, l. 172-174; Fig. 3) [s6]
+- Eskenazi et al. 2017 put white space analysis under straight-line identification (group one), where the 'lines' may be invisible white-space alignments (Sec. 3.1, pp. 7-8, l. 172-174; Fig. 3) [s6]
 - Chen, Yin & Liu [49] group connected components into horizontal chains, then group the white spaces between chains vertically into column separators; good for text, not graphics; won the two ICDAR 2013 segmentation competitions [12, 13] (Sec. 4.3, p. 12, l. 292-296) [s6]
 - Also used inside hybrids: MHS (Tran et al., ICDAR 2015 complex-layout competition winner) and Barlas et al. [112] (Sec. 6.1, pp. 20-21, l. 520-528) [s6]
 
 ## Note from paper/doi-10-1109-icpr-2006-934 (scout, L-000097, 2026-12-19)
 
-- Baird's whitespace analysis (ref. [2], 'Background structure in document images', 1994) evaluated on all 1600 UW-III pages with `metric/pixel-correspondence-errors` (Sec. 4, p. 2; refs, p. 4) [s7]
+- Baird's whitespace analysis (ref. [2], 'Background structure in document images', 1994) evaluated on all 1600 UW-III pages with `metric/pixel-correspondence-errors` (Sec. 4, pp. 2-3; refs, p. 4) [s7]
 - Modified zone ground truth (19960 zones): 19501 segmented zones, To = 6341, Tu = 7716, Cm = 114, Cf = 8658 (Table 3, p. 4) [s7]
 - Authors' reading: sensitive to the stopping rule; early stopping gives undersegmentation, late stopping oversegmentation (Sec. 4, p. 3) [s7]
 

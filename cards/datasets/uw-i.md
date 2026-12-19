@@ -58,7 +58,7 @@ The aliases "UW-I" and "UW1" are this card's short names, not names printed in s
 ## Note from paper/doi-10-1109-cvpr-1994-323855 (scout, L-000101, 2026-12-19)
 
 - Haralick 1994 describes the data set of Phillips et al. (1993a,b) as having over 1000 English document images from scientific and technical articles, labelled with geometric layout and logical structure (Sec. 4, PDF p. 5) [s3]
-- Its reference list (author-year, unnumbered): Phillips, Chen & Haralick 1993a, "CD-ROM Document Database Standard", 2nd ICDAR, Tsukuba, pp. 478-483; Phillips, Ha, Haralick & Dori 1993b, "The Implementation Methodology for a CD-ROM English Document Database", 2nd ICDAR, pp. 484-487 (refs, PDF p. 6) [s3]
+- Its reference list is numbered, while the text cites author-year: [29] Phillips, Chen & Haralick 1993a, "CD-ROM Document Database Standard", 2nd ICDAR, Tsukuba, pp. 478-483; [30] Phillips, Ha, Haralick & Dori 1993b, "The Implementation Methodology for a CD-ROM English Document Database", 2nd ICDAR, pp. 484-487 (refs, PDF p. 6) [s3]
 - The survey does not use the name "UW English Document Image Database I"; that this is the same database is not stated in s3 and is left to the curator (Sec. 4, PDF p. 5) [s3]
 
 ## Note from paper/doi-10-1142-9789812830968-0030 (scout, L-000074, 2026-12-19)
@@ -72,5 +72,6 @@ Source added: s4 = https://www.haralick.org/book_chapters/guyon_97.pdf (Guyon, H
 
 ## Open questions
 
-- Curator L-000209 (2026-12-19): the scout numbered the two Haralick 1994 references [29] and [30]; the reference list of s3 is author-year and unnumbered, so the numbers were replaced by 1993a / 1993b. All other claim lines were checked against s1-s4 and hold.
+- Curator L-000209 (2026-12-19): the scout numbered the two Haralick 1994 references [29] and [30]; the reference list of s3 is author-year and unnumbered, so the numbers were replaced by 1993a / 1993b.
+- Curator L-000410 (2026-12-19): the L-000209 change above was wrong. The reference list of s3 is numbered ([1] to [37], PDF pp. 5-6); only the in-text citations are author-year. [29] and [30] are Phillips et al. 1993a and 1993b, as the scout wrote. The line now gives both. Every other claim line was checked again against s1-s4 and holds (s1 ref. [9] read from a page image, because the text layer garbles the reference numbers). Left `found` for one more check of the fixed line. All other claim lines were checked against s1-s4 and hold.
 - Ha et al. cite "English Document Database Standard" (s1 ref. [9]); Haralick 1994 (s3) and Guyon et al. 1997 (s4) cite "CD-ROM Document Database Standard" by the same authors, ICDAR 1993, pp. 478-483. Whether these are one paper under two titles is for lead L-000036-1 to settle.

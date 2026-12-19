@@ -4,7 +4,7 @@ type: concept
 title: PAGE XML (Page Analysis and Ground-truth Elements)
 aliases: ["PAGE format", "PAGE-XML", "PRImA ground-truth format"]
 blocks: [B0]
-status: found
+status: verified
 scope: in
 sources:
   - url: https://www.primaresearch.org/www/assets/papers/ICDAR2009_Antonacopoulos_Dataset.pdf   # s1
@@ -72,3 +72,4 @@ Card started from a dataset paper that uses the format (scout, L-000032); the fo
 ## Open questions
 
 - Curator check (L-000061, 2026-12-19): the 2006 reference was printed as "DAS, LNCS"; ref. [7] of [s1] says "7th IAPR International Workshop on Document Analysis Systems ... Springer", without "LNCS". Corrected to the reference as printed; the LNCS volume is for the scout of L-000032-4 (`paper/doi-10-1007-11669487-27`) to confirm. All other lines held against [s1]-[s4]. Card left `found`.
+- Curator re-check (L-000410, 2026-12-19): every claim line checked again against s1-s4, including the corrected ref. [7] line; all hold. Set `verified`. Whether the 2006 workshop volume is an LNCS volume is still for `paper/doi-10-1007-11669487-27` to confirm.

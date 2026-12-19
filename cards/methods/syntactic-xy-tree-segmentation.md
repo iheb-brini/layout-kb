@@ -9,7 +9,9 @@ scope: in
 sources:
   - url: https://web.archive.org/web/20251128074043id_/https://digitalcommons.unl.edu/cgi/viewcontent.cgi?article=1036&context=csearticles   # s1
     where: "paper/doi-10-1109-34-221173 (Krishnamoorthy, Nagy, Seth & Viswanathan, IEEE TPAMI 15(7), July 1993), Wayback copy of the UNL Digital Commons PDF; printed pp. 737-747 = PDF pp. 2-12. Read in full 2026-12-19."
-links: [paper/doi-10-1109-34-221173, concept/xy-cut, paper/s2-59683040, concept/physical-and-logical-layout]
+  - url: https://lhncbc.nlm.nih.gov/LHC-publications/PDF/pub2003015.pdf   # s2
+    where: "paper/doi-10-1117-12-476326 (Mao, Rosenfeld & Kanungo 2003, Proc. SPIE 5010), author PDF hosted by NLM LHNCBC, 11 PDF pages, locations are PDF pages: Sec. 2 p. 2, Sec. 3 p. 4, Sec. 4 p. 6, Table 1 p. 8, Table 2 p. 9. Read 2026-12-19."
+links: [paper/doi-10-1109-34-221173, concept/xy-cut, paper/s2-59683040, concept/physical-and-logical-layout, paper/doi-10-1117-12-476326]
 created_by: scout
 updated: 2026-12-19
 dead_reason: null
@@ -63,3 +65,11 @@ dead_reason: null
 - Extremely sensitive to skew (Sec. II-A, p. 739) [s1]
 - Context-free grammars cannot enforce equal lengths across repetitions; a counting mechanism is needed (Sec. II, p. 743) [s1]
 - Grammars are publication-specific and slow to write; automation is called essential for wide use (Sec. IV, p. 746) [s1]
+
+## Note added 2026-12-19 (scout, L-000041): as described by Mao, Rosenfeld & Kanungo 2003
+
+- The survey lists it as a grammar-based physical layout method in which users can specify grammars for individual blocks (Sec. 2, p. 2) [s2]
+- It states that the parser can fail in the presence of noise, that no parameter estimation is provided, and that no objective function is minimized (Sec. 2, p. 2) [s2]
+- It also lists the method among logical structure methods and notes that it does not distinguish physical layout from logical structure (Sec. 3, p. 4) [s2]
+- Survey's summary: trained on 21 IBM journal pages, tested on 12 IBM/PAMI pages, metric = % area labeled and missed labels, no comparative evaluation (Table 1, p. 8; Sec. 4, p. 6) [s2]
+- The survey's statement that the X-Y tree method has no objective function differs from the TPAMI paper, whose SEGLABEL search maximizes labeled area by branch and bound (survey Sec. 2, p. 2; TPAMI Sec. II, pp. 741-742) [s2] [s1]

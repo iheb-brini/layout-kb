@@ -23,7 +23,9 @@ sources:
     where: "paper/doi-10-1109-34-910877 (Mao & Kanungo, IEEE TPAMI 23(3) 2001, pp. 242-256), IEEE-typeset PDF on the NLM LHNCBC site, sha256 f7616b58...f294. Printed page = PDF page + 241. Read 2026-12-19 (added by L-000091)."
   - url: https://hal.science/hal-01388088/document   # s8
     where: "paper/doi-10-1016-j-patcog-2016-10-023 (Eskenazi, Gomez-Krämer, Ogier, Pattern Recognition 64, 2017), HAL accepted manuscript, printed manuscript pages (PDF page = printed + 1) and manuscript line numbers: Sec. 1 p. 2 l. 16-17, ref [3] p. 32, Sec. 3 p. 7 l. 148-151. Read 2026-12-19. Secondary source (survey)."
-links: [paper/doi-10-1145-3355610, concept/layout-analysis-strategy, concept/whitespace-analysis, paper/s2-59683040, paper/doi-10-1109-icdar-1995-602059, paper/doi-10-1109-34-221173, method/syntactic-xy-tree-segmentation, paper/s2-10885035, paper/doi-10-1109-34-910877, paper/doi-10-1016-j-patcog-2016-10-023]
+  - url: https://www-live.dfki.de/fileadmin/user_upload/import/5012_Shafait-xycut-PAMI.pdf   # s9
+    where: "paper/doi-10-1109-tpami-2010-194 (Shafait & Breuel, IEEE TPAMI 33(4) 2011, pp. 846-851), author manuscript on the DFKI site, sha256 b4244b44...dd17; manuscript pages 1-7. Read 2026-12-19 (added by L-000095)."
+links: [paper/doi-10-1145-3355610, concept/layout-analysis-strategy, concept/whitespace-analysis, paper/s2-59683040, paper/doi-10-1109-icdar-1995-602059, paper/doi-10-1109-34-221173, method/syntactic-xy-tree-segmentation, paper/s2-10885035, paper/doi-10-1109-34-910877, paper/doi-10-1016-j-patcog-2016-10-023, paper/doi-10-1109-tpami-2010-194]
 created_by: scout
 updated: 2026-12-19
 dead_reason: null
@@ -110,3 +112,12 @@ Card started from a survey (secondary source). The originating paper, Nagy & Set
 
 - Eskenazi et al. 2017 say X-Y cut followed RLSA 'in 1992' and cite Nagy, Seth & Viswanathan, 'A prototype document image analysis system for technical journals', Computer 25(7), 1992 (ref [3]), not Nagy & Seth 1984 (Sec. 1, p. 2, l. 16-17; ref [3], p. 32) [s8]
 - In their typology X-Y cut is a group-one ('algorithm constrained') method: written for Manhattan layouts with only horizontal and vertical regions (Sec. 3, p. 7, l. 148-151) [s8]
+
+## Note from paper/doi-10-1109-tpami-2010-194 (scout, L-000095, 2026-12-19)
+
+- Shafait & Breuel 2011 describe the commonly used variant: threshold both profiles with noise thresholds Txn, Tyn, split at the centre of the larger zero-valley if vx ≥ Txc and vy ≥ Tyc, recurse; no block grammar (Sec. II-A, p. 2) [s9]
+- Noise thresholds are relative to page size and scaled per zone; parameters tuned by Nelder-Mead with PSET (Sec. II, p. 2; Sec. V-B, p. 5) [s9]
+- Stated strengths: easy to implement and tune, several pages per second, a grammar of splits can be specified; stated limits: Manhattan only, needs deskewing, sensitive to border noise (Sec. I, p. 2) [s9]
+- On 878 UW-III test pages mean textline error falls from 16.6% (no cleanup) to 11.0% (Resolution Reduction cleanup) and 7.5% (ground-truth-zone cleanup) (Table III, p. 6) [s9]
+- Under 200 ms per page on an AMD Phenom 3.4 GHz (Sec. V-B, p. 5) [s9]
+- This is the work the 2019 survey cites as [142] for X-Y cut needing clean images (title and venue match ref [142]) [s1] [s9]

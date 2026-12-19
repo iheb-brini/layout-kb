@@ -9,7 +9,9 @@ scope: in
 sources:
   - url: https://lhncbc.nlm.nih.gov/LHC-publications/PDF/pub2001008.pdf   # s1
     where: "paper/doi-10-1109-34-910877 (Mao & Kanungo, IEEE TPAMI 23(3) 2001, pp. 242-256), IEEE-typeset PDF on the NLM LHNCBC site, sha256 f7616b58...f294. Printed page = PDF page + 241. Read 2026-12-19."
-links: [paper/doi-10-1109-34-910877, dataset/uw-iii]
+  - url: https://www-live.dfki.de/fileadmin/user_upload/import/5012_Shafait-xycut-PAMI.pdf   # s2
+    where: "paper/doi-10-1109-tpami-2010-194 (Shafait & Breuel, IEEE TPAMI 33(4) 2011, pp. 846-851), author manuscript on the DFKI site, sha256 b4244b44...dd17; manuscript pages 1-7. Read 2026-12-19 (added by L-000095)."
+links: [paper/doi-10-1109-34-910877, dataset/uw-iii, paper/doi-10-1109-tpami-2010-194]
 created_by: scout
 updated: 2026-12-19
 dead_reason: null
@@ -42,3 +44,11 @@ dead_reason: null
 ## Datasets that use it
 
 - `dataset/uw-iii` (978-page UW-I subset, 878 test pages) in Mao & Kanungo 2001 (Sec. 8.1, p. 250) [s1]
+
+## Note from paper/doi-10-1109-tpami-2010-194 (scout, L-000095, 2026-12-19)
+
+- Shafait & Breuel 2011 report the complement as an error rate, ρ = |C ∪ S ∪ M| / |G|, and say it is the measure of Mao & Kanungo [9] and Shafait et al. [10] (Eq. 1, Sec. II-B, p. 2) [s2]
+- Their wording: significance of overlap uses two length thresholds in pixels along the horizontal and vertical directions; the values are not stated (Sec. II-B, p. 2) [s2]
+- The union means a line both split and merged counts once, so the rate lies in [0, 1] (Sec. II-B, p. 2) [s2]
+- Pitfall they report: removing parts of text lines in pre-processing can go unpenalised when segment boxes still enclose the lines (Sec. V-B obs. 3, p. 5) [s2]
+- `dataset/uw-iii` 978-page subset, 878 test pages, X-Y cut with border noise cleanups: rows in `results/inbox/L-000095.csv` (Tables III-IV, p. 6) [s2]

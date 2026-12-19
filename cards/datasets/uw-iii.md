@@ -15,7 +15,9 @@ sources:
     where: "paper/doi-10-1109-icdar-2003-1227629 (a user of the dataset, not its source), author copy on DFKI site: Sec. 3 pp. 3-4, Sec. 4 p. 4. Read 2026-12-19."
   - url: https://lhncbc.nlm.nih.gov/LHC-publications/PDF/pub2001008.pdf   # s4
     where: "paper/doi-10-1109-34-910877 (Mao & Kanungo, IEEE TPAMI 23(3) 2001, pp. 242-256), IEEE-typeset PDF on the NLM LHNCBC site, sha256 f7616b58...f294. Printed page = PDF page + 241. Read 2026-12-19 (added by L-000091)."
-links: [paper/doi-10-1007-3-540-45869-7-23, paper/doi-10-1145-3355610, paper/doi-10-1109-icdar-2003-1227629, paper/doi-10-1109-34-910877]
+  - url: https://www-live.dfki.de/fileadmin/user_upload/import/5012_Shafait-xycut-PAMI.pdf   # s5
+    where: "paper/doi-10-1109-tpami-2010-194 (Shafait & Breuel, IEEE TPAMI 33(4) 2011, pp. 846-851), author manuscript on the DFKI site, sha256 b4244b44...dd17; manuscript pages 1-7. Read 2026-12-19 (added by L-000095)."
+links: [paper/doi-10-1007-3-540-45869-7-23, paper/doi-10-1145-3355610, paper/doi-10-1109-icdar-2003-1227629, paper/doi-10-1109-34-910877, paper/doi-10-1109-tpami-2010-194]
 created_by: scout
 updated: 2026-12-19
 dead_reason: null
@@ -70,3 +72,10 @@ Stub card started from a paper that uses the dataset (scout, L-000034). s1 only 
 - They cite the dataset as I. Phillips, User's Reference Manual, CD-ROM, UW-III Document Image Database-III, July 1996 (ref. [31], p. 256) [s4]
 - Page count differs from the 2019 survey's figure of 1,600 [s2]; this paper prints 1,601 (Sec. 8.1, p. 250) [s4]
 - Results on this subset: `metric/textline-accuracy` rows in `results/inbox/L-000091.csv` (Table 3, p. 252) [s4]
+
+## Note from paper/doi-10-1109-tpami-2010-194 (scout, L-000095, 2026-12-19)
+
+- Shafait & Breuel 2011 call UW-III 1600 pages of English documents from various technical journals, with border noise varying in amount, size and shape across images (Sec. I, p. 1; Sec. V, p. 4) [s5]
+- They use the same 978-page subset as Mao & Kanungo 2001, split 100 train / 878 test (Sec. V, p. 4) [s5]
+- Known issue they state: the ground-truth page frame does not tightly enclose the zones, so border noise near the content can lie inside it (Sec. V, p. 4) [s5]
+- The 7.50 the 2019 survey lists for UW-3 [s2] matches this paper's X-Y cut test textline error with ground-truth-zone cleanup, 7.5% (an error rate, not an accuracy) (Table III, p. 6) [s5]

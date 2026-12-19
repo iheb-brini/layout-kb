@@ -1,0 +1,33 @@
+experiment: "E-B7-03"
+tier: "T2"
+machine: "DGX"
+run_id: "20261219-experimenter-doclayout-yolo-docstructbench-horae-lsv2-zeroshot"
+kind: "zs"
+method: "doclayout-yolo"
+dataset: "horae-lsv2"
+smoke: false
+add_on: "approved by the user 2026-12-19: DocLayout-YOLO DocStructBench checkpoint zero-shot on TextBite (full test) and HORAE-LSv2 (E-B7-03 test), scored as the E-B7-03 zero-shot rows; GPUs 4-5, cap 1 GPU-h"
+compare_with: "r-0285/r-0286 (aryn), r-0309/r-0310 (doclayout-yolo DocLayNet ckpt), r-0313/r-0314 (docling-heron), r-0317/r-0318 (paddleocr-vl v1), r-1385/r-1386 (paddleocr-vl-1-5)"
+test:
+  gt: "$DATA_ROOT/_work/docstructbench-historical/horae/horae-lsv2/coco/test.json, from Drive datasets/horae-lsv2/horae-lsv2.zip (md5 baa94bbfae7455418efd96d9b630bd65, as the catalog; prepared by E-B7-03 setup.sh/prep_data.py, HORAE_SIZE_MISMATCH=scale); sha256 b3396a9557325cde0cd3d1987765167fadfa70e2bb3cbc37ef8b870aeb999cfc"
+  pages: 109
+  gt_boxes: 4366
+  split_file: "experiments/E-B7-03/splits/horae-lsv2.json (manuscript-grouped, seed 0; test 109)"
+  images: "$DATA_ROOT/_work/docstructbench-historical/horae/horae-lsv2/raw/images (from the same zip)"
+mapping: "experiments/E-B7-03/mapping_horae-lsv2.json, source docstructbench (added 2026-12-19; OURS, not official): title -> rubrication; plain text -> text; figure copied to miniature, initial, decoration; abandon, figure_caption, table, table_caption, table_footnote, isolate_formula, formula_caption dropped"
+scorer: "experiments/E-B2-02/eval_coco.py (pycocotools 2.0.11 COCOeval bbox, default params, maxDets 100)"
+views: ["mapped", "agnostic", "agnostic-blocks"]
+predictor: "experiments/E-B2-02/predict.py (unchanged at HEAD; holds the torch.cuda.init() GPU fix); image list with the model's own 10 class names (E-B6-01 doclaynet_zeroshot.py images --classes docstructbench), so predict.py maps each class to itself and drops nothing"
+weights_repo: "https://huggingface.co/juliozhao/DocLayout-YOLO-DocStructBench"
+weights_revision: "8c3299a30b8ff29a1503c4431b035b93220f7b11"
+weights_file: "doclayout_yolo_docstructbench_imgsz1024.pt"
+weights_sha256: "9a2ee0220fe3d9ad31b47e1d9f1282f46959a54e4618fce9cffcc9715b8286e2"
+weights_source: "Drive models/doclayout-yolo-docstructbench-weights.tar.zst (md5 ac1dc1b5da92484c0fceb5277660c921; sha256 re-checked)"
+package: "doclayout-yolo 0.0.4, torch 2.5.1 (cu124), fp32"
+env: "$DATA_ROOT/_envs/E-B2-02-doclayout-yolo (experiments/E-B2-02/setup.sh)"
+predict_args: "--imgsz 1024 --conf 0.001 --iou 0.7 --max-det 300 --batch 8"
+input_size: "imgsz 1024 (letterbox; the checkpoint's train_args.imgsz and file name; the DocLayNet checkpoint of r-0311/r-0309 used 1120)"
+source_labels: "docstructbench (title, plain text, abandon, figure, figure_caption, table, table_caption, table_footnote, isolate_formula, formula_caption)"
+coordinates: "predicted on the original JPEG; boxes returned in the image pixel frame, which is the GT frame"
+sharding: "none: one process on physical GPU 5, all pages"
+gpu_cap_hours: 1

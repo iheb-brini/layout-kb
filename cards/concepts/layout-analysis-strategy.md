@@ -13,7 +13,9 @@ sources:
     where: "paper/doi-10-1117-12-476326 (Mao, Rosenfeld & Kanungo 2003, Proc. SPIE 5010), author PDF hosted by NLM LHNCBC, 11 PDF pages, locations are PDF pages: Sec. 2 p. 2 (Sec. 2 starts on PDF p. 2; page corrected by curator L-000089). Read 2026-12-19."
   - url: https://web.archive.org/web/20201230134730id_/https://tev.fbk.eu/sites/tev.fbk.eu/files/doclayout_itc-irst-tr9703-09.pdf   # s3
     where: "paper/s2-10885035 (Cattoni, Coianiz, Messelodi, Modena, ITC-irst TR9703-09, January 1998), Wayback PDF: Sec. 4 p. 17, footnote 2 p. 17, Fig. 1 p. 16. Printed page numbers (printed p. N = PDF p. N+1). Read 2026-12-19. Secondary source (review)."
-links: [paper/doi-10-1145-3355610, concept/xy-cut, concept/rlsa, concept/docstrum, concept/voronoi-page-segmentation, concept/whitespace-analysis, concept/document-layout-types, paper/doi-10-1117-12-476326, paper/s2-10885035]
+  - url: https://hal.science/hal-01388088/document   # s4
+    where: "paper/doi-10-1016-j-patcog-2016-10-023 (Eskenazi, Gomez-Krämer, Ogier, Pattern Recognition 64, 2017), HAL accepted manuscript, printed manuscript pages (PDF page = printed + 1) and manuscript line numbers: Sec. 3 pp. 6-9 l. 130-210, Fig. 3 p. 8, Sec. 7.1 p. 23 l. 584-588, Sec. 7.3 p. 27 l. 687-691. Read 2026-12-19. Secondary source (survey)."
+links: [paper/doi-10-1145-3355610, concept/xy-cut, concept/rlsa, concept/docstrum, concept/voronoi-page-segmentation, concept/whitespace-analysis, concept/document-layout-types, paper/doi-10-1117-12-476326, paper/s2-10885035, paper/doi-10-1016-j-patcog-2016-10-023]
 created_by: scout
 updated: 2026-12-19
 dead_reason: null
@@ -60,3 +62,12 @@ Card started from one survey (scout, L-000002) [s1]
 
 - Cattoni et al. 1998 define bottom-up (group pixels into words, lines, paragraphs), top-down (split the page recursively, usually with high-level structural knowledge) and hybrid (both) (footnote 2, p. 17) [s3]
 - They call this split 'somewhat forced', noting the same algorithm is sometimes assigned to different classes by different authors, and replace it with a taxonomy by objective and technique (Sec. 4, p. 17; Fig. 1, p. 16) [s3]
+
+## Note from paper/doi-10-1016-j-patcog-2016-10-023 (scout, L-000094, 2026-12-19)
+
+- Eskenazi et al. 2017 call the top-down / bottom-up / hybrid split objective but say it reflects only the order of processing, not capabilities or limits (Sec. 3, p. 6, l. 131-138) [s4]
+- Bottom-up methods start from pixels, connected components, or user-defined 'patches' (Sec. 3, p. 6, l. 135-137) [s4]
+- Their alternative typology groups methods by what limits the layouts they can segment: group one by the algorithm, group two by its parameters, group three potentially unconstrained (hybrids, combinations, neural networks), keeping TD/BU tags per family (Sec. 3, pp. 7-9; Fig. 3, p. 8) [s4]
+- Group-three methods are not considered top-down or bottom-up (Sec. 3.3, p. 9, l. 198-200) [s4]
+- Bottom-up algorithms are usually slower than top-down ones, and the finer the processing level the slower (Sec. 7.1, p. 23, l. 584-588) [s4]
+- For 2008-2015 groups one and two, bottom-up is the majority, top-down is 'gaining a new interest', and most bottom-up methods work on connected components (Sec. 7.3, p. 27, l. 687-691; Fig. 6b) [s4]

@@ -9,7 +9,9 @@ scope: in
 sources:
   - url: https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/35094.pdf   # s1
     where: "paper/doi-10-1109-icdar-2009-257, author's copy, 5 pages without publisher page numbers. Read in full 2026-12-19. Locations are section + PDF page."
-links: [paper/doi-10-1109-icdar-2009-257, paper/doi-10-1109-icdar-2009-275, dataset/icdar2007-page-segmentation-competition, dataset/icdar2009-page-segmentation-competition, metric/prima-measure, metric/f-measure, concept/whitespace-analysis, concept/physical-and-logical-layout]
+  - url: https://hal.science/hal-01388088/document   # s2
+    where: "paper/doi-10-1016-j-patcog-2016-10-023 (Eskenazi, Gomez-Krämer, Ogier, Pattern Recognition 64, 2017), HAL accepted manuscript, printed manuscript pages (PDF page = printed + 1) and manuscript line numbers: Sec. 6.1 p. 20 l. 520, ref [111] p. 39. Read 2026-12-19. Secondary source (survey)."
+links: [paper/doi-10-1109-icdar-2009-257, paper/doi-10-1109-icdar-2009-275, dataset/icdar2007-page-segmentation-competition, dataset/icdar2009-page-segmentation-competition, metric/prima-measure, metric/f-measure, concept/whitespace-analysis, concept/physical-and-logical-layout, paper/doi-10-1016-j-patcog-2016-10-023]
 created_by: scout
 updated: 2026-12-19
 dead_reason: null
@@ -69,3 +71,7 @@ The method slug was already used for result rows from `paper/doi-10-1109-icdar-2
 ## Compute
 
 - About 1 second per typical 8 MPixel image on a 3.4 GHz Pentium 4 (Sec. 7, PDF p. 4) [s1]
+
+## Note from paper/doi-10-1016-j-patcog-2016-10-023 (scout, L-000094, 2026-12-19)
+
+- Eskenazi et al. 2017 list Smith 2009 (ref [111]) among the group-three hybrid segmentation algorithms (Sec. 6.1, p. 20, l. 520; ref [111], p. 39) [s2]

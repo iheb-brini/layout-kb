@@ -17,7 +17,9 @@ sources:
     where: "paper/doi-10-1109-icdar-2009-257 (Smith, ICDAR 2009), author's copy: Sec. 1 PDF p. 1, Sec. 2 PDF pp. 1-2, Sec. 10 PDF p. 5. Read 2026-12-19."
   - url: https://web.archive.org/web/20201230134730id_/https://tev.fbk.eu/sites/tev.fbk.eu/files/doclayout_itc-irst-tr9703-09.pdf   # s5
     where: "paper/s2-10885035 (Cattoni, Coianiz, Messelodi, Modena, ITC-irst TR9703-09, January 1998), Wayback PDF: Sec. 4.1.4 pp. 21-22, Sec. 4.2.4 p. 26, Tables 4-5 pp. 41-42. Printed page numbers (printed p. N = PDF p. N+1). Read 2026-12-19. Secondary source (review)."
-links: [paper/doi-10-1007-3-540-45869-7-23, method/whitespace-cover-branch-and-bound, method/constrained-line-finding, paper/doi-10-1145-3355610, paper/doi-10-1109-icdar-2003-1227629, method/oriented-whitespace-rectangles, paper/doi-10-1109-icdar-2009-257, method/tesseract-tab-stop-layout, paper/s2-10885035]
+  - url: https://hal.science/hal-01388088/document   # s6
+    where: "paper/doi-10-1016-j-patcog-2016-10-023 (Eskenazi, Gomez-Krämer, Ogier, Pattern Recognition 64, 2017), HAL accepted manuscript, printed manuscript pages (PDF page = printed + 1) and manuscript line numbers: Sec. 3.1 p. 8 l. 172-174, Sec. 4.3 p. 12 l. 292-296, Sec. 6.1 pp. 20-21 l. 520-528. Read 2026-12-19. Secondary source (survey)."
+links: [paper/doi-10-1007-3-540-45869-7-23, method/whitespace-cover-branch-and-bound, method/constrained-line-finding, paper/doi-10-1145-3355610, paper/doi-10-1109-icdar-2003-1227629, method/oriented-whitespace-rectangles, paper/doi-10-1109-icdar-2009-257, method/tesseract-tab-stop-layout, paper/s2-10885035, paper/doi-10-1016-j-patcog-2016-10-023]
 created_by: scout
 updated: 2026-12-19
 dead_reason: null
@@ -75,3 +77,9 @@ Card started from one paper (scout, L-000034); other whitespace papers should ap
 - Baird: filter components too small or large to be text, deskew, enumerate all maximal white rectangles, rank them by area and aspect ratio; the top N cover the background and the uncovered regions are the blocks; larger N gives finer approximations; needs only a rough text-size range (Sec. 4.1.4, pp. 21-22) [s5]
 - Normand & Viard-Gaudin: a 2D extension of RLSA; each background pixel gets the size of the largest octagonal structuring element that fits; thresholding at decreasing values builds a tree whose selected nodes are the blocks; automatic node selection remains open (Sec. 4.2.4, p. 26) [s5]
 - Kise et al.: thin the background and keep chains forming loops around blocks, filtering chains by distance to foreground and a 'difference of average line widths'; thresholds depend on document spacing, and wide word gaps (titles) cause errors (Sec. 4.2.4, p. 26) [s5]
+
+## Note from paper/doi-10-1016-j-patcog-2016-10-023 (scout, L-000094, 2026-12-19)
+
+- Eskenazi et al. 2017 put white space analysis under straight-line identification (group one), where the 'lines' may be invisible white-space alignments (Sec. 3.1, p. 8, l. 172-174; Fig. 3) [s6]
+- Chen, Yin & Liu [49] group connected components into horizontal chains, then group the white spaces between chains vertically into column separators; good for text, not graphics; won the two ICDAR 2013 segmentation competitions [12, 13] (Sec. 4.3, p. 12, l. 292-296) [s6]
+- Also used inside hybrids: MHS (Tran et al., ICDAR 2015 complex-layout competition winner) and Barlas et al. [112] (Sec. 6.1, pp. 20-21, l. 520-528) [s6]

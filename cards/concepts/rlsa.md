@@ -11,7 +11,9 @@ sources:
     where: "paper/doi-10-1145-3355610 (BinMakhashen & Mahmoud 2019, ACM CSUR 52(6) Art. 109), publisher PDF via Wayback: Sec. 4.3.2 p. 109:18, ref [162] p. 109:36. Read 2026-12-19."
   - url: https://web.archive.org/web/20201230134730id_/https://tev.fbk.eu/sites/tev.fbk.eu/files/doclayout_itc-irst-tr9703-09.pdf   # s2
     where: "paper/s2-10885035 (Cattoni, Coianiz, Messelodi, Modena, ITC-irst TR9703-09, January 1998), Wayback PDF: Sec. 4.2.1 pp. 22-23, Sec. 4.4.1 pp. 32-33, ref [53] p. 61. Printed page numbers (printed p. N = PDF p. N+1). Read 2026-12-19. Secondary source (review)."
-links: [paper/doi-10-1145-3355610, concept/layout-analysis-strategy, paper/s2-10885035]
+  - url: https://hal.science/hal-01388088/document   # s3
+    where: "paper/doi-10-1016-j-patcog-2016-10-023 (Eskenazi, Gomez-Krämer, Ogier, Pattern Recognition 64, 2017), HAL accepted manuscript, printed manuscript pages (PDF page = printed + 1) and manuscript line numbers: Sec. 1 p. 2 l. 16-17, ref [2] p. 32, Sec. 4.2.1 p. 11 l. 265-268, Sec. 6.1 p. 21 l. 528. Read 2026-12-19. Secondary source (survey)."
+links: [paper/doi-10-1145-3355610, concept/layout-analysis-strategy, paper/s2-10885035, paper/doi-10-1016-j-patcog-2016-10-023]
 created_by: scout
 updated: 2026-12-19
 dead_reason: null
@@ -48,3 +50,9 @@ Card started from a survey (secondary source). Seed lead L-000005 ("Document ana
 - The same paper classifies the smeared blocks with features H, E = Δx/Δy, S = BC/(ΔxΔy), R = DC/TC and rules with C21 = 3, C22 = 3, C23 = 5 into text, horizontal line, graphics/halftone, vertical line (Sec. 4.4.1, pp. 32-33) [s2]
 - The review lists RLSA as used, with modifications, in several systems [18, 82, 83, 79, 77] (Sec. 4.2.1, p. 23) [s2]
 - Attribution differs from the 2019 survey above, which names Wahl et al. 1982 (CGIP) [s1]; both are 1982 papers by the same three authors; the seed lead L-000005 should settle which first defines RLSA (Sec. 4.2.1, p. 22) [s2]
+
+## Note from paper/doi-10-1016-j-patcog-2016-10-023 (scout, L-000094, 2026-12-19)
+
+- Eskenazi et al. 2017 date RLSA to 1982 and cite Wong, Casey & Wahl, 'Document analysis system', IBM J. Res. Dev. 26(6) (ref [2]) (Sec. 1, p. 2, l. 16-17; ref [2], p. 32) [s3]
+- Variant: Ferilli et al. [47] replace RLSA's logical AND with an OR, so only one run-length pass is performed; assumes horizontal text; extended to born-digital documents via their basic blocks (Sec. 4.2.1, p. 11, l. 265-268) [s3]
+- Used with white space analysis to form regions in Barlas et al.'s hybrid system [112] (Sec. 6.1, p. 21, l. 528) [s3]

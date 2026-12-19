@@ -21,7 +21,9 @@ sources:
     where: "paper/s2-10885035 (Cattoni, Coianiz, Messelodi, Modena, ITC-irst TR9703-09, January 1998), Wayback PDF: Sec. 4.2.2 pp. 23-24, Table 5 p. 42, refs [54] p. 61, [84] p. 64. Printed page numbers (printed p. N = PDF p. N+1). Read 2026-12-19. Secondary source (review)."
   - url: https://lhncbc.nlm.nih.gov/LHC-publications/PDF/pub2001008.pdf   # s7
     where: "paper/doi-10-1109-34-910877 (Mao & Kanungo, IEEE TPAMI 23(3) 2001, pp. 242-256), IEEE-typeset PDF on the NLM LHNCBC site, sha256 f7616b58...f294. Printed page = PDF page + 241. Read 2026-12-19 (added by L-000091)."
-links: [paper/doi-10-1145-3355610, concept/layout-analysis-strategy, concept/whitespace-analysis, paper/s2-59683040, paper/doi-10-1109-icdar-1995-602059, paper/doi-10-1109-34-221173, method/syntactic-xy-tree-segmentation, paper/s2-10885035, paper/doi-10-1109-34-910877]
+  - url: https://hal.science/hal-01388088/document   # s8
+    where: "paper/doi-10-1016-j-patcog-2016-10-023 (Eskenazi, Gomez-Krämer, Ogier, Pattern Recognition 64, 2017), HAL accepted manuscript, printed manuscript pages (PDF page = printed + 1) and manuscript line numbers: Sec. 1 p. 2 l. 16-17, ref [3] p. 32, Sec. 3 p. 7 l. 148-151. Read 2026-12-19. Secondary source (survey)."
+links: [paper/doi-10-1145-3355610, concept/layout-analysis-strategy, concept/whitespace-analysis, paper/s2-59683040, paper/doi-10-1109-icdar-1995-602059, paper/doi-10-1109-34-221173, method/syntactic-xy-tree-segmentation, paper/s2-10885035, paper/doi-10-1109-34-910877, paper/doi-10-1016-j-patcog-2016-10-023]
 created_by: scout
 updated: 2026-12-19
 dead_reason: null
@@ -103,3 +105,8 @@ Card started from a survey (secondary source). The originating paper, Nagy & Set
 - Trained optimum (78, 32, 35, 54) pixels; 82.92 ± 1.62% mean textline accuracy on 878 UW-III test pages, lowest of five algorithms; 2.09 s per page (Table 1, p. 251; Table 3, p. 252) [s7]
 - Error analysis: most split and horizontally merged lines among the research algorithms, attributed to global fixed thresholds and to L-shaped noise blocks that cannot be cut (Sec. 9.4, p. 254) [s7]
 - Recommendation: remove large noise blocks via connected components before X-Y cut; a bad choice for large skew or thick L- or U-shaped noise bars; a good choice when easy implementation and speed matter (Sec. 9.5, p. 255) [s7]
+
+## Note from paper/doi-10-1016-j-patcog-2016-10-023 (scout, L-000094, 2026-12-19)
+
+- Eskenazi et al. 2017 say X-Y cut followed RLSA 'in 1992' and cite Nagy, Seth & Viswanathan, 'A prototype document image analysis system for technical journals', Computer 25(7), 1992 (ref [3]), not Nagy & Seth 1984 (Sec. 1, p. 2, l. 16-17; ref [3], p. 32) [s8]
+- In their typology X-Y cut is a group-one ('algorithm constrained') method: written for Manhattan layouts with only horizontal and vertical regions (Sec. 3, p. 7, l. 148-151) [s8]

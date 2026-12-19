@@ -11,7 +11,9 @@ sources:
     where: "paper/doi-10-1145-3355610 (BinMakhashen & Mahmoud 2019, ACM CSUR 52(6) Art. 109), publisher PDF via Wayback: Sec. 4.2.4 p. 109:16, Sec. 4.2.5 pp. 109:16-109:17, refs [1] [2] [81] [83] pp. 109:29, 109:32. Read 2026-12-19."
   - url: https://www.ipol.im/pub/art/2026/591/article.pdf   # s2
     where: "paper/doi-10-5201-ipol-2026-591 (Gardella & Ramirez, IPOL 16 (2026) pp. 113-137), full PDF read 2026-12-19: Sec. 2.1-2.3 pp. 115-116, Sec. 3 p. 116, Sec. 3.6 p. 119, Sec. 6.2 p. 133, Sec. 7 p. 135. Article page numbers."
-links: [paper/doi-10-1145-3355610, concept/layout-analysis-strategy, concept/docstrum, paper/doi-10-5201-ipol-2026-591, method/area-voronoi-segmentation]
+  - url: https://hal.science/hal-01388088/document   # s3
+    where: "paper/doi-10-1016-j-patcog-2016-10-023 (Eskenazi, Gomez-Krämer, Ogier, Pattern Recognition 64, 2017), HAL accepted manuscript, printed manuscript pages (PDF page = printed + 1) and manuscript line numbers: Sec. 3 p. 7 l. 151-153, Sec. 5.1.1 p. 13 l. 317-322, ref [120] p. 40. Read 2026-12-19. Secondary source (survey)."
+links: [paper/doi-10-1145-3355610, concept/layout-analysis-strategy, concept/docstrum, paper/doi-10-5201-ipol-2026-591, method/area-voronoi-segmentation, paper/doi-10-1016-j-patcog-2016-10-023]
 created_by: scout
 updated: 2026-12-19
 dead_reason: null
@@ -51,3 +53,10 @@ Definition from an open re-description of Kise, Sato & Iwata 1998 (`paper/doi-10
 - Full algorithm, parameters and implementation choices: see `method/area-voronoi-segmentation` (Sec. 3, pp. 116-120) [s2]
 - Handling non-Manhattan layouts with irregular boundaries is named by the IPOL authors as a main strength of the method (Sec. 6.2, p. 133) [s2]
 - The IPOL authors found strong sensitivity to parameters and no single default set that works in all cases (Sec. 7, p. 135) [s2]
+
+## Note from paper/doi-10-1016-j-patcog-2016-10-023 (scout, L-000094, 2026-12-19)
+
+- Eskenazi et al. 2017 class Voronoi as group two ('parameter constrained'): versatile, but parameters depend on document style (font size, noise, connected-component size distribution) (Sec. 3, p. 7, l. 151-153) [s3]
+- Original Voronoi cited as Kise, Sato & Iwata, CVIU 70(3), 1998 (ref [120], p. 40) [s3]
+- Voronoi++ (Agrawal & Doermann [55]) adapts the Voronoi parameters to the local spatial context (Sec. 5.1.1, p. 13, l. 317-318) [s3]
+- CVS [56], a fuzzy version with hypothesis and validation by distance and texture-similarity contexts, evaluated on 350 documents with 5 evaluation schemes, reported to outperform Voronoi and Voronoi++ (Sec. 5.1.1, p. 13, l. 318-322) [s3]

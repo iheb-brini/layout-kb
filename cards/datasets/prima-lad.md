@@ -11,7 +11,9 @@ sources:
     where: "Introducing paper (paper/doi-10-1109-icdar-2009-271), authors' copy, pp. 296-300, read in full 2026-12-19. Location given on each line."
   - url: https://www.primaresearch.org/datasets/Layout_Analysis                                  # s2
     where: "PRImA 'Layout Analysis Dataset' page, fetched 2026-12-19: title, subtitle 'A realistic contemporary document dataset', Overview paragraph, Related Publications"
-links: [paper/doi-10-1109-icdar-2009-271, concept/page-xml]
+  - url: https://web.archive.org/web/20200628030006/https://dl.acm.org/doi/pdf/10.1145/3355610   # s3
+    where: "paper/doi-10-1145-3355610 (BinMakhashen & Mahmoud 2019 survey), publisher PDF via Wayback: Sec. 1 p. 109:2, Table 3 p. 109:23, Sec. 5.1 p. 109:24, Table 4 p. 109:28. Read 2026-12-19. Secondary source."
+links: [paper/doi-10-1109-icdar-2009-271, concept/page-xml, paper/doi-10-1145-3355610]
 created_by: scout
 updated: 2026-12-19
 dead_reason: null
@@ -48,3 +50,11 @@ dead_reason: null
 ## Local copy (dataset agent fills)
 
 (empty: not downloaded by the scout; `download_dataset` proposed in `leads/inbox/L-000032-1.json`)
+
+## Note from paper/doi-10-1145-3355610 (scout, L-000002, 2026-12-19)
+
+- A 2019 survey lists the PRImA dataset as 305 printed contemporary English pages, emphasis on technical publications and magazines, ground truth in PAGE format, ref [13] 2009 (Table 3, p. 109:23; Sec. 5.1, p. 109:24) [s3]
+- Same survey: ground truth at text-line, connected-component/word and block level; used for layout analysis and spotting; tied to the ICDAR page layout competitions 2001-2015 (Table 3 and footnote, p. 109:23) [s3]
+- The survey says the dataset focuses on magazines and technical/scientific documents only (Sec. 1, p. 109:2) [s3]
+- Numbers the survey copies for this dataset: success rate 94.50% (Diem et al. 2011 [52]); F-measure 71% (Mehri et al. 2017 [102]) and 96.80% (Tran et al. 2015 [159]) (Table 4, p. 109:28) [s3]
+- Secondary source: the page count is the survey's, not checked against the introducing paper here [s3]

@@ -9,7 +9,9 @@ scope: in
 sources:
   - url: https://static.aminer.org/pdf/PDF/000/140/219/two_geometric_algorithms_for_layout_analysis.pdf   # s1
     where: "paper/doi-10-1007-3-540-45869-7-23 (a user of the dataset, not its source), author preprint: Abstract p. 1, Sec. 4 pp. 10-11, Fig. 7 caption p. 9. Read 2026-12-19."
-links: [paper/doi-10-1007-3-540-45869-7-23]
+  - url: https://web.archive.org/web/20200628030006/https://dl.acm.org/doi/pdf/10.1145/3355610   # s2
+    where: "paper/doi-10-1145-3355610 (BinMakhashen & Mahmoud 2019 survey), publisher PDF via Wayback: Sec. 5.1 p. 109:21, Table 3 p. 109:23, Table 4 p. 109:28, ref [146] p. 109:35. Read 2026-12-19. Secondary source."
+links: [paper/doi-10-1007-3-540-45869-7-23, paper/doi-10-1145-3355610]
 created_by: scout
 updated: 2026-12-19
 dead_reason: null
@@ -42,3 +44,11 @@ Stub card started from a paper that uses the dataset (scout, L-000034). s1 only 
 ## Local copy (dataset agent fills)
 
 - Not downloaded [s1]
+
+## Note from paper/doi-10-1145-3355610 (scout, L-000002, 2026-12-19)
+
+- A 2019 survey says UW-3 was developed by the University of Washington and has 1,600 skew-corrected English technical articles (Sec. 5.1, p. 109:21) [s2]
+- Same survey: bounding-box ground truth for text and non-text zones, each zone labelled text, math, table or figure; suited to text vs non-text page layout analysis of technical articles (Sec. 5.1, p. 109:21) [s2]
+- Table 3 marks ground truth at text-line, connected-component/word and block level and cites ref [146] (Asif Shahab 2013, IAPR-TC11 web page on UW3 and UNLV table ground truth) as source, dated 2013 (Table 3, p. 109:23; ref [146], p. 109:35) [s2]
+- The 2013 date is the web page's, not the dataset's release; the original release year is not given in the survey (ref [146], p. 109:35) [s2]
+- Numbers the survey copies for UW-3 under "Other" metrics: 7.50 (Shafait & Breuel 2011 [142]) and 78.30 (Agrawal & Doermann 2009 [1]) (Table 4, p. 109:28) [s2]

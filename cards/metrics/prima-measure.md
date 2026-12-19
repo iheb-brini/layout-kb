@@ -9,7 +9,9 @@ scope: in
 sources:
   - url: https://www.primaresearch.org/www/assets/papers/ICDAR2011_Clausner_PerformanceEvaluation.pdf   # s1
     where: "paper/doi-10-1109-icdar-2011-282, authors' copy, pp. 1404-1408; location given on each line. Read 2026-12-19."
-links: [paper/doi-10-1109-icdar-2011-282, concept/page-xml, paper/doi-10-1109-icdar-2007-4377117, paper/doi-10-1109-icpr-2008-4761541]
+  - url: https://web.archive.org/web/20200628030006/https://dl.acm.org/doi/pdf/10.1145/3355610   # s2
+    where: "paper/doi-10-1145-3355610 (BinMakhashen & Mahmoud 2019 survey), publisher PDF via Wayback: Sec. 5.2.3 pp. 109:26-109:27, Eq. (10)-(11), Fig. 13. Read 2026-12-19. Secondary source."
+links: [paper/doi-10-1109-icdar-2011-282, concept/page-xml, paper/doi-10-1109-icdar-2007-4377117, paper/doi-10-1109-icpr-2008-4761541, paper/doi-10-1145-3355610]
 created_by: scout
 updated: 2026-12-19
 dead_reason: null
@@ -56,3 +58,12 @@ Card started from the 2011 framework paper (scout, L-000035). The measure was us
 
 - ICDAR2009 Page Segmentation Competition dataset (Sec. V, p. 1407) [s1]
 - The authors state the framework is used in the IMPACT project and the ICDAR Page Segmentation Competition (Sec. VI, p. 1408) [s1]
+
+## Note from paper/doi-10-1145-3355610 (scout, L-000002, 2026-12-19)
+
+- A 2019 survey calls this the Customizable Evaluation Framework (CEF), first introduced in 2007 by Antonacopoulos & Bridson [12] and used in the ICDAR page segmentation competitions [8, 11, 14, 15] (Sec. 5.2.3, p. 109:26) [s2]
+- Survey's three steps: region transformation into intervals, region correspondence, error qualification and quantification; error types merge, split, miss, partial miss, false detection (Sec. 5.2.3, pp. 109:26-109:27; Fig. 13) [s2]
+- Survey's Eq. (10): w_i = ((N − 1)·ER_i + 1) / N, with ER_i the affected area of error type i times its weight α_i and N the number of error types; the bound on N is printed as "1 ≤ N ≥ 5" (likely meant 1 ≤ N ≤ 5) (Sec. 5.2.3, p. 109:27) [s2]
+- Survey's Eq. (11): SR = Σ w_i / Σ (w_i / (1 − ER_i)), summed over i = 1..N (Sec. 5.2.3, p. 109:27) [s2]
+- Affected area: the result-region area for false detection, foreground pixel count for the other error types (Sec. 5.2.3, p. 109:27) [s2]
+- These formulas are the survey's restatement; compare with the 2011 definition above before implementing (Sec. 5.2.3, p. 109:27) [s2]

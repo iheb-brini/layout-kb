@@ -9,7 +9,9 @@ scope: in
 sources:
   - url: https://static.aminer.org/pdf/PDF/000/140/219/two_geometric_algorithms_for_layout_analysis.pdf   # s1
     where: "paper/doi-10-1007-3-540-45869-7-23, author preprint: Sec. 1 p. 1, Sec. 2 pp. 2-4, Sec. 4 pp. 10-11, refs p. 12. Read 2026-12-19."
-links: [paper/doi-10-1007-3-540-45869-7-23, method/whitespace-cover-branch-and-bound, method/constrained-line-finding]
+  - url: https://web.archive.org/web/20200628030006/https://dl.acm.org/doi/pdf/10.1145/3355610   # s2
+    where: "paper/doi-10-1145-3355610 (BinMakhashen & Mahmoud 2019 survey), publisher PDF via Wayback: Sec. 4.3.4 p. 109:18, Sec. 4.4 p. 109:19. Read 2026-12-19. Secondary source."
+links: [paper/doi-10-1007-3-540-45869-7-23, method/whitespace-cover-branch-and-bound, method/constrained-line-finding, paper/doi-10-1145-3355610]
 created_by: scout
 updated: 2026-12-19
 dead_reason: null
@@ -36,3 +38,10 @@ Card started from one paper (scout, L-000034); other whitespace papers should ap
 ## Canonical sources
 
 - Breuel 2002, Two Geometric Algorithms for Layout Analysis, DAS 2002 (title, p. 1) [s1]
+
+## Note from paper/doi-10-1145-3355610 (scout, L-000002, 2026-12-19)
+
+- A 2019 survey classes whitespace analysis as top-down: it finds regions isolated by background on all sides, assuming all foreground regions are separated by whitespace (Sec. 4.3.4, p. 109:18) [s2]
+- It can be formulated as maximising white rectangles in each direction, citing [10], [126], [144] (Sec. 4.3.4, p. 109:18) [s2]
+- Suited to regular, structured layouts with clear whitespace separation, citing Breuel 2003 [28]; combined with X-Y cut in [85] (Sec. 4.3.4, p. 109:18) [s2]
+- Trade-off: faster region segmentation than connected-component analysis because it works on the background, but less precise on irregular layouts (Sec. 4.4, p. 109:19) [s2]

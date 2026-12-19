@@ -11,7 +11,9 @@ sources:
     where: "paper/doi-10-1109-icdar-2009-271, authors' copy: Sec. 2.2 p. 297, Sec. 2.4 pp. 298-299, refs [7]-[9] p. 300. Read 2026-12-19."
   - url: https://www.primaresearch.org/www/assets/papers/ICDAR2011_Clausner_PerformanceEvaluation.pdf   # s2
     where: "paper/doi-10-1109-icdar-2011-282, authors' copy: Sec. II p. 1405, Sec. III.B p. 1405, Sec. III.E p. 1406, Sec. VI p. 1408. Read 2026-12-19."
-links: [paper/doi-10-1109-icdar-2009-271, dataset/prima-lad, paper/doi-10-1007-11669487-27, paper/doi-10-1109-icdar-2011-282, metric/prima-measure]
+  - url: https://web.archive.org/web/20200628030006/https://dl.acm.org/doi/pdf/10.1145/3355610   # s3
+    where: "paper/doi-10-1145-3355610 (BinMakhashen & Mahmoud 2019 survey), publisher PDF via Wayback: Sec. 2.2 p. 109:5, Sec. 5.1 p. 109:24, ref [119] p. 109:34. Read 2026-12-19. Secondary source."
+links: [paper/doi-10-1109-icdar-2009-271, dataset/prima-lad, paper/doi-10-1007-11669487-27, paper/doi-10-1109-icdar-2011-282, metric/prima-measure, paper/doi-10-1145-3355610]
 created_by: scout
 updated: 2026-12-19
 dead_reason: null
@@ -51,3 +53,9 @@ Card started from a dataset paper that uses the format (scout, L-000032); the fo
 - Reading order is defined hierarchically between text regions with ordered and unordered groups, which `metric/prima-measure` evaluates (Sec. III.B, p. 1405) [s2]
 - An XML schema for evaluation profiles and evaluation results was added to the PAGE format framework (Sec. III.E, p. 1406) [s2]
 - Layers and nested regions are "already part of" the GT and result schema in 2011, but not yet supported by the evaluation tool (Sec. VI, p. 1408) [s2]
+
+## Note from paper/doi-10-1145-3355610 (scout, L-000002, 2026-12-19)
+
+- A 2019 survey names the PAGE framework (Pletschacher & Antonacopoulos [119]) as an effort to define a standard representation for all DLA results; ground truth and segmentation results are XML files describing image borders, layout structure, page content, geometric distortions/corrections and binarization (Sec. 2.2, p. 109:5) [s3]
+- Ref [119] as printed: Pletschacher & Antonacopoulos 2010, "The PAGE (page analysis and ground-truth elements) format framework", ICPR 2010, pp. 257-260 (ref [119], p. 109:34) [s3]
+- Datasets the survey lists with PAGE ground truth: PRImA (Sec. 5.1, p. 109:24) and OHG, 596 historical pages (Sec. 5.1, p. 109:24) [s3]

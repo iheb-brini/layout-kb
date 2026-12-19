@@ -54,6 +54,7 @@ dead_reason: null
 - Table 5 (p. 7), Tesseract text lines, BLEU / ARD: heuristic 0.3391 / 13.61; Tesseract OCR 0.7532 / 1.42; LayoutReader 0.9360 / 0.27. [s1]
 - Table 6 (p. 7), commercial OCR text lines, BLEU / ARD: heuristic 0.3752 / 10.17; the commercial OCR 0.8530 / 2.40; LayoutReader 0.9430 / 0.59. [s1]
 - Rows for Tables 2-4 are already in results/results.csv (r-0630, r-0631 heuristic; r-0632 to r-0679 LayoutReader variants), checked value by value against the PDF in this lead; rows for Tables 5-6 are r-1434 to r-1445 (merged by curator lead L-000207). [s1]
+- Note (L-000174, 2026-12-19): method card `method/top-to-bottom-order` written for the "Heuristic Method" (Sec. 5.1, p. 5); Table 1 per-split heuristic BLEU (train 0.6974, validation 0.6974, all 0.6974; p. 4) proposed in results/inbox/L-000174.csv. [s1]
 - Note (L-000160, 2026-12-19): this paper introduces ARD, `metric/average-relative-distance` ("The ARD score is proposed to evaluate the difference between reordered sequences", no citation; Sec. 5.3, p. 6). [s1]
 
 ## Code and weights

@@ -52,6 +52,7 @@ dead_reason: null
 - `metric/grits-top`: entries are each cell's span box relative to the grid position, [θ−j, ρ−i, θ−j+β, ρ−i+α]; f = IoU (Sec. 3.3, p. 8) [s4]
 - 2026-12-19 (L-000176): `metric/grits-top` now has its own card, `cards/metrics/grits-top.md`, written from Sec. 3.3 (p. 8) and `src/grits.py` [s4][s10]
 - `metric/grits-con`: entries are cell text; f = normalised longest common subsequence (Sec. 3.3, p. 8) [s4]
+- 2026-12-19 (L-000193): `metric/grits-con` now has its own card, `cards/metrics/grits-con.md`, written from Secs. 3.1-3.5, Table 2 (pp. 6-10) and `src/grits.py` [s4][s5][s10]
 - `metric/grits-loc`: entries are cell bounding boxes; f = IoU (Sec. 3.3, p. 7) [s4]
 - Factored 2D-MSS: nested DP aligning rows and columns separately, O(|A| · |B|); GriTS is the lower bound (Secs. 3.4-3.5, pp. 8-9) [s5]
 - Compared against DAR_Con, DAR_Loc, BLEU-4 and TEDS in Table 1 (p. 3); TEDS_Con is TEDS with header information removed from the GT (Sec. 4, p. 11) [s3][s6]

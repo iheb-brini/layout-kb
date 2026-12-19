@@ -1,0 +1,9 @@
+L-000193 is done: `metric/grits-con` now has its own card, written after reading the GriTS paper in full (arXiv 2203.12555 v3). The paper was already saved locally and already had a paper card.
+- **New card:** `cards/metrics/grits-con.md`, status `found`. It gives the definition, how the score is computed and the reference code in `src/grits.py`, `src/eval.py` and `src/postprocess.py` at commit 16d124f. It lists pitfalls and points to all 24 result rows (21 reported, 3 reproduced: r-0737, r-0742, r-0747), not the 7 the lead note expected. The card checker passes.
+- **Pitfall to know:** the code's "LCS" score uses Python's `difflib` with its automatic junk filter on by default, not an exact LCS. In the Table Transformer evaluation, ground-truth and predicted cell text come from the same PDF word file, not from OCR. Whether `difflib` changes scores on real cell text is untested; it is an open question on the card.
+- **Paper card:** I added one dated line to `cards/papers/arxiv-2203.12555.md` pointing to the new card.
+- **Other files:** `papers/inbox/L-000193.csv` (fetched) and `logs/scout/L-000193.md`. `results/inbox/L-000193.csv` holds only the header, because every GriTS_Con number in both papers is already in `results/results.csv`.
+- **Leads:** none proposed; the Table Transformer code check (L-000282) and the v1.1 paper (L-000284) are already queued.
+- **Owner:** nothing to do. A reviewer should check the two pitfall lines marked as our own reading of the code.
+
+OUTCOME: done

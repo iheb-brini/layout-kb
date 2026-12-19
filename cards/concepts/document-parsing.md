@@ -24,8 +24,8 @@ dead_reason: null
 ## Why it matters for layout
 
 - In pipeline systems, layout analysis is the first stage, and its errors cascade into OCR and element parsing (Sec. 3.3, p. 8; Sec. 10.1, p. 26) [s1]
-- In multi-stage VLM parsers, a separate layout step remains (e.g. MinerU2.5 coarse layout on a downsampled page; GLM-OCR with PP-DocLayout-V3), so layout quality still bounds end-to-end quality (Sec. 9.3, p. 26) [s1]
-- End-to-end VLMs emit layout, content and relations in one sequence, so no layout output may be exposed separately (Sec. 9.2, pp. 24-25) [s1]
+- In multi-stage VLM parsers, a separate layout step remains (e.g. MinerU2.5 coarse layout on a downsampled page; GLM-OCR with PP-DocLayout-V3); the survey notes that this reintroduced decomposition "can partially restore inter-stage dependencies" (Sec. 9.3, p. 26) [s1]
+- End-to-end specialized VLMs jointly model layout detection, content recognition and structural relations, with a single autoregressive sequence encoding geometry, text and relations (Sec. 9.2, pp. 24-25) [s1]
 
 ## Related methods and metrics
 
@@ -35,3 +35,7 @@ dead_reason: null
 ## Canonical sources
 
 - `paper/arxiv-2410.21169` (survey, 2024; v5 2026) [s1]
+
+## Open questions
+
+- Curator, L-000455 (2026-12-19): two inferences were removed because the survey does not state them. (1) Whether layout quality "bounds" end-to-end quality in multi-stage VLM parsers. (2) Whether end-to-end VLMs expose no separate layout output; dots.ocr, for example, has a layout-only prompt (`method/dots-ocr`).

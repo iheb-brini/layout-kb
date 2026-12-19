@@ -25,6 +25,8 @@ sources:
     where: "This repository, E-B6-02 run notes: 'What was run', 'Result (400 pages, %)' table, 'Diagnostics' table, 'Surprises / problems' (InternVL3-8B bullet), 'Verdict'"
   - url: https://github.com/OpenGVLab/InternVL   # s9
     where: "GitHub API /repos/OpenGVLab/InternVL read 2026-12-19: license MIT, default branch main, pushed_at 2025-09-22"
+  - url: runs/20261217-experimenter-vlm-grounding-omnidocbench/metrics.json   # s10
+    where: "This repository, E-B6-02 metrics: models.internvl.layout.all coco-map and coco-map-50 (fractions); added by the curator in L-000455"
 links:
   - paper/arxiv-2504.10479
   - dataset/omnidocbench-v1-5
@@ -58,15 +60,15 @@ dead_reason: null
 ## Reported results
 - Paper: no layout, reading-order or table-structure result for InternVL3-8B; no row written to results. [s5]
 - Paper, out of scope, context only: RefCOCO val 92.5, testA 94.6, testB 88.0; Table 6 "Overall" 89.6 (metric not named in the paper). [s4]
-- Reproduced (E-B6-02): r-0777, OmniDocBench v1.5 layout, fixed 400-page subset, COCO mAP 0.25 % (`metric/coco-map`). [s8]
-- Reproduced (E-B6-02): r-0778, same pages, AP50 0.77 % (`metric/coco-ap50`). [s8]
+- Reproduced (E-B6-02): r-0777, OmniDocBench v1.5 layout, fixed 400-page subset, COCO mAP 0.25 % (`metric/coco-map`). [s10]
+- Reproduced (E-B6-02): r-0778, same pages, AP50 0.77 % (`metric/coco-ap50`). [s10]
 - Conditions of r-0777/r-0778: weights @853e3a79, bf16, greedy, max_new_tokens 4096, one grounding prompt per page, all box scores 1.0, official OmniDocBench toolkit v1_5 detection_eval. [s8]
 - On the same 400 pages the layout stages of four VLM parsers scored 37.1-48.5 mAP and Qwen2.5-VL-7B 3.5 mAP. [s8]
 - Run notes: the model did not follow its `<ref>`/`<box>` answer format for this prompt; 7/400 pages parsed whole, 335 via a `label: [box]` salvage, 58 unparsable. [s8]
 - Run notes: only 2.9 % of ground-truth blocks were hit at IoU 0.5 even ignoring the class (recall 0.029). [s8]
 
 ## Code / weights
-- Code: https://github.com/OpenGVLab/InternVL (`code/opengvlab-internvl`, card not yet written; `check_code` proposed in `leads/inbox/L-000203-1.json`); licence MIT per GitHub API. [s1] [s9]
+- Code: https://github.com/OpenGVLab/InternVL (`code/opengvlab-internvl`, card not yet written; `check_code` proposed by L-000203, accepted in curation L-000455); licence MIT per GitHub API. [s1] [s9]
 - Weights: https://huggingface.co/OpenGVLab/InternVL3-8B , revision 853e3a79 used in E-B6-02. [s7] [s8]
 - Weights licence is inconsistent on the model card: front matter `license: apache-2.0` (with `license_name: qwen`), License section "released under the MIT License", Qwen2.5 component under Apache-2.0. [s6]
 

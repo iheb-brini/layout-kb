@@ -27,6 +27,8 @@ sources:
     where: "This repository, E-B6-02 run notes: 'What was run', 'Result (400 pages, %)', 'Diagnostics', 'Surprises / problems' (Qwen2.5-VL bullet), 'Verdict'"
   - url: https://github.com/QwenLM/Qwen3-VL            # s10
     where: "GitHub API read 2026-12-19: github.com/QwenLM/Qwen2.5-VL redirects (HTTP 301) here; licence Apache-2.0; pushed_at 2026-01-30"
+  - url: runs/20261217-experimenter-vlm-grounding-omnidocbench/metrics.json   # s11
+    where: "This repository, E-B6-02 metrics: models.qwen.layout.all coco-map and coco-map-50 (fractions); added by the curator in L-000455"
 links:
   - paper/arxiv-2502.13923
   - dataset/omnidocbench
@@ -63,10 +65,10 @@ dead_reason: null
 - Pre-training on 4.1T tokens in three stages, then SFT (about 2M entries) and DPO with the ViT frozen. [s2] [s4]
 
 ## Reported results
-- Paper (Table 5): OmniDocBench edit 0.308 (en) and 0.398 (zh), lower is better; OmniDocBench version, split, prompt and resolution unstated; the column is labelled "Qwen2.5-VL 7B", not "Instruct". Rows in `results/inbox/L-000204.csv`. [s5]
+- Paper (Table 5): OmniDocBench edit 0.308 (en) and 0.398 (zh), lower is better; OmniDocBench version, split, prompt and resolution unstated; the column is labelled "Qwen2.5-VL 7B", not "Instruct". Rows r-1953 (en) and r-1954 (zh) in `results/results.csv`. [s5]
 - Paper: no layout detection, reading-order or table-structure metric for the 7B model. [s6]
-- Reproduced (E-B6-02): r-0775, OmniDocBench v1.5 layout, fixed 400-page subset, COCO mAP 3.51 % (`metric/coco-map`). [s9]
-- Reproduced (E-B6-02): r-0776, same pages, AP50 5.35 % (`metric/coco-ap50`). [s9]
+- Reproduced (E-B6-02): r-0775, OmniDocBench v1.5 layout, fixed 400-page subset, COCO mAP 3.51 % (`metric/coco-map`). [s11]
+- Reproduced (E-B6-02): r-0776, same pages, AP50 5.35 % (`metric/coco-ap50`). [s11]
 - Conditions of r-0775/r-0776: weights @cc594898, bf16, greedy, max_new_tokens 4096, one zero-shot grounding prompt per page (10 OmniDocBench classes), all box scores 1.0, official OmniDocBench toolkit v1_5 detection_eval. [s9]
 - On the same 400 pages the layout stages of four VLM parsers scored 37.1-48.5 mAP and InternVL3-8B 0.2 mAP. [s9]
 - Run notes: 281/400 answers parsed whole, but 118/400 pages hit the 4,096-token cap, nearly all repetition loops; every newspaper page looped. [s9]
@@ -74,7 +76,7 @@ dead_reason: null
 
 ## Code / weights
 - Weights: https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct , revision cc594898 used in E-B6-02 (equal to `main` on 2026-12-19); model card `license: apache-2.0`. [s7] [s8] [s9]
-- Code: the paper's https://github.com/QwenLM/Qwen2.5-VL now redirects to https://github.com/QwenLM/Qwen3-VL (Apache-2.0); `code/qwenlm-qwen3-vl` has no card yet, `check_code` proposed in `leads/inbox/L-000204-1.json`. [s1] [s10]
+- Code: the paper's https://github.com/QwenLM/Qwen2.5-VL now redirects to https://github.com/QwenLM/Qwen3-VL (Apache-2.0); `code/qwenlm-qwen3-vl` has no card yet; `check_code` proposed by L-000204, accepted in curation L-000455. [s1] [s10]
 
 ## Compute
 - Parameters: the paper gives the configuration (Table 1) but no total count; Hub `safetensors.total` is 8,292,166,656. [s2] [s8]

@@ -27,12 +27,12 @@ links:
   - metric/coco-map
   - metric/layout-f1-iou-50-95
 created_by: scout
-updated: 2026-11-28
+updated: 2026-12-19
 dead_reason: null
 ---
 
 ## Definition
-- A confidence-free F1 score for layout detection, introduced in the dots.ocr paper to evaluate autoregressive (generative) layout output. [s1]
+- A confidence-free F1 score for layout detection, introduced in the dots.ocr paper to evaluate autoregressive (generative) layout output. [s1] [s3]
 - Motivation given: standard mAP needs per-box confidence scores, which autoregressive models do not natively produce, and mAP is sensitive to annotation inconsistencies. [s3]
 - Inputs: predicted boxes P, ground-truth boxes G, IoU threshold τ. Outputs: Precision, Recall, F1. [s2]
 - Stage 1 (one-to-one): optimal bipartite matching between P and G with the Hungarian algorithm on an IoU-based cost matrix; each matched pair with IoU ≥ τ is a true positive (count TP1) and both boxes are removed. [s1] [s2]
@@ -59,4 +59,4 @@ dead_reason: null
 
 ## Which datasets use it
 - OmniDocBench, in the ablation tables of the dots.ocr paper (Tables 3, 4 and 5); Sec. 5.1 states the ablation models are evaluated on OmniDocBench with this metric for layout detection. [s3] [s4]
-- Reported values for the full dots.ocr model: 0.849 (Table 5); row in `results/inbox/L-000018.csv`. [s4]
+- Reported values for the full dots.ocr model: 0.849 (Table 5); row r-0061 in `results/results.csv`. [s4]

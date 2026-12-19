@@ -80,7 +80,7 @@ dead_reason: null
 - Other evaluation sets (out of scope): CC-OCR, AI2D, TextVQA, DocVQA, InfoVQA, ChartQA, CharXiv, SEED-Bench-2-Plus, OCRBench, VCR, OCRBench_v2 (Table 5); RefCOCO/+/g, ODinW, point grounding (Table 6). [s8] [s9]
 
 ## Reported results
-- OmniDocBench edit, lower is better, en / zh (Table 5): Qwen2.5-VL-72B 0.226 / 0.324; 7B 0.308 / 0.398; 3B 0.409 / 0.543. Written to `results/inbox/L-000204.csv`. [s8]
+- OmniDocBench edit, lower is better, en / zh (Table 5): Qwen2.5-VL-72B 0.226 / 0.324; 7B 0.308 / 0.398; 3B 0.409 / 0.543. Rows r-1953 to r-1958 in `results/results.csv` (7B en/zh r-1953/r-1954, 72B r-1955/r-1956, 3B r-1957/r-1958). [s8]
 - The paper names the column only "OmniDocBench edit"; which OmniDocBench edit metric (overall, text) is not stated. [s8]
 - For context only (out of scope, no rows written): Qwen2.5-VL-7B DocVQA test 95.7, OCRBench 864, CC-OCR 77.8 (Table 5). [s8]
 - For context only: Qwen2.5-VL-7B RefCOCO val 90.0, ODinW 37.3 (Table 6); the text gives 43.1 mAP on ODinW-13 for the 72B model. [s9]

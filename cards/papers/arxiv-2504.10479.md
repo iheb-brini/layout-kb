@@ -67,7 +67,7 @@ dead_reason: null
 - No layout dataset (DocLayNet, PubLayNet, OmniDocBench, etc.) is used. [s9]
 
 ## Reported results
-- No in-scope result: no layout, table-structure or reading-order metric appears in the paper; `results/inbox/L-000203.csv` holds the header only. [s9]
+- No in-scope result: no layout, table-structure or reading-order metric appears in the paper; the lead's results file held the header only, so `results/results.csv` has no row from this paper. [s9]
 - For context only (not written as result rows, out of scope): InternVL3-8B DocVQA test 92.7 and OCRBench 880 (Table 3). [s5]
 - For context only: InternVL3-8B RefCOCO val / testA / testB 92.5 / 94.6 / 88.0 and Table 6 "Overall" 89.6; the paper does not name the grounding metric or IoU threshold. [s6]
 - For context only: InternVL3-8B ScreenSpot 79.5 and ScreenSpot-V2 81.4 (Table 9). [s7]

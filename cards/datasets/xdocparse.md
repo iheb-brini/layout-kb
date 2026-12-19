@@ -4,7 +4,7 @@ type: dataset
 title: XDocParse
 aliases: ["XDocParse benchmark"]
 blocks: [B6]
-status: found
+status: verified
 scope: in
 sources:
   - url: https://arxiv.org/abs/2512.02498v4            # s1
@@ -28,7 +28,7 @@ links:
   - metric/reading-order-edit-distance
   - metric/teds
 created_by: scout
-updated: 2026-11-28
+updated: 2026-12-19
 dead_reason: null
 ---
 
@@ -68,4 +68,4 @@ dead_reason: null
 - The benchmark was built by the authors of the best-scoring system in Table 2; how its pages were selected is not described. [s2]
 
 ## Local copy (dataset agent fills)
-- None. No download source exists yet; see proposed lead `leads/inbox/L-000018-2.json`. [s5]
+- None. No download source exists yet; the `download_dataset` lead is L-000368 (proposed by L-000018, accepted in L-000211). [s5]

@@ -4,15 +4,15 @@ type: method
 title: "Top-to-bottom, left-to-right order (heuristic reading order)"
 aliases: ["Heuristic Method", "left-to-right and top-to-bottom order", "naive (E-B4-03 rule)", "top-to-bottom rule"]
 blocks: [B4]
-status: found
+status: verified
 scope: in
 sources:
   - url: https://arxiv.org/abs/2108.11591v2
     where: "s1: LayoutReader paper, arXiv PDF v2 (data/papers/arxiv-2108.11591.pdf, sha256 e2f934be...d971), read in full 2026-12-19: Sec. 1 p. 1 (OCR engines order tokens/lines top-to-bottom and left-to-right, citing Clausner et al. 2013; 'this heuristic is not optimal'); Table 1 and Sec. 3.4 p. 4; Sec. 5.1 p. 5 ('Heuristic Method: This method refers to sorting words from left to right and from top to bottom'); Table 2 and Sec. 5.4 p. 6; Sec. 5.6 and Tables 5-6 p. 7; Sec. 7 p. 8; reference list p. 9 (Clausner, Pletschacher, Antonacopoulos, ICDAR 2013, pp. 688-692)"
   - url: results/results.csv
-    where: "s2: rows with method = method/top-to-bottom-order, read 2026-12-19: reported r-0630, r-0631 (Table 2), r-1434, r-1435 (Table 5), r-1440, r-1441 (Table 6); reproduced r-0215, r-0216, r-0223, r-0224, r-0231, r-0232, r-0245, r-0246, r-0553, r-0554, r-0555, r-0680, r-0681, r-0682, r-0683"
+    where: "s2: rows with method = method/top-to-bottom-order, read 2026-12-19: reported r-0630, r-0631 (Table 2), r-1434, r-1435 (Table 5), r-1440, r-1441 (Table 6), r-1932, r-1933, r-1934 (Table 1, merged by L-000415); reproduced r-0215, r-0216, r-0223, r-0224, r-0231, r-0232, r-0245, r-0246, r-0553, r-0554, r-0555, r-0680, r-0681, r-0682, r-0683"
   - url: experiments/E-B4-03/ro_rules.py
-    where: "s3: repository file at commit 8e124180: docstring line 5 ('naive sort by (top y, left x)'), lines 15-16 (only bbox used; ties broken by input position), lines 36-42 (mirror() and naive())"
+    where: "s3: repository file at commit 8e124180: docstring line 5 ('naive sort by (top y, left x)'), lines 16-17 (only bbox used; ties broken by input position), lines 36-42 (mirror() and naive())"
   - url: runs/20261217-experimenter-layoutreader-readingbank/notes.md
     where: "s4: lines 8 (heuristic = the ReadingBank src order), 12-25 (scorer validation, tokenisation), 31 and 37-39 (heuristic reproduced 0.6972 / 8.46 on whitespace words; 0.7667 / 9.99 on BERT tokens)"
   - url: runs/20261201-experimenter-reading-order-historical-layoutreader/notes.md
@@ -42,14 +42,14 @@ dead_reason: null
 ## Key idea (≤5 lines)
 - Read the page as lines of text from the top, each from left to right; no column, table or form structure is used (Sec. 1, p. 1; Sec. 5.1, p. 5). [s1]
 - The paper does not state the tie rule (how words count as being on the same line) or the coordinate used for sorting (Sec. 5.1, p. 5). [s1]
-- Repository implementation `naive`: sort by (top y, left x), then by input position; only the box is used; a right-to-left variant mirrors x first (ro_rules.py lines 5, 15-16, 36-42). [s3]
+- Repository implementation `naive`: sort by (top y, left x), then by input position; only the box is used; a right-to-left variant mirrors x first (ro_rules.py lines 5, 16-17, 36-42). [s3]
 - Because `naive` sorts on the exact top coordinate, it orders items primarily top to bottom; items on one visual line with different top edges are not grouped first (ro_rules.py line 42). [s3]
 
 ## Reported results
 - ReadingBank test, word level, average page-level BLEU / ARD: 0.6972 / 8.46 (Table 2, p. 6); rows r-0630, r-0631. [s1][s2]
 - ReadingBank adapted to Tesseract text lines, BLEU / ARD: 0.3391 / 13.61 (Table 5, p. 7); rows r-1434, r-1435. [s1][s2]
 - ReadingBank adapted to commercial-OCR text lines, BLEU / ARD: 0.3752 / 10.17 (Table 6, p. 7); rows r-1440, r-1441. [s1][s2]
-- Average sentence-level BLEU of this order against the ReadingBank ground truth, per split: train 0.6974, validation 0.6974, test 0.6972, all 0.6974 (Table 1, p. 4); train, validation and all proposed in results/inbox/L-000174.csv. [s1]
+- Average sentence-level BLEU of this order against the ReadingBank ground truth, per split: train 0.6974, validation 0.6974, test 0.6972, all 0.6974 (Table 1, p. 4); train, validation and all are rows r-1932, r-1933, r-1934 (test = r-0630). [s1][s2]
 - Paper conclusion: LayoutReader "significantly outperformed the left-to-right and top-to-bottom heuristics" (Sec. 7, p. 8). [s1]
 
 ## Reproduced results

@@ -4,7 +4,7 @@ type: metric
 title: "Kendall's tau (rank correlation between predicted and ground-truth reading order)"
 aliases: ["Kendall tau", "Kendall's τ", "kendall-tau", "tau-a", "Kendall rank correlation coefficient"]
 blocks: [B4]
-status: found
+status: verified
 scope: in
 sources:
   - url: https://archive.org/details/sim_biometrika_1938-06_30_part-i-ii   # s1
@@ -52,7 +52,7 @@ dead_reason: null
 - Variant: library defaults differ from the 1938 definition when ties exist (SciPy default tau-b). [s4] [s1]
 - Aggregation: a page mean (macro) and a pooled-pairs mean (micro) differ; pages with many items weigh more in the micro value. [s5]
 - Converted values: the Orli paper converts TBLR and FDTD numbers from Kendall distance (average swaps) "to approximate Kendall τ using the average number of lines per page", so those comparison values are approximations (Table 4 caption, p. 14). [s2]
-- Separate slugs in results.csv: `metric/kendall-tau-distance` (D / (C + D), lower is better; HyePress-RO rows r-0120 to r-0130) and `metric/kendall-tau-b-pixel-vs-object` (tau-b between metric rankings, r-0562 to r-0571) are not this metric. [s6] [s5]
+- Separate slugs in results.csv: `metric/kendall-tau-distance` (D / (C + D), lower is better; 9 HyePress-RO rows between r-0120 and r-0130; r-0121 and r-0123 in that range are `metric/spearman-footrule`) and `metric/kendall-tau-b-pixel-vs-object` (tau-b between metric rankings, r-0562 to r-0571) are not this metric. [s6] [s5]
 
 ## Which datasets use it
 

@@ -4,7 +4,7 @@ type: paper
 title: "OmniDocBench: Benchmarking Diverse PDF Document Parsing with Comprehensive Annotations"
 aliases: ["OmniDocBench", "Ouyang et al. 2025 (CVPR)"]
 blocks: [B1, B4, B6]
-status: found
+status: verified
 scope: in
 sources:
   - url: https://arxiv.org/abs/2412.07626v2
@@ -71,7 +71,7 @@ dead_reason: null
 - Read Order Edit (lower is better), EN/ZH, Table 2: MinerU 0.079/0.292, Marker 0.114/0.34, Mathpix 0.108/0.304, GOT-OCR 0.141/0.28, Nougat 0.382/0.954, GPT4o 0.128/0.251, Qwen2-VL-72B 0.119/0.193, InternVL2-76B 0.317/0.228 (Table 2, p. 6). [s1]
 - Read order by column layout (mean/variance), Table 5: e.g. Qwen2-VL-72B single 0.066, double 0.145, three 0.204, complex 0.394; MinerU single 0.311, double 0.101, three 0.117, complex 0.385 (Table 5, p. 6). [s1]
 - Authors' reading: all models drop on multi-column and complex layouts; MinerU's single-column score is hurt by handwritten notes, most of which are single column (Sec. 5.1, p. 7; Suppl. Sec. III, p. 13). [s1]
-- All 48 reading-order values (Table 2 and Table 5, 8 systems) are in `results/inbox/L-000152.csv` under `metric/reading-order-edit-distance`, dataset `dataset/omnidocbench-v1-0`. [s1]
+- All 48 reading-order values (Table 2 and Table 5, 8 systems) are rows r-1446 to r-1493 of `results/results.csv` under `metric/reading-order-edit-distance`, dataset `dataset/omnidocbench-v1-0` (merged by curator L-000207). [s1]
 - Not taken in this lead: text, formula, table and overall edit columns of Table 2, Tables 3-4 (text edit by page type and attribute), Table 6 (layout mAP), Tables 7-9 (table, OCR, formula components) (p. 6-8). [s1]
 
 ## Code and weights
@@ -86,7 +86,7 @@ dead_reason: null
 - Formulas "are currently evaluated" with CDM, edit distance and BLEU, and formula/table annotations may keep residual issues after correction (Sec. 3.2.2, p. 4; Sec. 4.3, p. 6). [s1]
 
 ## Leads raised
-- `leads/inbox/L-000152-1.json`: check_code `code/opendatalab-omnidocbench` (official evaluation toolkit). [s3]
+- `leads/inbox/L-000152-1.json`: check_code `code/opendatalab-omnidocbench` (official evaluation toolkit); queued as L-000270 (open, curator note L-000415). [s3]
 - No `read_paper` or `chase_refs` lead for this paper: lead L-000011 (read_paper `paper/arxiv-2412.07626`) is already in the queue and covers the full card and remaining tables. [s1]
 
 ## Note 2026-12-19 (L-000159, scout): OmniDocBench "Overall"

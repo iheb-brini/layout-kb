@@ -4,7 +4,7 @@ type: dataset
 title: TextBite
 aliases: ["TextBite dataset", "TextBite: A Historical Czech Document Dataset for Logical Page Segmentation", "doi:10.5281/zenodo.15057330"]
 blocks: [B4, B7]
-status: found
+status: verified
 scope: in
 sources:
   - url: https://arxiv.org/abs/2503.16664v1
@@ -23,7 +23,7 @@ sources:
     where: "s7. LICENSE file at commit a235983, lines 1-3 ('MIT License'). Fetched 2026-11-28."
 links: [paper/arxiv-2503.16664, metric/pixel-rand-index, method/textbite-gnn, method/textbite-transformer, method/yolov11, code/dcgm-textbite-dataset]
 created_by: scout
-updated: 2026-11-28
+updated: 2026-12-19
 dead_reason: null
 ---
 
@@ -89,7 +89,7 @@ dead_reason: null
 - Prediction format expected by the script: one JSON file per page holding a list of segments, each segment a list of polygons (README line 69) [s4]
 - Reference format expected by the script: one `.npy` label array per page (README line 68; script lines 49-56) [s4] [s5]
 - The Zenodo record lists a file `textbite-test-labels.zip` (218,347,137 bytes); its content was not opened by this lead [s2]
-- Reported baseline scores on the test portion: YOLOv11 83.9, GNN 92.5, Transformer 86.9 (Rand index, %; Table 4, p. 14); rows in `results/inbox/L-000029.csv` [s1]
+- Reported baseline scores on the test portion: YOLOv11 83.9, GNN 92.5, Transformer 86.9 (Rand index, %; Table 4, p. 14); rows r-0179 to r-0181 in `results/results.csv` [s1]
 
 ## Known issues (label noise, overlaps, leakage)
 
@@ -110,3 +110,4 @@ dead_reason: null
 ## Local copy (dataset agent fills)
 
 - None. Nothing was downloaded by this lead; `download_dataset` proposed in `leads/inbox/L-000029-1.json` [s2]
+- Curator note (L-000415, 2026-12-19): that proposal is queued as L-000272 (open); no dataset agent has filled this section yet [s2]

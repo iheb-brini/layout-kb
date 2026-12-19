@@ -1,0 +1,12 @@
+L-000175 is done: GriTS-Loc now has a metric card and its defining paper has a paper card. The source is Smock, Pesala, Abraham, "GriTS: Grid table similarity metric for table structure recognition", arXiv 2203.12555v3, which I read in full.
+
+- **Cards:** `cards/metrics/grits-loc.md` (id `metric/grits-loc`) and `cards/papers/arxiv-2203.12555.md`. Both pass `check_cards.py`. The metric card points to all 26 `grits-loc` rows in `results/results.csv` (13 reported, 13 reproduced), not 17 as the lead said.
+- **Other outputs:** `results/inbox/L-000175.csv` has 8 reported GriTS-Con rows from Table 2. The paper itself prints no GriTS-Loc value. Also written: `papers/inbox/L-000175.csv` (fetched), `leads/inbox/L-000175-1.json` (TEDS paper, arXiv 1911.10683), `leads/inbox/L-000175-2.json` (Göbel et al. 2012, title only) and `logs/scout/L-000175.md`. The PDF is saved as `data/papers/arxiv-2203.12555.pdf`.
+- **Possible metric difference:** the official `src/grits.py` divides the overlap by the box enclosing both rectangles, not by their union. For boxes that don't line up, this scores lower than standard IoU, so other tools' GriTS-Loc values may not compare directly. I did not check other tools; this is in the card's pitfalls.
+- **For the owner:** `DATA_ROOT` was unset, so I saved the PDF under `data/`. The GriTS-Top and GriTS-Con cards are left to their own leads (L-000176, L-000193).
+
+OUTCOME: done
+
+The background search for a local clone of the `table-transformer` repository hit its time limit and was stopped. I'm not restarting it: I read the code straight from GitHub at the pinned commit, so the result isn't needed. The run log already records that this search overran. Nothing else changes.
+
+OUTCOME: done

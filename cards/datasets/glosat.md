@@ -65,7 +65,7 @@ dead_reason: null
 
 ## Reported results
 
-- Introducing paper, Table 2 and Table 3: CascadeTabNet and CascadeTabNet + DBSCAN post-processing, wF1 / row F1 / col F1 on GloSAT coarse and individual cells; see `paper/doi-10-1145-3476887-3476890` and results/inbox/L-000157.csv [s1]
+- Introducing paper, Table 2 and Table 3: CascadeTabNet and CascadeTabNet + DBSCAN post-processing, wF1 / row F1 / col F1 on GloSAT coarse and individual cells; see `paper/doi-10-1145-3476887-3476890` and results/results.csv r-1547 to r-1554, r-1555 to r-1562 and r-1579 to r-1583 (GloSAT rows; merged by curator L-000208) [s1]
 
 ## Reproduced results (our runs)
 

@@ -63,7 +63,7 @@ dead_reason: null
 
 - Paper Table 3 and Table 4 (DETR rows): r-0692 to r-0714 [s5] [s7]
 - Repository README, released checkpoints: r-0715 to r-0726 [s6] [s7]
-- Pending in `results/inbox/L-000148.csv`: DETR-NC (trained on non-canonical labels) rows of paper Table 4 [s5]
+- Paper Table 4, DETR-NC (trained on non-canonical labels): r-1502 to r-1531, merged by curator L-000208 [s5]
 - Headline: PubTables-1M test, TD AP 0.966; TSR + FA AP 0.912; all tables AccCont 0.8138, GriTSTop 0.9845 [s5]
 
 ## Reproduced results

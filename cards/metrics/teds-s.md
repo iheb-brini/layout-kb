@@ -4,7 +4,7 @@ type: metric
 title: S-TEDS (structure-only TEDS)
 aliases: ["S-TEDS", "TEDS-S", "TEDS_s", "TableTEDS_s", "Table TEDS-S"]
 blocks: [B5, B6]
-status: found
+status: verified
 scope: in
 sources:
   - url: https://arxiv.org/pdf/2410.21169v5   # s1

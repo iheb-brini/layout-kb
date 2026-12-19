@@ -4,7 +4,7 @@ type: paper
 title: "PubTables-1M: Towards comprehensive table extraction from unstructured documents"
 aliases: ["PubTables-1M paper", "Table Transformer paper", "TATR paper", "Smock et al. 2022 (CVPR)"]
 blocks: [B5]
-status: found
+status: verified
 scope: in
 sources:
   - url: https://arxiv.org/abs/2110.00061v3
@@ -20,7 +20,7 @@ sources:
   - url: https://arxiv.org/abs/2110.00061v3
     where: "s6: Sec. 3 'Quality control' and 'Dataset statistics and splits', p. 6; Table 2, p. 6"
   - url: https://arxiv.org/abs/2110.00061v3
-    where: "s7: Sec. 4 'Proposed Model', pp. 6-7, and Figure 4, p. 7"
+    where: "s7: Sec. 4 'Proposed Model', pp. 6-7, and Figure 4, p. 7; last sentence of Sec. 3, p. 7 (multi-page tables out of scope; location added by curator L-000208)"
   - url: https://arxiv.org/abs/2110.00061v3
     where: "s8: Sec. 5 'Experiments', pp. 7-8; Table 3, p. 7; Table 4, p. 8; Eq. (1), p. 7"
   - url: https://arxiv.org/abs/2110.00061v3
@@ -65,7 +65,7 @@ dead_reason: null
 ## Reported results
 
 - Rows already in `results/results.csv` with source arXiv v3: r-0692 to r-0699 (Table 3, DETR rows) and r-0700 to r-0714 (Table 4, Canonical test data, DETR rows) [s8]
-- New rows in `results/inbox/L-000148.csv`: Table 3 Faster R-CNN rows (8); Table 4 DETR-NC on non-canonical and on canonical test data (30), Table 4 Faster R-CNN (15) [s8]
+- Rows merged by curator L-000208: r-1494 to r-1501 (Table 3, Faster R-CNN, 8); r-1502 to r-1531 (Table 4, DETR-NC on non-canonical and on canonical test data, 30); r-1532 to r-1546 (Table 4, Faster R-CNN, 15) [s8]
 - Table 3, DETR: TD AP 0.966, AP50 0.995, AP75 0.988, AR 0.981; TSR + FA AP 0.912, AP50 0.971, AP75 0.948, AR 0.942 [s8]
 - Table 3, Faster R-CNN: TD AP 0.825, AP50 0.985; TSR + FA AP 0.722, AP50 0.815 [s8]
 - Table 4, all tables, canonical test data: AccCont DETR 0.8138, DETR-NC 0.5851, Faster R-CNN 0.1039; GriTSTop DETR 0.9845 [s8]

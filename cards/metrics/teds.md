@@ -20,7 +20,8 @@ Card started from a survey, a secondary source. The defining paper (appendix ref
 ## Definition
 
 - Similarity between a predicted and a ground-truth table, each serialised as an HTML tree, computed from the tree edit distance (Appendix I.1, p. 37) [s1]
-- Formula as text: TEDS(T1, T2) = 1 - TED(T1, T2) / max(size(T1), size(T2)), where TED is the tree edit distance and size is the number of nodes (Eq. (5), p. 37) [s1]
+- Formula as text: TEDS(T1, T2) = 1 - TED(T1, T2) / max(size(T1), size(T2)), where TED is the tree edit distance between the two HTML trees (Eq. (5), p. 37) [s1]
+- The survey does not define size(T); curator check L-000208 removed the earlier gloss "size is the number of nodes", which the survey does not state (see Open questions) [s1]
 - Scores both structural tags and cell content (Appendix I.1, p. 37) [s1]
 - Motivation given: string edit distance on HTML or LaTeX cannot capture hierarchical structure (Appendix I.1, p. 37) [s1]
 
@@ -31,6 +32,10 @@ Card started from a survey, a secondary source. The defining paper (appendix ref
 ## Known pitfalls
 
 - Open questions, not answered by the survey: cost of node edits for cell content (string distance inside cells), how "size" counts nodes, and how a page with several tables is aggregated [s1]
+
+## Open questions
+
+- What size(T) counts (presumably tree nodes) must come from the defining ECCV 2020 paper (appendix ref. [95], p. 46), not yet carded; curator check L-000208, 2026-12-19 [s1]
 
 ## Which datasets use it
 

@@ -4,7 +4,7 @@ type: concept
 title: "Table structure canonicalization (oversegmentation correction)"
 aliases: ["canonicalization", "oversegmentation", "canonical structure annotation", "PubTables-1M canonicalization"]
 blocks: [B5]
-status: found
+status: verified
 scope: in
 sources:
   - url: https://arxiv.org/abs/2110.00061v3

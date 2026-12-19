@@ -4,7 +4,7 @@ type: method
 title: Tiramisu (Tiered Transformers for Hierarchical Structure Understanding)
 aliases: ["TIRAMISU", "Tiramisu (top-down)", "Tiered Transformers for Hierarchical Structure Understanding"]
 blocks: [B7, B4]
-status: found
+status: verified
 scope: in
 sources:
   - url: https://arxiv.org/pdf/2607.15082v1
@@ -22,7 +22,7 @@ links:
   - metric/reading-order-bleu
   - code/litislab-tiramisu-newspaper-articles-extractor
 created_by: scout
-updated: 2026-11-28
+updated: 2026-12-19
 dead_reason: null
 ---
 
@@ -59,16 +59,16 @@ dead_reason: null
 - Not stated: Swin variant, input resolution, pre-training of encoder or decoder, optimiser, learning rate, batch size, number of epochs, alpha and psi_MSE values (Sec. 5.1-5.4, p. 8-11). [s1]
 
 ## Reported results
-Rows in `results/inbox/L-000023.csv` (method `method/tiramisu`, dataset `dataset/finlam-la-liberte`, split unstated). [s1]
+Rows r-0114 to r-0119 of `results/results.csv` (merged from `results/inbox/L-000023.csv`; method `method/tiramisu`, dataset `dataset/finlam-la-liberte`, split unstated). [s1]
 
 | Metric | Value (%) | Where | Source |
 | --- | --- | --- | --- |
 | mAP@50 (blocks) | 39.14 | Table 1, p. 14 | [s1] |
 | mAP@50-95 (blocks) | 22.05 | Table 1, p. 14 | [s1] |
 | AS@0.5 F1 (articles) | 70.69 | Table 2, p. 15 | [s1] |
-| AS@0.5 mIOU (articles), not in CSV | 77.83 | Table 2, p. 15 | [s1] |
+| AS@0.5 mIOU (articles), not in results.csv | 77.83 | Table 2, p. 15 | [s1] |
 | Jaccard_article | 89.00 | Table 2, p. 15 | [s1] |
-| Jaccard_section, not in CSV | 83.78 | Table 2, p. 15 | [s1] |
+| Jaccard_section, not in results.csv | 83.78 | Table 2, p. 15 | [s1] |
 | BLEU_block | 73.31 | Table 3, p. 15 | [s1] |
 | BLEU_article | 97.43 | Table 3, p. 15 | [s1] |
 

@@ -4,7 +4,7 @@ type: metric
 title: Count Jaccard Index
 aliases: ["Count Jaccard", "Jaccard_article", "Jaccard_section", "Count Jaccard Similarity", "Jaccard Error Rate (name used in the newspaper-eval documentation)"]
 blocks: [B7, B4]
-status: found
+status: verified
 scope: in
 sources:
   - url: https://arxiv.org/pdf/2607.15082v1
@@ -19,7 +19,7 @@ links:
   - metric/article-separation-f1
   - code/teklia-newspaper-evaluation
 created_by: scout
-updated: 2026-11-28
+updated: 2026-12-19
 dead_reason: null
 ---
 
@@ -50,4 +50,4 @@ dead_reason: null
 - `dataset/finlam-la-liberte` in `paper/arxiv-2607.15082`: Table 2 (p. 15), where the top-down model Tiramisu has the highest values (89.00 % article, 83.78 % section). [s1]
 
 ## Row convention in this knowledge base
-- Rows use `metric/count-jaccard-index` with `level=article` or `level=section` in `conditions`; `results/inbox/L-000023.csv` holds the article-level rows only. [s1]
+- Rows use `metric/count-jaccard-index` with `level=article` or `level=section` in `conditions`; only article-level rows exist, r-0111 and r-0117 of `results/results.csv` (merged from `results/inbox/L-000023.csv`). [s1]

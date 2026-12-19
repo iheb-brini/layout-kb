@@ -4,7 +4,7 @@ type: method
 title: Bottom-up newspaper pipeline (YOLO26 + LSD + LayoutReader + title-driven cut)
 aliases: ["Pipeline (bottom-up)", "bottom-up pipeline", "sequential pipeline"]
 blocks: [B7, B4]
-status: found
+status: verified
 scope: in
 sources:
   - url: https://arxiv.org/pdf/2607.15082v1
@@ -24,7 +24,7 @@ links:
   - paper/arxiv-2108.11591
   - paper/arxiv-2509.25164
 created_by: scout
-updated: 2026-11-28
+updated: 2026-12-19
 dead_reason: null
 ---
 
@@ -62,16 +62,16 @@ dead_reason: null
 - Not stated: YOLO26 model size, how separators are encoded as LayoutReader input, the NMS threshold, training hardware (Sec. 4.1-4.2, p. 7). [s1]
 
 ## Reported results
-Rows in `results/inbox/L-000023.csv` (method `method/finlam-bottom-up-pipeline`, dataset `dataset/finlam-la-liberte`, split unstated). [s1]
+Rows r-0108 to r-0113 of `results/results.csv` (merged from `results/inbox/L-000023.csv`; method `method/finlam-bottom-up-pipeline`, dataset `dataset/finlam-la-liberte`, split unstated). [s1]
 
 | Metric | Value (%) | Where | Source |
 | --- | --- | --- | --- |
 | mAP@50 (blocks) | 72.27 | Table 1, p. 14 | [s1] |
 | mAP@50-95 (blocks) | 59.08 | Table 1, p. 14 | [s1] |
 | AS@0.5 F1 (articles) | 80.39 | Table 2, p. 15 | [s1] |
-| AS@0.5 mIOU (articles), not in CSV | 88.82 | Table 2, p. 15 | [s1] |
+| AS@0.5 mIOU (articles), not in results.csv | 88.82 | Table 2, p. 15 | [s1] |
 | Jaccard_article | 86.19 | Table 2, p. 15 | [s1] |
-| Jaccard_section, not in CSV | 74.26 | Table 2, p. 15 | [s1] |
+| Jaccard_section, not in results.csv | 74.26 | Table 2, p. 15 | [s1] |
 | BLEU_block | 87.20 | Table 3, p. 15 | [s1] |
 | BLEU_article | 97.08 | Table 3, p. 15 | [s1] |
 

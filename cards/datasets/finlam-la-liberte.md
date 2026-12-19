@@ -4,7 +4,7 @@ type: dataset
 title: Finlam La Liberté Newspaper Dataset
 aliases: ["Finlam La Liberté", "Newspaper Finlam La Liberté", "Teklia/Newspapers-finlam-La-Liberte"]
 blocks: [B7, B4]
-status: found
+status: verified
 scope: in
 sources:
   - url: https://arxiv.org/pdf/2607.15082v1
@@ -26,13 +26,13 @@ links:
   - metric/coco-map
   - code/teklia-newspaper-evaluation
 created_by: scout
-updated: 2026-11-28
+updated: 2026-12-19
 dead_reason: null
 ---
 
 ## What it is (≤5 lines)
 - 1,500 complete issues of La Liberté, a French-language newspaper, one page image per page, annotated with zones (box, class, OCR text), reading order, and article and section membership (Sec. 6, p. 11-12). [s1]
-- Historical printed press: the paper places it among "19th- and 20th-century newspapers" and shows an issue dated February 11, 1927 (Sec. 6 and Fig. 4, p. 11); the dataset card gives the range "from 1925 to 1928" ("Dataset Summary"). [s1] [s2]
+- Historical printed press: the paper says it addresses the challenges "found in 19th- and 20th-century newspapers" and shows an issue dated February 11, 1927 (Sec. 6 and Fig. 4, p. 11); the dataset card gives the range "from 1925 to 1928" ("Dataset Summary"). [s1] [s2]
 - Described in the paper as "open-access" and "curated by the French National Library", intended for training and evaluating end-to-end models for historical newspaper analysis (Sec. 6, p. 11). [s1]
 - Used in `paper/arxiv-2607.15082` to train and compare a bottom-up pipeline and the end-to-end model Tiramisu (Sec. 6.1, p. 12; Tables 1-4, p. 14-16). [s1]
 - The Hugging Face repository was created on 2025-02-11 and last modified on 2025-02-12, before the paper (arXiv v1 of 16 Jul 2026) that announces its release (Hub API `createdAt`, `lastModified`; PDF first-page stamp). [s3] [s1]

@@ -4,7 +4,7 @@ type: metric
 title: Article Separation (AS@IoU) precision, recall, F1 and matched mIoU
 aliases: ["AS", "AS@0.5", "Article Separation metric", "article segmentation F1", "article mIOU", "metric/article-separation-miou"]
 blocks: [B7, B4]
-status: found
+status: verified
 scope: in
 sources:
   - url: https://arxiv.org/pdf/2607.15082v1
@@ -20,7 +20,7 @@ links:
   - metric/reading-order-bleu
   - code/teklia-newspaper-evaluation
 created_by: scout
-updated: 2026-11-28
+updated: 2026-12-19
 dead_reason: null
 ---
 
@@ -28,7 +28,7 @@ dead_reason: null
 - Purpose: score how well predicted articles coincide with ground-truth articles on a newspaper page, introduced as "AS (Article Separation)" in `paper/arxiv-2607.15082` (Sec. 7.1, p. 13). [s1]
 - Each article, predicted or ground truth, is represented by one mask: the union of its constituent blocks (Sec. 7.1, p. 13). [s1]
 - Matching: the Hungarian algorithm finds a one-to-one assignment between predicted and ground-truth masks that maximises overlap; a pair is a valid match if its mask IoU passes a threshold (IoU >= 0.5 for AS@0.5) (Sec. 7.1, p. 13). [s1]
-- Counts: TP = valid matches, FP = predicted articles without a valid match, FN = ground-truth articles without a valid match (Sec. 7.1, p. 13). [s1]
+- Counts: TP = valid matches, FP = predicted articles without a valid match, FN = ground-truth articles without a valid match; the paper names TP, FP and FN after the matching (Sec. 7.1, p. 13), and the code defines them per page as tp = number of matches, fp = predicted masks - tp, fn = target masks - tp (`get_metrics` lines 52-54). [s1] [s2]
 - Formulas as text: Precision = TP / (TP + FP); Recall = TP / (TP + FN); F1 = 2 TP / (2 TP + FP + FN) (formulas as coded in `get_metrics` and `evaluate_article_segmentation`; the paper names the three scores without formulas). [s2] [s1]
 - Companion score mIoU: the mean mask IoU over the matched pairs only (Sec. 7.1, p. 13). [s1]
 - Scale: printed in percent in the paper (Table 2, p. 15). [s1]
@@ -54,4 +54,4 @@ dead_reason: null
 - `dataset/finlam-la-liberte` in `paper/arxiv-2607.15082` (Table 2, p. 15). [s1]
 
 ## Row convention in this knowledge base
-- Rows use `metric/article-separation-f1` for the F1 at AS@0.5; the mIoU values of Table 2 are in the paper and method cards only and are not in `results/inbox/L-000023.csv`. [s1]
+- Rows use `metric/article-separation-f1` for the F1 at AS@0.5; the mIoU values of Table 2 are in the paper and method cards only; the F1 rows are r-0110 and r-0116 of `results/results.csv` (merged from `results/inbox/L-000023.csv`). [s1]

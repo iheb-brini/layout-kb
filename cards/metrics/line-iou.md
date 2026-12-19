@@ -17,7 +17,9 @@ sources:
     where: "References, pp. 16-17, entries [4] (Gatos, Stamatopoulos, Louloudis, ICFHR 2010 handwriting segmentation contest) and [18] (Simistira et al., DIVA-HisDB, ICFHR 2016)"
   - url: https://arxiv.org/html/2509.12965v1           # s5
     where: "whole text searched 2026-11-28 for 'per page', 'per image', 'evaluation tool', 'github', 'one-to-many', 'instance label': no statement on page aggregation, no link to an implementation ('github' occurs only in reference [9], Ultralytics)"
-links: [paper/arxiv-2509.12965, dataset/u-diads-tl, metric/pixel-iou, metric/line-f-measure, dataset/diva-hisdb]
+  - url: https://arxiv.org/pdf/2101.07542v1            # s6
+    where: "paper/arxiv-2101.07542 (VML-MOC), Sec. V 'Evaluation', footnote 2, Eqs. 5 and 7-9, Sec. V.C, PDF pp. 4-5 (added by scout, L-000201, 2026-12-19)"
+links: [paper/arxiv-2509.12965, dataset/u-diads-tl, metric/pixel-iou, metric/line-f-measure, dataset/diva-hisdb, paper/arxiv-2101.07542, dataset/vml-moc]
 created_by: scout
 updated: 2026-12-19
 dead_reason: null
@@ -52,3 +54,9 @@ dead_reason: null
 ## Which datasets use it
 - U-DIADS-TL in the ICDAR 2025 FEST competition (ranking metric). [s1]
 - The report cites DIVA-HisDB (ref. [18]) as one origin of its metrics; usage there is not verified by this card. [s1] [s4]
+
+## Note added 2026-12-19 (scout, L-000201): ICDAR2017 evaluator as described for VML-MOC
+- The VML-MOC paper names the ICDAR2017 line segmentation evaluator (github.com/DIVA-DIA/DIVA_Line_Segmentation_Evaluator) as its tool. [s6]
+- Matching there: IU = intersecting foreground pixels / union foreground pixels for each GT-prediction polygon pair; pairs with maximum IU are matched. [s6]
+- Line IU = CL / (CL + ML + EL); a line is correct if line precision and line recall are both above 0.75, missed if recall is below, extra if precision is below. [s6]
+- Aggregation in that paper: per-page line IU averaged over the test pages ("mean line IU"). [s6]

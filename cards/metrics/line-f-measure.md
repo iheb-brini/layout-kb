@@ -4,7 +4,7 @@ type: metric
 title: Line F-measure from MatchScore (DR, RA, FM)
 aliases: ["FM", "F-Measure", "DR", "Detection Rate", "RA", "Recognition Accuracy", "MatchScore", "metric/detection-rate", "metric/recognition-accuracy"]
 blocks: [B3]
-status: found
+status: verified
 scope: in
 sources:
   - url: https://arxiv.org/abs/2509.12965v1            # s1
@@ -17,9 +17,11 @@ sources:
     where: "References, pp. 16-17, entries [4] (Gatos, Stamatopoulos, Louloudis, 'ICFHR 2010 handwriting segmentation contest', DOI 10.1109/ICFHR.2010.120) and [18] (DIVA-HisDB)"
   - url: https://arxiv.org/html/2509.12965v1           # s5
     where: "whole text searched 2026-11-28 for 'per page', 'per image', 'evaluation tool', 'github': no statement on page aggregation, no link to an implementation"
+  - url: results/results.csv                         # s6
+    where: "This repository, results/results.csv on 2026-12-19: metric column values metric/line-f-measure (10 rows), metric/detection-rate (1), metric/recognition-accuracy (1)"
 links: [paper/arxiv-2509.12965, dataset/u-diads-tl, metric/line-iou, metric/pixel-iou, metric/detection-rate, metric/recognition-accuracy, paper/doi-10-1109-icfhr-2010-120]
 created_by: scout
-updated: 2026-11-28
+updated: 2026-12-19
 dead_reason: null
 ---
 
@@ -31,7 +33,7 @@ dead_reason: null
 - With N1 the number of ground-truth lines, N2 the number of detected lines and M the number of one-to-one matches: DR = M / N1, RA = M / N2, FM = 2 * DR * RA / (DR + RA). [s1]
 - Range 0 to 1 each, higher is better; FEST prints fractions. [s3]
 - The competition website gives the same formulas and calls the threshold T_a. [s2]
-- Slugs: result rows use `metric/line-f-measure` for FM; DR and RA have no card of their own and are written `metric/detection-rate` and `metric/recognition-accuracy` (listed as aliases here). [s1]
+- Slugs: result rows use `metric/line-f-measure` for FM; DR and RA have no card of their own and are written `metric/detection-rate` and `metric/recognition-accuracy` (listed as aliases here). [s6]
 
 ## Reference implementation
 - None is linked; the report says only "The tool calculates DR, RA, and FM as follows" without naming the tool. [s1] [s5]

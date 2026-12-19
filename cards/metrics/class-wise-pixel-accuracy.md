@@ -17,7 +17,7 @@ dead_reason: null
 
 ## Definition
 - For one class c: accuracy_c = (TP_c + TN_c) / N, where N is the total number of pixels; it is "the fraction of pixels correctly classified as belonging or not to that class". [s1]
-- The DIVA-HisDB paper also reports an "average" row, the mean over the four classes (background, main text body, comments, decorations). [s1]
+- The DIVA-HisDB paper also reports an "average" row next to the four classes (background, main text body, comments, decorations); the paper does not say how it is computed. [s1]
 
 ## Reference implementation
 - None linked. In the DIVA-HisDB paper it is computed on the full-size ground-truth image, while prediction ran on images down-scaled by a factor of 4. [s1]
@@ -28,3 +28,7 @@ dead_reason: null
 
 ## Datasets that use it
 - `dataset/diva-hisdb` (paper benchmark, Table III). [s1]
+
+## Open questions
+- How the "average" row of Table III is computed. The mean of the four class values matches the printed average for CSG18 (95.36) and CB55 (94.31), but gives 96.90 for CSG863 against a printed 96.98 (curator arithmetic, L-000206). The card said "mean over the four classes"; the paper does not say so.
+- Result rows: r-1419 to r-1433 in `results/results.csv` (merged by L-000206).

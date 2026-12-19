@@ -4,7 +4,7 @@ type: metric
 title: Line IU (line-level intersection over union)
 aliases: ["Line IU", "LIU", "Line IoU", "Line Intersection over Union"]
 blocks: [B3]
-status: found
+status: verified
 scope: in
 sources:
   - url: https://arxiv.org/abs/2509.12965v1            # s1
@@ -19,7 +19,7 @@ sources:
     where: "whole text searched 2026-11-28 for 'per page', 'per image', 'evaluation tool', 'github', 'one-to-many', 'instance label': no statement on page aggregation, no link to an implementation ('github' occurs only in reference [9], Ultralytics)"
 links: [paper/arxiv-2509.12965, dataset/u-diads-tl, metric/pixel-iou, metric/line-f-measure, dataset/diva-hisdb]
 created_by: scout
-updated: 2026-11-28
+updated: 2026-12-19
 dead_reason: null
 ---
 

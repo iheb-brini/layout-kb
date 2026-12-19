@@ -13,7 +13,9 @@ sources:
     where: "IPOL source archive, fetched 2026-12-19: file listing, LICENSE, README.md 'Copyright information', requirements.txt. Not run."
   - url: https://lhncbc.nlm.nih.gov/LHC-publications/PDF/pub2001008.pdf   # s3
     where: "paper/doi-10-1109-34-910877 (Mao & Kanungo, IEEE TPAMI 23(3) 2001, pp. 242-256), IEEE-typeset PDF on the NLM LHNCBC site, sha256 f7616b58...f294. Printed page = PDF page + 241. Read 2026-12-19 (added by L-000091)."
-links: [paper/doi-10-5201-ipol-2026-591, paper/doi-10-1006-cviu-1998-0684, concept/voronoi-page-segmentation, concept/layout-analysis-strategy, concept/docstrum, paper/doi-10-1109-34-910877]
+  - url: https://www-live.dfki.de/fileadmin/user_upload/import/2027_icpr06PixAccRep_FsDkTmb.pdf   # s4
+    where: "paper/doi-10-1109-icpr-2006-934 (Shafait, Keysers & Breuel, ICPR 2006, pp. 872-875), author PDF on the DFKI server, sha256 f3e2e7e5...c324; PDF p. N = proceedings p. 871+N. Read 2026-12-19 (added by L-000097)."
+links: [paper/doi-10-5201-ipol-2026-591, paper/doi-10-1006-cviu-1998-0684, concept/voronoi-page-segmentation, concept/layout-analysis-strategy, concept/docstrum, paper/doi-10-1109-34-910877, paper/doi-10-1109-icpr-2006-934, metric/pixel-correspondence-errors]
 created_by: scout
 updated: 2026-12-19
 dead_reason: null
@@ -81,3 +83,9 @@ Source note: carded from the IPOL re-description by Gardella & Ramirez, not from
 - Eleven free parameters, seven fixed (Ch = Cw = 500 pixels, Cr = 5, Az = 50, Al = 40,000 pixels², Br = 4, sw = 2); sr, nm, fr, ta trained in ranges recommended by Kise (Sec. 8.2.3, p. 250) [s3]
 - Trained optimum (sr, nm, fr, ta) = (6, 11, 0.083, 199); 94.60 ± 0.80% mean textline accuracy on 878 UW-III test pages, highest of five but not significantly above Docstrum or Caere; 2.81 s per page (Table 1, p. 251; Table 3, p. 252; Table 4a, p. 254) [s3]
 - Fewest horizontally merged lines of the five, which the authors attribute to its use of connected-component area ratios (Sec. 9.4, p. 254; Sec. 10, p. 255) [s3]
+
+## Note from paper/doi-10-1109-icpr-2006-934 (scout, L-000097, 2026-12-19)
+
+- Evaluated on all 1600 UW-III pages with `metric/pixel-correspondence-errors`, citing Kise, Sato & Iwata, CVIU 70(3), 1998 (ref. [10]) (Sec. 4, p. 2; refs, p. 4) [s4]
+- Modified zone ground truth (19960 zones): 41155 segmented zones, To = 13410, Tu = 5705, Cm = 349, Cf = 10675 (Table 3, p. 4) [s4]
+- Authors' reading: same oversegmentation pattern as Docstrum when inter-line distance is misestimated; more than double the ground-truth zone count (Sec. 4, p. 3) [s4]

@@ -13,7 +13,9 @@ sources:
     where: "paper/s2-10885035 (Cattoni, Coianiz, Messelodi, Modena, ITC-irst TR9703-09, January 1998), Wayback PDF: Sec. 3.3 p. 9, Sec. 4.1.1 pp. 17-18, Table 2 p. 15, Table 3 p. 40. Printed page numbers (printed p. N = PDF p. N+1). Read 2026-12-19. Secondary source (review)."
   - url: https://lhncbc.nlm.nih.gov/LHC-publications/PDF/pub2001008.pdf   # s3
     where: "paper/doi-10-1109-34-910877 (Mao & Kanungo, IEEE TPAMI 23(3) 2001, pp. 242-256), IEEE-typeset PDF on the NLM LHNCBC site, sha256 f7616b58...f294. Printed page = PDF page + 241. Read 2026-12-19 (added by L-000091)."
-links: [paper/doi-10-1145-3355610, concept/layout-analysis-strategy, concept/voronoi-page-segmentation, paper/s2-10885035, paper/doi-10-1109-34-910877]
+  - url: https://www-live.dfki.de/fileadmin/user_upload/import/2027_icpr06PixAccRep_FsDkTmb.pdf   # s4
+    where: "paper/doi-10-1109-icpr-2006-934 (Shafait, Keysers & Breuel, ICPR 2006, pp. 872-875), author PDF on the DFKI server, sha256 f3e2e7e5...c324; PDF p. N = proceedings p. 871+N. Read 2026-12-19 (added by L-000097)."
+links: [paper/doi-10-1145-3355610, concept/layout-analysis-strategy, concept/voronoi-page-segmentation, paper/s2-10885035, paper/doi-10-1109-34-910877, paper/doi-10-1109-icpr-2006-934, metric/pixel-correspondence-errors]
 created_by: scout
 updated: 2026-12-19
 dead_reason: null
@@ -53,3 +55,9 @@ Card started from a survey (secondary source). The originating paper is lead L-0
 - They state it does not handle nontext regions or text with irregular font sizes and spacings, which it tends to fragment, nor sparse characters (Sec. 7.2, p. 248) [s3]
 - Trained optimum (f_t, f_pa, f_pe, f_d) = (2.577, 2.341, 0.597, 9.928); 94.09 ± 1.00% mean textline accuracy on 878 UW-III test pages; 4.17 s per page, slowest of five (Table 1, p. 251; Table 3, p. 252) [s3]
 - Not significantly different from the Voronoi method or Caere at α = 0.05 (Table 4a, p. 254) [s3]
+
+## Note from paper/doi-10-1109-icpr-2006-934 (scout, L-000097, 2026-12-19)
+
+- Evaluated on all 1600 UW-III pages with `metric/pixel-correspondence-errors`, citing O'Gorman 1993 (ref. [15]) (Sec. 4, p. 2; refs, p. 4) [s4]
+- Modified zone ground truth (19960 zones): 41376 segmented zones, To = 13953, Tu = 4741, Cm = 249, Cf = 18223 (Table 3, p. 4) [s4]
+- Authors' reading: spacing estimated from the page, so varying font sizes and styles cause oversegmentation, often splitting zones into single text lines (Sec. 4, p. 3) [s4]

@@ -27,7 +27,9 @@ sources:
     where: "paper/doi-10-1109-tpami-2010-194 (Shafait & Breuel, IEEE TPAMI 33(4) 2011, pp. 846-851), author manuscript on the DFKI site, sha256 b4244b44...dd17; manuscript pages 1-7. Read 2026-12-19 (added by L-000095)."
   - url: https://www.haralick.org/journals/Liang_2001_Computer-Vision-and-Image-Understanding.pdf   # s10
     where: "paper/doi-10-1006-cviu-2001-0933 (Liang, Phillips & Haralick, CVIU 84, 2001, pp. 144-159), publisher-typeset PDF on Haralick's site, sha256 95b0db7b...c5f1; printed page numbers. Read 2026-12-19 (added by L-000096)."
-links: [paper/doi-10-1145-3355610, concept/layout-analysis-strategy, concept/whitespace-analysis, paper/s2-59683040, paper/doi-10-1109-icdar-1995-602059, paper/doi-10-1109-34-221173, method/syntactic-xy-tree-segmentation, paper/s2-10885035, paper/doi-10-1109-34-910877, paper/doi-10-1016-j-patcog-2016-10-023, paper/doi-10-1109-tpami-2010-194, paper/doi-10-1006-cviu-2001-0933]
+  - url: https://www-live.dfki.de/fileadmin/user_upload/import/2027_icpr06PixAccRep_FsDkTmb.pdf   # s11
+    where: "paper/doi-10-1109-icpr-2006-934 (Shafait, Keysers & Breuel, ICPR 2006, pp. 872-875), author PDF on the DFKI server, sha256 f3e2e7e5...c324; PDF p. N = proceedings p. 871+N. Read 2026-12-19 (added by L-000097)."
+links: [paper/doi-10-1145-3355610, concept/layout-analysis-strategy, concept/whitespace-analysis, paper/s2-59683040, paper/doi-10-1109-icdar-1995-602059, paper/doi-10-1109-34-221173, method/syntactic-xy-tree-segmentation, paper/s2-10885035, paper/doi-10-1109-34-910877, paper/doi-10-1016-j-patcog-2016-10-023, paper/doi-10-1109-tpami-2010-194, paper/doi-10-1006-cviu-2001-0933, paper/doi-10-1109-icpr-2006-934, metric/pixel-correspondence-errors]
 created_by: scout
 updated: 2026-12-19
 dead_reason: null
@@ -130,3 +132,9 @@ Card started from a survey (secondary source). The originating paper, Nagy & Set
 - Free parameters: component size limits, component aspect ratio, minimum valley widths w3 and w4, maximum region aspect ratio r2 (Sec. 4.2, p. 155) [s10]
 - Stated limits: restricted to bi-directional X-Y cuttable layouts; sensitive to severe skew, so deskewing must come first (Sec. 4.4, p. 157) [s10]
 - On 1600 UW-III pages after parameter tuning: 86.80% of ground-truth zones correct, 9.03% merged; see `method/bbox-projection-layout-extraction` (Table 7, p. 158) [s10]
+
+## Note from paper/doi-10-1109-icpr-2006-934 (scout, L-000097, 2026-12-19)
+
+- Evaluated on all 1600 UW-III pages with `metric/pixel-correspondence-errors`, citing Nagy, Seth & Viswanathan 1992 (ref. [14]) (Sec. 4, p. 2; refs, p. 4) [s11]
+- Modified zone ground truth (19960 zones): 14908 segmented zones, Tu = 10031, To = 4239, Cm = 358, Cf = 6570 (Table 3, p. 4) [s11]
+- Authors' reading: fails in the presence of noise and tends to take the whole page as one segment, giving many undersegmentation errors (Sec. 4, p. 3) [s11]

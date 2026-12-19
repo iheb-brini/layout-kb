@@ -13,7 +13,9 @@ sources:
     where: "paper/doi-10-5201-ipol-2026-591 (Gardella & Ramirez, IPOL 16 (2026) pp. 113-137), full PDF read 2026-12-19: Sec. 2.1-2.3 pp. 115-116, Sec. 3 p. 116, Sec. 3.6 p. 119, Sec. 6.2 p. 133, Sec. 7 p. 135. Article page numbers."
   - url: https://hal.science/hal-01388088/document   # s3
     where: "paper/doi-10-1016-j-patcog-2016-10-023 (Eskenazi, Gomez-Krämer, Ogier, Pattern Recognition 64, 2017), HAL accepted manuscript, printed manuscript pages (PDF page = printed + 1) and manuscript line numbers: Sec. 3 p. 7 l. 151-153, Sec. 5.1.1 p. 13 l. 317-322, ref [120] p. 40. Read 2026-12-19. Secondary source (survey)."
-links: [paper/doi-10-1145-3355610, concept/layout-analysis-strategy, concept/docstrum, paper/doi-10-5201-ipol-2026-591, method/area-voronoi-segmentation, paper/doi-10-1016-j-patcog-2016-10-023]
+  - url: https://www-live.dfki.de/fileadmin/user_upload/import/2027_icpr06PixAccRep_FsDkTmb.pdf   # s4
+    where: "paper/doi-10-1109-icpr-2006-934 (Shafait, Keysers & Breuel, ICPR 2006, pp. 872-875), author PDF on the DFKI server, sha256 f3e2e7e5...c324; PDF p. N = proceedings p. 871+N. Read 2026-12-19 (added by L-000097)."
+links: [paper/doi-10-1145-3355610, concept/layout-analysis-strategy, concept/docstrum, paper/doi-10-5201-ipol-2026-591, method/area-voronoi-segmentation, paper/doi-10-1016-j-patcog-2016-10-023, paper/doi-10-1109-icpr-2006-934, metric/pixel-correspondence-errors]
 created_by: scout
 updated: 2026-12-19
 dead_reason: null
@@ -60,3 +62,7 @@ Definition from an open re-description of Kise, Sato & Iwata 1998 (`paper/doi-10
 - Original Voronoi cited as Kise, Sato & Iwata, CVIU 70(3), 1998 (ref [120], p. 40) [s3]
 - Voronoi++ (Agrawal & Doermann [55]) adapts the Voronoi parameters to the local spatial context (Sec. 5.1.1, p. 13, l. 317-318) [s3]
 - CVS [56], a fuzzy version with hypothesis and validation by distance and texture-similarity contexts, evaluated on 350 documents with 5 evaluation schemes, reported to outperform Voronoi and Voronoi++ (Sec. 5.1.1, p. 13, l. 318-322) [s3]
+
+## Note from paper/doi-10-1109-icpr-2006-934 (scout, L-000097, 2026-12-19)
+
+- Kise et al.'s area-Voronoi method (ref. [10]) evaluated on all 1600 UW-III pages with `metric/pixel-correspondence-errors`; numbers on `method/area-voronoi-segmentation` (Sec. 4, p. 2; Table 3, p. 4) [s4]

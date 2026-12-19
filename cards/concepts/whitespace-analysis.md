@@ -19,7 +19,9 @@ sources:
     where: "paper/s2-10885035 (Cattoni, Coianiz, Messelodi, Modena, ITC-irst TR9703-09, January 1998), Wayback PDF: Sec. 4.1.4 pp. 21-22, Sec. 4.2.4 p. 26, Tables 4-5 pp. 41-42. Printed page numbers (printed p. N = PDF p. N+1). Read 2026-12-19. Secondary source (review)."
   - url: https://hal.science/hal-01388088/document   # s6
     where: "paper/doi-10-1016-j-patcog-2016-10-023 (Eskenazi, Gomez-Krämer, Ogier, Pattern Recognition 64, 2017), HAL accepted manuscript, printed manuscript pages (PDF page = printed + 1) and manuscript line numbers: Sec. 3.1 p. 8 l. 172-174, Sec. 4.3 p. 12 l. 292-296, Sec. 6.1 pp. 20-21 l. 520-528. Read 2026-12-19. Secondary source (survey)."
-links: [paper/doi-10-1007-3-540-45869-7-23, method/whitespace-cover-branch-and-bound, method/constrained-line-finding, paper/doi-10-1145-3355610, paper/doi-10-1109-icdar-2003-1227629, method/oriented-whitespace-rectangles, paper/doi-10-1109-icdar-2009-257, method/tesseract-tab-stop-layout, paper/s2-10885035, paper/doi-10-1016-j-patcog-2016-10-023]
+  - url: https://www-live.dfki.de/fileadmin/user_upload/import/2027_icpr06PixAccRep_FsDkTmb.pdf   # s7
+    where: "paper/doi-10-1109-icpr-2006-934 (Shafait, Keysers & Breuel, ICPR 2006, pp. 872-875), author PDF on the DFKI server, sha256 f3e2e7e5...c324; PDF p. N = proceedings p. 871+N. Read 2026-12-19 (added by L-000097)."
+links: [paper/doi-10-1007-3-540-45869-7-23, method/whitespace-cover-branch-and-bound, method/constrained-line-finding, paper/doi-10-1145-3355610, paper/doi-10-1109-icdar-2003-1227629, method/oriented-whitespace-rectangles, paper/doi-10-1109-icdar-2009-257, method/tesseract-tab-stop-layout, paper/s2-10885035, paper/doi-10-1016-j-patcog-2016-10-023, paper/doi-10-1109-icpr-2006-934, metric/pixel-correspondence-errors]
 created_by: scout
 updated: 2026-12-19
 dead_reason: null
@@ -83,3 +85,9 @@ Card started from one paper (scout, L-000034); other whitespace papers should ap
 - Eskenazi et al. 2017 put white space analysis under straight-line identification (group one), where the 'lines' may be invisible white-space alignments (Sec. 3.1, p. 8, l. 172-174; Fig. 3) [s6]
 - Chen, Yin & Liu [49] group connected components into horizontal chains, then group the white spaces between chains vertically into column separators; good for text, not graphics; won the two ICDAR 2013 segmentation competitions [12, 13] (Sec. 4.3, p. 12, l. 292-296) [s6]
 - Also used inside hybrids: MHS (Tran et al., ICDAR 2015 complex-layout competition winner) and Barlas et al. [112] (Sec. 6.1, pp. 20-21, l. 520-528) [s6]
+
+## Note from paper/doi-10-1109-icpr-2006-934 (scout, L-000097, 2026-12-19)
+
+- Baird's whitespace analysis (ref. [2], 'Background structure in document images', 1994) evaluated on all 1600 UW-III pages with `metric/pixel-correspondence-errors` (Sec. 4, p. 2; refs, p. 4) [s7]
+- Modified zone ground truth (19960 zones): 19501 segmented zones, To = 6341, Tu = 7716, Cm = 114, Cf = 8658 (Table 3, p. 4) [s7]
+- Authors' reading: sensitive to the stopping rule; early stopping gives undersegmentation, late stopping oversegmentation (Sec. 4, p. 3) [s7]

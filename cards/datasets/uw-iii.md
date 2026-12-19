@@ -19,7 +19,9 @@ sources:
     where: "paper/doi-10-1109-tpami-2010-194 (Shafait & Breuel, IEEE TPAMI 33(4) 2011, pp. 846-851), author manuscript on the DFKI site, sha256 b4244b44...dd17; manuscript pages 1-7. Read 2026-12-19 (added by L-000095)."
   - url: https://www.haralick.org/journals/Liang_2001_Computer-Vision-and-Image-Understanding.pdf   # s6
     where: "paper/doi-10-1006-cviu-2001-0933 (Liang, Phillips & Haralick, CVIU 84, 2001, pp. 144-159), publisher-typeset PDF on Haralick's site, sha256 95b0db7b...c5f1; printed page numbers. Read 2026-12-19 (added by L-000096)."
-links: [paper/doi-10-1007-3-540-45869-7-23, paper/doi-10-1145-3355610, paper/doi-10-1109-icdar-2003-1227629, paper/doi-10-1109-34-910877, paper/doi-10-1109-tpami-2010-194, paper/doi-10-1006-cviu-2001-0933]
+  - url: https://www-live.dfki.de/fileadmin/user_upload/import/2027_icpr06PixAccRep_FsDkTmb.pdf   # s7
+    where: "paper/doi-10-1109-icpr-2006-934 (Shafait, Keysers & Breuel, ICPR 2006, pp. 872-875), author PDF on the DFKI server, sha256 f3e2e7e5...c324; PDF p. N = proceedings p. 871+N. Read 2026-12-19 (added by L-000097)."
+links: [paper/doi-10-1007-3-540-45869-7-23, paper/doi-10-1145-3355610, paper/doi-10-1109-icdar-2003-1227629, paper/doi-10-1109-34-910877, paper/doi-10-1109-tpami-2010-194, paper/doi-10-1006-cviu-2001-0933, paper/doi-10-1109-icpr-2006-934, metric/pixel-correspondence-errors]
 created_by: scout
 updated: 2026-12-19
 dead_reason: null
@@ -94,3 +96,11 @@ Stub card started from a paper that uses the dataset (scout, L-000034). s1 only 
 - Ground-truth totals over the 1600 pages in their experiments: 24216 zones, 105439 text lines, 21738 text blocks (Tables 7, 9, 11, p. 158) [s6]
 - Dataset reference as printed: I. T. Phillips, User's Reference Manual for the UW English/Technical Document Image Database III, 1996 (ref. [10], p. 159) [s6]
 - Results on all 1600 pages with `metric/area-overlap-match-cost`: rows in `results/inbox/L-000096.csv` (Tables 5, 7, 9, 11, pp. 156-158) [s6]
+
+## Note from paper/doi-10-1109-icpr-2006-934 (scout, L-000097, 2026-12-19)
+
+- Used with all 1600 images; described as 1600 English document images with manually edited bounding boxes of text and non-text zones, text lines and words (Sec. 4, p. 3) [s7]
+- Ground-truth totals over the 1600 pages: 24302 paragraph-level zones, 105379 text lines; 19960 zones after merging consecutive paragraphs whose horizontal start and end lie within 5 pixels (Tables 1-3, pp. 3-4; Sec. 4, pp. 3-4) [s7]
+- Stated issue: zone ground truth is at paragraph level, so two consecutive paragraphs are two zones; paragraph splits are often marked only by indentation, which inflates undersegmentation counts (Sec. 4, p. 3) [s7]
+- Dataset reference as printed: Guyon, Haralick, Hull, Phillips, 'Data sets for OCR and document image understanding research', Handbook of character recognition and document image analysis, 1997, pp. 779-799 (ref. [9], p. 4) [s7]
+- Results with `metric/pixel-correspondence-errors`: 70 rows in `results/inbox/L-000097.csv` (Tables 1-3, pp. 3-4) [s7]

@@ -13,7 +13,9 @@ sources:
     where: "paper/s2-10885035 (Cattoni, Coianiz, Messelodi, Modena, ITC-irst TR9703-09, January 1998), Wayback PDF: Sec. 4.2.1 pp. 22-23, Sec. 4.4.1 pp. 32-33, ref [53] p. 61. Printed page numbers (printed p. N = PDF p. N+1). Read 2026-12-19. Secondary source (review)."
   - url: https://hal.science/hal-01388088/document   # s3
     where: "paper/doi-10-1016-j-patcog-2016-10-023 (Eskenazi, Gomez-Krämer, Ogier, Pattern Recognition 64, 2017), HAL accepted manuscript, printed manuscript pages (PDF page = printed + 1) and manuscript line numbers: Sec. 1 p. 2 l. 16-17, ref [2] p. 32, Sec. 4.2.1 p. 11 l. 265-268, Sec. 6.1 p. 21 l. 528. Read 2026-12-19. Secondary source (survey)."
-links: [paper/doi-10-1145-3355610, concept/layout-analysis-strategy, paper/s2-10885035, paper/doi-10-1016-j-patcog-2016-10-023]
+  - url: https://www-live.dfki.de/fileadmin/user_upload/import/2027_icpr06PixAccRep_FsDkTmb.pdf   # s4
+    where: "paper/doi-10-1109-icpr-2006-934 (Shafait, Keysers & Breuel, ICPR 2006, pp. 872-875), author PDF on the DFKI server, sha256 f3e2e7e5...c324; PDF p. N = proceedings p. 871+N. Read 2026-12-19 (added by L-000097)."
+links: [paper/doi-10-1145-3355610, concept/layout-analysis-strategy, paper/s2-10885035, paper/doi-10-1016-j-patcog-2016-10-023, paper/doi-10-1109-icpr-2006-934, metric/pixel-correspondence-errors]
 created_by: scout
 updated: 2026-12-19
 dead_reason: null
@@ -56,3 +58,9 @@ Card started from a survey (secondary source). Seed lead L-000005 ("Document ana
 - Eskenazi et al. 2017 date RLSA to 1982 and cite Wong, Casey & Wahl, 'Document analysis system', IBM J. Res. Dev. 26(6) (ref [2]) (Sec. 1, p. 2, l. 16-17; ref [2], p. 32) [s3]
 - Variant: Ferilli et al. [47] replace RLSA's logical AND with an OR, so only one run-length pass is performed; assumes horizontal text; extended to born-digital documents via their basic blocks (Sec. 4.2.1, p. 11, l. 265-268) [s3]
 - Used with white space analysis to form regions in Barlas et al.'s hybrid system [112] (Sec. 6.1, p. 21, l. 528) [s3]
+
+## Note from paper/doi-10-1109-icpr-2006-934 (scout, L-000097, 2026-12-19)
+
+- The 'smearing algorithm' of Wong, Casey & Wahl 1982 (ref. [17]) evaluated at text-line level on all 1600 UW-III pages with `metric/pixel-correspondence-errors` (Sec. 4, pp. 2-3; refs, p. 4) [s4]
+- Text-line ground truth (105379 lines): 103838 segmented lines, To = 3248, Tu = 1312, Cm = 4121, Cf = 40390 (Table 2, p. 3) [s4]
+- Authors' reading: text lines merged with noise blocks are classified as non-text, giving many missed errors (Sec. 4, p. 3) [s4]

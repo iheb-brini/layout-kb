@@ -15,7 +15,9 @@ sources:
     where: "Crossref top hit, fetched 2026-12-19: DOI 10.1109/icdar.1995.602059, title 'Recursive X-Y cut using bounding boxes of connected components', authors Jaekyu Ha, R.M. Haralick, I.T. Phillips, container 'Proceedings of 3rd International Conference on Document Analysis and Recognition', page 952-955, issued date empty. Metadata only; full text not read (added by L-000003)."
   - url: https://www.haralick.org/conferences/71280952.pdf   # s4
     where: "paper/doi-10-1109-icdar-1995-602059 (Ha, Haralick & Phillips, ICDAR '95), copy of the publisher PDF on Haralick's site, printed pp. 952-955. Read in full 2026-12-19 (added by L-000036)."
-links: [paper/doi-10-1145-3355610, concept/layout-analysis-strategy, concept/whitespace-analysis, paper/s2-59683040, paper/doi-10-1109-icdar-1995-602059]
+  - url: https://web.archive.org/web/20251128074043id_/https://digitalcommons.unl.edu/cgi/viewcontent.cgi?article=1036&context=csearticles   # s5
+    where: "paper/doi-10-1109-34-221173 (Krishnamoorthy, Nagy, Seth & Viswanathan, IEEE TPAMI 15(7) 1993), Wayback copy of the UNL Digital Commons PDF, printed pp. 737-747 = PDF pp. 2-12. Read in full 2026-12-19 (added by L-000065)."
+links: [paper/doi-10-1145-3355610, concept/layout-analysis-strategy, concept/whitespace-analysis, paper/s2-59683040, paper/doi-10-1109-icdar-1995-602059, paper/doi-10-1109-34-221173, method/syntactic-xy-tree-segmentation]
 created_by: scout
 updated: 2026-12-19
 dead_reason: null
@@ -73,3 +75,12 @@ Card started from a survey (secondary source). The originating paper, Nagy & Set
 - Stated speed: about 2 s on average per letter-size 300 dpi page on Sparc-10 workstations (Sec. 4), "within an order of a second" once boxes are obtained (Abstract) (pp. 952, 955) [s4]
 - Stated accuracy: "perfect" on over 150 pages of the UW English Document Image Database I under the authors' own X-Y tree definition; no numeric metric (Sec. 4, p. 955) [s4]
 - The paper does not state a reading-order rule or a tree-traversal order (pp. 952-955) [s4]
+
+## Syntactic (grammar-driven) X-Y tree, Krishnamoorthy, Nagy, Seth & Viswanathan 1993 (appended 2026-12-19 by scout, L-000065)
+
+- Cuts are placed by parsing the thresholded projection profile of a block (1 if the row sum exceeds a threshold, 0 otherwise) with a context-free "block grammar" (Sec. II, p. 739) [s5]
+- Cut direction alternates level by level, and the grammar for each sub-block depends on the label its parent parse assigned (Sec. II, p. 738) [s5]
+- An X-Y tree node may have any number of children; X-Y decompositions are a vanishing fraction of all rectangle tilings but cover almost all technical page structures, per the authors (Sec. I, p. 737) [s5]
+- The paper names two kinds of X-Y tree: a "logical" one whose blocks are meaningful entities, and a "transition-cut" one with a cut at every 0-1 and 1-0 profile transition (Sec. III, p. 745) [s5]
+- It states the X-Y tree approach is extremely sensitive to skew (Sec. II-A, p. 739) [s5]
+- Method card: `method/syntactic-xy-tree-segmentation` [s5]

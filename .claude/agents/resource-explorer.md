@@ -29,6 +29,7 @@ Any other kind: stop and say it is not yours.
 ## Writing
 
 - Every line in a card body ends with a source tag `[sN]` that exists in the card's `sources`, with a URL and an exact location. No source, no line.
+- Frontmatter must be valid YAML: put any value that contains `: `, `#`, or starts with a quote or bracket in double quotes (titles most of all). Run `python3 scripts/check_cards.py <card>` on every card you write or append to before you finish; fix what it reports.
 - Reported numbers go to `results/inbox/<lead-id>.csv`, one per row, with conditions and the table or figure they come from.
 - New things you found go to `leads/inbox/<lead-id>-<n>.json` as proposals; do not follow them yourself.
 - Your log is `logs/<role>/<lead-id>.md`, where `<role>` is `scout`, `dataset-agent` or `code-agent`. It lists what you did, every failure with its error, and what you could not check.

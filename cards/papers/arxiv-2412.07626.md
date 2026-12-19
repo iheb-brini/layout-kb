@@ -28,6 +28,7 @@ links:
   - method/gpt-4o
   - method/qwen2-vl-72b
   - method/internvl2-76b
+  - metric/omnidocbench-overall
 created_by: scout
 updated: 2026-12-19
 dead_reason: null
@@ -87,3 +88,8 @@ dead_reason: null
 ## Leads raised
 - `leads/inbox/L-000152-1.json`: check_code `code/opendatalab-omnidocbench` (official evaluation toolkit). [s3]
 - No `read_paper` or `chase_refs` lead for this paper: lead L-000011 (read_paper `paper/arxiv-2412.07626`) is already in the queue and covers the full card and remaining tables. [s1]
+
+## Note 2026-12-19 (L-000159, scout): OmniDocBench "Overall"
+- This paper (arXiv v2) does not define the 0-100 "Overall" score used by later parsers; its Table 2 has an "OverallEdit" column (lower is better, EN/ZH) instead (Table 2, p. 6). [s1]
+- The arXiv record's latest update is 2025-03-25 (v2), before the 2025/09/25 v1.5 toolkit update. [s2] [s3]
+- "Overall" = ((1 - text Edit distance) * 100 + table TEDS + formula CDM) / 3 was introduced in the toolkit README with the v1.0 -> v1.5 update of 2025/09/25 ('Updates'); carded as `metric/omnidocbench-overall`. [s3]

@@ -9,7 +9,9 @@ scope: in
 sources:
   - url: https://web.archive.org/web/20200628030006/https://dl.acm.org/doi/pdf/10.1145/3355610   # s1
     where: "paper/doi-10-1145-3355610 (BinMakhashen & Mahmoud 2019, ACM CSUR 52(6) Art. 109), publisher PDF via Wayback: Sec. 4.2.4 p. 109:16, Sec. 4.2.5 pp. 109:16-109:17, refs [1] [2] [81] [83] pp. 109:29, 109:32. Read 2026-12-19."
-links: [paper/doi-10-1145-3355610, concept/layout-analysis-strategy, concept/docstrum]
+  - url: https://www.ipol.im/pub/art/2026/591/article.pdf   # s2
+    where: "paper/doi-10-5201-ipol-2026-591 (Gardella & Ramirez, IPOL 16 (2026) pp. 113-137), full PDF read 2026-12-19: Sec. 2.1-2.3 pp. 115-116, Sec. 3 p. 116, Sec. 3.6 p. 119, Sec. 6.2 p. 133, Sec. 7 p. 135. Article page numbers."
+links: [paper/doi-10-1145-3355610, concept/layout-analysis-strategy, concept/docstrum, paper/doi-10-5201-ipol-2026-591, method/area-voronoi-segmentation]
 created_by: scout
 updated: 2026-12-19
 dead_reason: null
@@ -37,3 +39,15 @@ Card started from a survey (secondary source). Kise, Sato & Iwata 1998 is lead L
 
 - Kise, Sato & Iwata 1998, "Segmentation of page images using the area Voronoi diagram", CVIU 70(3), 370-382 (ref [81], p. 109:32) [s1]
 - Kise, Sato & Matsumoto 1997, "Document image segmentation as selection of Voronoi edges", DIA workshop, DOI 10.1109/DIA.1997.627089 (ref [83], p. 109:32) [s1]
+
+## Note added 2026-12-19 (scout, L-000062)
+
+Definition from an open re-description of Kise, Sato & Iwata 1998 (`paper/doi-10-5201-ipol-2026-591`); the 1998 original is still unread (L-000033 blocked) [s2]
+
+- Point Voronoi diagram: the region of generator pi is the set of points no farther from pi than from any other generator; each region is a convex polygon bounded by "ridges" (the original calls them Voronoi edges) (Sec. 2.1, p. 115; footnote 2) [s2]
+- Area Voronoi diagram: the same with components as generators, using distance from a point to the nearest point of a component (Sec. 2.2, p. 115, Eq. 3-4) [s2]
+- Approximation used in practice: sample component border points, build the point Voronoi diagram, delete ridges between points of the same component (Sec. 2.3, pp. 115-116) [s2]
+- In Kise's method, connected components are the generators and ridges are candidate boundaries of document parts; segmentation keeps the ridges that are real boundaries (Sec. 3, p. 116) [s2]
+- Full algorithm, parameters and implementation choices: see `method/area-voronoi-segmentation` (Sec. 3, pp. 116-120) [s2]
+- Handling non-Manhattan layouts with irregular boundaries is named by the IPOL authors as a main strength of the method (Sec. 6.2, p. 133) [s2]
+- The IPOL authors found strong sensitivity to parameters and no single default set that works in all cases (Sec. 7, p. 135) [s2]

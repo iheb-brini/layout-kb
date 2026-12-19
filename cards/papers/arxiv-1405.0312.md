@@ -18,6 +18,7 @@ sources:
 links:
   - metric/coco-ap50
   - metric/coco-map
+  - metric/coco-ap75
 created_by: scout
 updated: 2026-12-19
 dead_reason: null
@@ -70,3 +71,8 @@ dead_reason: null
 ## Curator note (L-000209, 2026-12-19)
 
 - Scope set to `in` by the curator: the paper is kept only as the origin of the COCO annotation format and the COCO metric family, both named in HANDOVER section 2. Its natural-image content stays out of scope: no `dataset/coco` card and no result rows [s3] [s4]
+
+## Note (L-000195, scout, 2026-12-19)
+
+- The paper does not define AP75 either: no IoU threshold of 0.75 appears in the text, and metrics are deferred to the evaluation server (Sec. 6, p. 7). [s1]
+- AP75 ("AP at IoU=.75 (strict metric)") is defined on the official evaluation page and computed as `stats[2]` by `cocoeval.py`; see `cards/metrics/coco-ap75.md`. [s3] [s4]

@@ -27,6 +27,8 @@ sources:
     where: "Repository page; GitHub API repos/PaddlePaddle/PaddleOCR field license (Apache-2.0); read 2026-11-28"
   - url: https://huggingface.co/PaddlePaddle/PaddleOCR-VL   # s10
     where: "Model card metadata (license: apache-2.0, new_version); API file tree (model.safetensors size, PP-DocLayoutV2/ subfolder); read 2026-11-28"
+  - url: https://arxiv.org/abs/2601.21957v2            # s11
+    where: "PaddleOCR-VL-1.5 report: Sec. 1 p. 3 (reference [9] = PaddleOCR-VL); Sec. 4.1 Table 3 p. 13 (PaddleOCR-VL row on Real5-OmniDocBench); appended 2026-12-19 by scout L-000348"
 links:
   - paper/arxiv-2510.14528
   - method/pp-doclayoutv2
@@ -39,6 +41,7 @@ links:
   - metric/omnidocbench-overall-edit
   - metric/reading-order-edit-distance
   - code/paddlepaddle-paddleocr
+  - method/paddleocr-vl-1-5
 created_by: scout
 updated: 2026-12-19
 dead_reason: null
@@ -83,3 +86,7 @@ dead_reason: null
 - Average VRAM use on A100 (Table A2, whose A100 rows repeat the Table 13 times): 62.8 GB (FastDeploy), 40.1 GB (vLLM), 49.7 GB (SGLang); the paper says serving parameters such as `gpu-memory-utilization` were tuned. [s6] [s7]
 - Smallest GPU listed in Table A2: RTX 3060, vLLM, 0.3641 pages/s, 11.9 GB average VRAM (Appendix C does not restate the dataset). [s7]
 - Speed and memory of the layout stage alone are not reported. [s8]
+
+## Notes (appended 2026-12-19, scout L-000348)
+- Successor: `method/paddleocr-vl-1-5` (arXiv 2601.21957), which replaces PP-DocLayoutV2 with PP-DocLayoutV3. [s11]
+- The PaddleOCR-VL-1.5 report scores PaddleOCR-VL on Real5-OmniDocBench: Overall 85.54; Scanning 92.11, Warping 85.97, Screen Photography 82.54, Illumination 89.61, Skew 77.47 (Table 3). [s11]

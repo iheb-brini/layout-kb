@@ -11,7 +11,9 @@ sources:
     where: "paper/doi-10-1007-3-540-45869-7-23, author preprint: Sec. 1 p. 1, Sec. 2 pp. 2-4, Sec. 4 pp. 10-11, refs p. 12. Read 2026-12-19."
   - url: https://web.archive.org/web/20200628030006/https://dl.acm.org/doi/pdf/10.1145/3355610   # s2
     where: "paper/doi-10-1145-3355610 (BinMakhashen & Mahmoud 2019 survey), publisher PDF via Wayback: Sec. 4.3.4 p. 109:18, Sec. 4.4 p. 109:19. Read 2026-12-19. Secondary source."
-links: [paper/doi-10-1007-3-540-45869-7-23, method/whitespace-cover-branch-and-bound, method/constrained-line-finding, paper/doi-10-1145-3355610]
+  - url: https://www-live.dfki.de/fileadmin/user_upload/import/1998_2003-breuel-icdar.pdf   # s3
+    where: "paper/doi-10-1109-icdar-2003-1227629 (Breuel ICDAR 2003), author copy on DFKI site: Abstract p. 1, Sec. 1 p. 1, Sec. 2.4 p. 3. Read 2026-12-19."
+links: [paper/doi-10-1007-3-540-45869-7-23, method/whitespace-cover-branch-and-bound, method/constrained-line-finding, paper/doi-10-1145-3355610, paper/doi-10-1109-icdar-2003-1227629, method/oriented-whitespace-rectangles]
 created_by: scout
 updated: 2026-12-19
 dead_reason: null
@@ -45,3 +47,10 @@ Card started from one paper (scout, L-000034); other whitespace papers should ap
 - It can be formulated as maximising white rectangles in each direction, citing [10], [126], [144] (Sec. 4.3.4, p. 109:18) [s2]
 - Suited to regular, structured layouts with clear whitespace separation, citing Breuel 2003 [28]; combined with X-Y cut in [85] (Sec. 4.3.4, p. 109:18) [s2]
 - Trade-off: faster region segmentation than connected-component analysis because it works on the background, but less precise on irregular layouts (Sec. 4.4, p. 109:19) [s2]
+
+## Note from paper/doi-10-1109-icdar-2003-1227629 (scout, L-000038, 2026-12-19)
+
+- Breuel 2003 names three families of background analysis: morphological smearing, Voronoi/distance-transform approaches, and maximal rectangular whitespace regions (Sec. 1, p. 1) [s3]
+- Rectangles suit background description because text regions are usually near-rectangular, so the background is the union of a small number of whitespace rectangles (Sec. 1, p. 1) [s3]
+- Pitfall: axis-aligned whitespace rectangles fail on pages rotated even slightly, since long gutters can be very narrow; `method/oriented-whitespace-rectangles` searches over orientation instead of deskewing first (Sec. 1, p. 1) [s3]
+- Many locally maximal whitespace rectangles are not meaningful; meaningful ones have foreground components close to their sides (Sec. 2.4, p. 3) [s3]

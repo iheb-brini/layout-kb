@@ -11,7 +11,9 @@ sources:
     where: "paper/doi-10-1007-3-540-45869-7-23 (a user of the dataset, not its source), author preprint: Abstract p. 1, Sec. 4 pp. 10-11, Fig. 7 caption p. 9. Read 2026-12-19."
   - url: https://web.archive.org/web/20200628030006/https://dl.acm.org/doi/pdf/10.1145/3355610   # s2
     where: "paper/doi-10-1145-3355610 (BinMakhashen & Mahmoud 2019 survey), publisher PDF via Wayback: Sec. 5.1 p. 109:21, Table 3 p. 109:23, Table 4 p. 109:28, ref [146] p. 109:35. Read 2026-12-19. Secondary source."
-links: [paper/doi-10-1007-3-540-45869-7-23, paper/doi-10-1145-3355610]
+  - url: https://www-live.dfki.de/fileadmin/user_upload/import/1998_2003-breuel-icdar.pdf   # s3
+    where: "paper/doi-10-1109-icdar-2003-1227629 (a user of the dataset, not its source), author copy on DFKI site: Sec. 3 pp. 3-4, Sec. 4 p. 4. Read 2026-12-19."
+links: [paper/doi-10-1007-3-540-45869-7-23, paper/doi-10-1145-3355610, paper/doi-10-1109-icdar-2003-1227629]
 created_by: scout
 updated: 2026-12-19
 dead_reason: null
@@ -52,3 +54,8 @@ Stub card started from a paper that uses the dataset (scout, L-000034). s1 only 
 - Table 3 marks ground truth at text-line, connected-component/word and block level and cites ref [146] (Asif Shahab 2013, IAPR-TC11 web page on UW3 and UNLV table ground truth) as source, dated 2013 (Table 3, p. 109:23; ref [146], p. 109:35) [s2]
 - The 2013 date is the web page's, not the dataset's release; the original release year is not given in the survey (ref [146], p. 109:35) [s2]
 - Numbers the survey copies for UW-3 under "Other" metrics: 7.50 (Shafait & Breuel 2011 [142]) and 78.30 (Agrawal & Doermann 2009 [1]) (Table 4, p. 109:28) [s2]
+
+## Note from paper/doi-10-1109-icdar-2003-1227629 (scout, L-000038, 2026-12-19)
+
+- Breuel 2003 ran whitespace search on unaltered UW3 pages and calls the database one with "a wide variety of document layouts" that "does not have much variability in terms of skew" (Sec. 3, pp. 3-4) [s3]
+- Pages there have up to about 11000 raw connected-component boxes, and up to about 1400 after grouping (Sec. 4, p. 4; Fig. 2, p. 5) [s3]

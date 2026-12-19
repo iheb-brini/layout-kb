@@ -9,7 +9,9 @@ scope: in
 sources:
   - url: https://static.aminer.org/pdf/PDF/000/140/219/two_geometric_algorithms_for_layout_analysis.pdf   # s1
     where: "paper/doi-10-1007-3-540-45869-7-23, author preprint, 12 pages: Sec. 2 pp. 2-4, Fig. 1-2, Sec. 4 pp. 10-11, Fig. 7 p. 9. Read 2026-12-19."
-links: [paper/doi-10-1007-3-540-45869-7-23, concept/whitespace-analysis, method/constrained-line-finding, dataset/uw-iii]
+  - url: https://www-live.dfki.de/fileadmin/user_upload/import/1998_2003-breuel-icdar.pdf   # s2
+    where: "paper/doi-10-1109-icdar-2003-1227629 (Breuel ICDAR 2003, follow-up), author copy on DFKI site: Sec. 1 p. 1, Sec. 2.4 p. 3. Read 2026-12-19."
+links: [paper/doi-10-1007-3-540-45869-7-23, concept/whitespace-analysis, method/constrained-line-finding, dataset/uw-iii, paper/doi-10-1109-icdar-2003-1227629, method/oriented-whitespace-rectangles]
 created_by: scout
 updated: 2026-12-19
 dead_reason: null
@@ -50,3 +52,9 @@ dead_reason: null
 
 - Under one second per page for common parameter settings, C++ implementation, 400 MHz laptop (Sec. 2.2, p. 4) [s1]
 - No geometric data structures and no special cases are needed, in contrast to earlier sweep-based algorithms (Sec. 1, p. 1) [s1]
+
+## Note from paper/doi-10-1109-icdar-2003-1227629 (scout, L-000038, 2026-12-19)
+
+- The 2003 follow-up describes this algorithm as very easy to implement, returning results in best-to-worst order, unlike Baird's line-sweep methods (ref. [1]) (Sec. 1, p. 1) [s2]
+- It notes that axis-aligned searches fail on rotated pages and extends the search to arbitrary orientations: `method/oriented-whitespace-rectangles` (Sec. 1, p. 1) [s2]
+- The 2003 reference list titles the 2002 paper "Two algorithms for geometric layout analysis", a wording that differs from the published title (p. 5, ref. [2]) [s2]

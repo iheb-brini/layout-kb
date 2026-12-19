@@ -70,6 +70,7 @@ dead_reason: null
 - Table 3, Faster R-CNN: TD AP 0.825, AP50 0.985; TSR + FA AP 0.722, AP50 0.815 [s8]
 - Table 4, all tables, canonical test data: AccCont DETR 0.8138, DETR-NC 0.5851, Faster R-CNN 0.1039; GriTSTop DETR 0.9845 [s8]
 - Table 4, complex tables: AccCont DETR 0.6944 (canonical) vs DETR-NC 0.5360 (non-canonical training and test) [s8]
+- Note added 2026-12-19 (scout, L-000192): this paper is the primary source of AccCont, "the percentage of tables whose text content matches the ground truth exactly for every cell" (Sec. 5, p. 7); metric card `metric/acc-con` [s8]
 
 ## Code and weights
 

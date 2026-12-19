@@ -63,6 +63,14 @@ def run_doclayout_yolo(a, images, gt_cats, kind="doclayout-yolo"):
         model = YOLO(a.weights)
     cmap = build_map(model.names, gt_cats)
     print("class map:", {model.names[k]: v for k, v in cmap.items()}, flush=True)
+    if a.device.startswith("cuda"):
+        # Ultralytics select_device() rewrites CUDA_VISIBLE_DEVICES to the requested index ('cuda:0' -> '0')
+        # before CUDA starts, so CUDA_VISIBLE_DEVICES=4 + --device cuda:0 ran on PHYSICAL GPU 0 (found
+        # 2026-12-19). Starting CUDA here fixes the visible set first; the later rewrite has no effect.
+        import torch
+        torch.cuda.init()
+        print("cuda device:", torch.cuda.get_device_name(0),
+              "CUDA_VISIBLE_DEVICES =", os.environ.get("CUDA_VISIBLE_DEVICES"), flush=True)
     res, dropped = [], 0
     for i in range(0, len(images), a.batch):
         chunk = images[i:i + a.batch]

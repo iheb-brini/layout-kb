@@ -1,0 +1,35 @@
+experiment: E-B6-01
+tier: T2
+machine: DGX
+gpu_id: '4'
+add_on: "approved by the user 2026-12-19: released layout detectors zero-shot on OmniDocBench v1.5 layout, scored like r-0393/r-0395/r-0397/r-0399/r-1387; GPUs 4-5, cap 3 GPU-h for the three detectors"
+compare_with: [r-0393 (paddleocr-vl v1), r-1387 (paddleocr-vl-1-5), r-0191 (same predictor on DocLayNet)]
+detector:
+  name: docling-heron
+  weights_repo: https://huggingface.co/docling-project/docling-layout-heron
+  weights_revision: 8f39ad3c0b4c58e9c2d2c84a38465abf757272d8
+  weights_file: model.safetensors
+  weights_sha256: 00333a43451945aaf89db8ca9c0a17e75d1537c17db60fdb91aa95f4c7929e0c
+  package: transformers 4.57.6 (RTDetrV2ForObjectDetection, RTDetrImageProcessor), torch 2.5.1 (cu124)
+  input_size: "640x640 resize (preprocessor_config.json)"
+  predict_args: "--conf 0.0 --max-det 300 (post_process_object_detection threshold 0.0; the model returns its 300 queries per page), as r-0315"
+  threshold_note: "every page has exactly 300 raw boxes; the toolkit scores the top 100 per page"
+label_map: "label_map.json; DocLayNet -> OmniDocBench, OURS (not official), experiments/E-B6-01/detectors_odb.py MAP_DOCLAYNET; Caption split by proximity (table_caption if the nearest predicted table is nearer than the nearest predicted figure, else figure_caption), the rule of the PaddleOCR-VL map; sensitivity run with every Caption -> figure_caption in layout_metrics_caption-figure.json"
+dataset:
+  name: OmniDocBench
+  version: v1.5
+  hf_revision: 91fe284bbfacfa687959ae3eb00846ca852aa907
+  json_sha256: 90a4cf4628321cf53191bd20e0109b5935032feedc8c6e502a3fa46a9181a51c
+  pages: all 1355
+  source: Drive datasets/omnidocbench/omnidocbench.tar.zst (omnidocbench/raw), each file re-verified against HF LFS sha256 by experiments/E-B6-01/setup.sh
+toolkit:
+  repo: opendatalab/OmniDocBench
+  commit: 59b103c4b47d3a01fada83491585d6512a40c0bc
+  layout_task: detection_eval / COCODet (mmeval 0.2.1 COCODetection, bbox, classwise, proposal_nums (1, 10, 100) so AP at maxDets 100)
+  layout_config: layout_detection.yaml in this folder (experiments/E-B6-01/layout_detection.yaml, paths filled; GT reference blocks unmapped as in the official config)
+  scorer_check: the archived r-0393 prediction file (Drive omnidocbench.tar.zst, preds/20261128-experimenter-paddleocrvl-omnidocbench/paddleocrvl_layout_omnidocbench.json) rescored in this toolkit env gives 0.4985808143111989 / 0.6284217055676978, identical to r-0393/r-0394
+  e2e_run: false
+scores: detector scores kept (the toolkit uses item score; a score of exactly 0 would be read as 1.0, and none occurs here)
+predictor: experiments/E-B2-02/predict.py (with the 2026-12-19 torch.cuda.init() fix on the YOLO path), image list and conversion experiments/E-B6-01/detectors_odb.py
+precision: fp32
+batch: 8

@@ -9,7 +9,9 @@ scope: in
 sources:
   - url: https://web.archive.org/web/20200628030006/https://dl.acm.org/doi/pdf/10.1145/3355610   # s1
     where: "paper/doi-10-1145-3355610 (BinMakhashen & Mahmoud 2019, ACM CSUR 52(6) Art. 109), publisher PDF via Wayback: Sec. 5.2.2 pp. 109:25-109:26, Eq. (8)-(9); Table 4 p. 109:28. Read 2026-12-19."
-links: [paper/doi-10-1145-3355610, metric/line-iou, dataset/diva-hisdb]
+  - url: https://hal.science/hal-04442992v1/file/seg.pdf   # s2
+    where: "paper/doi-10-1109-icfhr2020-2020-00064 (Kiessling, ICFHR 2020), HAL copy: Sec. III.A 'Metrics' (formulas for mean accuracy, mean IU, frequency weighted IU, cited to in-text ref [42]) and Table II, PDF p. 6; reference list PDF p. 7 (list entry [41] Long, Shelhamer, Darrell, 'Fully convolutional networks for semantic segmentation', CVPR 2015; list numbering is one lower than in-text numbering in this copy). Added by scout, lead L-000149, 2026-12-19"
+links: [paper/doi-10-1145-3355610, metric/line-iou, dataset/diva-hisdb, paper/doi-10-1109-icfhr2020-2020-00064, method/kraken-blla, dataset/ohg, dataset/bozen]
 created_by: scout
 updated: 2026-12-19
 dead_reason: null
@@ -36,3 +38,13 @@ Card started from a survey that restates the formulas; the survey's Eq. (8)-(9) 
 ## Datasets that use it
 
 - DIVA-HisDB in the IoU rows of Table 4 (dhSegment [113] 83.39, Alberti et al. [5] 93.39) (Table 4, p. 109:28) [s1]
+
+## Appended 2026-12-19 (scout, lead L-000149): definitions as printed in Kiessling, ICFHR 2020
+
+- n_ij = number of pixels of class i predicted as class j; n_cl = number of region classes; t_i = Σ_j n_ij = total pixels of class i [s2]
+- Mean accuracy = (1/n_cl) Σ_i n_ii / t_i [s2]
+- Mean IU = (1/n_cl) Σ_i n_ii / (t_i + Σ_j n_ji − n_ii) [s2]
+- Frequency weighted IU = (Σ_k t_k)^-1 Σ_i t_i n_ii / (t_i + Σ_j n_ji − n_ii) [s2]
+- Here the denominator t_i + Σ_j n_ji − n_ii is the usual union (GT pixels of i plus predicted pixels of i minus their overlap); this matches neither of the survey's printed Eq. (8)-(9) symbols directly, which supports the pitfall noted above [s2] [s1]
+- The paper cites these formulas to its ref. [42], which under the shifted list numbering of the HAL copy is Long et al., FCN (CVPR 2015) [s2]
+- Used on OHG and Bozen region detection (Table II): mean IU and fw IU can diverge widely, e.g. the paper's OHG row has mean IU 0.486 with fw IU 0.912 [s2]

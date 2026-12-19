@@ -4,7 +4,7 @@ type: method
 title: LayoutReader
 aliases: ["LayoutReader (text + layout)", "LayoutReader (layout only)", "LayoutReader (text only)", "layoutreader-base"]
 blocks: [B4]
-status: found
+status: verified
 scope: in
 sources:
   - url: https://arxiv.org/abs/2108.11591v2
@@ -14,7 +14,7 @@ sources:
   - url: https://huggingface.co/zilongwang/layoutreader-base/tree/61c825955d72bb2824c67d906dbda59efee6572c
     where: "s3: HF model at commit 61c82595; card licence tag apache-2.0 (HF API, 2026-12-19)"
   - url: results/results.csv
-    where: "s4: rows with method = method/layoutreader, read 2026-12-19: reported r-0632..r-0679 (paper Tables 2-4); reproduced r-0684..r-0691 (runs/20261217-experimenter-layoutreader-readingbank), r-0221, r-0222, r-0229, r-0230, r-0237, r-0238 (runs/20261201-experimenter-reading-order-historical-layoutreader) and r-0790..r-0795 (runs/20261219-experimenter-reading-order-historical-layoutreader-fix)"
+    where: "s4: rows with method = method/layoutreader, read 2026-12-19: reported r-0632..r-0679 (paper Tables 2-4) and r-1438, r-1439, r-1444, r-1445 (Tables 5-6, merged by L-000207); reproduced r-0684..r-0691 (runs/20261217-experimenter-layoutreader-readingbank), r-0221, r-0222, r-0229, r-0230, r-0237, r-0238 (runs/20261201-experimenter-reading-order-historical-layoutreader) and r-0790..r-0795 (runs/20261219-experimenter-reading-order-historical-layoutreader-fix)"
   - url: runs/20261217-experimenter-layoutreader-readingbank/notes.md
     where: "s5: sections 'Scorer validation' and 'Reported vs. reproduced' (official weights, s2s_ft decode, ReadingBank test 50,009 pages) and 'Port hantian/layoutreader'"
   - url: runs/20261219-experimenter-reading-order-historical-layoutreader-fix/notes.md
@@ -49,7 +49,7 @@ dead_reason: null
 ## Reported results
 - ReadingBank test, left-to-right, top-to-bottom input, average page-level BLEU / ARD: LayoutReader (LayoutLM) 0.9819 / 1.75; layout only 0.9732 / 2.31; text only BERT 0.8510 / 12.08; text only UniLM 0.8765 / 10.65 (Table 2, p. 6). [s1]
 - Same rows in results.csv: r-0632..r-0639 (Table 2); input-order study r-0640..r-0655 (Table 3) and r-0656..r-0679 (Table 4). [s4]
-- Text-line reordering, BLEU / ARD: 0.9360 / 0.27 on Tesseract lines (Table 5) and 0.9430 / 0.59 on commercial OCR lines (Table 6), p. 7; proposed in results/inbox/L-000151.csv. [s1]
+- Text-line reordering, BLEU / ARD: 0.9360 / 0.27 on Tesseract lines (Table 5) and 0.9430 / 0.59 on commercial OCR lines (Table 6), p. 7; rows r-1438, r-1439, r-1444, r-1445. [s1] [s4]
 
 ## Reproduced results
 - Official weights `zilongwang/layoutreader-base` with the official s2s_ft decode on ReadingBank test (50,009 pages): BLEU 0.9819 and ARD 1.745 on the decode script's BERT-uncased tokens (r-0686, r-0687), 0.9703 and 1.865 on whitespace words (r-0684, r-0685). [s4][s5]

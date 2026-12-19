@@ -4,7 +4,7 @@ type: metric
 title: "Reading-order edit distance (OmniDocBench 'Read Order Edit', normalised edit distance)"
 aliases: ["Read Order Edit", "Read OrderEdit", "Reading Order Edit", "R-orderEdit", "reading order NED", "ro-edit-distance"]
 blocks: [B4, B6]
-status: found
+status: verified
 scope: in
 sources:
   - url: https://arxiv.org/abs/2412.07626v2
@@ -16,7 +16,7 @@ sources:
   - url: runs/20261217-experimenter-rule-reading-order-omnidocbench/notes.md
     where: "s4: lines 11, 21 and section 'Which number is which' (lines 72-79)"
   - url: results/results.csv
-    where: "s5: rows with metric = metric/reading-order-edit-distance (63 rows: 37 reported, 26 reproduced), columns result_id, source and conditions; read 2026-12-19"
+    where: "s5: rows with metric = metric/reading-order-edit-distance (111 rows after the curator merge of L-000207: 85 reported, 26 reproduced), columns result_id, source and conditions; read 2026-12-19"
 links:
   - paper/arxiv-2412.07626
   - dataset/omnidocbench
@@ -44,7 +44,7 @@ dead_reason: null
 - The paper gives no formula beyond the name; the exact computation below is taken from the official toolkit. [s1] [s2]
 
 ## Formula as implemented (toolkit, branch v1_5 @ 59b103c4)
-- Per page, the sequence compared is a list of GT reading-order indices, not characters: each matched text unit carries `gt_position` = the GT `order` field and `pred_position` = its position in the predicted markdown (utils/match_quick.py lines 287-326, 440-441). [s2]
+- Per page, the sequence compared is a list of GT reading-order indices, not characters: each matched text unit carries `gt_position` = the GT `order` field (or, when `order` is falsy, the GT item's `position` value, else an empty string) and `pred_position` = its position in the predicted markdown (utils/match_quick.py lines 287-326, 440-441). [s2]
 - `gt` = all GT order indices of the page's scored text units, sorted ascending; `pred` = GT order indices of matched units, arranged by ascending predicted position (end2end_dataset.py `get_order_paired`, lines 125-132). [s2]
 - Page score = `Levenshtein.distance(gt, pred) / max(len(pred), len(gt))`; pages where both lists are empty give no sample (lines 134-143). [s2]
 - Units scored: GT categories text_block, title, code_txt, code_txt_caption, reference after removing figure_caption, figure_footnote, table_caption, table_footnote, code_algorithm, code_algorithm_caption, header, footer, page_footnote, page_number, equation_caption (lines 274-276, 327-333). [s2]
@@ -60,7 +60,7 @@ dead_reason: null
 - End-to-end number: it mixes ordering with text recognition and matching; a GT unit with no matched prediction stays in `gt` but not in `pred`, so missed content counts as deletions (get_order_paired lines 126-133). [s2]
 - Predicted text with no GT match carries no GT index and does not enter `pred`, so hallucinated or extra paragraphs are not penalised by this metric (lines 126-128). [s2]
 - Paragraph splitting is absorbed by Adjacency Search Match merging/splitting before the score (Sec. 4.2, p. 5); a split GT unit matched by several predictions contributes its indices in the merged entry (`gt_position` list, match_quick.py line 440). [s1] [s2]
-- Order values that are falsy are dropped (`[x for x in ... if x]`, lines 130 and 133); a GT unit whose `order` is 0 would be removed from both lists. Whether OmniDocBench stores order 0 was not checked. [s2]
+- Order values that are falsy are dropped (`[x for x in ... if x]`, lines 130 and 133). A GT unit whose `order` is 0 or missing first falls back to its `position` value or an empty string (match_quick.py lines 306, 325, 440); if that is also falsy it is removed from both lists. Whether OmniDocBench stores order 0 was not checked. [s2]
 - Version matters: the paper (981 pages) reports EN and ZH columns separately; the v1.5 leaderboard (1,355 pages per README) removed the EN/ZH grouping and averages over all pages (Table 2, p. 6; README 'Updates' 2025/09/25). [s1] [s2]
 - The README does not say which of the three aggregates (`ALL_page_avg`, `edit_whole`, `edit_sample_avg`) is printed in the leaderboard column; see Open questions. [s2]
 - Captions are excluded because models place them differently (e.g. Nougat puts image captions at the end of the page) (Suppl. Sec. V, p. 14). [s1]
@@ -80,7 +80,7 @@ dead_reason: null
 - OmniDocBench v1.0, paper `paper/arxiv-2510.14528`: r-0006, r-0007; v1.5: r-0002. [s5]
 - `paper/arxiv-2509.22186`: r-0009; `paper/arxiv-2512.02498`: r-0057, r-0058 (OmniDocBench) and r-0063 (`dataset/xdocparse`); `paper/arxiv-2603.10910`: r-0068. [s5]
 - Secondary report (`paper/arxiv-2410.21169`, survey table copying OmniDocBench v1.5 numbers): r-0799, r-0803, r-0807, r-0811, r-0815, r-0819, r-0823, r-0827, r-0831, r-0836, r-0840, r-0844, r-0848, r-0852, r-0856, r-0860, r-0864, r-0868, r-0872, r-0876, r-0880, r-0884, r-0888, r-0892, r-0896, r-0900, r-0904, r-0908, r-0912. [s5]
-- From the primary source: 48 rows in `results/inbox/L-000152.csv` (Table 2 EN/ZH and Table 5 per layout, 8 systems), ids assigned by the curator. [s1]
+- From the primary source: r-1446 to r-1493, 48 rows (Table 2 EN/ZH and Table 5 per layout, 8 systems; merged by curator lead L-000207). [s1] [s5]
 
 ## Reproduced results (rows in results/results.csv)
 - OmniDocBench v1.5, rule baselines on GT blocks (run 20261217-experimenter-rule-reading-order-omnidocbench): r-0554, r-0557, r-0560 (our content view) and r-0555, r-0558, r-0561 (toolkit convention, cross-checked against the toolkit `get_order_paired` with max difference 0.0). [s4] [s5]

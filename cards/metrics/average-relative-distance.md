@@ -4,7 +4,7 @@ type: metric
 title: Average Relative Distance (ARD)
 aliases: ["ARD", "Average Relative Distance"]
 blocks: [B4]
-status: found
+status: verified
 scope: in
 sources:
   - url: https://arxiv.org/abs/2108.11591v2
@@ -12,9 +12,7 @@ sources:
   - url: runs/20261217-experimenter-layoutreader-readingbank/notes.md
     where: "s2: section 'Scorer validation' (table of heuristic ARD variants on ReadingBank test, 50,009 pages; paper value 8.46)"
   - url: results/results.csv
-    where: "s3: rows with metric = metric/average-relative-distance (31 rows on 2026-12-19: r-0631, r-0633 to r-0679 odd ids, r-0681 to r-0691 odd ids)"
-  - url: results/inbox/L-000151.csv
-    where: "s4: six rows with metric = metric/average-relative-distance from Tables 5-6 (text-line order), not yet merged on 2026-12-19"
+    where: "s3: rows with metric = metric/average-relative-distance (37 rows on 2026-12-19 after the L-000207 merge: r-0631, r-0633 to r-0679 odd ids, r-0681 to r-0691 odd ids, r-1435 to r-1445 odd ids)"
 links: [paper/arxiv-2108.11591, method/layoutreader, dataset/readingbank, metric/reading-order-bleu, method/top-to-bottom-order]
 created_by: scout
 updated: 2026-12-19
@@ -45,7 +43,7 @@ dead_reason: null
 - Table 2, word level, left-to-right, top-to-bottom inputs: r-0631 (heuristic, 8.46), r-0633, r-0635, r-0637, r-0639 (LayoutReader variants). [s3]
 - Table 3, input-order study on ordered test inputs, r = 100% and 50%: r-0641 to r-0655, odd ids (8 rows). [s3]
 - Table 4, input-order study on shuffled test inputs, r = 100%, 50%, 0%: r-0657 to r-0679, odd ids (12 rows). [s3]
-- Tables 5-6, text-line order with Tesseract and a commercial OCR: six rows pending in the L-000151 inbox, no result id yet. [s4]
+- Tables 5-6, text-line order with Tesseract and a commercial OCR: r-1435 to r-1445, odd ids (6 rows; merged by curator lead L-000207). [s3]
 
 ## Reproduced results
 - r-0681, r-0683: heuristic (ReadingBank src order), whitespace and BERT tokenisation, run 20261217-experimenter-layoutreader-readingbank. [s3]

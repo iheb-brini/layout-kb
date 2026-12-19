@@ -4,7 +4,7 @@ type: metric
 title: BLEU for reading order (newspaper hierarchy variants BLEU_block and BLEU_article)
 aliases: ["BLEU_block", "BLEU_article", "reading order BLEU", "BLEU score (class)"]
 blocks: [B4, B7]
-status: found
+status: verified
 scope: in
 sources:
   - url: https://arxiv.org/pdf/2607.15082v1
@@ -71,4 +71,4 @@ dead_reason: null
 - The same paper uses it to describe ReadingBank difficulty: BLEU of the left-to-right, top-to-bottom order against the ground truth averages 0.6974 over all splits (Table 1, p. 4). [s3]
 - The paper gives no n-gram order, smoothing or tokenisation (Sec. 5.3, p. 6). [s3]
 - Our run found that ReadingBank's stored `bleu` column equals nltk `sentence_bleu` on whitespace words, while the official decode script scores on BERT-uncased detokenised tokens; the two give different values for the same order. [s4]
-- Rows from this paper use `metric/reading-order-bleu` with unit `fraction` (r-0630, r-0632..r-0679). [s3]
+- Rows from this paper use `metric/reading-order-bleu` with unit `fraction`: r-0630 and r-0632 to r-0678 even ids (Tables 2-4), r-1434 to r-1444 even ids (Tables 5-6, merged by curator lead L-000207). [s3]

@@ -15,7 +15,7 @@ sources:
     where: "s3. Wang et al., 'LayoutReader: Pre-training of Text and Layout for Reading Order Detection', EMNLP 2021. Cited for provenance only; not re-read for this card."
 links: [paper/arxiv-2108.11591, method/layoutreader]
 created_by: dataset-agent
-updated: 2026-12-17
+updated: 2026-12-19
 dead_reason: null
 ---
 
@@ -33,12 +33,15 @@ dead_reason: null
 | Revision | `dc9308f00d87136714dc0c96be8edf850dc53d7d` | [s2] |
 | Licence | Apache 2.0 (README and HF card), **plus the README's terms: research use only, do not re-distribute**. Keep the Drive copy private | [s1] [s2] |
 | Test files | `data/test-00000-of-00002.parquet` 91,740,145 B (sha256 `f63d9eee…741d`), `data/test-00001-of-00002.parquet` 89,405,560 B (sha256 `8deb37a8…6500`) | [s2] |
-| Full release | 1,754,141,144 B (train 15 files, dev 2, test 2) | [s2] |
+| Full release | 1,754,141,144 B for the whole HF repository; of this, 1,754,136,052 B are the 19 Parquet files (train 15, dev 2, test 2), equal to `download_size` in dataset_info; the rest is README.md and .gitattributes (curator check 2026-12-19) | [s2] |
 | Columns | `src`, `tgt` (space-joined words, left-to-right/top-to-bottom order and gold order), `bleu`, `tgt_index` (gold permutation of the `src` words), `src_layout`, `tgt_layout` (one `[x0, y0, x1, y1]` box per word, 0-1000 scale), `original_filename`, `filename`, `page_idx` | [s2], local check |
-| Test counts (README) | 50,009 pages; average 196.55 words, average BLEU 0.6972; BLEU bins 1,232 / 7,329 / 19,555 / 21,893 | [s1] |
-| Test counts (measured 2026-12-17) | 50,009 rows (25,005 + 25,004); average 196.55 words; average BLEU 0.6972; bins 1,232 / 7,329 / 19,555 / 21,893; 37,878 distinct source documents; at most 502 words per page; `tgt_index`, `src_layout`, `tgt_layout` lengths equal the word count on every row | local check |
+| Test counts (README) | 50,009 pages (sum of the four BLEU bins; HF dataset_info also gives 50,009 test examples); average 196.55 words, average BLEU 0.6972; BLEU bins 1,232 / 7,329 / 19,555 / 21,893 | [s1] [s2] |
+| Test counts (measured 2026-12-17) | Row count, average words, average BLEU and BLEU bins measured on the local copy agree with the README and HF dataset_info values above; the other measured figures are listed under Open questions because no stats file records them | [s1] [s2] |
 
 ## Local copy (dataset agent fills)
 
 - `$DATA_ROOT/readingbank/raw/data/test-0000{0,1}-of-00002.parquet` and `$DATA_ROOT/readingbank/raw/README.md` (HF card), 173 MB, kept on the server. Both sha256 match the HF LFS pins. Train and dev were not downloaded.
 - Drive (private, as the README asks for no re-distribution): `datasets/ReadingBank/readingbank-test.tar.zst`, 166,009,337 B, md5 `de5e89f194dae35001159e9cf91414f2`, file id `1jLapyqRTPXMOvyZNXj4ae2_hkNIJo14Q`. It unpacks to `readingbank/raw/` under `$DATA_ROOT`.
+
+## Open questions
+- Curator L-000207 (2026-12-19): the dataset agent's local measurements (25,005 + 25,004 rows per test file, 37,878 distinct source documents, at most 502 words per page, `tgt_index` / `src_layout` / `tgt_layout` lengths equal to the word count on every row) have no stats file, run folder or log in the repository. Record them (for example in `data/readingbank/` stats or a run folder) so they can be sourced.

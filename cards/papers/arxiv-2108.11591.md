@@ -4,11 +4,11 @@ type: paper
 title: "LayoutReader: Pre-training of Text and Layout for Reading Order Detection"
 aliases: ["LayoutReader", "Wang et al. 2021 (EMNLP)"]
 blocks: [B4]
-status: found
+status: verified
 scope: in
 sources:
   - url: https://arxiv.org/abs/2108.11591v2
-    where: "s1: arXiv PDF v2 (27 Aug 2021, 10 pages, read in full 2026-12-19): title block and abstract p. 1; Sec. 1 p. 1-2; Sec. 2 p. 2; Sec. 3.1-3.4 and Fig. 2 p. 3-4; Table 1 p. 4; Sec. 4 and Fig. 3 p. 4-5; Sec. 5.1-5.2 p. 5-6; Sec. 5.3-5.5 and Table 2 p. 6; Tables 3-6 and Sec. 5.5-5.6 p. 7; Sec. 5.7, 6, 7 and Fig. 4 p. 8; Appendix A (Ethical Consideration) p. 8"
+    where: "s1: arXiv PDF v2 (27 Aug 2021, 10 pages, read in full 2026-12-19): title block and abstract p. 1; Sec. 1 p. 1-2; Sec. 2 p. 2; Sec. 3.1-3.4 and Fig. 2 p. 3-4; Table 1 p. 4; Sec. 4 and Fig. 3 p. 4-5; Sec. 5.1-5.2 p. 5-6; Sec. 5.3-5.5 and Table 2 p. 6; Tables 3-6 and Sec. 5.5-5.6 p. 7; Sec. 5.7, 6, 7 and Fig. 4 p. 8; Appendix A (Ethical Consideration) p. 9 (page corrected by curator L-000207)"
   - url: http://export.arxiv.org/api/query?id_list=2108.11591
     where: "s2: arXiv API record, queried 2026-12-19: authors Zilong Wang, Yiheng Xu, Lei Cui, Jingbo Shang, Furu Wei; published 2021-08-26; arxiv:comment 'EMNLP 2021'"
   - url: https://github.com/microsoft/unilm/blob/31c5b904ca1bf2afb4c234a6675c683a4e5fc7cd/layoutreader/README.md
@@ -53,7 +53,7 @@ dead_reason: null
 - Table 4 (p. 7): the same models evaluated on token-shuffled inputs; LayoutReader BLEU 0.9772 / 0.9770 / 0.1783 and ARD 2.48 / 2.46 / 72.94 for r = 100% / 50% / 0%. [s1]
 - Table 5 (p. 7), Tesseract text lines, BLEU / ARD: heuristic 0.3391 / 13.61; Tesseract OCR 0.7532 / 1.42; LayoutReader 0.9360 / 0.27. [s1]
 - Table 6 (p. 7), commercial OCR text lines, BLEU / ARD: heuristic 0.3752 / 10.17; the commercial OCR 0.8530 / 2.40; LayoutReader 0.9430 / 0.59. [s1]
-- Rows for Tables 2-4 are already in results/results.csv (r-0630, r-0631 heuristic; r-0632 to r-0679 LayoutReader variants), checked value by value against the PDF in this lead; rows for Tables 5-6 are in results/inbox/L-000151.csv. [s1]
+- Rows for Tables 2-4 are already in results/results.csv (r-0630, r-0631 heuristic; r-0632 to r-0679 LayoutReader variants), checked value by value against the PDF in this lead; rows for Tables 5-6 are r-1434 to r-1445 (merged by curator lead L-000207). [s1]
 - Note (L-000160, 2026-12-19): this paper introduces ARD, `metric/average-relative-distance` ("The ARD score is proposed to evaluate the difference between reordered sequences", no citation; Sec. 5.3, p. 6). [s1]
 
 ## Code and weights
@@ -67,7 +67,7 @@ dead_reason: null
 - Future work: synthesising noisy and rotated images from ReadingBank for robustness, and labelling reading order on real scanned documents (Sec. 7, p. 8). [s1]
 - Text-only variants omit tokens during generation, which ARD penalises heavily (Sec. 5.4, p. 6). [s1]
 - Models trained with r = 0% shuffled inputs overfit to the left-to-right, top-to-bottom order and fail on shuffled test inputs (Sec. 5.5, p. 7). [s1]
-- Only about 100 pages are to be made public after manual checking; access to the full version requires the authors' permission; data under Apache 2.0 (Appendix A, p. 8). [s1]
+- Only about 100 pages are to be made public after manual checking; access to the full version requires the authors' permission; data under Apache 2.0 (Appendix A, p. 9). [s1]
 
 ## Leads raised
 - L-000151-1: `check_code` for code/microsoft-unilm (layoutreader folder, official code and weights). [s1][s3]

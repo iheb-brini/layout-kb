@@ -13,7 +13,9 @@ sources:
     where: "paper/doi-10-1145-3355610 (BinMakhashen & Mahmoud 2019 survey), publisher PDF via Wayback: Sec. 5.1 p. 109:21, Table 3 p. 109:23, Table 4 p. 109:28, ref [146] p. 109:35. Read 2026-12-19. Secondary source."
   - url: https://www-live.dfki.de/fileadmin/user_upload/import/1998_2003-breuel-icdar.pdf   # s3
     where: "paper/doi-10-1109-icdar-2003-1227629 (a user of the dataset, not its source), author copy on DFKI site: Sec. 3 pp. 3-4, Sec. 4 p. 4. Read 2026-12-19."
-links: [paper/doi-10-1007-3-540-45869-7-23, paper/doi-10-1145-3355610, paper/doi-10-1109-icdar-2003-1227629]
+  - url: https://lhncbc.nlm.nih.gov/LHC-publications/PDF/pub2001008.pdf   # s4
+    where: "paper/doi-10-1109-34-910877 (Mao & Kanungo, IEEE TPAMI 23(3) 2001, pp. 242-256), IEEE-typeset PDF on the NLM LHNCBC site, sha256 f7616b58...f294. Printed page = PDF page + 241. Read 2026-12-19 (added by L-000091)."
+links: [paper/doi-10-1007-3-540-45869-7-23, paper/doi-10-1145-3355610, paper/doi-10-1109-icdar-2003-1227629, paper/doi-10-1109-34-910877]
 created_by: scout
 updated: 2026-12-19
 dead_reason: null
@@ -59,3 +61,12 @@ Stub card started from a paper that uses the dataset (scout, L-000034). s1 only 
 
 - Breuel 2003 ran whitespace search on unaltered UW3 pages and calls the database one with "a wide variety of document layouts" that "does not have much variability in terms of skew" (Sec. 3, pp. 3-4) [s3]
 - Pages there have up to about 11000 raw connected-component boxes, and up to about 1400 after grouping (Sec. 4, p. 4; Fig. 2, p. 5) [s3]
+
+## Note from paper/doi-10-1109-34-910877 (scout, L-000091, 2026-12-19)
+
+- Mao & Kanungo 2001 call UW-III the only dataset then available with textline-level ground truth for each page (Sec. 8.1, p. 250) [s4]
+- Same paper: 1,601 deskewed binary images at 300 dpi; journal pages from many journals and publishers; textline and zone ground truth as non-overlapping rectangles (Sec. 8.1, p. 250) [s4]
+- They used the 978 pages that correspond to UW-I pages, split at random into 100 training and 878 test pages; see `dataset/uw-i` (Sec. 8.1, p. 250) [s4]
+- They cite the dataset as I. Phillips, User's Reference Manual, CD-ROM, UW-III Document Image Database-III, July 1996 (ref. [31], p. 256) [s4]
+- Page count differs from the 2019 survey's figure of 1,600 [s2]; this paper prints 1,601 (Sec. 8.1, p. 250) [s4]
+- Results on this subset: `metric/textline-accuracy` rows in `results/inbox/L-000091.csv` (Table 3, p. 252) [s4]

@@ -11,7 +11,9 @@ sources:
     where: "Gardella & Ramirez, 'Voronoi Diagrams for Page Segmentation', IPOL 16 (2026) pp. 113-137 (paper/doi-10-5201-ipol-2026-591), full PDF sha256 b566e30c...7be0, read 2026-12-19. Article page numbers given on each line."
   - url: https://www.ipol.im/pub/art/2026/591/591-main.zip   # s2
     where: "IPOL source archive, fetched 2026-12-19: file listing, LICENSE, README.md 'Copyright information', requirements.txt. Not run."
-links: [paper/doi-10-5201-ipol-2026-591, paper/doi-10-1006-cviu-1998-0684, concept/voronoi-page-segmentation, concept/layout-analysis-strategy, concept/docstrum]
+  - url: https://lhncbc.nlm.nih.gov/LHC-publications/PDF/pub2001008.pdf   # s3
+    where: "paper/doi-10-1109-34-910877 (Mao & Kanungo, IEEE TPAMI 23(3) 2001, pp. 242-256), IEEE-typeset PDF on the NLM LHNCBC site, sha256 f7616b58...f294. Printed page = PDF page + 241. Read 2026-12-19 (added by L-000091)."
+links: [paper/doi-10-5201-ipol-2026-591, paper/doi-10-1006-cviu-1998-0684, concept/voronoi-page-segmentation, concept/layout-analysis-strategy, concept/docstrum, paper/doi-10-1109-34-910877]
 created_by: scout
 updated: 2026-12-19
 dead_reason: null
@@ -72,3 +74,10 @@ Source note: carded from the IPOL re-description by Gardella & Ramirez, not from
 - No runtime or memory figures are reported (whole text, pp. 113-137) [s1]
 - Exact area Voronoi diagrams are costly; sampling border points trades quality for computation; ρ = 1 gives the exact diagram and, in the authors' experiments, often better results (Sec. 2.3, p. 115; Sec. 3.3, p. 118) [s1]
 - Online demo caps input at 3000 × 3000 px; this is a demo restriction, not a code limit (Sec. 4, p. 121) [s1]
+
+## Note from paper/doi-10-1109-34-910877 (scout, L-000091, 2026-12-19)
+
+- Mao & Kanungo 2001 evaluated Kise et al.'s own C implementation, modified to output rectangular zones (Sec. 7.3, pp. 248-249; Sec. 8.3, p. 250) [s3]
+- Eleven free parameters, seven fixed (Ch = Cw = 500 pixels, Cr = 5, Az = 50, Al = 40,000 pixels², Br = 4, sw = 2); sr, nm, fr, ta trained in ranges recommended by Kise (Sec. 8.2.3, p. 250) [s3]
+- Trained optimum (sr, nm, fr, ta) = (6, 11, 0.083, 199); 94.60 ± 0.80% mean textline accuracy on 878 UW-III test pages, highest of five but not significantly above Docstrum or Caere; 2.81 s per page (Table 1, p. 251; Table 3, p. 252; Table 4a, p. 254) [s3]
+- Fewest horizontally merged lines of the five, which the authors attribute to its use of connected-component area ratios (Sec. 9.4, p. 254; Sec. 10, p. 255) [s3]

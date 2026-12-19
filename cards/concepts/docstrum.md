@@ -11,7 +11,9 @@ sources:
     where: "paper/doi-10-1145-3355610 (BinMakhashen & Mahmoud 2019, ACM CSUR 52(6) Art. 109), publisher PDF via Wayback: Sec. 3.1 p. 109:7, Sec. 4.2.1 p. 109:13, Sec. 4.2.4 p. 109:16, ref [1] p. 109:29, ref [111] p. 109:34. Read 2026-12-19."
   - url: https://web.archive.org/web/20201230134730id_/https://tev.fbk.eu/sites/tev.fbk.eu/files/doclayout_itc-irst-tr9703-09.pdf   # s2
     where: "paper/s2-10885035 (Cattoni, Coianiz, Messelodi, Modena, ITC-irst TR9703-09, January 1998), Wayback PDF: Sec. 3.3 p. 9, Sec. 4.1.1 pp. 17-18, Table 2 p. 15, Table 3 p. 40. Printed page numbers (printed p. N = PDF p. N+1). Read 2026-12-19. Secondary source (review)."
-links: [paper/doi-10-1145-3355610, concept/layout-analysis-strategy, concept/voronoi-page-segmentation, paper/s2-10885035]
+  - url: https://lhncbc.nlm.nih.gov/LHC-publications/PDF/pub2001008.pdf   # s3
+    where: "paper/doi-10-1109-34-910877 (Mao & Kanungo, IEEE TPAMI 23(3) 2001, pp. 242-256), IEEE-typeset PDF on the NLM LHNCBC site, sha256 f7616b58...f294. Printed page = PDF page + 241. Read 2026-12-19 (added by L-000091)."
+links: [paper/doi-10-1145-3355610, concept/layout-analysis-strategy, concept/voronoi-page-segmentation, paper/s2-10885035, paper/doi-10-1109-34-910877]
 created_by: scout
 updated: 2026-12-19
 dead_reason: null
@@ -44,3 +46,10 @@ Card started from a survey (secondary source). The originating paper is lead L-0
 - Layout steps as described: remove noise, cluster components by area; estimate between-character spacing from d where φ is near the skew and between-line spacing from d where φ is near perpendicular; text lines by transitive closure of within-line pairs with a least-squares fit; blocks by merging close parallel or collinear lines (Sec. 4.1.1, pp. 17-18) [s2]
 - Stated scope: a single formatted page with one orientation; O'Gorman suggests an extension to regions with different formats and orientations (Sec. 4.1.1, p. 18) [s2]
 - Table 3 entry: binary 300 dpi, rectangular blocks, text-only clean documents with detached characters; multiple skews dealt with (Table 3, p. 40) [s2]
+
+## Note from paper/doi-10-1109-34-910877 (scout, L-000091, 2026-12-19)
+
+- Mao & Kanungo 2001 implemented Docstrum without orientation estimation (deskewed pages), with 1 pixel/bin histograms and no smoothing, and added two parameters to O'Gorman's eight (Sec. 7.2, p. 248; Sec. 8.2.2, p. 250) [s3]
+- They state it does not handle nontext regions or text with irregular font sizes and spacings, which it tends to fragment, nor sparse characters (Sec. 7.2, p. 248) [s3]
+- Trained optimum (f_t, f_pa, f_pe, f_d) = (2.577, 2.341, 0.597, 9.928); 94.09 ± 1.00% mean textline accuracy on 878 UW-III test pages; 4.17 s per page, slowest of five (Table 1, p. 251; Table 3, p. 252) [s3]
+- Not significantly different from the Voronoi method or Caere at α = 0.05 (Table 4a, p. 254) [s3]

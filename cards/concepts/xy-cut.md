@@ -19,7 +19,9 @@ sources:
     where: "paper/doi-10-1109-34-221173 (Krishnamoorthy, Nagy, Seth & Viswanathan, IEEE TPAMI 15(7) 1993), Wayback copy of the UNL Digital Commons PDF, printed pp. 737-747 = PDF pp. 2-12. Read in full 2026-12-19 (added by L-000065)."
   - url: https://web.archive.org/web/20201230134730id_/https://tev.fbk.eu/sites/tev.fbk.eu/files/doclayout_itc-irst-tr9703-09.pdf   # s6
     where: "paper/s2-10885035 (Cattoni, Coianiz, Messelodi, Modena, ITC-irst TR9703-09, January 1998), Wayback PDF: Sec. 4.2.2 pp. 23-24, Table 5 p. 42, refs [54] p. 61, [84] p. 64. Printed page numbers (printed p. N = PDF p. N+1). Read 2026-12-19. Secondary source (review)."
-links: [paper/doi-10-1145-3355610, concept/layout-analysis-strategy, concept/whitespace-analysis, paper/s2-59683040, paper/doi-10-1109-icdar-1995-602059, paper/doi-10-1109-34-221173, method/syntactic-xy-tree-segmentation, paper/s2-10885035]
+  - url: https://lhncbc.nlm.nih.gov/LHC-publications/PDF/pub2001008.pdf   # s7
+    where: "paper/doi-10-1109-34-910877 (Mao & Kanungo, IEEE TPAMI 23(3) 2001, pp. 242-256), IEEE-typeset PDF on the NLM LHNCBC site, sha256 f7616b58...f294. Printed page = PDF page + 241. Read 2026-12-19 (added by L-000091)."
+links: [paper/doi-10-1145-3355610, concept/layout-analysis-strategy, concept/whitespace-analysis, paper/s2-59683040, paper/doi-10-1109-icdar-1995-602059, paper/doi-10-1109-34-221173, method/syntactic-xy-tree-segmentation, paper/s2-10885035, paper/doi-10-1109-34-910877]
 created_by: scout
 updated: 2026-12-19
 dead_reason: null
@@ -93,3 +95,11 @@ Card started from a survey (secondary source). The originating paper, Nagy & Set
 - As described: clean, deskewed binary input; recursive split into rectangular blocks forming a tree; horizontal and vertical projection profiles computed alternately; cuts at profile valleys wider than a threshold, which may vary by recursion level and document class (Sec. 4.2.2, p. 23) [s6]
 - A priori information is needed especially for the stop criterion; suitable only for layouts decomposable by a sequence of horizontal and vertical subdivisions (Sec. 4.2.2, p. 23) [s6]
 - Uses named: Wang & Srihari [55] chose RXYC over RLSA for newspapers; Nagy et al. [56, 57] combine it with functional labelling; Sylwester & Seth [58] give a trainable variant (Sec. 4.2.2, pp. 23-24) [s6]
+
+## Note from paper/doi-10-1109-34-910877 (scout, L-000091, 2026-12-19)
+
+- Mao & Kanungo 2001 implemented X-Y cut after Nagy et al. 1992 as a tree-based top-down method; it only works on deskewed Manhattan pages with rectangular zones (Sec. 7.1, p. 248; Sec. 8.3, p. 250) [s7]
+- Four free parameters, all called sensitive: noise removal thresholds T_X^n {20-250}, T_Y^n {20-200} and widest zero-valley thresholds T_X^C, T_Y^C {20-100} pixels (Sec. 8.2.1, p. 250) [s7]
+- Trained optimum (78, 32, 35, 54) pixels; 82.92 ± 1.62% mean textline accuracy on 878 UW-III test pages, lowest of five algorithms; 2.09 s per page (Table 1, p. 251; Table 3, p. 252) [s7]
+- Error analysis: most split and horizontally merged lines among the research algorithms, attributed to global fixed thresholds and to L-shaped noise blocks that cannot be cut (Sec. 9.4, p. 254) [s7]
+- Recommendation: remove large noise blocks via connected components before X-Y cut; a bad choice for large skew or thick L- or U-shaped noise bars; a good choice when easy implementation and speed matter (Sec. 9.5, p. 255) [s7]

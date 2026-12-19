@@ -9,7 +9,9 @@ scope: in
 sources:
   - url: https://www.haralick.org/conferences/71280952.pdf   # s1
     where: "paper/doi-10-1109-icdar-1995-602059 (Ha, Haralick & Phillips, ICDAR '95; a user of the dataset, not its source), copy of the publisher PDF on Haralick's site: Sec. 4 and ref. [9], p. 955. Read 2026-12-19."
-links: [paper/doi-10-1109-icdar-1995-602059, dataset/uw-iii]
+  - url: https://lhncbc.nlm.nih.gov/LHC-publications/PDF/pub2001008.pdf   # s2
+    where: "paper/doi-10-1109-34-910877 (Mao & Kanungo, IEEE TPAMI 23(3) 2001, pp. 242-256), IEEE-typeset PDF on the NLM LHNCBC site, sha256 f7616b58...f294. Printed page = PDF page + 241. Read 2026-12-19 (added by L-000091)."
+links: [paper/doi-10-1109-icdar-1995-602059, dataset/uw-iii, paper/doi-10-1109-34-910877]
 created_by: scout
 updated: 2026-12-19
 dead_reason: null
@@ -44,3 +46,7 @@ The aliases "UW-I" and "UW1" are this card's short names, not names printed in s
 ## Local copy (dataset agent fills)
 
 - Not downloaded [s1]
+
+## Note from paper/doi-10-1109-34-910877 (scout, L-000091, 2026-12-19)
+
+- Mao & Kanungo 2001 state that 978 of the 1,601 UW-III pages correspond to University of Washington I data set pages, and use that subset (Sec. 8.1, p. 250) [s2]

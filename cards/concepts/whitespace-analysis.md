@@ -24,7 +24,7 @@ Card started from one paper (scout, L-000034); other whitespace papers should ap
 ## Definition
 
 - Layout analysis by analysing the background (whitespace) of a page rather than its foreground content; listed by Breuel as one family of geometric layout analysis next to smearing, projection profiles (recursive X-Y cuts) and texture-based analysis (Sec. 1, p. 1) [s1]
-- A common representation is a rectangular cover: a set of maximal empty rectangles among the connected-component boxes, which Breuel calls computationally convenient and compact (Sec. 1, p. 1) [s1]
+- A common representation is a rectangular cover of the background, which Breuel, citing Baird et al. [2], calls computationally convenient and compact (Sec. 1, p. 1); in his formulation the cover is made of maximal empty rectangles among obstacle rectangles that are usually connected-component boxes (Abstract, p. 1; Sec. 2.1, p. 2) [s1]
 - Earlier work named there: Trincklin 1984, Baird et al. 1990 (shape-directed covers), Pavlidis & Zhou 1991 (white streams), Ittner & Baird 1993, Baird 1994, Kise et al. 1998 (area Voronoi diagram) (Sec. 1, p. 1; refs [1], [2], [8], [9], [12], [13], p. 12) [s1]
 
 ## Why it matters for layout
@@ -39,13 +39,13 @@ Card started from one paper (scout, L-000034); other whitespace papers should ap
 
 ## Canonical sources
 
-- Breuel 2002, Two Geometric Algorithms for Layout Analysis, DAS 2002 (title, p. 1) [s1]
+- Breuel, Two Geometric Algorithms for Layout Analysis (title, p. 1); venue and year are on `paper/doi-10-1007-3-540-45869-7-23`, not on this preprint [s1]
 
 ## Note from paper/doi-10-1145-3355610 (scout, L-000002, 2026-12-19)
 
 - A 2019 survey classes whitespace analysis as top-down: it finds regions isolated by background on all sides, assuming all foreground regions are separated by whitespace (Sec. 4.3.4, p. 109:18) [s2]
 - It can be formulated as maximising white rectangles in each direction, citing [10], [126], [144] (Sec. 4.3.4, p. 109:18) [s2]
-- Suited to regular, structured layouts with clear whitespace separation, citing Breuel 2003 [28]; combined with X-Y cut in [85] (Sec. 4.3.4, p. 109:18) [s2]
+- Suited to regular, structured layouts with clear whitespace separation, citing [28] (Breuel 2003, "High performance document layout analysis", SDIUT; not the ICDAR 2003 rectangles paper); combined with X-Y cut in [85] (Krishnamoorthy, Nagy, Seth, Viswanathan 1993) (Sec. 4.3.4, p. 109:18; refs p. 109:30, 109:33) [s2]
 - Trade-off: faster region segmentation than connected-component analysis because it works on the background, but less precise on irregular layouts (Sec. 4.4, p. 109:19) [s2]
 
 ## Note from paper/doi-10-1109-icdar-2003-1227629 (scout, L-000038, 2026-12-19)
@@ -54,3 +54,7 @@ Card started from one paper (scout, L-000034); other whitespace papers should ap
 - Rectangles suit background description because text regions are usually near-rectangular, so the background is the union of a small number of whitespace rectangles (Sec. 1, p. 1) [s3]
 - Pitfall: axis-aligned whitespace rectangles fail on pages rotated even slightly, since long gutters can be very narrow; `method/oriented-whitespace-rectangles` searches over orientation instead of deskewing first (Sec. 1, p. 1) [s3]
 - Many locally maximal whitespace rectangles are not meaningful; meaningful ones have foreground components close to their sides (Sec. 2.4, p. 3) [s3]
+
+## Open questions
+
+- Curator check (L-000061, 2026-12-19): the line naming the canonical source said "DAS 2002", which the preprint [s1] does not state; the venue now points to the paper card. The rectangular-cover line was re-located (the connected-component detail is in Sec. 2.1, p. 2, not Sec. 1). Card left `found`; re-check after these fixes.

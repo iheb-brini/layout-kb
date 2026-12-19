@@ -4,7 +4,7 @@ type: dataset
 title: PRImA Layout Analysis Dataset
 aliases: ["PRImA dataset", "Layout Analysis Dataset (PRImA)", "PRImA-LAD", "PrimaLayout", "dataset/prima-layout"]
 blocks: [B0, B1]
-status: found
+status: verified
 scope: in
 sources:
   - url: https://www.primaresearch.org/www/assets/papers/ICDAR2009_Antonacopoulos_Dataset.pdf   # s1
@@ -54,7 +54,7 @@ dead_reason: null
 ## Note from paper/doi-10-1145-3355610 (scout, L-000002, 2026-12-19)
 
 - A 2019 survey lists the PRImA dataset as 305 printed contemporary English pages, emphasis on technical publications and magazines, ground truth in PAGE format, ref [13] 2009 (Table 3, p. 109:23; Sec. 5.1, p. 109:24) [s3]
-- Same survey: ground truth at text-line, connected-component/word and block level; used for layout analysis and spotting; tied to the ICDAR page layout competitions 2001-2015 (Table 3 and footnote, p. 109:23) [s3]
+- Same survey: ground truth at text-line, connected-component/word and block level; used for layout analysis and spotting; tied to the ICDAR Page Layout competitions of 2001, 2003, 2005, 2007, 2009, 2011 and 2015 ("ICDAR+") (Table 3 and footnote, p. 109:23) [s3]
 - The survey says the dataset focuses on magazines and technical/scientific documents only (Sec. 1, p. 109:2) [s3]
 - Numbers the survey copies for this dataset: success rate 94.50% (Diem et al. 2011 [52]); F-measure 71% (Mehri et al. 2017 [102]) and 96.80% (Tran et al. 2015 [159]) (Table 4, p. 109:28) [s3]
 - Secondary source: the page count is the survey's, not checked against the introducing paper here [s3]

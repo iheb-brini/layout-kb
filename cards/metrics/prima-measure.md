@@ -4,7 +4,7 @@ type: metric
 title: PRImA measure (layout analysis region error and success rates)
 aliases: ["PRImA measure", "PRImA layout evaluation", "PRImA scores", "scenario-driven layout evaluation", "overall success rate (area based)"]
 blocks: [B0, B1]
-status: found
+status: verified
 scope: in
 sources:
   - url: https://www.primaresearch.org/www/assets/papers/ICDAR2011_Clausner_PerformanceEvaluation.pdf   # s1
@@ -63,7 +63,7 @@ Card started from the 2011 framework paper (scout, L-000035). The measure was us
 
 ## Note from paper/doi-10-1145-3355610 (scout, L-000002, 2026-12-19)
 
-- A 2019 survey calls this the Customizable Evaluation Framework (CEF), first introduced in 2007 by Antonacopoulos & Bridson [12] and used in the ICDAR page segmentation competitions [8, 11, 14, 15] (Sec. 5.2.3, p. 109:26) [s2]
+- A 2019 survey calls this the Customizable Evaluation Framework (CEF), first introduced in 2007 by Antonacopoulos & Bridson [12] and used in the ICDAR Page Segmentation Competitions series [8, 11, 14, 15, 43] (Sec. 5.2.3, p. 109:26) [s2]
 - Survey's three steps: region transformation into intervals, region correspondence, error qualification and quantification; error types merge, split, miss, partial miss, false detection (Sec. 5.2.3, pp. 109:26-109:27; Fig. 13) [s2]
 - Survey's Eq. (10): w_i = ((N − 1)·ER_i + 1) / N, with ER_i the affected area of error type i times its weight α_i and N the number of error types; the bound on N is printed as "1 ≤ N ≥ 5" (likely meant 1 ≤ N ≤ 5) (Sec. 5.2.3, p. 109:27) [s2]
 - Survey's Eq. (11): SR = Σ w_i / Σ (w_i / (1 − ER_i)), summed over i = 1..N (Sec. 5.2.3, p. 109:27) [s2]

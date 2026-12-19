@@ -47,7 +47,7 @@ Card started from a dataset paper that uses the format (scout, L-000032); the fo
 ## Canonical sources
 
 - `paper/doi-10-1109-icdar-2009-271` (this card's source; uses the format) [s1]
-- Antonacopoulos, Karatzas, Bridson 2006, DAS, LNCS pp. 302-311 (ref. [7], p. 300) [s1]
+- Antonacopoulos, Karatzas, Bridson 2006, 7th IAPR International Workshop on Document Analysis Systems, Springer, pp. 302-311 (ref. [7], p. 300) [s1]
 
 ## Added 2026-12-19 (scout, L-000035)
 
@@ -68,3 +68,7 @@ Card started from a dataset paper that uses the format (scout, L-000032); the fo
 - Each region outline is an isothetic polygon (horizontal and vertical edges only); text regions carry language, font, reading direction, text and background colour, logical label (Sec. 3, p. 1371) [s4]
 - The format expresses reading order and "more complex relations between regions" (Sec. 3, p. 1371) [s4]
 - Schema location cited: http://schema.primaresearch.org/PAGE/ (ref. [5], p. 1374) [s4]
+
+## Open questions
+
+- Curator check (L-000061, 2026-12-19): the 2006 reference was printed as "DAS, LNCS"; ref. [7] of [s1] says "7th IAPR International Workshop on Document Analysis Systems ... Springer", without "LNCS". Corrected to the reference as printed; the LNCS volume is for the scout of L-000032-4 (`paper/doi-10-1007-11669487-27`) to confirm. All other lines held against [s1]-[s4]. Card left `found`.

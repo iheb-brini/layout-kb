@@ -11,6 +11,10 @@ sources:
     where: "s1: PDF v1; Sec. 7.1 'Reading order with BLEU', p. 13-14; Sec. 7.2 and Table 3, p. 15; references [13] and [22], p. 17"
   - url: https://gitlab.teklia.com/adr/newspaper/evaluation
     where: "s2: commit 3016ea1 (master, 2026-07-06): newspaper_eval/reading_order/absolute_reading_order.py (evaluate_reading_order lines 42-181), newspaper_eval/reading_order/BLEUScore_StartWith.py (lines 33-199), newspaper_eval/cli.py (lines 4-10 and 61-76), pyproject.toml (dependencies), repository file tree; source read as text on 2026-11-28, not run"
+  - url: https://arxiv.org/abs/2108.11591v2
+    where: "s3: (added by scout, L-000151, 2026-12-19) arXiv PDF v2, Sec. 5.3 'Evaluation Metrics', p. 6; Table 1, p. 4; Tables 2-6, p. 6-7"
+  - url: runs/20261217-experimenter-layoutreader-readingbank/notes.md
+    where: "s4: (added by scout, L-000151, 2026-12-19) section 'Scorer validation' (tokenisation of ReadingBank BLEU)"
 links:
   - paper/arxiv-2607.15082
   - dataset/finlam-la-liberte
@@ -18,8 +22,12 @@ links:
   - method/finlam-bottom-up-pipeline
   - metric/article-separation-f1
   - code/teklia-newspaper-evaluation
+  - paper/arxiv-2108.11591
+  - method/layoutreader
+  - dataset/readingbank
+  - metric/average-relative-distance
 created_by: scout
-updated: 2026-11-28
+updated: 2026-12-19
 dead_reason: null
 ---
 
@@ -56,3 +64,11 @@ dead_reason: null
 
 ## Row convention in this knowledge base
 - Rows use `metric/reading-order-bleu` with `variant=BLEU_block` or `variant=BLEU_article` in `conditions`. [s1]
+
+## Average page-level BLEU in LayoutReader (added by scout, L-000151, 2026-12-19)
+- `paper/arxiv-2108.11591` scores word-level reading order with "Average Page-level BLEU": BLEU between the predicted and the reference word sequence of a page, averaged over pages; page-level BLEU is described as "the micro-average precision of n-gram overlaps within a page" (Sec. 5.3, p. 6). [s3]
+- Scale: fraction (0-1), higher is better (Table 2, p. 6). [s3]
+- The same paper uses it to describe ReadingBank difficulty: BLEU of the left-to-right, top-to-bottom order against the ground truth averages 0.6974 over all splits (Table 1, p. 4). [s3]
+- The paper gives no n-gram order, smoothing or tokenisation (Sec. 5.3, p. 6). [s3]
+- Our run found that ReadingBank's stored `bleu` column equals nltk `sentence_bleu` on whitespace words, while the official decode script scores on BERT-uncased detokenised tokens; the two give different values for the same order. [s4]
+- Rows from this paper use `metric/reading-order-bleu` with unit `fraction` (r-0630, r-0632..r-0679). [s3]

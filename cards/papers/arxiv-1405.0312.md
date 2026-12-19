@@ -19,6 +19,7 @@ links:
   - metric/coco-ap50
   - metric/coco-map
   - metric/coco-ap75
+  - metric/coco-ar
 created_by: scout
 updated: 2026-12-19
 dead_reason: null
@@ -76,3 +77,8 @@ dead_reason: null
 
 - The paper does not define AP75 either: no IoU threshold of 0.75 appears in the text, and metrics are deferred to the evaluation server (Sec. 6, p. 7). [s1]
 - AP75 ("AP at IoU=.75 (strict metric)") is defined on the official evaluation page and computed as `stats[2]` by `cocoeval.py`; see `cards/metrics/coco-ap75.md`. [s3] [s4]
+
+## Note (L-000196, scout, 2026-12-19)
+
+- The paper does not define AR (average recall) either; metrics are deferred to the evaluation server (Sec. 6, p. 7). [s1]
+- AR is defined on the official evaluation page, which credits proposal evaluation (arXiv 1502.05082), and is computed as `stats[6]`-`stats[11]` by `cocoeval.py`; see `cards/metrics/coco-ar.md` and `cards/papers/arxiv-1502.05082.md`. [s3] [s4]

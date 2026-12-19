@@ -1,0 +1,22 @@
+I've written the B2 draft report at `blocks/B2-region-detection/report.md`, with the work log at `logs/writer/L-000482.md`. The block isn't closed and the report hasn't been reviewed yet. It's about 1,500 words outside the tables, and every factual sentence cites a card or result id.
+
+It draws on the 29 cards tagged B2 (20 verified, 9 found) and the B2 rows in `results/results.csv`. Claims that rest on found cards (TransDLANet and the PP-DocLayout dataset) are marked "(unverified)". Nothing from `legacy/` is used.
+
+What the report finds:
+- **Reported vs reproduced:** of the three pairs we can form, only Docling heron agrees, and only just: 0.699 reported vs 68.9 ours, exactly at the 1.0-point tolerance. yolo-doclaynet YOLO26-L is 4.69 points below its README figure, which was scored with a different tool. Aryn Deformable DETR is 17.3 points above its model card's 57.1, which names no split or scorer, so no verdict is possible.
+- **Our DocLayNet test runs:** five detectors score between 74.43 and 77.31 mAP under the same scoring script; Docling heron scores 68.9.
+- **Zero-shot transfer:** heron, last on DocLayNet test, is first when run zero-shot on M6Doc and D4LA. Its training data also includes DocLayNet-v2 and WordScape pages, so this measures training data as much as architecture.
+- **Highest reported numbers can't be checked:** HybriDLA's 83.5 on DocLayNet has no released code or weights. DocLayout-YOLO's 82.3 has no DocLayNet checkpoint in its 2026 release.
+- **No card has status `reproduced`.**
+
+Things you may want to act on:
+- **New discrepancy:** the 2026 DocLayout-YOLO paper prints DocLayNet split sizes of 69,103 train / 6,480 test pages. Our runs use 69,375 train pages and 4,999 test images. This isn't in the B2 index's open questions yet.
+- **GPU budget:** our two fine-tunes alone used about 171 GPU-h, against the 40 GPU-h default per block. The report recommends deciding on this before any new B2 GPU run.
+- **Missing cards:** there is no card for DocLayNet, the 2024 DocLayout-YOLO paper, DiT, LayoutLMv3, DLAFormer, RoDLA, RT-DETR, D-FINE or YOLOv12. There are no code cards at all. DiT and LayoutLMv3 are named in the B2 scope.
+
+Nothing was committed or pushed.
+
+OUTCOME: done
+
+[stderr]
+Warning: no stdin data received in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.

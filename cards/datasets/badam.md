@@ -1,0 +1,68 @@
+---
+id: dataset/badam
+type: dataset
+title: "BADAM (Baseline Detection in Arabic-script Manuscripts)"
+aliases: ["BADAM", "Baseline Detection in Arabic-script Manuscripts Dataset", "Zenodo 3274428"]
+blocks: [B3, B7]
+status: found
+scope: in
+sources:
+  - url: https://arxiv.org/pdf/1907.04041   # s1
+    where: "paper/arxiv-1907.04041 (Kiessling, Stökl Ben Ezra, Miller, HIP 2019, DOI 10.1145/3352631.3352648): Abstract and Sec. 2 'Dataset' first paragraph, PDF p. 1. Read in full 2026-12-19"
+  - url: https://arxiv.org/pdf/1907.04041   # s2
+    where: "Sec. 2.1 'Baselines and Arabic Typography', PDF pp. 1-3; Fig. 1 and Fig. 2, PDF p. 2"
+  - url: https://arxiv.org/pdf/1907.04041   # s3
+    where: "Sec. 2.2 'Data', PDF p. 3, incl. footnote 1 (labelme) and footnote 2 (printed as 'redacted')"
+  - url: https://arxiv.org/pdf/1907.04041   # s4
+    where: "Sec. 4 'Evaluation' and Table 1, PDF p. 5 (evaluation with the method of reference [14], Grüning et al. 2018, READ-BAD)"
+  - url: https://zenodo.org/records/3274428   # s5
+    where: "Zenodo record 3274428 read through https://zenodo.org/api/records/3274428 on 2026-12-19: title 'Baseline Detection in Arabic-script Manuscripts Dataset (BADAM)', creators Kiessling, Stökl Ben Ezra, Miller; version 1.0; publication_date 2019-07-09; license id cc-by-sa-4.0; access_right open; concept DOI 10.5281/zenodo.3274427, version DOI 10.5281/zenodo.3274428; description 'A freely licensed dataset of 400 annotated Arabic-script manuscript pages for baseline detection'; related identifier hal-02167164 (isDocumentedBy); one file badam.tar, 4,645,529,600 bytes, md5 02b9f8fbc1077e0c2d23bb1304c4931f"
+  - url: runs/20261129-experimenter-kraken-badam-finetune/prepare_summary.json   # s6
+    where: "This repository, E-B3-05 run: counts_in_release train 288 / val 32 / test 80; gt_lines train 10673 / val 985 / test 2712; lines_without_baseline 0 in every split"
+  - url: runs/20261129-experimenter-kraken-badam-finetune/notes.md   # s7
+    where: "This repository, E-B3-05 run notes: line 5 (80 test pages); lines 10-12 'Dataset notes' (PAGE Metadata block not well-formed XML, imageFilename points to the .path file; validation = seeded 10% of train); line 21 (downloaded by the owner by hand into $DATA_ROOT/badam/raw/, Zenodo refuses the DGX network); lines 22-23 (archives deleted after extraction); line 25 (points attribute with trailing space, e.g. '682,539 694,676 ', makes kraken drop the line)"
+  - url: results/results.csv   # s8
+    where: "This repository, results/results.csv as of 2026-12-19: rows whose dataset column is dataset/badam (r-0201, r-0202, r-0404, r-0412, r-0421, r-0429, r-0437, r-0460 to r-0468, r-0571 reproduced; r-1398 to r-1400 reported); conditions column of r-0201 ('test = the paper's predefined 80 pages (the release's val/ folder)')"
+links: [paper/arxiv-1907.04041, paper/doi-10-1109-icfhr2020-2020-00064, method/kiessling-2019-baseline-unet, method/kraken-blla, method/doc-ufcn, method/pp-ocrv5-det, method/pp-ocrv5-det-quad, method/surya, method/connectivity-aware-unetpp, method/unet-resnet34-smp, metric/cbad-f-value, metric/cbad-precision, metric/cbad-recall, dataset/read-bad, dataset/muharaf]
+created_by: scout
+updated: 2026-12-19
+dead_reason: null
+---
+
+## What it is (≤5 lines)
+- A public dataset of 400 annotated scanned page images of Arabic- and Persian-language manuscripts for text-line baseline detection. [s1]
+- Introduced by Kiessling, Stökl Ben Ezra and Miller in `paper/arxiv-1907.04041` (HIP 2019). [s1]
+- Pages come from 42 manuscripts in four digital collections; text lines are annotated as baselines (polylines). [s2] [s3]
+- Annotation guidelines are adapted to Arabic script: heaping, per-word slanted baselines, marginal dislocation and poetry hemistichs. [s2]
+- Released on Zenodo as record 3274428 (version 1.0, 2019-07-09). [s5]
+
+## Facts
+| Field | Value | Source |
+| --- | --- | --- |
+| Domain / document types | Historical Arabic- and Persian-language manuscripts; medical treatises, logic/astronomy/arithmetic, prayer books and religious texts, law, illuminated poetry, chess treatises; mostly Naskh, rest Thuluth, Nastaliq, Kufic | [s3] |
+| Sources of pages | 42 manuscripts: Qatar Digital Library 15, Walters Art Museum 13, Beinecke Rare Book and Manuscript Library 6, University of Pennsylvania Libraries 8; 10 pages per manuscript, except 4 shorter Beinecke manuscripts with 3 to 7 pages | [s3] |
+| Pages (train/val/test) | 400 total; predefined random split 320 train / 80 test; no validation split defined in the paper | [s3] |
+| Lines | 10770 lines; 3 to 176 lines per page (µ 30.3, σ 22.1) as stated in the paper | [s3] |
+| Scan resolution | 200 dpi (QDL), 300 dpi (Walters, Beinecke), 500 dpi (University of Pennsylvania) | [s3] |
+| Classes (exact list) | Baselines only: one line class, no region classes described; network labels pixels as background or baseline | [s2] [s3] |
+| Annotation format | PAGE XML and bit-mask images; annotated with labelme | [s3] |
+| Licence | Paper: "CC-BY-SA 2.0". Zenodo record: cc-by-sa-4.0 (Creative Commons Attribution-ShareAlike 4.0, https://creativecommons.org/licenses/by-sa/4.0/). The two disagree; see Known issues | [s3] [s5] |
+| Access | direct (Zenodo, access_right open, no login) | [s5] |
+| Download URL(s) and size | https://zenodo.org/records/3274428, one file badam.tar, 4,645,529,600 bytes (about 4.6 GB), md5 02b9f8fbc1077e0c2d23bb1304c4931f | [s5] |
+| Official metric + eval script | Baseline P / R / F of the READ-BAD evaluation scheme (reference [14], Grüning et al. 2018), i.e. `metric/cbad-f-value`; the paper names no script or version | [s4] |
+
+## Known issues (label noise, overlaps, leakage)
+- Licence mismatch: the paper says CC-BY-SA 2.0, the Zenodo record says CC-BY-SA 4.0; this card records both, the owner decides which applies. [s3] [s5]
+- The Zenodo link in the paper is printed as "redacted" (footnote 2); the record is found through the Zenodo search and links back to HAL hal-02167164. [s3] [s5]
+- Line count: the paper states 10770 lines; our E-B3-05 parse of the release counts 10673 + 985 + 2712 = 14370 baselines over 400 pages. The cause is not known. [s3] [s6]
+- Folder names: our run read the release as train 288 / val 32 / test 80 pages, and r-0201 records that the paper's 80 test pages are "the release's val/ folder"; split names in the release do not match the paper's train/test wording. [s6] [s8]
+- PAGE XML defects found in E-B3-05: Metadata block not well-formed XML, imageFilename points to the .path file, coordinates with trailing spaces inside `points` (kraken then drops the line). [s7]
+- Guidelines differ from cBAD/READ-BAD: hemistichs of a verse are one baseline, heaped elements with majority overlap and marginal fragments get separate baselines. [s2]
+
+## Results in this repository
+- Reproduced (17 rows): r-0201, r-0202, r-0412, r-0460, r-0461, r-0462 (`method/kraken-blla`); r-0404 (`method/doc-ufcn`); r-0421 (`method/pp-ocrv5-det`); r-0429 (`method/pp-ocrv5-det-quad`); r-0437 (`method/surya`); r-0463 to r-0465 (`method/connectivity-aware-unetpp`); r-0466 to r-0468 (`method/unet-resnet34-smp`); r-0571 (pixel vs object metric rank agreement). [s8]
+- Reported: r-1398 to r-1400 (`method/kraken-blla`, ICFHR 2020 paper, P 0.932 / R 0.957 / F 0.944, split unstated). [s8]
+- Reported by the dataset paper (in `results/inbox/L-000173.csv`, not yet merged): baseline system on the 80-page test set, P 0.941 / R 0.901 / F 0.924. [s4]
+
+## Local copy (dataset agent fills)
+- Not filled by a dataset agent. E-B3-05 notes say the owner downloaded BADAM by hand into `$DATA_ROOT/badam/raw/` on the DGX and the archive was deleted after extraction; no checksum of the extracted files is recorded. [s7]

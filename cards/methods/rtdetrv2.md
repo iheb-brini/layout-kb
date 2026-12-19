@@ -4,7 +4,7 @@ type: method
 title: RT-DETRv2
 aliases: [rt-detrv2, "RT-DETRv2-S", "RT-DETRv2-M", "RT-DETRv2-M*", "RT-DETRv2-L", "RT-DETRv2-X", rtdetrv2-r50-ours, "RTDetrV2ForObjectDetection"]
 blocks: [B2]
-status: found
+status: verified
 scope: in
 sources:
   - url: https://arxiv.org/abs/2407.17140v1
@@ -41,14 +41,14 @@ dead_reason: null
 - RT-DETRv2 is an improved Real-Time DEtection TRansformer, built on RT-DETR, introduced in a technical report by Lv et al. (arXiv 2407.17140, July 2024). [s1]
 - It is a general-purpose object detector trained and evaluated on COCO; the source paper does not address documents. [s1] [s3]
 - In this knowledge base it is used as a page-layout region detector: the Docling heron models are RT-DETRv2 [s12], and our own fine-tune on DocLayNet is the subject of 40 reproduced rows. [s7]
-- Note for the curator: `paper/arxiv-2509.11720` and `method/docling-heron` link this method as `method/rt-detrv2`; results.csv uses `method/rtdetrv2`. [s7] [s12]
+- Curator note (L-000411, 2026-12-19): `paper/arxiv-2509.11720` and `method/docling-heron` linked this method as `method/rt-detrv2`; their links now point to `method/rtdetrv2`, the slug results.csv uses. [s7] [s12]
 
 ## Paradigm
-- detection (DETR family, end-to-end set prediction with a Transformer decoder and deformable attention). [s1] [s2]
+- detection (DETR family: an end-to-end real-time detection Transformer whose decoder uses deformable attention). [s1] [s2]
 
 ## Inputs / outputs
 - Input: an image, evaluated at a fixed 640x640 in the paper. [s4]
-- Output: class-labelled axis-aligned boxes with scores from a fixed set of decoder queries; our runs keep the top 300 queries. [s4] [s7]
+- Output: class-labelled boxes with scores, scored with COCO box AP in our rows; our runs keep the top 300 queries (`top_queries: 300` in the run config). [s7] [s8]
 
 ## Key idea (≤5 lines)
 - Same framework as RT-DETR (efficient hybrid encoder, uncertainty-minimal query selection); only the decoder's deformable attention changes. [s1] [s2]
@@ -65,11 +65,11 @@ dead_reason: null
   - Degradation study on 500 DocLayNet test pages (seed 801), single degradations: r-0527..r-0542. [s7] [s9]
   - Combined degradations and noise-seed means on the same 500 pages: r-1366..r-1380. [s7] [s10]
   - Zero-shot transfer with class maps: M6Doc test r-0610, r-0611; D4LA test r-0622, r-0623. [s7] [s11]
-- These reproduced rows do not reproduce a paper claim (no DocLayNet number exists in the source), so the card status stays `found`. [s4] [s7]
+- These reproduced rows do not reproduce a paper claim (no DocLayNet number exists in the source), so the card is not marked `reproduced` (it is `verified`: claims checked against sources by curator L-000411). [s4] [s7]
 - The 12-epoch schedule is shorter than the official 72-epoch COCO recipe; no published DocLayNet recipe exists. [s7] [s8]
 
 ## Code / weights
-- Official code: https://github.com/lyuwenyu/RT-DETR, directory `rtdetrv2_pytorch`, Apache-2.0 (`code/lyuwenyu-rt-detr`, no card yet; check_code lead proposed by L-000164). [s1] [s5]
+- Official code: https://github.com/lyuwenyu/RT-DETR, directory `rtdetrv2_pytorch`, Apache-2.0 (`code/lyuwenyu-rt-detr`, no card yet; check_code lead proposed by L-000164, accepted p2 by curator L-000411). [s1] [s5]
 - COCO checkpoints for S, M*, M, L, X are linked from the README Model Zoo; README labels M and M* the other way round from the paper, and lists S at 48.1 AP. [s4] [s5]
 - RT-DETRv2-L COCO config: AdamW, backbone lr 1e-5, lr 1e-4, weight decay 1e-4. [s6]
 - Our runs used repo commit df2a96c8c3a098567a1149bf0248da6efe6d495d. [s8]

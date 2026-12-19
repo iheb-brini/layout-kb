@@ -4,7 +4,7 @@ type: method
 title: "Docling layout models: heron, heron-101, egret-m, egret-l, egret-x"
 aliases: [heron, heron-101, egret-m, egret-l, egret-x, old-docling, docling-layout-heron, docling-layout-heron-101, docling-layout-egret-medium, docling-layout-egret-large, docling-layout-egret-xlarge, docling-layout-old]
 blocks: [B2]
-status: found
+status: verified
 scope: in
 sources:
   - url: https://arxiv.org/abs/2509.11720v1            # s1
@@ -37,9 +37,9 @@ sources:
     where: "field license.spdx_id = 'MIT', read 2026-11-28; directory listing https://api.github.com/repos/docling-project/docling/contents/docling/utils contains 'layout_postprocessor.py'"
   - url: https://arxiv.org/html/2509.11720v1           # s15
     where: "whole text searched 2026-11-28 for 'held out', 'held-out', 'train split', 'training split', 'training set', 'pycocotools', 'COCOeval', 'input size', 'memory', 'VRAM', 'training time', 'ImageNet': 0 occurrences each"
-links: [paper/arxiv-2509.11720, dataset/canonical-doclaynet, dataset/doclaynet, dataset/doclaynet-v2, dataset/wordscape, metric/coco-map, metric/coco-ap50, method/rt-detr, method/rt-detrv2, method/d-fine, code/docling-project-docling, code/docling-project-docling-eval]
+links: [paper/arxiv-2509.11720, dataset/canonical-doclaynet, dataset/doclaynet, dataset/doclaynet-v2, dataset/wordscape, metric/coco-map, metric/coco-ap50, method/rt-detr, method/rtdetrv2, method/d-fine, code/docling-project-docling, code/docling-project-docling-eval]
 created_by: scout
-updated: 2026-11-28
+updated: 2026-12-19
 dead_reason: null
 ---
 
@@ -50,7 +50,7 @@ dead_reason: null
 - All are trained on one corpus of 150,000 single-page documents built from a filtered DocLayNet, the proprietary DocLayNet-v2 and WordScape documents. [s3]
 
 ## Paradigm
-- detection (Transformer-based real-time object detectors of the DETR family; no text or layout-language input). [s2]
+- detection (Transformer-based real-time object detectors of the DETR family); the models take PNG page images, with no text or layout-language input to the detector. [s2] [s4]
 
 ## Inputs / outputs
 - Input: one page image; in the paper's evaluation "the image input to all models were PNG images". [s4]
@@ -67,8 +67,8 @@ dead_reason: null
 - Report accuracy under three settings (all boxes, score > 0.5, Docling post-processing) and two tools (COCO-tools, docling-eval), and show that the settings that look better to a reader score lower mAP. [s6]
 
 ## Reported results
-- Rows 1-12 of `results/inbox/L-000017.csv` (no `result_id` yet; the curator assigns them); all carry `method/docling-heron` with the variant named first in `conditions`. [s5]
-- All are test-split values scored with "COCO-tools" (Table 3); the implementation and version of that tool are not stated in the paper. [s4] [s15]
+- Rows r-0043 to r-0054 of `results/results.csv` (12 reported rows, all from Table 3); all carry `method/docling-heron` with the variant named first in `conditions`. [s5]
+- All are test-split values scored with "COCO-tools" (Table 3), which the paper cites as the COCO-Tools package (Blumenfeld et al. 2014); no version and no pycocotools/COCOeval name are given. [s4] [s15]
 - heron, original DocLayNet test split: mAP-50:95 0.699 and AP-50 0.859 with all boxes; 0.660 with score > 0.5; 0.564 after Docling post-processing. [s5]
 - heron-101, canonical-DocLayNet test split, all boxes: mAP-50:95 0.780 (the "78% mAP" of the abstract). [s5] [s8]
 - Whether pages of the original DocLayNet test split were excluded from training is not stated in the paper. [s15]
@@ -79,7 +79,7 @@ dead_reason: null
 - Sibling weight repos under `docling-project` on the Hub, each tagged `license:apache-2.0`: `docling-layout-heron-101`, `docling-layout-egret-medium`, `docling-layout-egret-large`, `docling-layout-egret-xlarge`, `docling-layout-old`, `docling-layout-heron-onnx`. [s12]
 - Architectures recorded in the repos' configs: heron-101 `RTDetrV2ForObjectDetection`; egret-medium/-large/-xlarge `DFineForObjectDetection`; old `RTDetrForObjectDetection`. [s13]
 - Pipeline code with the post-processing: https://github.com/docling-project/docling (licence MIT; file `docling/utils/layout_postprocessor.py` exists). Proposed card: `code/docling-project-docling` (lead `leads/inbox/L-000017-1.json`). [s14]
-- Training code and training data: no release named in the paper beyond "native code implementations" of the detectors. [s2]
+- The abstract says "All trained checkpoints, code, and documentation are released under a permissive license on HuggingFace"; the paper names no training-code repository or training-data release, and says the models were trained with the detectors' "native code implementations". [s2] [s8]
 
 ## Compute
 - Parameters (millions): egret-m 19.5, egret-l 31.2, egret-x 62.7, old-docling 42.9, heron 42.9, heron-101 76.7. [s1]

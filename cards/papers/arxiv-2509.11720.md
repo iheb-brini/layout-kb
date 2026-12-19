@@ -4,7 +4,7 @@ type: paper
 title: "Advanced Layout Analysis Models for Docling"
 aliases: ["Docling heron technical report", "Docling layout models technical report"]
 blocks: [B2]
-status: found
+status: verified
 scope: in
 sources:
   - url: https://arxiv.org/abs/2509.11720v1            # s1
@@ -47,9 +47,9 @@ sources:
     where: "field license.spdx_id = 'MIT', html_url https://github.com/docling-project/docling-eval, pushed_at 2026-07-16, read 2026-11-28"
   - url: https://huggingface.co/api/datasets?author=docling-project&limit=100   # s20
     where: "JSON list read 2026-11-28: 31 dataset ids; none contains 'canonical' or 'v2' (DocLayNet entries are 'DocLayNet', 'DocLayNet-v1.1', 'DocLayNet-v1.2', 'icdar2023-doclaynet', 'doclaynet-pt-enriched-formula')"
-links: [method/docling-heron, dataset/canonical-doclaynet, dataset/doclaynet, dataset/doclaynet-v2, dataset/wordscape, metric/coco-map, metric/coco-ap50, method/rt-detr, method/rt-detrv2, method/d-fine, code/docling-project-docling, code/docling-project-docling-eval]
+links: [method/docling-heron, dataset/canonical-doclaynet, dataset/doclaynet, dataset/doclaynet-v2, dataset/wordscape, metric/coco-map, metric/coco-ap50, method/rt-detr, method/rtdetrv2, method/d-fine, code/docling-project-docling, code/docling-project-docling-eval]
 created_by: scout
-updated: 2026-11-28
+updated: 2026-12-19
 dead_reason: null
 ---
 
@@ -66,7 +66,7 @@ dead_reason: null
 
 ## Method
 - Model family card: `method/docling-heron` (covers heron, heron-101, egret-m, egret-l, egret-x and the baseline old-docling). [s7]
-- Base detectors: RT-DETRv1 with ResNet-50 (`method/rt-detr`), RT-DETRv2 with ResNet-50 and ResNet-101 (`method/rt-detrv2`), D-FINE on HGNet-V2 in medium, large and xlarge sizes (`method/d-fine`). [s6]
+- Base detectors: RT-DETRv1 with ResNet-50 (`method/rt-detr`), RT-DETRv2 with ResNet-50 and ResNet-101 (`method/rtdetrv2`), D-FINE on HGNet-V2 in medium, large and xlarge sizes (`method/d-fine`). [s6]
 - Only detectors released under permissive open-source licences were considered "because of legal constraints"; the YOLO family is excluded for that reason. [s6]
 - Models were trained with the detectors' native code, then converted from pickle to safetensors with Hugging Face utilities; the final evaluations use the Hugging Face inference pipeline with the converted checkpoints. [s6]
 - RT-DETRv2 models: 72 epochs, learning rate 1e-4, AdamW (betas 0.9, 0.999), weight decay 1e-4. [s6]
@@ -110,7 +110,7 @@ dead_reason: null
 - Not stated: the input resolution at evaluation time (only the training resize 640x640 is given), and how predictions of the six delta classes are handled when scoring against the 11-class original DocLayNet ground truth. [s15]
 - The authors say the class mismatch of the original DocLayNet "penalize[s] our metrics" and lowers AP for pages that contain delta classes. [s10]
 
-### Rows written to results/inbox/L-000017.csv
+### Result rows (merged as r-0043 to r-0054 in results/results.csv; # below = row order, r-0043 is #1)
 - All twelve rows: values as printed (fraction 0-1), COCO-tools, test split of the named dataset, Table 3, p. 4. [s9]
 
 | # | Model | Dataset | Setting | Metric | Value | Source |

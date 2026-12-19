@@ -4,7 +4,7 @@ type: metric
 title: "COCO AP50 (AP at IoU=.50)"
 aliases: ["AP50", "AP@0.5", "mAP@0.5", "mAP50", "AP^IoU=.50", "AP@[IoU=0.50]", "PASCAL VOC metric (COCO naming)"]
 blocks: [B1, B2]
-status: found
+status: verified
 scope: in
 sources:
   - url: https://cocodataset.org/#detection-eval
@@ -16,7 +16,7 @@ sources:
   - url: runs/20261216-experimenter-coco-map-behaviour-doclaynet-val
     where: "s4: our run (experiment E-B1-02), table.md rows identity, jitter-px-1/2/3, jitter-rel-0.05/0.1, pad-px-2, pad-px--2, base, base-merge5, base-merge1; condition definitions in experiments/E-B1-02/README.md L19-25"
   - url: results/results.csv
-    where: "s5: rows with metric = metric/coco-ap50 (53 rows on 2026-12-19), columns result_id, dataset, split, kind, conditions (scorer named in conditions)"
+    where: "s5: rows with metric = metric/coco-ap50 (64 rows after r-1821, recounted by the curator in L-000411 on 2026-12-19), columns result_id, dataset, split, kind, conditions (scorer named in conditions)"
 links:
   - metric/coco-map
   - paper/arxiv-1405.0312
@@ -72,16 +72,16 @@ dead_reason: null
 
 ## Which datasets use it
 
-The rows of `results/results.csv` with `metric/coco-ap50` (53 rows on 2026-12-19: 5 reported, 48 reproduced). Every row's scorer is the one named in its `conditions`; the groups below come from those fields. [s5]
+The rows of `results/results.csv` with `metric/coco-ap50` (64 rows after r-1821: 7 reported, 57 reproduced). Every row's scorer is the one named in its `conditions`; the groups below come from those fields. [s5]
 
 - DocLayNet (`dataset/doclaynet`), reported: r-0044 (Docling Heron, as a fraction). [s5]
-- DocLayNet, reproduced with pycocotools via `experiments/E-B2-02/eval_coco.py`: r-0190, r-0192, r-0194, r-0196, r-0200, r-0488, r-0490, r-0492, r-0494, r-0757, r-0759, r-0761, r-0763. [s5]
-- PubTables-1M (`dataset/pubtables-1m`), reported (fractions): r-0693, r-0697 (paper Table 3) and r-0716, r-0720 (repository README). [s5]
+- DocLayNet, reproduced with pycocotools via `experiments/E-B2-02/eval_coco.py`: r-0190, r-0192, r-0194, r-0196, r-0200, r-0488, r-0490, r-0492, r-0494, r-0757, r-0759, r-0761, r-0763, r-1818, r-1820. [s5]
+- PubTables-1M (`dataset/pubtables-1m`), reported (fractions): r-0693, r-0697, r-1495, r-1499 (paper Table 3; the last two are the Faster R-CNN rows) and r-0716, r-0720 (repository README). [s5]
 - PubTables-1M, reproduced with the TATR repository evaluation (`src/main.py --mode eval`): r-0728 (detection), r-0732 (structure, 6 classes). [s5]
 - GloSAT (`dataset/glosat`), reproduced with pycocotools via `eval_coco.py`: r-0250 (zero-shot TATR), r-0253 (fine-tuned). [s5]
-- HORAE (`dataset/horae-lsv2`), reproduced: r-0286, r-0290, r-0292, r-0294, r-0296, r-0298, r-0300, r-0302, r-0310, r-0314, r-0318. [s5]
-- TextBite (`dataset/textbite`), reproduced: r-0288, r-0304, r-0306, r-0308, r-0312, r-0316, r-0320, r-0322, r-0324, r-0326. Rows r-1013, r-1015, r-1017 and r-1019 use a 150-page subset. [s5]
-- OmniDocBench v1.5 layout (`dataset/omnidocbench-v1-5`), reproduced with the OmniDocBench toolkit (`detection_eval`, mmeval COCODetection): r-0394, r-0396, r-0398, r-0400, r-0776, r-0778. [s5]
+- HORAE (`dataset/horae-lsv2`), reproduced: r-0286, r-0290, r-0292, r-0294, r-0296, r-0298, r-0300, r-0302, r-0310, r-0314, r-0318, r-1386. [s5]
+- TextBite (`dataset/textbite`), reproduced: r-0288, r-0304, r-0306, r-0308, r-0312, r-0316, r-0320, r-0322, r-0324, r-0326. Rows r-1013, r-1015, r-1017, r-1019 and r-1382 use a 150-page subset; r-1384 is the full test set. [s5]
+- OmniDocBench v1.5 layout (`dataset/omnidocbench-v1-5`), reproduced with the OmniDocBench toolkit (`detection_eval`, mmeval COCODetection): r-0394, r-0396, r-0398, r-0400, r-0776, r-0778, r-1388, r-1626, r-1628, r-1630. [s5]
 
 ## Open questions
 

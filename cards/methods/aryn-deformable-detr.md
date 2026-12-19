@@ -4,7 +4,7 @@ type: method
 title: Aryn Deformable DETR (DocLayNet)
 aliases: ["Aryn/deformable-detr-DocLayNet", "Deformable DETR model trained on DocLayNet", aryn, "Aryn"]
 blocks: [B2]
-status: found
+status: verified
 scope: in
 sources:
   - url: https://huggingface.co/Aryn/deformable-detr-DocLayNet/blob/d5503a90ae08dd43565de6984a5dd7924cad2400/README.md
@@ -24,7 +24,7 @@ sources:
   - url: https://arxiv.org/abs/2010.04159v4
     where: "s8: Deformable DETR paper (read in full 2026-12-19): Sec. 4.1, Sec. 4.2, Sec. 5 Implementation Details, Table 1 p. 8; see paper/arxiv-2010.04159"
   - url: results/results.csv
-    where: "s9: rows with method = method/aryn-deformable-detr, read 2026-12-19: 13 rows, all kind = reproduced: r-0195, r-0196, r-0285..r-0288, r-0604, r-0605, r-0616, r-0617, r-0626, r-1018, r-1019; no reported rows"
+    where: "s9: rows with method = method/aryn-deformable-detr, re-read by curator L-000411 on 2026-12-19: 14 rows; 13 reproduced (r-0195, r-0196, r-0285..r-0288, r-0604, r-0605, r-0616, r-0617, r-0626, r-1018, r-1019) and 1 reported (r-1816, the model-card 57.1)"
   - url: runs/20261128-experimenter-aryn-deformable-detr-doclaynet/notes.md
     where: "s10: sections 'Known differences', 'Result vs reported', 'Surprises / problems' (predict.py 418.4 s for 4,999 images, 0.0837 s/img, peak GPU memory 9,021 MiB, batch 8, fp32, A100-SXM4-40GB)"
   - url: runs/20261217-experimenter-detectors-same-protocol/notes.md
@@ -67,20 +67,20 @@ dead_reason: null
 - Training schedule, initialisation, augmentation and DocLayNet split used for training are not stated anywhere in the repository. [s1] [s5] [s15]
 
 ## Reported results
-- The only reported number: "This model achieves 57.1 box mAP on DocLayNet"; split, scorer and IoU range are not named. Written to `results/inbox/L-000181.csv` as a reported row with split `unstated`. [s3]
+- The only reported number: "This model achieves 57.1 box mAP on DocLayNet"; split, scorer and IoU range are not named. Merged as reported row r-1816 with split `unstated`. [s3] [s9]
 - Reproduced (ours), all from the released weights at revision d5503a90, shortest edge 800 / longest 1333, score threshold 0, top 100 boxes, pycocotools COCOeval bbox: [s9]
   - DocLayNet test (4,999 images): COCO mAP 74.43 pct (r-0195), AP50 90.75 pct (r-0196), class-agnostic mAP 81.14 pct (r-0626). [s9] [s10] [s11]
   - Zero-shot M6Doc test, mapped to DocLayNet classes: mAP 21.94 pct (r-0604); class-agnostic 38.94 pct (r-0605). [s9] [s11]
   - Zero-shot D4LA test, mapped: mAP 16.27 pct (r-0616); class-agnostic 37.91 pct (r-0617). [s9] [s11]
   - Zero-shot HORAE-LSv2 (own manuscript-grouped split, mapped view): mAP 6.82 pct (r-0285), AP50 11.33 pct (r-0286). [s9] [s12]
   - Zero-shot TextBite test (mapped view): mAP 8.07 pct (r-0287), AP50 17.08 pct (r-0288); 150-page seeded subset: mAP 8.65 pct (r-1018), AP50 17.60 pct (r-1019). [s9] [s13] [s14]
-- Our DocLayNet test mAP (74.43) is 17.3 points above the card's 57.1; because the card names no split or scorer, no reproduced / not-reproduced verdict is possible, so the status stays `found`. [s3] [s10]
-- Results.csv uses `dataset/doclaynet`; the DocLayNet dataset card in `cards/` has id `dataset/canonical-doclaynet` (curator note). [s9]
+- Our DocLayNet test mAP (74.43) is 17.3 points above the card's 57.1; because the card names no split or scorer, no reproduced / not-reproduced verdict is possible, so the card is not marked `reproduced` (it is `verified`: claims checked against sources by curator L-000411). [s3] [s10]
+- Results.csv uses `dataset/doclaynet`, which has no card yet (seed lead L-000009); `dataset/canonical-doclaynet` is Docling's filtered DocLayNet subset, a different dataset, not the card for these rows (curator correction, L-000411). [s9]
 
 ## Code / weights
 - Weights: https://huggingface.co/Aryn/deformable-detr-DocLayNet, `model.safetensors` 164,653,696 bytes, LFS sha256 e3861d34685d3b36e5f38370597daf98fb2f98a852cfa5c125035057ded06809, licence apache-2.0 (card header). [s1] [s7]
 - Inference code: Hugging Face Transformers `DeformableDetrForObjectDetection`; no training code is published with the weights. [s2] [s7]
-- Reference implementation of the architecture: https://github.com/fundamentalvision/Deformable-DETR (stated in the paper's Abstract); no `code/` card yet, `check_code` proposed in `leads/inbox/L-000181-1.json`. [s8]
+- Reference implementation of the architecture: https://github.com/fundamentalvision/Deformable-DETR (stated in the paper's Abstract); no `code/` card yet; the `check_code` proposal L-000181-1 was marked dead by curator L-000411 (B2 GPU budget exceeded; owner may reopen). [s8]
 - Our runs used predictor `experiments/E-B2-02/predict.py` and scorer `experiments/E-B2-02/eval_coco.py`. [s9] [s10]
 
 ## Compute

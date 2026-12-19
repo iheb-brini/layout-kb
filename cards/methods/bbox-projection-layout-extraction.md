@@ -1,7 +1,7 @@
 ---
 id: method/bbox-projection-layout-extraction
 type: method
-title: Bounding-box projection layout extraction (UW rule-based pipeline: X-Y cut zones, text lines, text blocks)
+title: "Bounding-box projection layout extraction (UW rule-based pipeline: X-Y cut zones, text lines, text blocks)"
 aliases: ["Liang et al. layout structure extraction", "document layout structure extraction using bounding boxes of different entities"]
 blocks: [B0]
 status: found

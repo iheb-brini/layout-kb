@@ -4,7 +4,7 @@ type: method
 title: "U-Net with ResNet-34 encoder (segmentation_models_pytorch)"
 aliases: ["U-Net ResNet-34", "smp.Unet(resnet34)", "u-resnet34", "U-Net (segmentation_models_pytorch, ResNet-34 encoder)"]
 blocks: [B3, B7]
-status: found
+status: verified
 scope: in
 sources:
   - url: https://arxiv.org/abs/1505.04597v1   # s1
@@ -12,7 +12,7 @@ sources:
   - url: https://arxiv.org/abs/1512.03385v1   # s2
     where: "s2: He, Zhang, Ren, Sun, 'Deep Residual Learning for Image Recognition', arXiv PDF v1 (12 pages): Sec. 3.2 Eq. 1-2 p. 2-3; Sec. 3.3 p. 3-4; Table 1 p. 5 (34-layer column); Fig. 5 left p. 6; Table 3 p. 6. Read for the encoder only (Sec. 3, Tables 1 and 3); not read in full"
   - url: https://github.com/qubvel-org/segmentation_models.pytorch/blob/420ce84b0c2df0286fa9bb2bd1499eea625c9b33/segmentation_models_pytorch/decoders/unet/model.py   # s3
-    where: "s3: smp tag v0.5.0 (commit 420ce84b), class Unet: docstring lines 16-30 and 98-99 (reference arXiv 1505.04597); __init__ defaults lines 106-120; encoder lines 132-138; decoder lines 142-150; segmentation head (kernel_size=3) lines 152-157; model name 'u-{encoder_name}' line 166"
+    where: "s3: smp tag v0.5.0 (commit 420ce84b), class Unet: docstring lines 16-30, example lines 86-96 (classes=5, 2x3x256x256 in, 2x5x256x256 out) and 98-99 (reference arXiv 1505.04597); __init__ defaults lines 106-120; encoder lines 132-138; decoder lines 142-150; segmentation head (kernel_size=3) lines 152-157; model name 'u-{encoder_name}' line 166"
   - url: https://github.com/qubvel-org/segmentation_models.pytorch/blob/420ce84b0c2df0286fa9bb2bd1499eea625c9b33/segmentation_models_pytorch/decoders/unet/decoder.py   # s4
     where: "s4: smp v0.5.0, UnetDecoderBlock: two Conv2dReLU 3x3 with padding=1 lines 24-39; forward: F.interpolate to the skip size, torch.cat with the skip, conv1, conv2 lines 43-61; Conv2dReLU itself is defined in segmentation_models_pytorch/base/modules.py lines 89-114 of the same commit as Sequential(Conv2d, norm layer (default batchnorm), ReLU)"
   - url: https://github.com/qubvel-org/segmentation_models.pytorch/blob/420ce84b0c2df0286fa9bb2bd1499eea625c9b33/segmentation_models_pytorch/encoders/resnet.py   # s5
@@ -78,7 +78,7 @@ dead_reason: null
 
 ## Code / weights
 - Code: https://github.com/qubvel-org/segmentation_models.pytorch, MIT licence, copyright 2019 Pavel Iakubovskii. Our runs used tag v0.5.0 (commit 420ce84b). [s6] [s11]
-- Code card `code/qubvel-org-segmentation-models-pytorch` is not written yet (lead `leads/inbox/L-000158-1.json`). [s6]
+- Code card `code/qubvel-org-segmentation-models-pytorch` is not written yet; its `check_code` lead is open in the queue as L-000246 (curator L-000416, 2026-12-19). [s6]
 - ImageNet encoder weights: Hugging Face `smp-hub/resnet34.imagenet`, tagged `license:other`. The licence text itself was not read. [s7]
 - Original U-Net code (Caffe) and trained networks: announced at the authors' Freiburg page. Not opened; not used here. [s1]
 

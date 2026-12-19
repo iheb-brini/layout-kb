@@ -4,7 +4,7 @@ type: dataset
 title: "OCR-D-LAYOUT-GT-DTA"
 aliases: ["OCR-D-DTA", "ocrd-dta", "OCR-D-LAYOUT_DTA", "Zenodo 19348674"]
 blocks: [B1, B3, B4, B7]
-status: found
+status: verified
 scope: in
 sources:
   - url: https://zenodo.org/records/19348674   # s1
@@ -20,7 +20,7 @@ sources:
   - url: https://zenodo.org/records/19348674   # s6
     where: "Zenodo API files list, 2026-12-19: batches.tar.gz 4,928,471,444 B md5 416ad39bc0fdb317968abc6eadba99d0; batches_lines.tar.gz 124,619,475 B md5 94f7fb9a1dcb0c4e460e361ca971dc5c; graphic-region_lines.tar.gz 1,158,708,479 B md5 c8427b1ca9e68821b54f52d0d6b322b5; marginalia_lines.tar.gz 597,297,196 B md5 e0528ff2d3838e780b73aebeb523b98f; OCR-D-LAYOUT-GT-DTA-filelisting.csv 1,028,587 B md5 88450812b40898c36c73c8dbe90cc782; OCR-D-LAYOUT-GT-DTA.md 9,279 B; sum 6,810,134,460 B; access open"
   - url: https://zenodo.org/records/19348674/files/OCR-D-LAYOUT-GT-DTA-filelisting.csv   # s7
-    where: "File listing CSV in the record (16,300 file rows), counted 2026-12-19: batches/ 4,413 .jpg + 4,413 .xml in 22 folders batch_01 to batch_22; batches_lines/ 4,413 .xml; graphic-region_lines/ 963 .jpg + 963 .xml; marginalia_lines/ 568 .jpg + 568 .xml"
+    where: "File listing CSV in the record (16,301 file rows after the header; recounted by curator L-000416 on 2026-12-19), counted 2026-12-19: batches/ 4,413 .jpg + 4,413 .xml in 22 folders batch_01 to batch_22; batches_lines/ 4,413 .xml; graphic-region_lines/ 963 .jpg + 963 .xml; marginalia_lines/ 568 .jpg + 568 .xml"
   - url: runs/20261129-experimenter-reading-order-historical-ocrd/data_stats_ocrd-dta.json   # s8
     where: "This repository, E-B4-03 parse of batches/ (whole file): xml_files 4413, pages_with_reading_order 4412, pages_without_reading_order 1, pages_without_pairs 13, ro_regions 20600, regions_not_in_ro 3172, gt_pairs 55308, pages_ro_equals_xml_order 1959"
   - url: runs/20261129-experimenter-reading-order-historical-ocrd/notes.md   # s9
@@ -48,7 +48,7 @@ dead_reason: null
 | Domain / document types | Historical German prints: monographs, broadsheets, dissertations published before the middle of the 19th century; language German; source Deutsches Textarchiv | [s3] [s4] [s5] |
 | Pages (train/val/test) | No splits ("does not contain data splits"). 5,944 GT pages: batches 4,413 (regions + reading order), batches_lines 4,413 xml for the same images (lines), graphic-region_lines 963, marginalia_lines 568 | [s3] [s7] |
 | Classes (exact list) | Not listed in the record or datasheet. PAGE region types per the OCR-D GT Guidelines; the datasheet names graphic regions (graphicRegion) and marginalia | [s2] [s3] |
-| Annotation format | PAGE-XML (PRImA schema), OCR-D GT Guidelines; images JPEG; regions with reading order in batches/, text lines (polygons and baselines) in batches_lines/, region and line files in graphic-region_lines/ and marginalia_lines/ | [s3] [s4] |
+| Annotation format | PAGE-XML (PRImA schema), OCR-D GT Guidelines; images JPEG; regions with reading order in batches/, text lines (polygons and baselines) in batches_lines/, region and line annotations in graphic-region_lines/, region annotations in marginalia_lines/ (the datasheet says "region annotations only" for marginalia_lines despite the folder name) | [s3] [s4] |
 | Licence | CC-BY-SA-4.0 (Creative Commons Attribution-ShareAlike 4.0, https://creativecommons.org/licenses/by-sa/4.0/legalcode) | [s1] [s5] |
 | Access | direct (Zenodo, open, no login) | [s6] |
 | Download URL(s) and size | https://zenodo.org/records/19348674: batches.tar.gz 4,928,471,444 B; batches_lines.tar.gz 124,619,475 B; graphic-region_lines.tar.gz 1,158,708,479 B; marginalia_lines.tar.gz 597,297,196 B; file listing CSV 1,028,587 B; datasheet 9,279 B; md5 per file in sources | [s6] |

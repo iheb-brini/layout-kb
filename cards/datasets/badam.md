@@ -4,7 +4,7 @@ type: dataset
 title: "BADAM (Baseline Detection in Arabic-script Manuscripts)"
 aliases: ["BADAM", "Baseline Detection in Arabic-script Manuscripts Dataset", "Zenodo 3274428"]
 blocks: [B3, B7]
-status: found
+status: verified
 scope: in
 sources:
   - url: https://arxiv.org/pdf/1907.04041   # s1
@@ -20,13 +20,15 @@ sources:
   - url: runs/20261129-experimenter-kraken-badam-finetune/prepare_summary.json   # s6
     where: "This repository, E-B3-05 run: counts_in_release train 288 / val 32 / test 80; gt_lines train 10673 / val 985 / test 2712; lines_without_baseline 0 in every split"
   - url: runs/20261129-experimenter-kraken-badam-finetune/notes.md   # s7
-    where: "This repository, E-B3-05 run notes: line 5 (80 test pages); lines 10-12 'Dataset notes' (PAGE Metadata block not well-formed XML, imageFilename points to the .path file; validation = seeded 10% of train); line 21 (downloaded by the owner by hand into $DATA_ROOT/badam/raw/, Zenodo refuses the DGX network); lines 22-23 (archives deleted after extraction); line 25 (points attribute with trailing space, e.g. '682,539 694,676 ', makes kraken drop the line)"
+    where: "This repository, E-B3-05 run notes: line 5 (80 test pages); lines 10-13 'Dataset notes' (PAGE Metadata block not well-formed XML, imageFilename points to the .path file; validation = seeded 10% of train); line 21 (downloaded by the owner by hand into $DATA_ROOT/badam/raw/, Zenodo refuses the DGX network); lines 22-23 (archives deleted after extraction); lines 25-26 (points attribute with trailing space, e.g. '682,539 694,676 ', makes kraken drop the line)"
   - url: results/results.csv   # s8
     where: "This repository, results/results.csv as of 2026-12-19: rows whose dataset column is dataset/badam (r-0201, r-0202, r-0404, r-0412, r-0421, r-0429, r-0437, r-0460 to r-0468, r-0571 reproduced; r-1398 to r-1400 and r-1639 to r-1641 reported); conditions column of r-0201 ('test = the paper's predefined 80 pages (the release's val/ folder)')"
   - url: https://api.crossref.org/works/10.1145/3352631.3352648   # s9
     where: "Crossref record read 2026-12-19: container-title 'Proceedings of the 5th International Workshop on Historical Document Imaging and Processing', event 'HIP '19', published 2019-09-20, authors Kiessling, Ezra, Miller"
   - url: https://arxiv.org/pdf/1907.04041   # s10
     where: "Sec. 3 'Method', first two paragraphs, PDF p. 3 (pixel classification into background or baseline)"
+  - url: experiments/E-B3-05/eb305.py   # s11
+    where: "This repository, commit 03400e7, function read_badam, lines 111-120: release tar layout badam/train/ (320 pages) and badam/val/ (80 pages); the 80-page val/ folder is used as the test split; validation for fine-tuning is a seeded sample of train"
 links: [paper/arxiv-1907.04041, paper/doi-10-1109-icfhr2020-2020-00064, method/kiessling-2019-baseline-unet, method/kraken-blla, method/doc-ufcn, method/pp-ocrv5-det, method/pp-ocrv5-det-quad, method/surya, method/connectivity-aware-unetpp, method/unet-resnet34-smp, metric/cbad-f-value, metric/cbad-precision, metric/cbad-recall, dataset/read-bad, dataset/muharaf]
 created_by: scout
 updated: 2026-12-19
@@ -59,7 +61,8 @@ dead_reason: null
 - Licence mismatch: the paper says CC-BY-SA 2.0, the Zenodo record says CC-BY-SA 4.0; this card records both, the owner decides which applies. [s3] [s5]
 - The Zenodo link in the paper is printed as "redacted" (footnote 2); the record is found through the Zenodo search and links back to HAL hal-02167164. [s3] [s5]
 - Line count: the paper states 10770 lines; our E-B3-05 parse of the release counts 10673 + 985 + 2712 = 14370 baselines over 400 pages. The cause is not known. [s3] [s6]
-- Folder names: our run read the release as train 288 / val 32 / test 80 pages, and r-0201 records that the paper's 80 test pages are "the release's val/ folder"; split names in the release do not match the paper's train/test wording. [s6] [s8]
+- Folder names: the release has a train/ folder (320 pages) and a val/ folder (80 pages); the paper calls the 80 pages the test set, so our runs use val/ as test (r-0201). [s3] [s8] [s11]
+- Our E-B3-05 split is 288 train / 32 val (a seeded 10 % of the release's train/) / 80 test; the 32-page validation set is ours, not the release's. [s6] [s7] [s11]
 - PAGE XML defects found in E-B3-05: Metadata block not well-formed XML, imageFilename points to the .path file, coordinates with trailing spaces inside `points` (kraken then drops the line). [s7]
 - Script-specific guidelines: the hemistichs of a verse are one baseline (except 45-degree slanted half-verses), heaped elements with majority overlap and fragments dislocated into the margin get separate baselines. The paper does not compare these rules with cBAD/READ-BAD. [s2]
 

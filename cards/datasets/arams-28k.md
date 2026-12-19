@@ -4,7 +4,7 @@ type: dataset
 title: AraMS-28k
 aliases: ["AraMS-28k (full annotation release)", "Archatext/AraMS-28k", "doi:10.5281/zenodo.22095333", "AraMS"]
 blocks: [B3, B4, B7]
-status: found
+status: verified
 scope: in
 sources:
   - url: https://arxiv.org/abs/2608.26921v1
@@ -16,11 +16,11 @@ sources:
   - url: https://github.com/ArchaText/AraMS-28k-Dataset/blob/6041ed249ee596349c262a52b2c1497fa35cda6d/DATASHEET.md
     where: "s4: DATASHEET.md at commit 6041ed2: line 38 (selection), 53-55 (missing information), 58 (reading order), 60-66 (splits), 112 (timeframe), 134 (polygon-to-rectangle), 179 (no commercial use), 197-201 (licence). Fetched 2026-12-19"
   - url: https://huggingface.co/api/datasets/Archatext/AraMS-28k
-    where: "s5: HF API, sha 23ef0913232cec0a0c23bde075e5e5c005acab55 (lastModified 2026-09-01): cardData.license 'cc-by-nc-sa-4.0', gated false, siblings (AraMS-28k.zip, README.md, SHA256SUMS.txt). Fetched 2026-12-19"
+    where: "s5: HF API, sha 23ef0913232cec0a0c23bde075e5e5c005acab55 (lastModified 2026-09-01): cardData.license 'cc-by-nc-sa-4.0', gated false, siblings (.gitattributes, AraMS-28k.zip, README.md, SHA256SUMS.txt, insertion_anchor_example.png). Fetched 2026-12-19; re-checked by curator L-000416 2026-12-19"
   - url: https://zenodo.org/records/22095333
     where: "s6: Zenodo record, via https://zenodo.org/api/records/22095333: doi 10.5281/zenodo.22095333, version v1.0, publication_date 2026-08-25, license cc-by-nc-sa-4.0, file AraMS-28k.zip 2,042,258,305 bytes md5 9895f9148c74fcf9604fd3be12a4f5bf. Fetched 2026-12-19"
   - url: https://api.github.com/repos/ArchaText/AraMS-28k-Dataset
-    where: "s7: GitHub API repo record ('license': null) and git tree of main at 6041ed2 (no LICENSE file; files listed: DATASHEET.md, README.md, SHA256SUMS.txt, schema/, splits/splits.json, scripts/, configs/, assets/). Fetched 2026-12-19"
+    where: "s7: GitHub API repo record ('license': null) and git tree of main at 6041ed2 (no LICENSE file; top-level entries: .gitignore, DATASHEET.md, README.md, SHA256SUMS.txt, assets/, configs/, requirements.txt, schema/, scripts/, splits/). Fetched 2026-12-19"
   - url: results/results.csv
     where: "s8: rows with dataset = dataset/arams-28k, read 2026-12-19: r-0231..r-0238, r-0401..r-0403, r-0409..r-0411, r-0418..r-0420, r-0426..r-0428, r-0434..r-0436, r-0442..r-0459, r-0569, r-0794, r-0795 (44 rows, all kind = reproduced)"
   - url: runs/20261201-experimenter-reading-order-historical-layoutreader/notes.md

@@ -7,13 +7,15 @@ historical GT, label = the model's own class name.
                     COCO results whose category_id refers to the categories of --cats:
                     E-B2-02 predict.py output (categories of the DocLayNet-space pseudo GT) or
                     E-B2-04 predict_yolo.py output of a fine-tuned model (categories of the real GT)
+                    or predict.py output on an image list whose categories are the DocStructBench
+                    model's own class names (E-B6-01 doclaynet_zeroshot.py images --classes docstructbench)
   named-from-paddle --gt gt.json --pred-dir DIR --out named.json [--limit N]
                     raw_json/<stem>/*.json written by E-B6-01 paddleocrvl_infer.py; boxes from
                     layout_det_res.boxes, read with E-B6-01 convert_to_omnidocbench.load_raw
 
 Step 2, views (one COCO GT file and one COCO results file per view):
   build --gt gt.json --named named.json --mapping mapping_<dataset>.json --source S --out-dir D [--limit N]
-    S = doclaynet | pp-doclayoutv2 (zero-shot, mapped with the JSON) or native (fine-tuned model)
+    S = doclaynet | pp-doclayoutv2 | docstructbench (zero-shot, mapped with the JSON) or native (fine-tuned model)
     mapped           GT: only mapping["mapped_gt_classes"]; preds: mapped by the table (a list
                      target copies the box once per class; null drops it). native: identity.
     agnostic         GT: every box as one class "region"; preds: every box as "region"
@@ -22,7 +24,7 @@ Step 2, views (one COCO GT file and one COCO results file per view):
     native           (source native only) GT and preds with all dataset classes
   --limit N keeps the first N GT images (smoke runs; the predictors' --limit takes the same first N).
 
-  check-mapping mapping_*.json   every DocLayNet / PP-DocLayoutV2 label listed once, targets are GT classes
+  check-mapping mapping_*.json   every DocLayNet / PP-DocLayoutV2 / DocStructBench label listed once, targets are GT classes
 """
 import argparse
 import json
@@ -161,6 +163,10 @@ def build(a):
 
 DOCLAYNET = ["Caption", "Footnote", "Formula", "List-item", "Page-footer", "Page-header",
              "Picture", "Section-header", "Table", "Text", "Title"]
+# juliozhao/DocLayout-YOLO-DocStructBench@8c3299a3 doclayout_yolo_docstructbench_imgsz1024.pt model.names
+# (same list as experiments/E-B6-01/doclaynet_zeroshot.py CLASSES["docstructbench"]); added 2026-12-19
+DOCSTRUCTBENCH = ["title", "plain text", "abandon", "figure", "figure_caption", "table",
+                  "table_caption", "table_footnote", "isolate_formula", "formula_caption"]
 
 
 def check_mapping(a):
@@ -170,7 +176,7 @@ def check_mapping(a):
         sys.exit("KB_ROOT is not set")
     sys.path.insert(0, os.path.join(kb, "experiments", "E-B6-01"))
     from convert_to_omnidocbench import LABEL_MAP  # the 25 PP-DocLayoutV2 labels, as E-B6-01 lists them
-    want = {"doclaynet": set(DOCLAYNET), "pp-doclayoutv2": set(LABEL_MAP)}
+    want = {"doclaynet": set(DOCLAYNET), "pp-doclayoutv2": set(LABEL_MAP), "docstructbench": set(DOCSTRUCTBENCH)}
     for path in a.mapping:
         mp = load(path)
         gtc = set(mp["gt_classes"])
@@ -203,7 +209,7 @@ def main():
     p = sub.add_parser("build")
     p.add_argument("--gt", required=True); p.add_argument("--named", required=True)
     p.add_argument("--mapping", required=True)
-    p.add_argument("--source", required=True, choices=["doclaynet", "pp-doclayoutv2", "native"])
+    p.add_argument("--source", required=True, choices=["doclaynet", "pp-doclayoutv2", "docstructbench", "native"])
     p.add_argument("--out-dir", required=True); p.add_argument("--limit", type=int, default=0)
     p = sub.add_parser("check-mapping"); p.add_argument("mapping", nargs="+")
     a = ap.parse_args()

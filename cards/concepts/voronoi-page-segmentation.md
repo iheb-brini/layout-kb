@@ -4,11 +4,11 @@ type: concept
 title: Voronoi-diagram page segmentation
 aliases: ["area Voronoi diagram segmentation", "Voronoi-based layout analysis", "Kise Voronoi"]
 blocks: [B0]
-status: found
+status: verified
 scope: in
 sources:
   - url: https://web.archive.org/web/20200628030006/https://dl.acm.org/doi/pdf/10.1145/3355610   # s1
-    where: "paper/doi-10-1145-3355610 (BinMakhashen & Mahmoud 2019, ACM CSUR 52(6) Art. 109), publisher PDF via Wayback: Sec. 4.2.4 p. 109:16, Sec. 4.2.5 pp. 109:16-109:17, refs [1] [2] [81] [83] pp. 109:29, 109:32. Read 2026-12-19."
+    where: "paper/doi-10-1145-3355610 (BinMakhashen & Mahmoud 2019, ACM CSUR 52(6) Art. 109), publisher PDF via Wayback: Sec. 4.2.4 p. 109:16, Sec. 4.2.5 pp. 109:16-109:17, refs [1] [2] p. 109:29, refs [81] [83] p. 109:33. Read 2026-12-19."
   - url: https://www.ipol.im/pub/art/2026/591/article.pdf   # s2
     where: "paper/doi-10-5201-ipol-2026-591 (Gardella & Ramirez, IPOL 16 (2026) pp. 113-137), full PDF read 2026-12-19: Sec. 2.1-2.3 pp. 115-116, Sec. 3 p. 116, Sec. 3.6 p. 119, Sec. 6.2 p. 133, Sec. 7 p. 135. Article page numbers."
   - url: https://hal.science/hal-01388088/document   # s3
@@ -41,8 +41,8 @@ Card started from a survey (secondary source). Kise, Sato & Iwata 1998 is lead L
 
 ## Canonical sources
 
-- Kise, Sato & Iwata 1998, "Segmentation of page images using the area Voronoi diagram", CVIU 70(3), 370-382 (ref [81], p. 109:32) [s1]
-- Kise, Sato & Matsumoto 1997, "Document image segmentation as selection of Voronoi edges", DIA workshop, DOI 10.1109/DIA.1997.627089 (ref [83], p. 109:32) [s1]
+- Kise, Sato & Iwata 1998, "Segmentation of page images using the area Voronoi diagram", CVIU 70(3), 370-382 (ref [81], p. 109:33) [s1]
+- Kise, Sato & Matsumoto 1997, "Document image segmentation as selection of Voronoi edges", DIA workshop, DOI 10.1109/DIA.1997.627089 (ref [83], p. 109:33) [s1]
 
 ## Note added 2026-12-19 (scout, L-000062)
 

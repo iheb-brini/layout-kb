@@ -4,7 +4,7 @@ type: metric
 title: Textline accuracy (Mao & Kanungo textline-based page segmentation metric)
 aliases: ["average textline accuracy", "performance index (Mao & Kanungo)", "textline-based performance metric", "PSET textline metric"]
 blocks: [B0]
-status: found
+status: verified
 scope: in
 sources:
   - url: https://lhncbc.nlm.nih.gov/LHC-publications/PDF/pub2001008.pdf   # s1

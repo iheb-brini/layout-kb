@@ -4,7 +4,7 @@ type: metric
 title: Pixel-correspondence segmentation error counts (To, Tu, Co, Cu, Cm, Cf)
 aliases: ["pixel-correspondence graph metrics", "Shafait-Keysers-Breuel segmentation errors", "over/under-segmentation counts"]
 blocks: [B0]
-status: found
+status: verified
 scope: in
 sources:
   - url: https://www-live.dfki.de/fileadmin/user_upload/import/2027_icpr06PixAccRep_FsDkTmb.pdf   # s1

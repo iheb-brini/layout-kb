@@ -29,7 +29,7 @@ sources:
     where: "paper/doi-10-1006-cviu-2001-0933 (Liang, Phillips & Haralick, CVIU 84, 2001, pp. 144-159), publisher-typeset PDF on Haralick's site, sha256 95b0db7b...c5f1; printed page numbers. Read 2026-12-19 (added by L-000096)."
   - url: https://www-live.dfki.de/fileadmin/user_upload/import/2027_icpr06PixAccRep_FsDkTmb.pdf   # s11
     where: "paper/doi-10-1109-icpr-2006-934 (Shafait, Keysers & Breuel, ICPR 2006, pp. 872-875), author PDF on the DFKI server, sha256 f3e2e7e5...c324; PDF p. N = proceedings p. 871+N. Read 2026-12-19 (added by L-000097)."
-links: [paper/doi-10-1145-3355610, concept/layout-analysis-strategy, concept/whitespace-analysis, paper/s2-59683040, paper/doi-10-1109-icdar-1995-602059, paper/doi-10-1109-34-221173, method/syntactic-xy-tree-segmentation, paper/s2-10885035, paper/doi-10-1109-34-910877, paper/doi-10-1016-j-patcog-2016-10-023, paper/doi-10-1109-tpami-2010-194, paper/doi-10-1006-cviu-2001-0933, paper/doi-10-1109-icpr-2006-934, metric/pixel-correspondence-errors]
+links: [paper/doi-10-1145-3355610, concept/layout-analysis-strategy, concept/whitespace-analysis, paper/s2-59683040, paper/doi-10-1109-icdar-1995-602059, paper/doi-10-1109-34-221173, method/syntactic-xy-tree-segmentation, paper/s2-10885035, paper/doi-10-1109-34-910877, paper/doi-10-1016-j-patcog-2016-10-023, paper/doi-10-1109-tpami-2010-194, paper/doi-10-1006-cviu-2001-0933, paper/doi-10-1109-icpr-2006-934, metric/pixel-correspondence-errors, method/xy-cut]
 created_by: scout
 updated: 2026-12-19
 dead_reason: null
@@ -138,3 +138,7 @@ Card started from a survey (secondary source). The originating paper, Nagy & Set
 - Evaluated on all 1600 UW-III pages with `metric/pixel-correspondence-errors`, citing Nagy, Seth & Viswanathan 1992 (ref. [14]) (Sec. 4, p. 2; refs, p. 4) [s11]
 - Modified zone ground truth (19960 zones): 14908 segmented zones, Tu = 10031, To = 4239, Cm = 358, Cf = 6570 (Table 3, p. 4) [s11]
 - Authors' reading: fails in the presence of noise and tends to take the whole page as one segment, giving many undersegmentation errors (Sec. 4, p. 3) [s11]
+
+## Note (appended 2026-12-19 by scout, L-000154)
+
+- A method card `method/xy-cut` now exists, with Nagy & Seth 1984 as its primary source and pointers to the 46 result rows that use it (pp. 347-348) [s2]

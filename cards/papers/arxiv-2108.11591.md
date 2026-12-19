@@ -54,6 +54,7 @@ dead_reason: null
 - Table 5 (p. 7), Tesseract text lines, BLEU / ARD: heuristic 0.3391 / 13.61; Tesseract OCR 0.7532 / 1.42; LayoutReader 0.9360 / 0.27. [s1]
 - Table 6 (p. 7), commercial OCR text lines, BLEU / ARD: heuristic 0.3752 / 10.17; the commercial OCR 0.8530 / 2.40; LayoutReader 0.9430 / 0.59. [s1]
 - Rows for Tables 2-4 are already in results/results.csv (r-0630, r-0631 heuristic; r-0632 to r-0679 LayoutReader variants), checked value by value against the PDF in this lead; rows for Tables 5-6 are in results/inbox/L-000151.csv. [s1]
+- Note (L-000160, 2026-12-19): this paper introduces ARD, `metric/average-relative-distance` ("The ARD score is proposed to evaluate the difference between reordered sequences", no citation; Sec. 5.3, p. 6). [s1]
 
 ## Code and weights
 - Paper links code and data at aka.ms/layoutreader (p. 1-2), which redirects to github.com/microsoft/unilm/tree/master/layoutreader. [s1][s3]

@@ -4,18 +4,22 @@ type: metric
 title: COCO mAP
 aliases: ["mAP", "AP", "mAP@[.5:.95]", "AP@[IoU=0.50:0.95]"]
 blocks: [B1, B2]
-status: found
+status: verified
 scope: in
 sources:
   - url: https://github.com/ppwwyyxx/cocoapi/blob/2971b0430e0990f119c60c8708ca66d4a5fed5d0/PythonAPI/pycocotools/cocoeval.py
     where: "s1 — evaluateImg L235-313, accumulate L315-420, _summarize L427-472, Params.setDetParams L502-511; identical to the file in pycocotools 2.0.11"
   - url: runs/20261216-experimenter-coco-map-behaviour-doclaynet-val
-    where: "s2 — our run, table.md and notes.md (experiment E-B1-02)"
+    where: "s2 — our run, table.md and notes.md (experiment E-B1-02); box counts per class (Title 299, Text 49,186) and the noise model in experiments/E-B1-02/README.md lines 19 and 48, linked from notes.md line 4"
+  - url: experiments/E-B2-02/eval_coco.py
+    where: "s3 — our evaluation script: docstring lines 10-13 (COCOeval bbox, default parameters, per-class AP), line 48 (COCOeval call), lines 63-67 (per-class AP)"
+  - url: results/results.csv
+    where: "s4 — rows with metric/coco-map, counted 2026-12-19 by the curator (L-000209), 212 rows up to r-1583"
 links:
   - dataset/doclaynet
   - metric/pageiou
 created_by: experimenter
-updated: 2026-12-16
+updated: 2026-12-19
 dead_reason: null
 ---
 
@@ -31,7 +35,7 @@ dead_reason: null
 ## Reference implementation
 
 - `COCOeval` in `pycocotools/cocoeval.py`, `iouType="bbox"`, default parameters. [s1]
-- Ours: `experiments/E-B2-02/eval_coco.py` calls it and adds per-class AP.
+- Ours: `experiments/E-B2-02/eval_coco.py` calls it with default parameters and adds per-class AP. [s3]
 
 ## Known pitfalls
 
@@ -48,4 +52,4 @@ Measured on DocLayNet validation, ground truth against damaged copies of itself.
 
 ## Which datasets use it
 
-- DocLayNet in this repository: rows with `metric/coco-map` in `results/results.csv`.
+- In this repository (212 rows, 2026-12-19): DocLayNet 13 reported / 106 reproduced, D4LA 1 / 6, M6Doc 6 / 6, PubTables-1M 6 / 2, TextBite 0 / 16, HORAE-LSV2 0 / 12, OmniDocBench v1.5 0 / 7, and 1-3 rows each on 17 other datasets (among them PubLayNet, PRImA-LAD, HJDataset, IndicDLP, canonical-DocLayNet, DocLayNet-v2, GloSAT and historical sets). [s4]

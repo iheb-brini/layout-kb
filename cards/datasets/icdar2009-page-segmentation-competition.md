@@ -30,7 +30,7 @@ Card started from the competition report (scout, L-000037). The curator may deci
 | Field | Value | Source |
 | --- | --- | --- |
 | Domain / document types | Magazine pages and technical articles (complex and not) (Sec. 7, p. 1374) | [s1] |
-| Pages (train/val/test) | Not stated in the competition report. The 2011 framework paper says 23 contemporary documents were used in the ICDAR2009 PSC (Sec. V, p. 1407) | [s2] |
+| Pages (train/val/test) | Not stated in the competition report. The 2011 framework paper ran a scenario test on "23 contemporary documents also used in the ICDAR2009 Page Segmentation Competition" (scanned magazine and journal pages); it does not say these are the whole evaluation set (Sec. V, p. 1407) | [s2] |
 | Classes (exact list) | text, graphics, line art, separator, noise (Sec. 3, p. 1371) | [s1] |
 | Annotation format | PAGE XML; regions as isothetic polygons with metadata and reading order (Sec. 3, p. 1371) | [s1] |
 | Licence | Not stated in the source (whole paper) | [s1] |
@@ -46,3 +46,7 @@ Card started from the competition report (scout, L-000037). The curator may deci
 ## Local copy (dataset agent fills)
 
 - Not downloaded (scout lead) [s1]
+
+## Open questions
+
+- Curator L-000209 (2026-12-19): the Pages row read s2 as "the PSC used 23 documents". s2 says only that its 23-document test set was also used in the PSC (Sec. V, p. 1407). The size of the 2009 evaluation set is not stated in s1 or s2; the row was reworded. All other claim lines hold against s1 (pp. 1370-1374, Fig. 4 read from the page image) and s2.

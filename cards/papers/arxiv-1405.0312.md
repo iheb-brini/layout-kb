@@ -5,7 +5,7 @@ title: "Microsoft COCO: Common Objects in Context"
 aliases: ["MS COCO", "COCO", "Lin et al. 2014"]
 blocks: [B1]
 status: found
-scope: unsure
+scope: in
 sources:
   - url: https://arxiv.org/abs/1405.0312v3
     where: "s1: arXiv PDF v3 (21 Feb 2015, 15 pages, read in full 2026-12-19): Abstract p. 1; Sec. 1 p. 1-2; Sec. 3.1 p. 3-4; Sec. 4.3 p. 5-6; Sec. 5 p. 6; Sec. 6 p. 6-7; Sec. 7 p. 8-9 with footnote 1 p. 8 and Table 1 p. 9; Sec. 8 p. 10 with footnote 2; Appendix II and Table 2 p. 11-14"
@@ -66,3 +66,7 @@ dead_reason: null
 ## Leads raised
 - L-000153-1: `read_paper` for the PASCAL VOC challenge paper (Everingham et al., IJCV 2010, ref. [2] of this paper), the origin of the IoU 0.5 AP convention. [s1]
 - L-000153-2: `check_code` for `code/cocodataset-cocoapi`, the reference implementation of `metric/coco-map` and `metric/coco-ap50`. [s4]
+
+## Curator note (L-000209, 2026-12-19)
+
+- Scope set to `in` by the curator: the paper is kept only as the origin of the COCO annotation format and the COCO metric family, both named in HANDOVER section 2. Its natural-image content stays out of scope: no `dataset/coco` card and no result rows [s3] [s4]

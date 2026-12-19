@@ -4,7 +4,7 @@ type: dataset
 title: UW-II document image database
 aliases: ["UW-II", "UW2"]
 blocks: [B0, B1]
-status: found
+status: verified
 scope: in
 sources:
   - url: https://www.haralick.org/book_chapters/guyon_97.pdf   # s1

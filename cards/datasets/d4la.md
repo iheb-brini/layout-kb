@@ -17,13 +17,13 @@ sources:
     where: "s4. VGT README at commit 5066d48 (2024-03-12): D4LA section, lines 97-114 (download link to ModelScope, folder layout); repository licence Apache-2.0 (GitHub API). Read 2026-12-17."
 links: [paper/arxiv-2308.14978, method/doclayout-yolo, method/mineru2-5, metric/pageiou]
 created_by: dataset-agent
-updated: 2026-12-17
+updated: 2026-12-19
 dead_reason: null
 ---
 
 ## What it is
 
-- Manually annotated layout dataset of 11,092 scanned business-document pages, 12 document types, 27 layout categories (Table 2, p. 2) [s3]
+- Manually annotated layout dataset of 11,092 scanned document pages (8,868 + 2,224), 12 document types, 27 layout categories (Table 2, p. 2) [s3]
 - Pages come from RVL-CDIP (12 of its 16 classes, about 1,000 pages each); noisy, handwritten, artistic and near-textless pages were filtered out; OCR comes from IIT-CDIP (Sec. 4, p. 5) [s3]
 - Splits: train 8,868, test 2,224. The paper calls the second split "Validation" (Tables 2-4); the release calls it `test` (`json/test.json`, `test_images/`) [s3] [s1]
 
@@ -34,8 +34,8 @@ dead_reason: null
 | Source | ModelScope `iic/D4LA` (moved from `damo/D4LA`), file `D4LA.zip` | [s1] [s2] |
 | Revision | `2ed9e8057e12e3840a1340b7c5efb2c62c80f0ad` | [s2] |
 | Size | D4LA.zip 1,387,469,346 bytes, sha256 `f777dd44…3dd01` | [s2] |
-| Licence | Apache License 2.0 (ModelScope licence field). The page images are RVL-CDIP / IIT-CDIP tobacco-litigation scans; the release says nothing more about their rights | [s1] [s3] |
-| Format | COCO json (`json/train.json`, `json/test.json`, `json/map_info.json`), PNG images (`train_images/`, `test_images/`), VGT grid pickles (`VGT_D4LA_grid_pkl/`) | [s1] [s4] |
+| Licence | Apache License 2.0 (ModelScope licence field). The page images come from RVL-CDIP and the OCR from IIT-CDIP (Sec. 4, p. 5); neither the release nor the paper says anything more about the rights in those images | [s1] [s3] |
+| Format | Folders `train_images/`, `test_images/`, `VGT_D4LA_grid_pkl/` (VGT grid pickles) and `json/train.json`, `json/test.json` (the folder sketch names images `1.jpg`, an example only). The dataset agent's unpacked copy also has `json/map_info.json` and PNG images (see Local copy) | [s1] [s4] |
 | Classes | DocTitle, ListText, LetterHead, Question, RegionList, TableName, FigureName, Footer, Number, ParaTitle, RegionTitle, LetterDear, OtherText, Abstract, Table, Equation, PageHeader, Catalog, ParaText, Date, LetterSign, RegionKV, Author, Figure, Reference, PageFooter, PageNumber (27). COCO ids: see Local copy | [s3] |
 | Document types (train / test) | Budget 845/212, Email 780/195, Form 650/163, Invoice 574/144, Letter 793/199, Memo 817/205, News article 682/171, Presentation 721/181, Resume 854/214, Scientific publication 760/190, Scientific report 616/155, Specification 776/195 | [s3] Table 3 |
 | Instances | Train 117,322 (Table 4) [s3]; test 29,524 (local count; the per-class counts match the legible cells of Table 4's "Validation" row) | [s3], local check |
@@ -47,3 +47,7 @@ dead_reason: null
 - Counts (2026-12-17): train 8,868 images / 117,322 boxes; test 2,224 images / 29,524 boxes; 27 classes, all used in both splits; every json image has its file. COCO category ids 1-27 in this order: DocTitle, ParaTitle, ParaText, ListText, RegionTitle, Date, LetterHead, LetterDear, LetterSign, Question, OtherText, RegionKV, RegionList, Abstract, Author, TableName, Table, Figure, FigureName, Equation, Reference, Footer, PageHeader, PageFooter, Number, Catalog, PageNumber (`json/map_info.json`).
 - File names start with the document type; `scientific_*` merges the paper's "Scientific publication" and "Scientific report" (train 1,376 = 760 + 616; test 345 = 190 + 155). The other 10 types match Table 3. [s3]
 - `VGT_D4LA_grid_pkl/` (11,092 files, 0.35 GB) is VGT's text-grid input; other detectors do not need it.
+
+## Open questions
+
+- Curator L-000209 (2026-12-19), checked against s1-s4: three glosses had no support in the cited sources and were removed. These were "business-document" pages, "tobacco-litigation" scans (the provenance of RVL-CDIP / IIT-CDIP needs its own source), and PNG images plus `json/map_info.json` attributed to s1/s4. The last two come from the dataset agent's local copy and stay under Local copy. All other claim lines hold: ModelScope licence and size fields, file tree, sha256 and revision date 2023-09-19, Table 2 p. 2, Sec. 4 p. 5, Table 3 per-type counts, Table 4 train total 117,322, and VGT README lines 97-114 at 5066d48 (repository licence Apache-2.0).

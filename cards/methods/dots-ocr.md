@@ -4,7 +4,7 @@ type: method
 title: dots.ocr
 aliases: ["dots.ocr", DotsOCR, "rednote-hilab/dots.ocr"]
 blocks: [B6]
-status: found
+status: verified
 scope: in
 sources:
   - url: https://arxiv.org/abs/2512.02498v4            # s1
@@ -39,7 +39,7 @@ links:
   - metric/layout-f1-iou-50-95
   - code/studio-dots-ai-dots-ocr
 created_by: scout
-updated: 2026-11-28
+updated: 2026-12-19
 dead_reason: null
 ---
 
@@ -74,7 +74,7 @@ dead_reason: null
 - Qualitative ablation finding: without recognition targets the model splits tables and diagrams into many small boxes; without reading-order supervision it merged four separate tables into one box in the example shown. [s6]
 
 ## Reported results
-- Rows in `results/inbox/L-000018.csv` (ids assigned by the curator at merge). [s5]
+- Rows r-0055 to r-0066 of `results/results.csv` (paper Tables 1, 2 and 5, and the model page). [s5] [s7] [s9]
 - OmniDocBench end-to-end, Table 1: OverallEdit 0.125 (EN) / 0.160 (ZH); Reading Order Edit 0.040 (EN) / 0.067 (ZH); TableTEDS 88.6 (EN) / 89.0 (ZH). [s5]
 - OmniDocBench layout Detection F1 (paper's metric `metric/dots-ocr-layout-f1`), Table 5, full model: 0.849. [s7]
 - XDocParse end-to-end, Table 2: Overall Edit 0.177; Reading Order Edit 0.152; Table TEDS 79.20. [s5]

@@ -4,7 +4,7 @@ type: metric
 title: "OmniDocBench Overall (end-to-end parsing score, v1.5 and later)"
 aliases: ["Overall", "OmniDocBench Overall", "Overall score", "Overall↑", "OmniDocBench v1.5 Overall"]
 blocks: [B6]
-status: found
+status: verified
 scope: in
 sources:
   - url: https://github.com/opendatalab/OmniDocBench/blob/59b103c4b47d3a01fada83491585d6512a40c0bc/README.md
@@ -16,11 +16,11 @@ sources:
   - url: https://github.com/opendatalab/OmniDocBench/blob/66489b1cba746369d3312e8238248143e086d130/README.md
     where: "s4: README.md on branch main at commit 66489b1c (2026-12-17): 'Updates' 2026/04/30 line 84, 2026/04/10 v1.5 -> v1.6 entry lines 86-89, 2025/09/25 entry lines 97-100; 'End-to-End Evaluation' lines 532-537 (formula, table caption 'v1.6_full'); notebook formula unchanged on main (tools/generate_result_tables.ipynb raw line 366)"
   - url: https://arxiv.org/abs/2412.07626v2
-    where: "s5: arXiv PDF v2 (25 Mar 2025), Table 2 and caption, p. 6 (columns TextEdit, FormulaEdit, FormulaCDM, TableTEDS, TableEdit, Read OrderEdit, OverallEdit, each EN/ZH); local copy data/papers/arxiv-2412.07626.pdf, text searched for 'overall' 2026-12-19"
+    where: "s5: arXiv PDF v2 (25 Mar 2025), Table 2 and caption, p. 6 (columns TextEdit, FormulaEdit, FormulaCDM, TableTEDS, TableEdit, Read OrderEdit, OverallEdit, each EN/ZH); local copy data/papers/arxiv-2412.07626.pdf, text searched for 'overall' 2026-12-19; 981 pages: Sec. 3.3 'Page Diversity', p. 5"
   - url: https://api.github.com/repos/opendatalab/OmniDocBench
     where: "s6: GitHub API repository record queried 2026-12-19: license spdx_id Apache-2.0, default_branch main, pushed_at 2026-12-17T10:07:23Z"
   - url: results/results.csv
-    where: "s7: rows with metric = metric/omnidocbench-overall (33 rows, all kind reported), columns result_id, method and source; read 2026-12-19"
+    where: "s7: rows with metric = metric/omnidocbench-overall (74 rows after the L-000211 merge, all kind reported), columns result_id, method and source; read 2026-12-19"
 links:
   - paper/arxiv-2412.07626
   - dataset/omnidocbench
@@ -78,7 +78,7 @@ Primary source: the official OmniDocBench repository README; no paper defines th
 ## Reported results (rows in results/results.csv)
 - Primary paper of method: r-0001 (PaddleOCR-VL, cites arXiv 2510.14528v4 Table 2), r-0008 (MinerU2.5), r-0067 (GLM-OCR). [s7]
 - Secondary report (`paper/arxiv-2410.21169`, survey table copying OmniDocBench v1.5 numbers): r-0796, r-0800, r-0804, r-0808, r-0812, r-0816, r-0820, r-0824, r-0828, r-0832, r-0833, r-0837, r-0841, r-0845, r-0849, r-0853, r-0857, r-0861, r-0865, r-0869, r-0873, r-0877, r-0881, r-0885, r-0889, r-0893, r-0897, r-0901, r-0905, r-0909. [s7]
-- From the primary source (this lead): 41 rows in `results/inbox/L-000159.csv`, one per model of the README v1.5 leaderboard (lines 416-849); ids assigned by the curator. [s1]
+- From the primary source (README v1.5 leaderboard, lines 416-849): r-1584 to r-1624, one row per model (41 rows). [s1] [s7]
 
 ## Reproduced results (rows in results/results.csv)
 - None: no row with `kind` reproduced uses this metric (2026-12-19). [s7]
@@ -86,5 +86,5 @@ Primary source: the official OmniDocBench repository README; no paper defines th
 ## Open questions
 - Which exact code produced the printed leaderboard values (the notebook rounds inputs to 3 decimals; the PaddleOCR-VL row recomputes to 92.87, not 92.86).
 - Whether the v1.5 leaderboard rows were all re-run with the same v1.5 code, or partly carried over from earlier runs.
-- Several survey-copied rows differ from the README v1.5 row for the same model (e.g. DeepSeek-OCR-2 r-0865 91.09 vs README 89.17; Dolphin-1.5 r-0881 83.21 vs README 85.07); the curator should flag these.
+- Several survey-copied rows differ from the README v1.5 row for the same model (e.g. DeepSeek-OCR-2 r-0865 91.09 vs README 89.17; Dolphin-1.5 r-0881 83.21 vs README 85.07); flagged in `blocks/B6-vlm-parsers/index.md` (curator, L-000211), together with Mistral OCR r-0833 74.82 vs README 78.83.
 - CDM and TEDS primary definitions are not carded from their defining papers yet (CDM: arXiv 2409.03643, proposed as a lead).

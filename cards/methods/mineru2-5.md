@@ -4,7 +4,7 @@ type: method
 title: MinerU2.5
 aliases: ["MinerU 2.5", "MinerU2.5-2509-1.2B", "MinerU2.5 layout stage"]
 blocks: [B6, B4]
-status: found
+status: verified
 scope: in
 sources:
   - url: https://arxiv.org/pdf/2509.22186v2
@@ -37,7 +37,7 @@ links:
   - code/opendatalab-mineru
   - code/opendatalab-mineru-vl-utils
 created_by: scout
-updated: 2026-11-28
+updated: 2026-12-19
 dead_reason: null
 ---
 
@@ -46,7 +46,7 @@ dead_reason: null
 - A 1.2B-parameter vision-language model for document parsing, introduced in `paper/arxiv-2509.22186`. [s1]
 - The same model is prompted twice: once on a downsampled page for layout analysis (Stage I), then on native-resolution crops of the detected regions for text, formula and table recognition (Stage II). [s1]
 - The layout pass returns box, class, rotation and reading order for every element in one generation. [s4] [s7]
-- The paper positions it against end-to-end native-resolution parsers (token count grows as O(N^2)) and against multi-stage systems that need several models (MonkeyOCR) or a fixed-resolution encoder (Dolphin). [s1]
+- The paper positions it against end-to-end native-resolution parsers ("an enormous number of visual tokens with O(N^2) complexity", Sec. 3.1 p. 8; also Sec. 2.3 p. 6) and against multi-stage systems that need several models (MonkeyOCR) or a fixed-resolution encoder (Dolphin). [s1]
 
 ## Paradigm
 
@@ -71,8 +71,8 @@ dead_reason: null
 
 ## Reported results
 
-- Layout, zero-shot, Full Page P/R/F1@PageIoU on OmniDocBench, D4LA test and DocLayNet validation: 9 rows in `results/inbox/L-000013.csv` (Table 9, p. 22). [s6]
-- End-to-end OmniDocBench Overall and Read Order Edit: 2 rows in `results/inbox/L-000013.csv` (Table 5, p. 19). [s6]
+- Layout, zero-shot, Full Page P/R/F1@PageIoU on OmniDocBench, D4LA test and DocLayNet validation: r-0010 to r-0018 of `results/results.csv`, the Full Page P/R/F1 columns (Table 9, p. 22). [s6]
+- End-to-end OmniDocBench Overall and Read Order Edit: r-0008 (Overall 90.67) and r-0009 (Read Order Edit 0.044) of `results/results.csv` (Table 5, p. 19). [s6]
 - No COCO mAP or other IoU-threshold detection score is reported for this model in the paper. [s4] [s6]
 
 ## Code / weights

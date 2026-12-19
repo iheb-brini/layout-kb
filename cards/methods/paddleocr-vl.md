@@ -4,7 +4,7 @@ type: method
 title: PaddleOCR-VL
 aliases: ["PaddleOCR-VL-0.9B (name of the VLM stage alone)"]
 blocks: [B6]
-status: found
+status: verified
 scope: in
 sources:
   - url: https://arxiv.org/abs/2510.14528v4            # s1
@@ -40,7 +40,7 @@ links:
   - metric/reading-order-edit-distance
   - code/paddlepaddle-paddleocr
 created_by: scout
-updated: 2026-11-28
+updated: 2026-12-19
 dead_reason: null
 ---
 
@@ -67,7 +67,7 @@ dead_reason: null
 - The VLM (noted only): NaViT-style dynamic-resolution encoder initialised from Keye-VL, 2-layer MLP projector, ERNIE-4.5-0.3B decoder. [s3]
 
 ## Reported results
-Rows in `results/inbox/L-000012.csv` (all `kind: reported`, whole pipeline). [s4]
+- Rows r-0001 to r-0007 of `results/results.csv` (all `kind: reported`, whole pipeline). [s4] [s5]
 - OmniDocBench v1.5, 1,355 pages: Overall 92.86; Reading Order Edit 0.043 (Table 2). [s4]
 - OmniDocBench v1.0: average Overall Edit 0.115; Overall Edit 0.105 (EN) and 0.126 (ZH); Reading Order Edit 0.045 (EN) and 0.063 (ZH) (Table 3). [s5]
 - The paper has no table that scores the layout stage alone and no ablation that removes or swaps the layout stage. [s8]

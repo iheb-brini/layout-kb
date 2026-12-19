@@ -4,7 +4,7 @@ type: metric
 title: PageIoU
 aliases: ["Page IoU", "Precision@PageIoU", "Recall@PageIoU", "F1-score@PageIoU"]
 blocks: [B6, B1]
-status: found
+status: verified
 scope: in
 sources:
   - url: https://arxiv.org/pdf/2509.22186v2
@@ -24,7 +24,7 @@ links:
   - dataset/doclaynet
   - metric/coco-map
 created_by: scout
-updated: 2026-11-28
+updated: 2026-12-19
 dead_reason: null
 ---
 
@@ -47,7 +47,7 @@ dead_reason: null
 - Table 9 reports Precision@PageIoU, Recall@PageIoU and F1-score@PageIoU per broad category (Textual, Image, Table, Equation, Page Margins) and for "Full Page", printed on a 0-100 scale. [s2]
 - The "Full Page" score assesses spatial overlap "without considering category labels". [s2]
 - For the comparison all labels of every model and dataset are mapped to the five broad categories. [s2]
-- In `results/inbox/` rows from this paper use `metric/pageiou` with `score=` (precision, recall or f1) and `category=` written in `conditions`. [s2]
+- In `results/results.csv` (r-0010 to r-0018) rows from this paper use `metric/pageiou` with `score=` (precision, recall or f1) and `category=` written in `conditions`. [s2]
 
 ## Known pitfalls
 

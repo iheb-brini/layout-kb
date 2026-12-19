@@ -4,7 +4,7 @@ type: method
 title: "Table Transformer (TATR)"
 aliases: ["TATR", "Table Transformer", "DETR for table extraction", "TATR-v1.0", "TATR-v1.1"]
 blocks: [B5]
-status: found
+status: verified
 scope: in
 sources:
   - url: https://arxiv.org/abs/2110.00061v3
@@ -20,7 +20,9 @@ sources:
   - url: https://github.com/microsoft/table-transformer/blob/16d124f616109746b7785f03085100f1f6247575/README.md
     where: "s6: README at commit 16d124f (2023-09-07): lines 1-15 (name 'Table Transformer (TATR)', 'First proposed in' the PubTables-1M paper, needs separate text extraction), News lines 19-33, 'Pre-trained Model Weights' tables (file names, 110 MB each), 'Evaluation Metrics' tables. Repo licence MIT (GitHub API). Read 2026-12-19"
   - url: results/results.csv
-    where: "s7: rows with method = method/table-transformer, read 2026-12-19: r-0692..r-0726 reported, r-0249..r-0284 and r-0727..r-0755 reproduced"
+    where: "s7: rows with method = method/table-transformer, read 2026-12-19: r-0692..r-0726, r-1502..r-1531 and r-1895..r-1902 reported, r-0249..r-0284 and r-0727..r-0755 reproduced"
+  - url: https://arxiv.org/abs/2203.12555v3
+    where: "s8: GriTS paper, Sec. 4 p. 10 (TATR trained on PubTables-1M for 20 epochs, one model saved per epoch) and Table 2, p. 10 (GriTS_Con and its upper bound per epoch, entire test set). Added by curator L-000413, 2026-12-19"
 links: [paper/arxiv-2110.00061, dataset/pubtables-1m, dataset/glosat, concept/table-canonicalization, metric/coco-map, metric/grits-top, metric/grits-con, metric/grits-loc, metric/acc-con, metric/adj-con, metric/teds]
 created_by: scout
 updated: 2026-12-19
@@ -64,6 +66,7 @@ dead_reason: null
 - Paper Table 3 and Table 4 (DETR rows): r-0692 to r-0714 [s5] [s7]
 - Repository README, released checkpoints: r-0715 to r-0726 [s6] [s7]
 - Paper Table 4, DETR-NC (trained on non-canonical labels): r-1502 to r-1531, merged by curator L-000208 [s5]
+- GriTS paper Table 2, GriTS_Con after epochs 1-5, 10, 15 and 20 of the authors' own 20-epoch training run (not a released checkpoint), entire PubTables-1M test set: r-1895 to r-1902 [s8] [s7]
 - Headline: PubTables-1M test, TD AP 0.966; TSR + FA AP 0.912; all tables AccCont 0.8138, GriTSTop 0.9845 [s5]
 
 ## Reproduced results

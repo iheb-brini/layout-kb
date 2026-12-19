@@ -4,7 +4,7 @@ type: metric
 title: "GriTS-Top (grid table similarity, cell topology)"
 aliases: ["GriTS_Top", "GriTSTop", "GriTS-Top", "grits_top", "grid table similarity for cell topology"]
 blocks: [B5]
-status: found
+status: verified
 scope: in
 sources:
   - url: https://arxiv.org/abs/2203.12555v3
@@ -22,7 +22,7 @@ sources:
   - url: https://pymupdf.readthedocs.io/en/latest/rect.html
     where: "s7: PyMuPDF Rect docs, 'include_rect' (smallest rectangle containing both) and 'intersect' entries, read 2026-12-19"
   - url: https://arxiv.org/abs/2110.00061v3
-    where: "s8: PubTables-1M paper, Sec. 5, Eq. (1), p. 7 (cites GriTS as ref. [19]; GriTSTop measures cell topology recognition); Table 4, p. 8 (column 'GriTSTop')"
+    where: "s8: PubTables-1M paper, Sec. 5, Eq. (1), p. 7 (cites GriTS as ref. [19]); Sec. 5 text after Table 4, p. 8 (GriTSTop measures cell topology recognition); Table 4, p. 8 (column 'GriTSTop')"
   - url: https://github.com/microsoft/table-transformer/blob/16d124f616109746b7785f03085100f1f6247575/README.md
     where: "s9: README at commit 16d124f: line 21 (GriTS paper accepted at ICDAR 2023), lines 237-242 (GriTS in structure evaluation; 'cell topology alone'), TSR results table header line 153 (GriTS_Top column), TATR-v1.0 row lines 161-170"
   - url: results/results.csv

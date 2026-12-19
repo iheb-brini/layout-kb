@@ -63,7 +63,7 @@ dead_reason: null
 
 ## Reported results
 
-- Table 2 (p. 10): GriTS_Con of TATR checkpoints after epochs 1-20 of a PubTables-1M training run, with the upper bound and the share of tables where both bounds are equal; 8 rows in results/inbox/L-000175.csv [s6]
+- Table 2 (p. 10): GriTS_Con of TATR checkpoints after epochs 1-20 of a PubTables-1M training run, with the upper bound and the share of tables where both bounds are equal; 8 rows, merged as r-1895 to r-1902 of results/results.csv (curator L-000413) [s6]
 - Epoch 1: GriTS_Con 0.8795, upper bound 0.8801, difference 0.0005, equal instances 81.2% (Table 2, p. 10) [s6]
 - Epoch 20: GriTS_Con 0.9850, upper bound 0.9850, difference < 0.0001, equal instances 97.4% (Table 2, p. 10) [s6]
 - No GriTS_Loc or GriTS_Top number is printed in the paper; they appear only as curves in Figs. 4-5 (pp. 12-13) [s6]

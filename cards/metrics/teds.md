@@ -4,7 +4,7 @@ type: metric
 title: TEDS (Tree-Edit-Distance-based Similarity)
 aliases: ["TEDS", "Tree-Edit-Distance-based Similarity", "TableTEDS", "Table TEDS"]
 blocks: [B5, B6]
-status: found
+status: verified
 scope: in
 sources:
   - url: https://arxiv.org/pdf/2410.21169v5   # s1

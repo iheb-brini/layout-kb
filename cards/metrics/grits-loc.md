@@ -22,9 +22,9 @@ sources:
   - url: https://pymupdf.readthedocs.io/en/latest/rect.html
     where: "s7: PyMuPDF Rect docs, 'include_rect' (smallest rectangle containing both) and 'intersect' entries, read 2026-12-19"
   - url: https://arxiv.org/abs/2110.00061v3
-    where: "s8: PubTables-1M paper, Sec. 5, Eq. (1), p. 7 (cites GriTS as ref. [19]); Table 4, p. 8 (column 'GriTSLoc')"
+    where: "s8: PubTables-1M paper, Sec. 5, Eq. (1), p. 7 (cites GriTS as ref. [19]); Table 4, p. 8 (column 'GriTSLoc'); Sec. 5 text after Table 4, p. 8"
   - url: https://github.com/microsoft/table-transformer/blob/16d124f616109746b7785f03085100f1f6247575/README.md
-    where: "s9: README at commit 16d124f: line 21 (GriTS paper accepted at ICDAR 2023), lines 239-242 (GriTS in structure evaluation), TATR-v1.0 results table with GriTS_Loc column (header line 155)"
+    where: "s9: README at commit 16d124f: line 21 (GriTS paper accepted at ICDAR 2023), lines 239-242 (GriTS in structure evaluation), TATR-v1.0 results table with GriTS_Loc column (header line 155), test split of 93,834 XML files (line 191)"
   - url: results/results.csv
     where: "s10: rows with metric = metric/grits-loc, read 2026-12-19: reported r-0703, r-0708, r-0713, r-0725, r-1505, r-1510, r-1515, r-1520, r-1525, r-1530, r-1535, r-1540, r-1545; reproduced r-0256, r-0259, r-0262, r-0265, r-0268, r-0271, r-0274, r-0277, r-0280, r-0283, r-0738, r-0743, r-0748"
   - url: runs/20261217-experimenter-table-transformer-pubtables-structure/notes.md
@@ -72,7 +72,7 @@ The repository README states the paper was accepted at ICDAR 2023 (line 21) [s9]
 
 - The `iou` function divides the intersection area by the area of `Rect(bbox1).include_rect(bbox2)` (grits.py lines 229-235) [s5]
 - PyMuPDF documents `include_rect` as the smallest rectangle containing both rectangles, not their union, so this reward differs from standard IoU for boxes that are not aligned (Rect docs) [s5][s7]
-- Location is in absolute coordinates (Sec. 2.1, p. 4), so GT and predicted boxes must be in the same frame; the score also depends on how tightly cell boxes are drawn [s2]
+- Cell location means the absolute coordinates of each cell within the document (Sec. 2.1, p. 4) [s2]
 - A second variant, GriTS_RawLoc, scores the raw dilated boxes the TATR model is trained on; the code says it is "probably not very useful for model comparison" (grits.py lines 341-350; eval.py lines 313-320) [s5][s6]
 - Not every TSR method outputs cell locations, so GriTS_Loc cannot be computed for all of them (Sec. 2.1, p. 4) [s2]
 - The PubTables-1M paper writes the content metric as "GriTSCont"; the location metric is "GriTSLoc" in both papers (PubTables-1M Table 4, p. 8; GriTS Table 1, p. 3) [s8][s2]
@@ -100,4 +100,5 @@ The repository README states the paper was accepted at ICDAR 2023 (line 21) [s9]
 ## Open questions
 
 - Whether any other paper uses true area-union IoU for GriTS_Loc, which would make its values not directly comparable with TATR's `src/grits.py`, is not checked.
+- Not stated in any source: that GT and predicted boxes must share a coordinate frame, and how much GriTS_Loc depends on how tightly cell boxes are drawn (curator L-000413 moved this from Known pitfalls; it was an inference).
 - The size of the lower/upper-bound gap for GriTS_Loc (as opposed to GriTS_Con, Table 2) is not reported in the paper; the repository returns `grits_loc_upper_bound`, so it could be measured from a run.

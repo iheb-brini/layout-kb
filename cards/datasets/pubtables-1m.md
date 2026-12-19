@@ -30,15 +30,15 @@ dead_reason: null
 
 | Field | Value | Source |
 | --- | --- | --- |
-| Source | HF `bsmock/pubtables-1m` (mirror uploaded by the first author), same archives as MSR Open Data | [s1] [s2] |
+| Source | HF `bsmock/pubtables-1m`, uploaded by the TATR authors as "the full set of archives" (README line 178); MSR Open Data packs the same data as 5 tar.gz, HF as 18 tar.gz | [s1] [s2] |
 | Revision | `35b1c097807e0b07ec5313879b85956b7b3890db` | [s1] |
 | Licence | CDLA-Permissive-2.0 (HF card). Code: MIT | [s1] [s2] |
 | Full size | 117 GB in 18 tar.gz files | [s1] |
 | Test split, detection | 57,125 PASCAL VOC xml; `PubTables-1M-Detection_Annotations_Test.tar.gz` 4,493,959 B (sha256 `6787eb4d…6b48`), `PubTables-1M-Detection_Images_Test.tar.gz` 7,437,273,840 B (sha256 `5010458b…d586`) | [s1] |
 | Test split, structure | 93,834 PASCAL VOC xml; `PubTables-1M-Structure_Annotations_Test.tar.gz` 29,925,736 B (sha256 `be13440e…a384`), `PubTables-1M-Structure_Images_Test.tar.gz` 2,690,139,551 B (sha256 `6f711dc1…f568`) | [s1] |
 | Split lists | `PubTables-1M-Detection_Filelists.tar.gz` 5,864,934 B, `PubTables-1M-Structure_Filelists.tar.gz` 9,665,473 B | [s1] |
-| Words | Not split by train/val/test: `PubTables-1M-Detection_Page_Words.tar.gz` 6,499,115,858 B and `PubTables-1M-Structure_Table_Words.tar.gz` 4,174,842,415 B (sha256 `dbab74fa…32f9`; 947,642 members) hold every split | [s1], local check |
-| Minimum download for the test split | images + xml + filelists = 10.17 GB; with the table words 14.35 GB; with both words archives 20.84 GB | [s1] |
+| Words | Not split by train/val/test: `PubTables-1M-Detection_Page_Words.tar.gz` 6,499,115,858 B (words for each page image, "plus some unused files") and `PubTables-1M-Structure_Table_Words.tar.gz` 4,174,842,415 B (sha256 `dbab74fa…32f9`; words for each cropped table image) | [s1] |
+| Minimum download for the test split | images + xml + filelists = 10,177,363,493 B (10.18 GB); with the table words 14,352,205,908 B (14.35 GB); with both words archives 20,851,321,766 B (20.85 GB); sums of the s1 file sizes | [s1] |
 
 ## Local copy (dataset agent fills)
 
@@ -65,3 +65,8 @@ Test split only, unpacked with the layout of `extract_structure_dataset.sh` unde
 - Quality control drops tables with overlapping rows or columns, mean normalized cell edit distance above 0.05, mean word-to-cell overlap below 0.9, or more than 100 objects; under 0.1% are discarded as outliers [s4]
 - Cell boxes: text-cell boxes from aligning PDF characters with the XML text (Needleman-Wunsch); grid-cell boxes from row × column boxes, defined also for blank cells [s4]
 - Tables spanning several pages are out of scope [s4]
+
+## Open questions
+
+- The table-words archive was counted locally as 947,642 members (dataset agent, 2026-12-17), but no run or log file holding that count is cited; curator L-000413 moved it here from the Facts table. The README only says one JSON per cropped table image "plus some extra unused files".
+- Curator L-000413 (2026-12-19): the minimum-download sums were truncated (10.17 / 20.84 GB); corrected to the rounded sums of the HF file sizes.

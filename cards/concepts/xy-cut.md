@@ -13,7 +13,9 @@ sources:
     where: "paper/s2-59683040 (Nagy & Seth, ICPR 1984, Proceedings Vol. 1), scanned PDF via Wayback snapshot of UNL Digital Commons; printed pp. 347-349 = PDF pp. 3-5. Read from page images 2026-12-19 (added by L-000003)."
   - url: https://api.crossref.org/works?query.bibliographic=Recursive+X-Y+cut+using+bounding+boxes+of+connected+components+Ha+Haralick+Phillips   # s3
     where: "Crossref top hit, fetched 2026-12-19: DOI 10.1109/icdar.1995.602059, title 'Recursive X-Y cut using bounding boxes of connected components', authors Jaekyu Ha, R.M. Haralick, I.T. Phillips, container 'Proceedings of 3rd International Conference on Document Analysis and Recognition', page 952-955, issued date empty. Metadata only; full text not read (added by L-000003)."
-links: [paper/doi-10-1145-3355610, concept/layout-analysis-strategy, concept/whitespace-analysis, paper/s2-59683040]
+  - url: https://www.haralick.org/conferences/71280952.pdf   # s4
+    where: "paper/doi-10-1109-icdar-1995-602059 (Ha, Haralick & Phillips, ICDAR '95), copy of the publisher PDF on Haralick's site, printed pp. 952-955. Read in full 2026-12-19 (added by L-000036)."
+links: [paper/doi-10-1145-3355610, concept/layout-analysis-strategy, concept/whitespace-analysis, paper/s2-59683040, paper/doi-10-1109-icdar-1995-602059]
 created_by: scout
 updated: 2026-12-19
 dead_reason: null
@@ -58,3 +60,16 @@ Card started from a survey (secondary source). The originating paper, Nagy & Set
 - "Recursive X-Y cut using bounding boxes of connected components" by Jaekyu Ha, R.M. Haralick and I.T. Phillips is a 3rd ICDAR paper, pp. 952-955, DOI 10.1109/icdar.1995.602059 [s3]
 - The survey already lists that 1995 work as a variant (cuts from projections of bounding boxes) and credits the method to Nagy et al. [s1]
 - What the 1995 paper itself claims was not read here (metadata only) [s3]
+
+## Bounding-box variant, Ha, Haralick & Phillips 1995 (appended 2026-12-19 by scout, L-000036)
+
+- The 1995 paper calls the recursive X-Y cut a top-down technique that decomposes a page image recursively into rectangular blocks (Abstract, p. 952) [s4]
+- Its description of the "conventional" version: pixel-projection profiles in both directions, a cut at the most prominent valley in either profile, repeated until no sufficiently wide valleys remain (Sec. 3, p. 953) [s4]
+- It states Nagy and Seth did not use projection profiles to place cuts and did not detail how to define cuts (Sec. 1, p. 952) [s4]
+- Change proposed: project bounding boxes of connected components instead of pixels; a profile value is the number of boxes covering that row or column (Sec. 2.2, Eqs. 2-5, Fig. 1, p. 953) [s4]
+- Cut rule: divide at every gap in the profile wider than V_thr ≈ S_dom, the em size of the dominant font; horizontal and vertical divisions alternate at each level; stop when no division is possible (Sec. 3, steps 5-7, pp. 954-955) [s4]
+- Its X-Y tree "in a strict sense" excludes background regions, unlike the complete tiling of the 1984 X-Y tree (Sec. 3, p. 954) [s4]
+- Pages that are not X-Y cuttable leave complex leaves holding two or more regions, to be split by other methods (Sec. 4, p. 955) [s4]
+- Stated speed: about 2 s on average per letter-size 300 dpi page on Sparc-10 workstations (Sec. 4), "within an order of a second" once boxes are obtained (Abstract) (pp. 952, 955) [s4]
+- Stated accuracy: "perfect" on over 150 pages of the UW English Document Image Database I under the authors' own X-Y tree definition; no numeric metric (Sec. 4, p. 955) [s4]
+- The paper does not state a reading-order rule or a tree-traversal order (pp. 952-955) [s4]

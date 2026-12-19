@@ -17,7 +17,9 @@ sources:
     where: "paper/doi-10-1109-34-910877 (Mao & Kanungo, IEEE TPAMI 23(3) 2001, pp. 242-256), IEEE-typeset PDF on the NLM LHNCBC site, sha256 f7616b58...f294. Printed page = PDF page + 241. Read 2026-12-19 (added by L-000091)."
   - url: https://www-live.dfki.de/fileadmin/user_upload/import/5012_Shafait-xycut-PAMI.pdf   # s5
     where: "paper/doi-10-1109-tpami-2010-194 (Shafait & Breuel, IEEE TPAMI 33(4) 2011, pp. 846-851), author manuscript on the DFKI site, sha256 b4244b44...dd17; manuscript pages 1-7. Read 2026-12-19 (added by L-000095)."
-links: [paper/doi-10-1007-3-540-45869-7-23, paper/doi-10-1145-3355610, paper/doi-10-1109-icdar-2003-1227629, paper/doi-10-1109-34-910877, paper/doi-10-1109-tpami-2010-194]
+  - url: https://www.haralick.org/journals/Liang_2001_Computer-Vision-and-Image-Understanding.pdf   # s6
+    where: "paper/doi-10-1006-cviu-2001-0933 (Liang, Phillips & Haralick, CVIU 84, 2001, pp. 144-159), publisher-typeset PDF on Haralick's site, sha256 95b0db7b...c5f1; printed page numbers. Read 2026-12-19 (added by L-000096)."
+links: [paper/doi-10-1007-3-540-45869-7-23, paper/doi-10-1145-3355610, paper/doi-10-1109-icdar-2003-1227629, paper/doi-10-1109-34-910877, paper/doi-10-1109-tpami-2010-194, paper/doi-10-1006-cviu-2001-0933]
 created_by: scout
 updated: 2026-12-19
 dead_reason: null
@@ -79,3 +81,16 @@ Stub card started from a paper that uses the dataset (scout, L-000034). s1 only 
 - They use the same 978-page subset as Mao & Kanungo 2001, split 100 train / 878 test (Sec. V, p. 4) [s5]
 - Known issue they state: the ground-truth page frame does not tightly enclose the zones, so border noise near the content can lie inside it (Sec. V, p. 4) [s5]
 - The 7.50 the 2019 survey lists for UW-3 [s2] matches this paper's X-Y cut test textline error with ground-truth-zone cleanup, 7.5% (an error rate, not an accuracy) (Table III, p. 6) [s5]
+
+## Note from paper/doi-10-1006-cviu-2001-0933 (scout, L-000096, 2026-12-19)
+
+- Liang, Phillips & Haralick 2001 (co-authored by the database's makers): UW-III has 1600 English document images, randomly selected, copied and scanned from scientific and technical journals (Sec. 4.1, p. 154) [s6]
+- Each page has a manually verified hierarchy of page, zone, text line and word entities with bounding boxes, in reading order (Sec. 4.1, p. 154) [s6]
+- Ground truth listed: bounding boxes for page, header, footer, text and nontext zones, text lines, words; zone content type label; reading order of zones, lines and words; zone text; page and zone format attributes (Table 4, p. 154) [s6]
+- Zone attributes: zone type (text, figure, table, etc.), dominant font size, dominant font style, justification (Sec. 4.1, p. 154) [s6]
+- Nontext ground truth such as chemical formulas, mathematical formulas and engineering line drawings is also included (Sec. 4.1, p. 154) [s6]
+- UW-III adds text line and word boxes to the UW-I and UW-II ground truth (zone and page boxes, attributes, ASCII text) (Sec. 4.1, pp. 153-154) [s6]
+- Page count here is 1600, as in [s2] and [s5]; [s4] prints 1,601 (Sec. 4.1, p. 154) [s6]
+- Ground-truth totals over the 1600 pages in their experiments: 24216 zones, 105439 text lines, 21738 text blocks (Tables 7, 9, 11, p. 158) [s6]
+- Dataset reference as printed: I. T. Phillips, User's Reference Manual for the UW English/Technical Document Image Database III, 1996 (ref. [10], p. 159) [s6]
+- Results on all 1600 pages with `metric/area-overlap-match-cost`: rows in `results/inbox/L-000096.csv` (Tables 5, 7, 9, 11, pp. 156-158) [s6]

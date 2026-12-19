@@ -13,6 +13,8 @@ sources:
     where: "paper/doi-10-1145-3355610 (BinMakhashen & Mahmoud 2019 survey), publisher PDF via Wayback: Sec. 5.2.3 pp. 109:26-109:27, Eq. (10)-(11), Fig. 13. Read 2026-12-19. Secondary source."
   - url: https://www.primaresearch.org/www/assets/papers/ICDAR2009_Antonacopoulos_Competition.pdf   # s3
     where: "paper/doi-10-1109-icdar-2009-275 (ICDAR2009 PSC report), authors' copy: Sec. 1 p. 1370, Sec. 4 pp. 1371-1372, Sec. 6-7 pp. 1373-1374, Fig. 4-6. Read 2026-12-19 (scout, L-000037)."
+  - url: https://www.primaresearch.org/www/assets/papers/ICDAR2007_Antonacopoulos_PerformanceAnalysis.pdf   # s4
+    where: "paper/doi-10-1109-icdar-2007-4377117 (Antonacopoulos & Bridson, ICDAR2007), authors' copy, pp. 1258-1262: Sec. 2-6, Fig. 1-4. Read 2026-12-19 (scout, L-000067)."
 links: [paper/doi-10-1109-icdar-2011-282, concept/page-xml, paper/doi-10-1109-icdar-2007-4377117, paper/doi-10-1109-icpr-2008-4761541, paper/doi-10-1145-3355610, paper/doi-10-1109-icdar-2009-275, dataset/icdar2009-page-segmentation-competition]
 created_by: scout
 updated: 2026-12-19
@@ -79,3 +81,13 @@ Card started from the 2011 framework paper (scout, L-000035). The measure was us
 - Context and scenario significance are "expressed by corresponding adjustable weights"; weight values and the combining formula are not given in the 2009 paper (Sec. 4, p. 1372) [s3]
 - Reported variants in 2009: per region type under the full-recognition scenario with equal region weights; Overall; Overall text-weighted; Text / Non-text / Overall (Sec. 6 p. 1373; Fig. 4-6 p. 1374) [s3]
 - Pitfall: the same methods score close on F-measure (Overall 78.35-93.14%) but far apart on the PRImA measure (Overall 20.81-77.55%) on the same set (Fig. 3 p. 1373; Fig. 5 p. 1374) [s3]
+
+## Note from paper/doi-10-1109-icdar-2007-4377117 (scout, L-000067, 2026-12-19)
+
+- The 2007 paper is the origin of the framework: three steps, region representation as intervals, region correspondence, error qualification and quantification (Sec. 2, p. 1259) [s4]
+- Interval definition credited to ref. [14] (Antonacopoulos & Ritchings, ICDAR95, white tiles); ground truth regions are isothetic polygons (Sec. 3 and 4.1, p. 1259) [s4]
+- Correspondence: each line of the combined GT + result interval representation is scanned for result-only, result-and-GT, and GT-only intervals; overlap area is computed per overlap (Sec. 4.2, p. 1260; Fig. 2) [s4]
+- 2007 conditions: wrongly detected, correctly detected, split, merged, partially missed, completely missed; no misclassification condition (Sec. 4.2, p. 1260) [s4]
+- Significance by context and by user-defined application scenario, "expressed by corresponding weights"; no weight values and no combining formula are given in 2007 (Sec. 4.3, pp. 1260-1261) [s4]
+- First validation: ICDAR2005 PSC dataset and its four methods; Fig. 4 shows the competition's and the framework's overall scores as unlabelled bars, which the authors say "broadly agree" (Sec. 6, p. 1261; Fig. 4) [s4]
+- No implementation or download is given; an on-line web service is announced as further work (Sec. 6, p. 1262) [s4]

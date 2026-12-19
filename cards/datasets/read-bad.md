@@ -4,7 +4,7 @@ type: dataset
 title: "READ-BAD (cBAD 2017 dataset)"
 aliases: ["READ-BAD", "cBAD", "cBAD 2017", "cBAD 2017 dataset", "ICDAR 2017 Competition on Baseline Detection dataset", "ScriptNet cBAD", "READ-ICDAR2017-cBAD-dataset"]
 blocks: [B3]
-status: found
+status: verified
 scope: in
 sources:
   - url: https://arxiv.org/abs/1705.03311v2
@@ -18,7 +18,7 @@ sources:
   - url: https://github.com/Transkribus/TranskribusBaseLineEvaluationScheme
     where: "s5. Reference evaluation tool named in s1 (Sec. III p.3, footnote 4): Java, LGPL-3.0; carded as code/transkribus-transkribusbaselineevaluationscheme by lead L-000146 (GitHub API, last commit 7a2c86a on 2020-04-17)"
   - url: results/results.csv
-    where: "s6. This repository, results/results.csv as of 2026-12-19: the 21 rows whose dataset column is dataset/read-bad (10 reported, 11 reproduced), ids listed under 'Reported results on it'"
+    where: "s6. This repository, results/results.csv as of 2026-12-19 after the L-000409 merge: the 48 rows whose dataset column is dataset/read-bad (37 reported, 11 reproduced), ids listed under 'Reported results on it'"
   - url: runs/20261128-experimenter-kraken-cbad2017/notes.md
     where: "s7. This repository, run notes of experiment E-B3-02, sections 'What was run' and 'Deviations and things to check': data READ-ICDAR2017-cBAD-dataset-v4.zip (Zenodo 1491441); Zenodo answered HTTP 403 from the DGX network and the owner copied the zip in; complex test track 88,647 GT baselines"
 links: [paper/arxiv-1705.03311, metric/cbad-f-value, metric/cbad-precision, metric/cbad-recall, code/transkribus-transkribusbaselineevaluationscheme, dataset/cbad-2019, method/aru-net, method/jia-2021-baseline-primitives, method/kraken-blla, method/projection-profile, method/docstrum, method/rlsa, method/gruening-2017-superpixel-line-detection]
@@ -51,6 +51,7 @@ dead_reason: null
 - In the paper, the training-free superpixel method of ref. [27] scores R 0.941, P 0.884, F1 0.912 on the Simple test set and R 0.67, P 0.795, F1 0.728 on the Complex test set (Table III p.6). [s1]
 - These six numbers are r-1389 to r-1394 in `results/results.csv` (method `method/gruening-2017-superpixel-line-detection`). [s6]
 - Reported rows quoted by a review (`paper/doi-10-1007-s10032-025-00526-w`, Table 9), not checked in the original papers: r-0132, r-0133 (ARU-Net, Track A and B), r-0134, r-0135 (Jia et al. 2021, Track A and B). [s6]
+- Reported rows merged by L-000409 (curator, 2026-12-19), not yet checked against their papers: r-1642 to r-1644 (`method/kiessling-2019-baseline-unet`, Simple Track, from `paper/arxiv-1907.04041` Table 1); r-1689 to r-1696, r-1709 to r-1716, r-1729 to r-1736 (`method/doc-ufcn`, READ-Simple and READ-Complex subsets of the Doc-UFCN paper's own 486-page READ-BAD set, pixel-level metrics, `paper/arxiv-2012.14163` Tables II and IV). [s6]
 - Reproduced rows (our runs, all on Zenodo v4, test split, metric `metric/cbad-f-value`): [s6]
   - r-0197, r-0198: kraken blla stock model, Track A and B, run `runs/20261128-experimenter-kraken-cbad2017`. [s6]
   - r-0779 to r-0781: projection profile, Docstrum, RLSA, Track A with GT regions given, run `runs/20261217-experimenter-classical-baselines-cbad2017`. [s6]

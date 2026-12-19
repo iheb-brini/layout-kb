@@ -70,7 +70,7 @@ dead_reason: null
 - Margin lines are about 2.2% of all lines (629 of 28,600) (Limitations, p. 12). [s1]
 - One test book per script: per-script results may reflect book-specific traits (Limitations, p. 12). [s1]
 - Baseline and boundary polygon are null for about 2% of main lines, concentrated in book_27, which are stored as axis-aligned boxes (DATASHEET lines 55 and 134). [s4]
-- Our E-B3-06 run found no ground-truth baselines in the test split (0 of 6,995 lines had one, so cBAD used baselines derived from polygons) and 261 of 314 test pages with box-derived polygons (run notes lines 16-19). [s10]
+- Our E-B3-06 run notes say "GT baselines derived from polygons: 0 of 6995 lines (dataset has none)" and "GT pages with derived polygons (polygon metrics skipped): 261" of the 314 test pages (run notes lines 16-19). The first note contradicts itself; see Open questions (curator L-000409). [s10]
 - Test-split size disagrees between sources: 6,746 lines in the paper (Sec. 5, p. 9) and 6,744 in the datasheet, which says 2 main lines were held out of all splits (DATASHEET lines 60-66). [s1][s4]
 - Test-page count disagrees between our own runs: 313 pages scored in E-B4-03, 314 in E-B3-06. [s9][s10]
 - File layout differs between sources: the paper names `annotations/{book_id}.jsonl` and `splits/{train,val,test}_books.txt` (App. C.1, p. 16); the repository has `splits/splits.json`; our pinned zip holds per-book `*_unified.json` files (datasets.json `format`). [s1][s3][s11]
@@ -91,6 +91,7 @@ dead_reason: null
 - Not filled by this lead. Experiment packs download to `$DATA_ROOT/arams-28k/raw` from the pinned HF zip (datasets.json); the 2026-12-01 run restored it from the owner's Drive archive (3,940 files). No COCO or PAGE-XML conversion exists yet.
 
 ## Open questions
+- E-B3-06 run notes: "0 of 6995 lines" had GT baselines derived from polygons, yet the same line says the dataset has none. Whether the test split carries annotated baselines (the paper's schema has a nullable `geometry.baseline`, Table 2, p. 7) decides whether the cBAD rows r-0401, r-0409, r-0418, r-0426, r-0434 score against annotated or derived baselines. An earlier version of this card read the note as "no GT baselines"; L-000409 removed that reading. Also unexplained: why 261 of 314 test pages (all page-validated books) have derived polygons.
 - Exact page counts per split (train, val) are not published; the 313 vs 314 test-page difference between our runs is unexplained.
 - Which 2 main lines are held out of all splits (the datasheet points to a release changelog that was not found in the repository).
 - Per-source access terms in `manifest.json` (Sec. 3.1) were not read; it is not in the GitHub tree.

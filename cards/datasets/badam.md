@@ -22,7 +22,11 @@ sources:
   - url: runs/20261129-experimenter-kraken-badam-finetune/notes.md   # s7
     where: "This repository, E-B3-05 run notes: line 5 (80 test pages); lines 10-12 'Dataset notes' (PAGE Metadata block not well-formed XML, imageFilename points to the .path file; validation = seeded 10% of train); line 21 (downloaded by the owner by hand into $DATA_ROOT/badam/raw/, Zenodo refuses the DGX network); lines 22-23 (archives deleted after extraction); line 25 (points attribute with trailing space, e.g. '682,539 694,676 ', makes kraken drop the line)"
   - url: results/results.csv   # s8
-    where: "This repository, results/results.csv as of 2026-12-19: rows whose dataset column is dataset/badam (r-0201, r-0202, r-0404, r-0412, r-0421, r-0429, r-0437, r-0460 to r-0468, r-0571 reproduced; r-1398 to r-1400 reported); conditions column of r-0201 ('test = the paper's predefined 80 pages (the release's val/ folder)')"
+    where: "This repository, results/results.csv as of 2026-12-19: rows whose dataset column is dataset/badam (r-0201, r-0202, r-0404, r-0412, r-0421, r-0429, r-0437, r-0460 to r-0468, r-0571 reproduced; r-1398 to r-1400 and r-1639 to r-1641 reported); conditions column of r-0201 ('test = the paper's predefined 80 pages (the release's val/ folder)')"
+  - url: https://api.crossref.org/works/10.1145/3352631.3352648   # s9
+    where: "Crossref record read 2026-12-19: container-title 'Proceedings of the 5th International Workshop on Historical Document Imaging and Processing', event 'HIP '19', published 2019-09-20, authors Kiessling, Ezra, Miller"
+  - url: https://arxiv.org/pdf/1907.04041   # s10
+    where: "Sec. 3 'Method', first two paragraphs, PDF p. 3 (pixel classification into background or baseline)"
 links: [paper/arxiv-1907.04041, paper/doi-10-1109-icfhr2020-2020-00064, method/kiessling-2019-baseline-unet, method/kraken-blla, method/doc-ufcn, method/pp-ocrv5-det, method/pp-ocrv5-det-quad, method/surya, method/connectivity-aware-unetpp, method/unet-resnet34-smp, metric/cbad-f-value, metric/cbad-precision, metric/cbad-recall, dataset/read-bad, dataset/muharaf]
 created_by: scout
 updated: 2026-12-19
@@ -31,7 +35,7 @@ dead_reason: null
 
 ## What it is (≤5 lines)
 - A public dataset of 400 annotated scanned page images of Arabic- and Persian-language manuscripts for text-line baseline detection. [s1]
-- Introduced by Kiessling, Stökl Ben Ezra and Miller in `paper/arxiv-1907.04041` (HIP 2019). [s1]
+- Introduced by Kiessling, Stökl Ben Ezra and Miller in `paper/arxiv-1907.04041` (HIP 2019). [s1] [s9]
 - Pages come from 42 manuscripts in four digital collections; text lines are annotated as baselines (polylines). [s2] [s3]
 - Annotation guidelines are adapted to Arabic script: heaping, per-word slanted baselines, marginal dislocation and poetry hemistichs. [s2]
 - Released on Zenodo as record 3274428 (version 1.0, 2019-07-09). [s5]
@@ -44,7 +48,7 @@ dead_reason: null
 | Pages (train/val/test) | 400 total; predefined random split 320 train / 80 test; no validation split defined in the paper | [s3] |
 | Lines | 10770 lines; 3 to 176 lines per page (µ 30.3, σ 22.1) as stated in the paper | [s3] |
 | Scan resolution | 200 dpi (QDL), 300 dpi (Walters, Beinecke), 500 dpi (University of Pennsylvania) | [s3] |
-| Classes (exact list) | Baselines only: one line class, no region classes described; network labels pixels as background or baseline | [s2] [s3] |
+| Classes (exact list) | Baselines only: one line class, no region classes described; the paper's network labels pixels as background or baseline | [s2] [s3] [s10] |
 | Annotation format | PAGE XML and bit-mask images; annotated with labelme | [s3] |
 | Licence | Paper: "CC-BY-SA 2.0". Zenodo record: cc-by-sa-4.0 (Creative Commons Attribution-ShareAlike 4.0, https://creativecommons.org/licenses/by-sa/4.0/). The two disagree; see Known issues | [s3] [s5] |
 | Access | direct (Zenodo, access_right open, no login) | [s5] |
@@ -57,12 +61,12 @@ dead_reason: null
 - Line count: the paper states 10770 lines; our E-B3-05 parse of the release counts 10673 + 985 + 2712 = 14370 baselines over 400 pages. The cause is not known. [s3] [s6]
 - Folder names: our run read the release as train 288 / val 32 / test 80 pages, and r-0201 records that the paper's 80 test pages are "the release's val/ folder"; split names in the release do not match the paper's train/test wording. [s6] [s8]
 - PAGE XML defects found in E-B3-05: Metadata block not well-formed XML, imageFilename points to the .path file, coordinates with trailing spaces inside `points` (kraken then drops the line). [s7]
-- Guidelines differ from cBAD/READ-BAD: hemistichs of a verse are one baseline, heaped elements with majority overlap and marginal fragments get separate baselines. [s2]
+- Script-specific guidelines: the hemistichs of a verse are one baseline (except 45-degree slanted half-verses), heaped elements with majority overlap and fragments dislocated into the margin get separate baselines. The paper does not compare these rules with cBAD/READ-BAD. [s2]
 
 ## Results in this repository
 - Reproduced (17 rows): r-0201, r-0202, r-0412, r-0460, r-0461, r-0462 (`method/kraken-blla`); r-0404 (`method/doc-ufcn`); r-0421 (`method/pp-ocrv5-det`); r-0429 (`method/pp-ocrv5-det-quad`); r-0437 (`method/surya`); r-0463 to r-0465 (`method/connectivity-aware-unetpp`); r-0466 to r-0468 (`method/unet-resnet34-smp`); r-0571 (pixel vs object metric rank agreement). [s8]
 - Reported: r-1398 to r-1400 (`method/kraken-blla`, ICFHR 2020 paper, P 0.932 / R 0.957 / F 0.944, split unstated). [s8]
-- Reported by the dataset paper (in `results/inbox/L-000173.csv`, not yet merged): baseline system on the 80-page test set, P 0.941 / R 0.901 / F 0.924. [s4]
+- Reported by the dataset paper: r-1639 to r-1641 (`method/kiessling-2019-baseline-unet`, 80-page test set, P 0.941 / R 0.901 / F 0.924). [s4] [s8]
 
 ## Local copy (dataset agent fills)
 - Not filled by a dataset agent. E-B3-05 notes say the owner downloaded BADAM by hand into `$DATA_ROOT/badam/raw/` on the DGX and the archive was deleted after extraction; no checksum of the extracted files is recorded. [s7]

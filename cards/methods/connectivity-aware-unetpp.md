@@ -4,16 +4,18 @@ type: method
 title: "UNet++ with connectivity-aware loss for few-shot text line segmentation (Sterzinger et al. 2025)"
 aliases: ["Few-Shot Connectivity-Aware Text Line Segmentation", few-shot-tl-seg, acpr_few_shot_hist]
 blocks: [B3]
-status: found
+status: verified
 scope: in
 sources:
   - url: https://arxiv.org/abs/2508.19162v1
     where: "s1. arXiv v1 (only version), PDF https://arxiv.org/pdf/2508.19162v1, 15 pages, read in full; HTML https://arxiv.org/html/2508.19162v1 used to check the four tables. Section, equation, table or figure and PDF page are given on each line."
   - url: https://github.com/RafaelSterzinger/few-shot-tl-seg
     where: "s2. Repository page reached by redirect from https://github.com/RafaelSterzinger/acpr_few_shot_hist (the URL printed in the paper): root file listing on branch main; README.md lines 1-44; requirements.txt lines 1-3; supervoxel_loss/loss.py lines 1-5. Fetched 2026-11-28."
+  - url: results/results.csv
+    where: "s3. This repository, results/results.csv read 2026-12-19 (curator L-000409): reported rows r-0168 to r-0174 (dataset/u-diads-tl) and r-0175 to r-0178 (dataset/diva-hisdb), method/connectivity-aware-unetpp"
 links: [paper/arxiv-2508.19162, dataset/u-diads-tl, dataset/diva-hisdb, metric/pixel-iou, metric/line-iou, metric/detection-rate, metric/recognition-accuracy, metric/line-f-measure, metric/cbad-f-value, paper/arxiv-2501.01022, code/rafaelsterzinger-few-shot-tl-seg]
 created_by: scout
-updated: 2026-11-28
+updated: 2026-12-19
 dead_reason: null
 ---
 
@@ -50,7 +52,7 @@ dead_reason: null
 
 ## Reported results
 
-- Rows are in `results/inbox/L-000028.csv` (the curator assigns `result_id`s); the paper card `paper/arxiv-2508.19162` holds Tables 1-4 in full (Tables 1-4, pp. 9-12) [s1]
+- Rows are r-0168 to r-0178 in `results/results.csv` (same order as the table below); the paper card `paper/arxiv-2508.19162` holds Tables 1-4 in full (Tables 1-4, pp. 9-12) [s1] [s3]
 
 | Dataset | Condition | Metric | Value (%) | Location | Source |
 | --- | --- | --- | --- | --- | --- |
@@ -76,7 +78,7 @@ dead_reason: null
 - No licence file in the repository root and no licence statement in the README (root file listing; README.md lines 1-44) [s2]
 - The repository includes the supervoxel loss code of Grim et al. in `supervoxel_loss/` (supervoxel_loss/loss.py lines 1-5) [s2]
 - No released weights found in the README (README.md lines 1-44) [s2]
-- Not run by this lead; `check_code` proposed in `leads/inbox/L-000028-1.json` [s2]
+- Not run by this lead; the `check_code` proposal L-000028-1 is now queued as L-000230 (curator note 2026-12-19) [s2]
 
 ## Compute
 

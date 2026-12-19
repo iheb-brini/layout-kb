@@ -4,7 +4,7 @@ type: dataset
 title: "Muharaf (Manuscripts of Handwritten Arabic)"
 aliases: ["Muharaf-public", "Muharaf-restricted", "Manuscripts of Handwritten Arabic", "MUHARAF", "Muharaf Dataset with Standard PageXML Use", "doi:10.5281/zenodo.11492215", "doi:10.5281/zenodo.21453896"]
 blocks: [B3, B7]
-status: found
+status: verified
 scope: in
 sources:
   - url: https://arxiv.org/abs/2406.09630v2
@@ -14,7 +14,7 @@ sources:
   - url: https://zenodo.org/records/21453896
     where: "s3: Zenodo record via https://zenodo.org/api/records/21453896: title 'Muharaf Dataset with Standard PageXML Use', publication_date 2026-07-20, creator Kiessling, Benjamin, license cc-by-nc-sa-4.0, related_identifiers isVariantFormOf 10.5281/zenodo.11492215, file public_data_files_corrected.tar.bz2 3,038,458,355 B, description. Fetched 2026-12-19"
   - url: results/results.csv
-    where: "s4: rows with dataset = dataset/muharaf, read 2026-12-19: r-0211..r-0214, r-0405, r-0413, r-0414, r-0422, r-0430, r-0438, r-0469..r-0477, r-0568 (20 rows, all kind = reproduced)"
+    where: "s4: rows with dataset = dataset/muharaf, read 2026-12-19: r-0211..r-0214, r-0405, r-0413, r-0414, r-0422, r-0430, r-0438, r-0469..r-0477, r-0568 (20 rows, all kind = reproduced); after the L-000409 merge also r-1631..r-1638 (8 rows, kind = reported, method/start-follow-read, metrics cer/wer)"
   - url: runs/20261129-experimenter-kraken-muharaf-finetune/notes.md
     where: "s5: 'Dataset notes' (licence, owner approval 2026-11-28; 53 of 66 set0 test pages in the kraken default model's training data) and 'How this run differed' (data = public_data_files_corrected.tar.bz2 extracted under $DATA_ROOT/muharaf-pagexml/raw/; 1,100 train / 50 val pages)"
   - url: runs/20261211-experimenter-kraken-muharaf-zeroshot/notes.md
@@ -68,12 +68,12 @@ dead_reason: null
 - The datasheet date range (late 19th to early 21st c., App. F.2, p. 24) differs from the body (early 19th c., Sec. 1, p. 2) and from Table 5, where some collections start in 1683 (p. 16). [s1]
 
 ## Reproduced results in this knowledge base
-- 20 rows of results/results.csv use this dataset, all `reproduced`; none is a reported number. [s4]
+- 28 rows of results/results.csv use this dataset: 20 `reproduced` (below) and 8 `reported` (HTR, below). [s4]
 - E-B3-05, kraken blla on set0 test (66 pages), cBAD F: fine-tuned r-0211, r-0212 (13 pages absent from blla training); stock model r-0213, r-0214. [s4][s5]
 - E-B3-06 zero-shot line detection, set0 test, cBAD F: Doc-UFCN r-0405, kraken blla r-0413 and r-0414 (uncontaminated subset), PP-OCRv5 det r-0422, PP-OCRv5 det quad r-0430, Surya r-0438. [s4][s6]
 - E-B3-07 few-shot (1/3/5 training pages), cBAD F: kraken blla fine-tuned r-0469..r-0471, connectivity-aware UNet++ r-0472..r-0474, U-Net ResNet-34 r-0475..r-0477. [s4]
 - E-B3-04 pixel-vs-object metric rank agreement on the same predictions: r-0568. [s4]
-- Reported HTR numbers from the paper (Table 4) are in results/inbox/L-000170.csv, not in the list above. [s1]
+- Reported HTR numbers from the paper (Table 4, SFR page- and line-level CER/WER, public and full splits): r-1631..r-1638, merged by L-000409 on 2026-12-19. [s1] [s4]
 
 ## Local copy (dataset agent fills)
 - Not filled by this lead. Our runs used the Zenodo 21453896 PAGE-XML archive extracted under `$DATA_ROOT/muharaf-pagexml/raw/` and the authors' set0 split from public_1100_untrained.zip (archive md5 values in the manifest); the owner approved research use on 2026-11-28. [s5][s7]

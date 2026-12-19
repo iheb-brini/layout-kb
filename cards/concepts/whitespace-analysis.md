@@ -21,7 +21,9 @@ sources:
     where: "paper/doi-10-1016-j-patcog-2016-10-023 (Eskenazi, Gomez-Krämer, Ogier, Pattern Recognition 64, 2017), HAL accepted manuscript, printed manuscript pages (PDF page = printed + 1) and manuscript line numbers: Sec. 3.1 p. 8 l. 172-174, Sec. 4.3 p. 12 l. 292-296, Sec. 6.1 pp. 20-21 l. 520-528. Read 2026-12-19. Secondary source (survey)."
   - url: https://www-live.dfki.de/fileadmin/user_upload/import/2027_icpr06PixAccRep_FsDkTmb.pdf   # s7
     where: "paper/doi-10-1109-icpr-2006-934 (Shafait, Keysers & Breuel, ICPR 2006, pp. 872-875), author PDF on the DFKI server, sha256 f3e2e7e5...c324; PDF p. N = proceedings p. 871+N. Read 2026-12-19 (added by L-000097)."
-links: [paper/doi-10-1007-3-540-45869-7-23, method/whitespace-cover-branch-and-bound, method/constrained-line-finding, paper/doi-10-1145-3355610, paper/doi-10-1109-icdar-2003-1227629, method/oriented-whitespace-rectangles, paper/doi-10-1109-icdar-2009-257, method/tesseract-tab-stop-layout, paper/s2-10885035, paper/doi-10-1016-j-patcog-2016-10-023, paper/doi-10-1109-icpr-2006-934, metric/pixel-correspondence-errors]
+  - url: https://www.primaresearch.org/www/assets/papers/ICDAR1995_Antonacopoulos_WhiteTiles.pdf   # s8
+    where: "paper/doi-10-1109-icdar-1995-602119 (Antonacopoulos & Ritchings, ICDAR 1995), authors' copy on the PRImA site, printed pp. 1132-1135: Sec. 2 p. 1133, Sec. 4 p. 1134. Read 2026-12-19 (added by L-000098)."
+links: [paper/doi-10-1007-3-540-45869-7-23, method/whitespace-cover-branch-and-bound, method/constrained-line-finding, paper/doi-10-1145-3355610, paper/doi-10-1109-icdar-2003-1227629, method/oriented-whitespace-rectangles, paper/doi-10-1109-icdar-2009-257, method/tesseract-tab-stop-layout, paper/s2-10885035, paper/doi-10-1016-j-patcog-2016-10-023, paper/doi-10-1109-icpr-2006-934, metric/pixel-correspondence-errors, paper/doi-10-1109-icdar-1995-602119, method/white-tile-region-classification]
 created_by: scout
 updated: 2026-12-19
 dead_reason: null
@@ -91,3 +93,9 @@ Card started from one paper (scout, L-000034); other whitespace papers should ap
 - Baird's whitespace analysis (ref. [2], 'Background structure in document images', 1994) evaluated on all 1600 UW-III pages with `metric/pixel-correspondence-errors` (Sec. 4, p. 2; refs, p. 4) [s7]
 - Modified zone ground truth (19960 zones): 19501 segmented zones, To = 6341, Tu = 7716, Cm = 114, Cf = 8658 (Table 3, p. 4) [s7]
 - Authors' reading: sensitive to the stopping rule; early stopping gives undersegmentation, late stopping oversegmentation (Sec. 4, p. 3) [s7]
+
+## Note from paper/doi-10-1109-icdar-1995-602119 (scout, L-000098, 2026-12-19)
+
+- Antonacopoulos & Ritchings view the page background as an irregular net around the printed regions; rebuilding the net identifies the regions as its holes, with no assumption on region shape (Sec. 2, p. 1133) [s8]
+- The net is described by white tiles, each "the widest area of white space that can be represented by a rectangle"; segmentation itself is in their ICPR 1994 paper (ref. [1]) (Sec. 2, p. 1133) [s8]
+- Tiles inside regions, not used for segmentation, are reused for region classification; see `method/white-tile-region-classification` (Sec. 2, p. 1133; Sec. 4, p. 1134) [s8]

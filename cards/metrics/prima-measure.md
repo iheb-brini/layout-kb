@@ -15,7 +15,9 @@ sources:
     where: "paper/doi-10-1109-icdar-2009-275 (ICDAR2009 PSC report), authors' copy: Sec. 1 p. 1370, Sec. 4 pp. 1371-1372, Sec. 6-7 pp. 1373-1374, Fig. 4-6. Read 2026-12-19 (scout, L-000037)."
   - url: https://www.primaresearch.org/www/assets/papers/ICDAR2007_Antonacopoulos_PerformanceAnalysis.pdf   # s4
     where: "paper/doi-10-1109-icdar-2007-4377117 (Antonacopoulos & Bridson, ICDAR2007), authors' copy, pp. 1258-1262: Sec. 2-6, Fig. 1-4. Read 2026-12-19 (scout, L-000067)."
-links: [paper/doi-10-1109-icdar-2011-282, concept/page-xml, paper/doi-10-1109-icdar-2007-4377117, paper/doi-10-1109-icpr-2008-4761541, paper/doi-10-1145-3355610, paper/doi-10-1109-icdar-2009-275, dataset/icdar2009-page-segmentation-competition]
+  - url: https://www.primaresearch.org/www/assets/papers/ICDAR1995_Antonacopoulos_WhiteTiles.pdf   # s5
+    where: "paper/doi-10-1109-icdar-1995-602119 (Antonacopoulos & Ritchings, ICDAR 1995; ref. [14] of the 2007 paper), authors' copy on the PRImA site, printed pp. 1132-1135: Sec. 3, pp. 1133-1134, Fig. 1. Read 2026-12-19 (scout, L-000098)."
+links: [paper/doi-10-1109-icdar-2011-282, concept/page-xml, paper/doi-10-1109-icdar-2007-4377117, paper/doi-10-1109-icpr-2008-4761541, paper/doi-10-1145-3355610, paper/doi-10-1109-icdar-2009-275, dataset/icdar2009-page-segmentation-competition, paper/doi-10-1109-icdar-1995-602119, concept/interval-region-representation]
 created_by: scout
 updated: 2026-12-19
 dead_reason: null
@@ -91,3 +93,9 @@ Card started from the 2011 framework paper (scout, L-000035). The measure was us
 - Significance by context and by user-defined application scenario, "expressed by corresponding weights"; no weight values and no combining formula are given in 2007 (Sec. 4.3, pp. 1260-1261) [s4]
 - First validation: ICDAR2005 PSC dataset and its four methods; Fig. 4 shows the competition's and the framework's overall scores as unlabelled bars, which the authors say "broadly agree" (Sec. 6, p. 1261; Fig. 4) [s4]
 - No implementation or download is given; an on-line web service is announced as further work (Sec. 6, p. 1262) [s4]
+
+## Note from paper/doi-10-1109-icdar-1995-602119 (scout, L-000098, 2026-12-19)
+
+- The 1995 origin of the interval representation (ref. [14] in 2007) defines intervals for region description and classification, not for evaluation; see `concept/interval-region-representation` (Sec. 3, pp. 1133-1134; Fig. 1) [s5]
+- 1995 definition: rectangular intervals spanning the whole region width, heights set by the contour-polygon corners; a bay at top or bottom splits an interval into parts; stored as a 1-D array with one entry per pixel row (Sec. 3, p. 1134) [s5]
+- The 1995 paper uses no "maximal rectangle" wording; that phrase is from the 2007 paper [s4] (Sec. 3, pp. 1133-1134) [s5]

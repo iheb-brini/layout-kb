@@ -13,6 +13,9 @@ Per page it writes
   <out>/md_raw/<stem>/*.md       the pipeline's own Markdown (for the end-to-end score)
   <out>/timings.jsonl            one line per page: image, seconds, status
 Pages whose raw_json folder already holds a .json file are skipped, so the script can be resumed.
+--layout-only (added 2026-12-19 for the PaddleOCR-VL-1.5 layout scoring) runs only the layout stage and
+writes raw_json/<stem>/<stem>_res.json with input_path and layout_det_res, no Markdown; without the flag
+the script behaves as before.
 """
 import argparse
 import json
@@ -35,7 +38,26 @@ def parse_args():
     p.add_argument("--device", default="gpu:0")
     p.add_argument("--limit", type=int, default=0, help="0 = all pages")
     p.add_argument("--chunk", type=int, default=16, help="pages handed to predict_iter per call")
+    p.add_argument("--layout-only", action="store_true",
+                   help="run only the pipeline's own layout model (no VLM stage, no Markdown); see layout_only_chunk")
     return p.parse_args()
+
+
+def layout_only_chunk(pipeline, paths, layout_threshold):
+    """Layout stage alone, called the way the PaddleX pipeline calls it (paddlex 3.7.2,
+    inference/pipelines/paddleocr_vl/pipeline.py, predict -> _process_cv): the pipeline's own
+    layout_det_model (built from the pipeline config: model, threshold, NMS, unclip, merge modes),
+    on images read by the pipeline's own ReadImage(format="BGR"), with layout_shape_mode="auto" and
+    filter_overlap_boxes=False. The pipeline stores that output unchanged as layout_det_res (its
+    overlap filter works on a deep copy), so the boxes equal the full pipeline's layout_det_res.
+    Returns one dict per page in the shape save_to_json writes: {"res": {"input_path", "layout_det_res"}}."""
+    inner = getattr(pipeline.paddlex_pipeline, "_pipeline", pipeline.paddlex_pipeline)  # AutoParallel wrapper
+    imgs = inner.img_reader(paths)
+    outs = list(inner.layout_det_model(
+        imgs, threshold=layout_threshold, layout_nms=None, layout_unclip_ratio=None,
+        layout_merge_bboxes_mode=None, layout_shape_mode="auto", filter_overlap_boxes=False))
+    return [{"res": {"input_path": p, "page_index": None, "layout_det_res": o.json["res"]}}
+            for p, o in zip(paths, outs)]
 
 
 def main():
@@ -91,6 +113,27 @@ def main():
         chunk = todo[i : i + a.chunk]
         paths = [str(Path(a.images_dir) / n) for n in chunk]
         t_chunk = time.time()
+        if a.layout_only:
+            try:
+                results = layout_only_chunk(pipeline, paths, a.layout_threshold)
+            except Exception as e:
+                for n in chunk:
+                    tim.write(json.dumps({"image": n, "seconds": None, "status": f"failed: {e!r}"}) + "\n")
+                tim.flush()
+                print(f"ERROR on chunk starting {chunk[0]}: {e!r}", flush=True)
+                continue
+            per_page = (time.time() - t_chunk) / max(len(chunk), 1)
+            for n, res in zip(chunk, results):
+                stem = os.path.splitext(n)[0]
+                jd = out / "raw_json" / stem
+                jd.mkdir(parents=True, exist_ok=True)
+                with open(jd / f"{stem}_res.json", "w", encoding="utf-8") as f:
+                    json.dump(res, f, ensure_ascii=False)
+                tim.write(json.dumps({"image": n, "seconds": round(per_page, 3), "status": "success"}) + "\n")
+                done += 1
+            tim.flush()
+            print(f"{done}/{len(todo)} pages, {(time.time() - t_all) / done:.2f} s/page", flush=True)
+            continue
         try:
             results = list(pipeline.predict_iter(paths))
         except Exception as e:  # fail loudly per chunk, keep going

@@ -1,0 +1,40 @@
+experiment: E-B6-01
+tier: T2
+machine: DGX
+gpu_id: '5'
+add_on: "approved by the user 2026-12-19: two general-document layout models zero-shot on the full DocLayNet test split, to compare with the DocLayNet-trained detectors (r-0191..r-0194, r-0189/r-0190); GPUs 4-5, cap 2 GPU-h"
+compare_with: [r-0191/r-0192 (doclayout-yolo, DocLayNet checkpoint), r-0189/r-0190 (docling-heron), r-0624 / r-0627 (class-agnostic)]
+parser:
+  name: PaddleOCR-VL-1.5
+  pipeline_version: v1.5
+  paddleocr: 3.7.0
+  paddlex: 3.7.2
+  paddlepaddle_gpu: 3.2.1 (cu126)
+  env: $DATA_ROOT/_envs/vlm-parser-paddleocr-vl-1-5 (experiments/E-B6-01/setup_vl15.sh)
+  vl_weights: PaddlePaddle/PaddleOCR-VL-1.5@c58f4eb0888f3eef2be7a5e9b093476b27f4af51 (loaded, not used for the boxes)
+  layout_weights: PaddlePaddle/PP-DocLayoutV3@241f8bdfc77a7c7bee915a5057aaee58c235a8d3
+  layout_threshold: pipeline default (0.3 for every class; paddlex_pipeline_config.yaml, identical to the OmniDocBench 1.5 run's)
+  layout_nms: true
+  layout_unclip_ratio: [1.0, 1.0]
+  layout_merge_bboxes_mode: pipeline default
+  layout_shape_mode: auto (pipeline default); boxes scored = coordinate (axis-aligned)
+  use_doc_orientation_classify: false
+  use_doc_unwarping: false
+  stage: layout only (paddleocrvl_infer.py --layout-only, unchanged); boxes = layout_det_res.boxes, the same boxes the full pipeline stores (checked on 6 pages in runs/20261219-experimenter-paddleocr-vl-1-5-omnidocbench-layout)
+  page_list: doclaynet_zeroshot.py pages (OmniDocBench-style page list in test.json image order)
+label_map: "label_map.json (OURS, not official): one DocLayNet target per PP label; 'number' split by vertical box centre (upper half -> Page-header, else Page-footer); aside_text, algorithm, formula_number, inline_formula dropped; all 11 DocLayNet classes reachable"
+views:
+  mapped: "PRIMARY. GT restricted to the reachable DocLayNet classes = all 11 here, so mapped = full11"
+  full11: "identical to mapped for this model"
+  agnostic: "GT all 66,531 boxes as one class; every raw box (dropped labels included) as one class; no extra NMS (convention of r-0624..r-0629 and experiments/E-B7-03/views.py)"
+  agnostic-mapped: "diagnostic: as agnostic but only boxes the map keeps"
+dataset:
+  name: DocLayNet
+  version: v1.0 core
+  split: test, all 4,999 pages, 66,531 GT boxes, 11 classes
+  gt_file: doclaynet/raw/COCO/test.json (sha256 37ccce8c7951dcfd9c7c832bbff5aee71cb59c032ed7021e125e6188e6ac4fe1), the official COCO file, as in E-B2-02
+  images: 1025x1025 PNG; the pipeline returns boxes in the input image's pixel frame = the GT frame; no scaling
+  source: Drive datasets/doclaynet/E-B2-04-doclaynet-raw.tar.zst.part-00..07 (whole-stream md5 checked), test members only
+scorer: experiments/E-B2-02/eval_coco.py, pycocotools 2.0.11, COCOeval bbox, default parameters (IoU .50:.95, maxDets 100), env E-B2-02-scorer; the same scorer as r-0189..r-0194
+scores: pipeline layout scores kept (all >= 0.3 by the default threshold)
+diagnostic: diagnostic_layout_threshold_0.05.json (same run with --layout-threshold 0.05; not a proposed row)

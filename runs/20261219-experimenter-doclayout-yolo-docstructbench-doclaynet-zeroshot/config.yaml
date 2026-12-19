@@ -1,0 +1,35 @@
+experiment: E-B6-01
+tier: T2
+machine: DGX
+gpu_id: '4'
+add_on: "approved by the user 2026-12-19: two general-document layout models zero-shot on the full DocLayNet test split, to compare with the DocLayNet-trained detectors (r-0191..r-0194, r-0189/r-0190); GPUs 4-5, cap 2 GPU-h"
+compare_with: [r-0191/r-0192 (doclayout-yolo, DocLayNet checkpoint), r-0189/r-0190 (docling-heron), r-0624 / r-0627 (class-agnostic)]
+detector:
+  name: DocLayout-YOLO
+  checkpoint: DocStructBench (not trained on DocLayNet)
+  weights_repo: https://huggingface.co/juliozhao/DocLayout-YOLO-DocStructBench
+  weights_revision: 8c3299a30b8ff29a1503c4431b035b93220f7b11
+  weights_file: doclayout_yolo_docstructbench_imgsz1024.pt
+  weights_sha256: 9a2ee0220fe3d9ad31b47e1d9f1282f46959a54e4618fce9cffcc9715b8286e2
+  weights_source: Drive models/doclayout-yolo-docstructbench-weights.tar.zst (sha256 re-checked)
+  hf_licence_tag: apache-2.0 (model card front matter); DocLayout-YOLO code AGPL-3.0
+  package: doclayout-yolo 0.0.4, torch 2.5.1 (cu124)
+  input_size: "imgsz 1024 (letterbox; the checkpoint's train_args.imgsz and file name)"
+  predict_args: "--imgsz 1024 --conf 0.001 --iou 0.7 --max-det 300 --batch 8"
+  predictor: experiments/E-B2-02/predict.py (unchanged; holds the torch.cuda.init() GPU fix); image list with the model's own class names, so predict.py maps each class to itself and drops nothing
+label_map: "label_map.json (OURS, not official): one DocLayNet target per model class; abandon split by vertical box centre (upper half -> Page-header, else Page-footer); formula_caption dropped; Title and List-item unreachable"
+views:
+  mapped: "PRIMARY. GT restricted to the 9 reachable DocLayNet classes (Caption, Footnote, Formula, Page-footer, Page-header, Picture, Section-header, Table, Text); predictions mapped; per-class COCOeval"
+  full11: "GT all 11 classes, same predictions; Title and List-item have no predictions and score AP 0"
+  agnostic: "GT all 66,531 boxes as one class; every raw box (formula_caption included) as one class; no extra NMS (convention of r-0624..r-0629 and experiments/E-B7-03/views.py)"
+  agnostic-mapped: "diagnostic: as agnostic but only the boxes the map keeps (formula_caption left out)"
+dataset:
+  name: DocLayNet
+  version: v1.0 core
+  split: test, all 4,999 pages, 66,531 GT boxes, 11 classes
+  gt_file: doclaynet/raw/COCO/test.json (sha256 37ccce8c7951dcfd9c7c832bbff5aee71cb59c032ed7021e125e6188e6ac4fe1), the official COCO file, as in E-B2-02
+  images: 1025x1025 PNG; predictions are made on the PNGs and returned in the same pixel frame as the GT, so no coordinate scaling is applied
+  source: Drive datasets/doclaynet/E-B2-04-doclaynet-raw.tar.zst.part-00..07 (whole-stream md5 checked), test members only
+scorer: experiments/E-B2-02/eval_coco.py, pycocotools 2.0.11, COCOeval bbox, default parameters (IoU .50:.95, maxDets 100), env E-B2-02-scorer; the same scorer as r-0189..r-0194
+scores: detector scores kept
+precision: fp32

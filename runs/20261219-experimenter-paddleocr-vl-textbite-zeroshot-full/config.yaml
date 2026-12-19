@@ -1,0 +1,31 @@
+experiment: "E-B7-03"
+tier: "T2"
+machine: "DGX"
+run_id: "20261219-experimenter-paddleocr-vl-textbite-zeroshot-full"
+kind: "zs"
+method: "paddleocr-vl"
+dataset: "textbite"
+smoke: false
+add_on: "full-split PaddleOCR-VL run approved by the owner directly on 2026-12-19"
+test:
+  gt: "/home/ihebri/data/layout-kb/textbite/coco/test.json"
+  pages: 964
+  split_file: "experiments/E-B7-03/splits/textbite.json"
+mapping: "experiments/E-B7-03/mapping_textbite.json"
+scorer: "experiments/E-B2-02/eval_coco.py (pycocotools COCOeval bbox, default params, maxDets 100)"
+views: ["mapped", "agnostic"]
+weights: "PaddlePaddle/PaddleOCR-VL@dae2996584399c9fb7eabfeecf8acd2c7cae95b7 + PaddlePaddle/PP-DocLayoutV2@b73668227b14316a38f8b345d6b474e4f1f0b84d"
+predict_args: ""
+predictor: "experiments/E-B6-01/paddleocrvl_infer.py"
+pipeline_version: "v1"
+layout_threshold: "pipeline default"
+use_doc_orientation_classify: false
+use_doc_unwarping: false
+source_labels: "pp-doclayoutv2"
+pages:
+  reused: "150 subset150 pages from runs/20261219-experimenter-paddleocr-vl-textbite-subset150-zeroshot (same versions and settings)"
+  predicted_here: 814
+jobs: "51 jobs of up to 16 pages (one predictor process each), claimed from a queue by worker slots on physical GPUs 0-3: 1 per GPU, plus a second slot on GPU 1 from 14:20 and on GPUs 0, 2, 3 from 14:43, the last second-slot job ending 15:58 (stopped: it raised process-hours and device memory peaked near 40 GB)"
+paddlex_config_identical_across_jobs: true
+paddlex_config_identical_to_subset150: true
+gpu_cap_process_hours: 25

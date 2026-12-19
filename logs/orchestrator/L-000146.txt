@@ -1,0 +1,15 @@
+L-000146: **done**. The metric comes from Grüning et al., "READ-BAD" (arXiv 1705.03311, DAS 2018). I read the full arXiv PDF and the source of the official Java tool (Transkribus, LGPL-3.0).
+
+Files written:
+- `cards/metrics/cbad-f-value.md`: the formulas, the reference code by file and line, pitfalls, and all 164 result ids that use the metric (19 reported, 145 reproduced). Both cards pass `check_cards.py`.
+- `cards/papers/arxiv-1705.03311.md`, plus `results/inbox/L-000146.csv` (6 rows from Table III), `papers/inbox/L-000146.csv` (fetched), `leads/inbox/L-000146-1..3.json` and `logs/scout/L-000146.md`.
+
+Things to know:
+- The tool's final F combines P and R that were first averaged over pages; it is not the mean of per-page F.
+- Only the command-line tool uses the paper's per-line tolerance. Called as a library, its defaults are fixed tolerances of 10 to 30 px.
+- 5 of the 164 rows are stored as `pct` and the rest as `fraction`, so check the unit before comparing.
+- The new rows use a placeholder method slug that has no card yet. There are no cards for `metric/cbad-precision` or `metric/cbad-recall` either.
+
+No action is needed from the owner.
+
+OUTCOME: done

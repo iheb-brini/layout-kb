@@ -1,0 +1,11 @@
+L-000161 is done. The primary source for `metric/diva-layout-mean-iu` is Alberti et al. 2017, "Open Evaluation Tool for Layout Analysis of Document Images" (arXiv 1712.01656, DOI 10.1109/ICDAR.2017.311). I read the full PDF and the official evaluator's source code at commit 87a11ede; I ran nothing. All three cards pass `check_cards.py`.
+
+- **Metric card:** `cards/metrics/diva-layout-mean-iu.md` has the definition, the code path with file and line numbers, the pitfalls, and pointers to all 30 reproduced rows (kraken r-0327 to r-0369 in steps of 3, U-Net r-0378 to r-0392).
+- **Two pitfalls worth knowing:**
+  - The code counts classes from the highest label bit in the ground-truth image, not from the classes actually present as the paper says, so absent classes can be skipped or score 0.
+  - The tool scores one page at a time. Averaging those per-page scores over the test pages is our choice, not part of the tool.
+- **Other files:** paper card `cards/papers/arxiv-1712.01656.md`; a dated note appended to `cards/metrics/frequency-weighted-iou.md`; `papers/inbox/L-000161.csv` (fetched); log in `logs/scout/L-000161.md`. `results/inbox/L-000161.csv` has only the header because the paper reports no numbers.
+- **Leads:** none new. The evaluator code check and the ICDAR 2017 competition paper are already in the inbox (L-000150-3, L-000028-3).
+- **Owner:** nothing required. The row conditions call the metric slug "provisional", so the curator may rename it.
+
+OUTCOME: done

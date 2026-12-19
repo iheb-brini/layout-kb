@@ -11,7 +11,9 @@ sources:
     where: "paper/doi-10-1145-3355610 (BinMakhashen & Mahmoud 2019, ACM CSUR 52(6) Art. 109), publisher PDF via Wayback: Sec. 5.2 p. 109:24, Sec. 5.2.1 p. 109:25, Eq. (4)-(7), Sec. 5.2.3 p. 109:27. Read 2026-12-19."
   - url: https://www.primaresearch.org/www/assets/papers/ICDAR2003_Antonacopoulos_Competition.pdf   # s2
     where: "paper/doi-10-1109-icdar-2003-1227750 (ICDAR2003 PSC report), authors' copy: Sec. 4 p. 690, Eq. (1)-(5); Sec. 2 p. 689; Sec. 6 p. 691. Read 2026-12-19 (scout, L-000040)."
-links: [paper/doi-10-1145-3355610, metric/line-f-measure, metric/prima-measure, paper/doi-10-1109-icdar-2003-1227750, dataset/icdar2003-page-segmentation-competition]
+  - url: https://www.primaresearch.org/www/assets/papers/ICDAR2007_Antonacopoulos_PageSegmentationCompetition.pdf   # s3
+    where: "ICDAR2007 Page Segmentation Competition (Antonacopoulos, Gatos, Bridson; DOI 10.1109/ICDAR.2007.4377121 per Crossref), authors' copy = pp. 1279-1283: Sec. 2 p. 1280; Sec. 4 Eqs. (1)-(5) p. 1281; Sec. 6 p. 1282; Figs. 3-4 p. 1283. Read in full 2026-12-19 (scout, L-000156)."
+links: [paper/doi-10-1145-3355610, metric/line-f-measure, metric/prima-measure, paper/doi-10-1109-icdar-2003-1227750, dataset/icdar2003-page-segmentation-competition, metric/f-measure, dataset/icdar2007-page-segmentation-competition]
 created_by: scout
 updated: 2026-12-19
 dead_reason: null
@@ -60,3 +62,11 @@ Card started from a survey that restates the formulas from refs [9], [69], [93];
 - Reference implementation: the competition evaluation system was not published, only its principles (Sec. 2, p. 689) [s2]
 - Name check: the primary source calls EDM the "Entity Detection Metric" and SM the "Segmentation Metric" (Sec. 4, p. 690) [s2]
 - Dataset that uses it: `dataset/icdar2003-page-segmentation-competition` (Sec. 6, p. 691) [s2]
+
+## Same equations in the ICDAR2007 PSC report (appended 2026-12-19, scout, L-000156)
+- The ICDAR2007 PSC uses the same MatchScore, DetectRate, RecognAccuracy, EDM and SM equations, citing the pixel-based approach of Phillips and Chhabra (ref. [5]) (Sec. 4, p. 1281, Eqs. (1)-(5)) [s3]
+- Same weights as ICDAR2003: w1 = 1, w2 = 0.75, w3 = 0.75, w4 = 1, w5 = 0.75, w6 = 0.75 (Sec. 6, p. 1282) [s3]
+- Set: 32 bi-level page images, 47% technical articles and 53% magazine pages; region types text, graphics, line art, separator, noise (Sec. 3, pp. 1280-1281) [s3]
+- Averaged SM: BESUS 55.75%, TH2 55.46%, TH1 51.75%; averaged text EDM: BESUS 68.29%, TH1 53.82%, TH2 58.56% (Sec. 6, p. 1282; Figs. 3-4, p. 1283) [s3]
+- The evaluation system "was not made available (only the principles were publicised)" (Sec. 2, p. 1280) [s3]
+- These EDM/SM values differ from the "F-measure" values printed for the same methods on the same set in Smith 2009; see `metric/f-measure` (Sec. 6, p. 1282) [s3]
